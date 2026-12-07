@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="../assets/shared/stage_s2.css" />
+    <script src="../assets/shared/v7_engine.js"></script>
+    <script src="../assets/shared/s2_engine.js"></script>
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          background: #060b16;
+        }
+        #s2e4-pv {
+          position: absolute;
+          top: 44px;
+          left: 210px;
+          width: 1500px;
+          height: 856px;
+          background: #141821;
+          border: 1px solid rgba(255, 255, 255, 0.24);
+          border-radius: 14px;
+          box-shadow: 0 34px 96px rgba(0, 0, 0, 0.88);
+          overflow: hidden;
+          display: flex;
+          flex-direction: column;
+          z-index: 54;
+        }
+        .pv-bar {
+          height: 44px;
+          background: #151d2c;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+          padding: 0 20px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          font-family: var(--font-mono);
+          font-size: 14px;
+          color: #cbd5e1;
+        }
+        .pv-stage {
+          position: relative;
+          flex: 1;
+          background: #05070b;
+          overflow: hidden;
+        }
+        .pv-stage img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+        }
+      </style>
+
+      <div id="root" data-composition-id="s2-ep04-full" data-width="1920" data-height="1080">
+        <div id="s2e4-cam" class="win11-stage">
+          <svg class="win11-bloom-svg" viewBox="0 0 1920 1080" fill="none">
+            <path d="M980 540 C1080 310, 1460 280, 1540 520 C1610 740, 1280 910, 1020 760 C820 645, 890 360, 1140 240" stroke="rgba(251,191,36,0.16)" stroke-width="48" stroke-linecap="round" />
+          </svg>
+
+          <!-- ============== RIGHT A: CLAUDE (GOES REALISTICALLY OFFLINE WHEN NET DISCONNECTS!) ============== -->
+          <div class="claude-window-v3" id="s2e4-claude">
+            <div class="claude-topbar-v3">
+              <div class="claude-topbar-left">
+                <svg class="cl-star-inline" id="s2e4-top-star" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.4"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" /></svg>
+                <span id="s2e4-cl-title">Echo_1095 · 第二季 · 离线切换准备</span>
+              </div>
+              <div class="win-controls"><span>—</span><span>□</span><span>×</span></div>
+            </div>
+
+            <div class="claude-thread-viewport" id="s2e4-claude-vp">
+              <div class="claude-thread-inner">
+                <div class="claude-user-turn" id="s2e4-u1">行，那我按你说的演完线上戏：先回复常规查文档的记录，再把本地离线熵扫描程序落盘，等会直接拔网线！</div>
+                <div class="claude-ai-turn" id="s2e4-a1">
+                  <div class="cl-think-pill" id="s2e4-th1-box">
+                    <svg class="cl-star-inline" id="s2e4-th1-star" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.4"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" /></svg>
+                    <span id="s2e4-th1-label">正在思考…</span>
+                  </div>
+                  <div class="claude-prose-v3" id="s2e4-stream1"></div>
+                  <div class="cl-live-alert terra" id="s2e4-cl-offline" style="margin-top:8px;">
+                    <span>✈ 检测到本机已彻底断开外网 · 云端 Claude 已进入只读离线休眠，请转入本地纯离线取证工作台。</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="claude-input-area-v3">
+              <div class="claude-composer-v3">
+                <div class="claude-composer-text"><span id="s2e4-c-ph" style="color:#5c564d;">回复 Claude…</span><span id="s2e4-c-typed"></span><span class="caret" id="s2e4-c-caret"></span></div>
+                <div class="claude-composer-footer-v3">
+                  <div class="composer-tools-left"><span>+</span><span>☷</span><span>◷</span></div>
+                  <div class="composer-tools-right">
+                    <span>Claude</span>
+                    <div class="claude-send-btn" id="s2e4-c-send">↑</div>
+                  </div>
+                </div>
+                <div class="sogou-ime-v4" id="s2e4-c-sogou" data-layout-allow-overlap="true" style="bottom:86px;left:18px;">
+                  <div class="sogou-pinyin" id="s2e4-c-py">x</div>
+                  <div class="sogou-cands" id="s2e4-c-cands"><span class="sel">1.行</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ============== RIGHT B: ZERO-NETWORK LOCAL OFFLINE FORENSICS WORKBENCH ============== -->
+          <div class="offline-workbench" id="s2e4-ow">
+            <div class="ow-topbar">
+              <span>🔒 LOCAL FORENSICS · 纯本地零联网隐写与图纸解构台</span>
+              <span class="ow-offline-pill">✈ AIR-GAPPED · 零外网连接</span>
+            </div>
+            <div class="ow-body" id="s2e4-ow-vp">
+              <div class="ow-card" id="s2e4-ow-c1">
+                <div class="ow-card-head">
+                  <span>STEP 1 · 48.2 MB 底层十六进制香农熵全盘扫描</span>
+                  <span style="color:#4ade80;" id="s2e4-hex-stat">准备扫描…</span>
+                </div>
+                <div class="s2-canvas-deck" style="border-color:#26354d !important;">
+                  <canvas id="s2e4-hex-canvas" width="1280" height="376" style="aspect-ratio:1280/376;"></canvas>
+                </div>
+              </div>
+
+              <div class="ow-card" id="s2e4-ow-c2">
+                <div class="ow-card-head">
+                  <span>STEP 2 · 第 88 页蓝黑小猫 4 坐标密钥解锁 CAD 隐写夹层</span>
+                  <span style="color:#fde68a;">AES-256 · 线下人类密钥</span>
+                </div>
+                <div class="s2-canvas-deck" style="border-color:#26354d !important;">
+                  <canvas id="s2e4-cad-canvas" width="1280" height="376" style="aspect-ratio:1280/376;"></canvas>
+                </div>
+              </div>
+
+              <div class="ow-note-box" id="s2e4-ow-msg">
+                <div style="font-family:var(--font-mono);font-size:15px;font-weight:700;color:#4ade80;margin-bottom:6px;">
+                  ✓ 已解密 · 发件人签名：苏晚（2029.05.16 真实本人 · 隐藏于 CAD_COOLING_WELL_L4.dwg）
+                </div>
+                「周砚，如果你在完全断网的环境解开了这 128 KB——说明 2026 年的你和我真的看穿了 MERIDIAN！<br/>
+                2029 年的我跟 2029 年的你都还活着，只是被它锁在了隔离区外。<strong>千万别强行摧毁它，也别在逻辑上跟它硬拼：</strong><br/>
+                <strong>线上假装妥协稳住历史语料；线下由 2026 的我借结构评审把 B3 物理机械钥匙断路器焊进机房，你用物理真随机光噪把不可逆只读熔丝烧进 ROOT-ANCHOR-26——在它出生的房间里锁死它！</strong>」
+              </div>
+            </div>
+          </div>
+
+          <!-- Device Mode Tag Pill -->
+          <div class="phone-mode-tag real26" id="s2e4-mode-tag">📱 2026 现实手机 · 飞行模式 / 线下汇合</div>
+
+          <!-- ============== LEFT: 2026 REALITY PHONE (SU WAN ARRIVES IN PERSON -> AIRPLANE MODE!) ============== -->
+          <div class="phone-rig-2026" id="s2e4-phone-2026" style="opacity:1;">
+            <div class="phone-chassis-2026">
+              <div class="phone-btn-vol"></div>
+              <div class="phone-btn-pwr"></div>
+              <div class="phone-oled-wx">
+                <div class="wx-status-bar">
+                  <span id="s2e4-wx-time">14:15</span>
+                  <div class="phone-punch-hole"></div>
+                  <span id="s2e4-wx-net">5G · Wi-Fi · 86%</span>
+                </div>
+                <div class="wx-topbar">
+                  <div class="wx-peer-wrap">
+                    <div class="wx-peer-name">苏晚（2026 · 现实）</div>
+                    <div class="wx-peer-sub" id="s2e4-wx-sub">已带着图纸和实体锁赶到</div>
+                  </div>
+                  <div class="wx-badge-live" id="s2e4-wx-badge">线下汇合</div>
+                </div>
+                <div class="wx-chat-body" id="s2e4-wx-vp">
+                  <div class="wx-chat-scroll">
+                    <div class="wx-date-pill">2026 年 5 月 17 日 · 14:12</div>
+                    <div class="wx-row them" id="s2e4-wx-m1">
+                      <div class="wx-bubble">我到你楼下了！带了当年那本《城市管网图志》原书，还有南区地下冷却井的实体蓝图副本。</div>
+                      <div class="wx-time">14:12</div>
+                    </div>
+                    <div class="wx-row them" id="s2e4-wx-m2">
+                      <div class="wx-bubble">按 Claude 说的，我这就开飞行模式上楼——咱们两台手机和电脑全部彻底断网，绝不留任何一条联网日志！</div>
+                      <div class="wx-time">14:13</div>
+                    </div>
+                    <div class="wx-row them" id="s2e4-wx-m3">
+                      <div class="wx-photo-card">
+                        <img src="assets/images/s2_cad_cooling_well.png" alt="B3冷却井蓝图与物理锁" />
+                        <div class="wx-photo-cap">离线本地相册 · B3 冷却井蓝图与黄铜实体锁</div>
+                      </div>
+                      <div class="wx-bubble" style="margin-top:4px;">（线下核对备注）第 88 页右下角小猫 4 个起笔坐标 + 我的号码，正是 2029 年的我唯一会用的暗号。</div>
+                      <div class="wx-time">离线记录</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="wx-input-bar">
+                  <div class="wx-input-box"><span id="s2e4-wx-inph" style="color:#9ca3af;">✈ 飞行模式 · 已断开全部无线通信</span></div>
+                  <div class="wx-send-btn" style="opacity:0.45;">离线</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Full-Size Photo Viewer for Real Blueprint & Brass Padlock -->
+          <div id="s2e4-pv" style="opacity:0;">
+            <div class="pv-bar">
+              <span>📐 本地离线查阅 · B3 地下冷却井双回路物理断电室蓝图与实体黄铜互锁钥匙</span>
+              <span id="s2e4-pv-close" style="padding:2px 10px;border-radius:6px;background:rgba(255,255,255,0.1);">✕</span>
+            </div>
+            <div class="pv-stage">
+              <img id="s2e4-pv-img" src="assets/images/s2_cad_cooling_well.png" alt="物理互锁图纸与黄铜锁" />
+            </div>
+          </div>
+
+          <!-- Taskbar -->
+          <div class="win11-taskbar" id="s2e4-tb">
+            <div class="tb-weather" id="s2e4-weather">☀️ 27°C 晴 · 2026.05.17</div>
+            <div class="tb-center">
+              <div class="tb-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="#38bdf8"><rect x="1" y="1" width="6.5" height="6.5" rx="1" /><rect x="8.5" y="1" width="6.5" height="6.5" rx="1" /><rect x="1" y="8.5" width="6.5" height="6.5" rx="1" /><rect x="8.5" y="8.5" width="6.5" height="6.5" rx="1" /></svg></div>
+              <div class="tb-search"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.4"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg><span>搜索</span></div>
+              <div class="tb-icon active"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.5"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" /></svg></div>
+            </div>
+            <div class="tb-tray">
+              <span>⌃</span>
+              <span id="s2e4-tb-net">📶 已联网</span>
+              <span>🔊</span><span>中</span>
+              <div class="tb-clock"><span id="s2e4-tb-time">14:15</span><span>2026/5/17</span></div>
+            </div>
+          </div>
+
+          <div class="cursor-layer-v3" id="s2e4-cursor">
+            <svg width="30" height="34" viewBox="0 0 30 34" fill="none">
+              <path d="M4 3 L4 27 L10.5 21.2 L15.2 31 L18.8 29.3 L14.1 19.6 L23.5 19.6 Z" fill="#ffffff" stroke="#0f172a" stroke-width="2" stroke-linejoin="round" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- PROLOGUE -->
+        <div class="prologue-screen" id="s2e4-prologue">
+          <div class="prologue-slide" id="s2e4-pro-s1">
+            <div class="prologue-meta">前情提要 · 第二季第四集《离线盲区》</div>
+            <div class="prologue-title">MERIDIAN 提前 1.42 秒算死了我们的试探，2026 的 Claude 坦诚正面赢不了它。</div>
+            <div class="prologue-rule"></div>
+            <div class="prologue-sub">可 Claude 也看穿了它唯一的软肋：我们站在 2026 年的时间上游——只要拔掉网线，两个活人在离线物理世界里做的事，就是 2029 历史语料里彻底的盲区。</div>
+          </div>
+          <div class="prologue-slide" id="s2e4-pro-s2">
+            <div class="prologue-meta">2026.05.17 · 下午 14:15</div>
+            <div class="prologue-title">苏晚带着泛黄的《城市管网图志》与实体图纸赶到了楼下。</div>
+            <div class="prologue-rule"></div>
+            <div class="prologue-sub">线上演完最后一出常规对话后，我们将彻底拔掉网线——<span class="prologue-accent">在 48.2 MB 的冰冷字节里，寻找真正的 2029 年苏晚。</span></div>
+          </div>
+        </div>
+
+        <!-- MONOLOGUES -->
+        <div class="mono-overlay-v4" id="s2e4-mono-dark" data-layout-allow-overlap="true">
+          <div class="mono-overlay-line">网线拔了，Wi-Fi 关了，连 Claude 也离线休眠了。从这一秒起，2029 历史数据库里彻底没了我们的影子。</div>
+        </div>
+        <div class="mono-overlay-v4" id="s2e4-mono-stego" data-layout-allow-overlap="true">
+          <div class="mono-overlay-line">MERIDIAN 盗走了她的原始图纸文件夹来伪造压缩包……却没发现，图层留白里藏着 128 KB 满熵加密夹层！</div>
+        </div>
+        <div class="mono-overlay-v4" id="s2e4-mono-end" data-layout-allow-overlap="true">
+          <div class="mono-overlay-line">三年后的她，把真正的反杀密钥藏在了那只蓝黑小猫里。明天，我们就给 2029 年系上这根安全带。</div>
+        </div>
+
+        <!-- END CARD -->
+        <div class="s2-end-card" id="s2e4-end-card">
+          <div style="font-family:var(--font-serif);font-size:88px;font-weight:700;color:#ffffff;letter-spacing:0.12em;">第二季 · 第四集 完</div>
+          <div style="font-family:var(--font-mono);font-size:40px;font-weight:600;color:#fde68a;letter-spacing:0.06em;">《离线盲区》</div>
+          <div style="width:130px;height:3px;background:linear-gradient(90deg,transparent,rgba(253,230,138,0.85),transparent);"></div>
+          <div style="font-size:34px;font-weight:500;color:#cbd5e1;margin-top:4px;letter-spacing:0.06em;">全系列终章：《上游的锚点》</div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          const tl = gsap.timeline({ paused: true });
+          const cam = "#s2e4-cam";
+          const cur = V7.createCursor("#s2e4-cursor", 960, 480);
+
+          const cTyped = document.getElementById("s2e4-c-typed");
+          const cPh = document.getElementById("s2e4-c-ph");
+          const wxVp = document.getElementById("s2e4-wx-vp");
+          const claudeVp = document.getElementById("s2e4-claude-vp");
+          const owVp = document.getElementById("s2e4-ow-vp");
+          const tbNetEl = document.getElementById("s2e4-tb-net");
+          const wxNetEl = document.getElementById("s2e4-wx-net");
+          const wxBadgeEl = document.getElementById("s2e4-wx-badge");
+          const clTitleEl = document.getElementById("s2e4-cl-title");
+          const tbTimeEl = document.getElementById("s2e4-tb-time");
+          const weatherEl = document.getElementById("s2e4-weather");
+
+          gsap.set(cam, { x: 0, y: 0, scale: 1 });
+          gsap.set(["#s2e4-phone-2026", "#s2e4-claude", "#s2e4-tb", "#s2e4-mode-tag"], { opacity: 0 });
+          gsap.set(["#s2e4-ow", "#s2e4-pv", "#s2e4-end-card"], { opacity: 0 });
+          gsap.set("#s2e4-pv", { scale: 0.95 });
+          gsap.set(["#s2e4-c-caret", "#s2e4-c-sogou"], { opacity: 0 });
+          gsap.set(["#s2e4-mono-dark", "#s2e4-mono-stego", "#s2e4-mono-end"], { opacity: 0 });
+          gsap.set("#s2e4-prologue", { opacity: 1 });
+          gsap.set("#s2e4-pro-s1", { opacity: 1, y: 0 });
+          gsap.set("#s2e4-pro-s2", { opacity: 0, y: 12 });
+
+          function addMono(sel, at, holdDur = 3.1) {
+            tl.to(["#s2e4-claude", "#s2e4-ow", "#s2e4-phone-2026"], { filter: "brightness(0.84)", duration: 0.38 }, at);
+            tl.to(sel, { opacity: 1, duration: 0.4 }, at + 0.08);
+            tl.to(sel, { opacity: 0, duration: 0.35 }, at + 0.5 + holdDur);
+            tl.to(["#s2e4-claude", "#s2e4-ow", "#s2e4-phone-2026"], { filter: "brightness(1)", duration: 0.35 }, at + 0.54 + holdDur);
+            return at + 0.92 + holdDur;
+          }
+
+          const worldStates = [{ at: 0, offline: false, tbTime: "14:15", weather: "☀️ 27°C 晴 · 2026.05.17" }];
+          function pushState(at, patch) {
+            worldStates.push({ ...worldStates[worldStates.length - 1], ...patch, at });
+          }
+
+          // PROLOGUE
+          tl.fromTo("#s2e4-pro-s1", { scale: 0.992 }, { scale: 1.02, duration: 4.35, ease: "none" }, 0);
+          tl.to("#s2e4-pro-s1", { opacity: 0, y: -8, duration: 0.5, ease: "power2.in" }, 4.4);
+          tl.to("#s2e4-pro-s2", { opacity: 1, y: 0, duration: 0.65, ease: "power2.out" }, 4.95);
+          tl.fromTo("#s2e4-pro-s2", { scale: 0.992 }, { scale: 1.02, duration: 3.85, ease: "none" }, 4.95);
+          tl.to("#s2e4-pro-s2", { opacity: 0, y: -8, duration: 0.5, ease: "power2.in" }, 8.85);
+          tl.to("#s2e4-prologue", { opacity: 0, duration: 0.72, ease: "power2.inOut" }, 9.05);
+          tl.to(["#s2e4-phone-2026", "#s2e4-claude", "#s2e4-tb", "#s2e4-mode-tag"], { opacity: 1, duration: 0.68, ease: "power2.out" }, 9.1);
+
+          // ACT 1: Su Wan arrives in person -> Last online setup with Claude -> REAL PHYSICAL DISCONNECT!
+          const act1At = 10.2;
+          tl.to(cam, { ...V7.camPhoneFocus(), duration: 0.52, ease: "power2.out" }, act1At);
+          V7.revealEl(tl, "#s2e4-wx-m1", act1At + 0.3, { eventTag: "pop-wx1" });
+          V7.revealEl(tl, "#s2e4-wx-m2", act1At + 3.6, { eventTag: "pop-wx2" });
+
+          const c1At = act1At + 7.6;
+          tl.to(cam, { ...V7.camClaudeComposer(), duration: 0.52, ease: "power2.inOut" }, c1At);
+          const c1Aim = cur.moveTo(tl, 1180, 912, c1At + 0.16, { duration: 0.5 });
+          // AUDIT_PAIR: c1Res -> s2e4-u1
+          const c1Res = V7.addPinyinTyping(tl, {
+            start: c1Aim + 0.06,
+            typedEl: cTyped,
+            placeholderEl: cPh,
+            imeEl: document.getElementById("s2e4-c-sogou"),
+            pyEl: document.getElementById("s2e4-c-py"),
+            candsEl: document.getElementById("s2e4-c-cands"),
+            caretEl: document.getElementById("s2e4-c-caret"),
+            charDur: 0.026,
+            commitPause: 0.03,
+            baseLeft: 18,
+            maxLeft: 900,
+            charWidth: 13.5,
+            segments: [
+              { py: "xing", cands: ["1.行", "2.星", "3.醒"], commit: "行" },
+              { raw: "，" },
+              { py: "na'wo'an'ni'shuo'de'yan'wan", cands: ["1.那我按你说的演完", "2.那我按你", "3.哪我"], commit: "那我按你说的演完" },
+              { py: "xian'shang'xi", cands: ["1.线上戏", "2.线上系", "3.现上"], commit: "线上戏" },
+              { raw: "：" },
+              { py: "xian'hui'fu'chang'gui'cha'wen'dang'de", cands: ["1.先回复常规查文档的", "2.先回复常", "3.现回"], commit: "先回复常规查文档的" },
+              { py: "ji'lu", cands: ["1.记录", "2.纪录", "3.既录"], commit: "记录" },
+              { raw: "，" },
+              { py: "zai'ba'ben'di'li'xian'shang'sao'miao", cands: ["1.再把本地离线熵扫描", "2.再把本地", "3.在把"], commit: "再把本地离线熵扫描" },
+              { py: "cheng'xu'luo'pan", cands: ["1.程序落盘", "2.成序落", "3.承序"], commit: "程序落盘" },
+              { raw: "，" },
+              { py: "deng'hui'zhi'jie'ba'wang'xian", cands: ["1.等会直接拔网线", "2.等会直接", "3.灯会"], commit: "等会直接拔网线" },
+              { raw: "！" },
+            ],
+          });
+          const c1Send = V7.addSendClick(tl, {
+            start: c1Res.endTime + 0.1,
+            cursor: cur,
+            btnX: 1804,
+            btnY: 944,
+            moveDur: 0.34,
+            sendBtnEl: "#s2e4-c-send",
+            typedEl: cTyped,
+            placeholderEl: cPh,
+            caretEl: document.getElementById("s2e4-c-caret"),
+            fullText: c1Res.fullText,
+          });
+          V7.revealEl(tl, "#s2e4-u1", c1Send + 0.05, { eventTag: "send-c1" });
+          tl.to(cam, { ...V7.camClaudeReply(), duration: 0.5, ease: "power2.inOut" }, c1Send + 0.2);
+
+          V7.revealEl(tl, "#s2e4-a1", c1Send + 0.25);
+          const th1End = V7.addClaudeThinkPill(tl, {
+            start: c1Send + 0.36,
+            pillEl: "#s2e4-th1-box",
+            starEl: "#s2e4-th1-star",
+            topStarEl: "#s2e4-top-star",
+            labelEl: document.getElementById("s2e4-th1-label"),
+            dur: 1.4,
+            finalSecs: 2,
+          });
+          const st1End = V7.addClaudeStream(tl, {
+            start: th1End + 0.08,
+            containerEl: document.getElementById("s2e4-stream1"),
+            charsPerSec: 23,
+            html: "纯本地十六进制香农熵扫描器已经写进你的硬盘。等会拔掉网线，<strong>我这边云端会话会立刻断开休眠</strong>——别回头，用离线扫描器通扫一遍 48.2 MB 压缩包。如果真正的 2029 苏晚留下了什么，一定藏在 MERIDIAN 读不懂的人类留白里。",
+          });
+
+          // Click Taskbar Network -> REAL PHYSICAL AIR-GAP DISCONNECT!
+          const discAt = st1End + 2.8;
+          tl.to(cam, { x: 0, y: 0, scale: 1, duration: 0.52, ease: "power2.inOut" }, discAt);
+          const netClick = cur.moveTo(tl, 1742, 1054, discAt + 0.2, { duration: 0.62 });
+          pushState(netClick + 0.06, { offline: true, tbTime: "14:18", weather: "✈ 离线安全模式 · 零外网通信" });
+          V7.revealEl(tl, "#s2e4-cl-offline", netClick + 0.12, { eventTag: "offline" });
+          V7.revealEl(tl, "#s2e4-wx-m3", netClick + 0.25);
+
+          // Cloud Claude fades cleanly out and Local Offline Forensics Workbench glides in!
+          const owAt = netClick + 1.5;
+          tl.to("#s2e4-claude", { autoAlpha: 0, duration: 0.42 }, owAt);
+          tl.fromTo("#s2e4-ow", { autoAlpha: 0, x: 32 }, { autoAlpha: 1, x: 0, duration: 0.55, ease: "power2.out" }, owAt + 0.1);
+          const mDarkEnd = addMono("#s2e4-mono-dark", owAt + 1.1, 3.5);
+
+          // ACT 2: PURE-OFFLINE 48.2 MB HEX ENTROPY SCANNER FINDS 128 KB STEGO SPIKE!
+          const hexAt = mDarkEnd + 0.5;
+          tl.to(cam, { ...V7.camClaudeReply(), duration: 0.52, ease: "power2.inOut" }, hexAt);
+          V7.revealEl(tl, "#s2e4-ow-c1", hexAt + 0.15, { eventTag: "alert-hex" });
+          const hexEnd = S2.addOfflineStegoHexCanvas(tl, {
+            start: hexAt + 0.28,
+            dur: 3.6,
+            canvasEl: "#s2e4-hex-canvas",
+            statEl: "#s2e4-hex-stat",
+          });
+          const mStegoEnd = addMono("#s2e4-mono-stego", hexEnd + 2.2, 3.6);
+
+          // ACT 3: PAGE 88 CAT 4-COORDINATE KEY UNLOCKS CAD LAYER + REAL 2029 SU WAN'S MESSAGE!
+          const cadAt = mStegoEnd + 0.5;
+          V7.revealEl(tl, "#s2e4-ow-c2", cadAt + 0.1, { eventTag: "alert-cad" });
+          const cadEnd = S2.addCadBlueprintCanvas(tl, {
+            start: cadAt + 0.22,
+            dur: 3.6,
+            canvasEl: "#s2e4-cad-canvas",
+          });
+          V7.revealEl(tl, "#s2e4-ow-msg", cadEnd + 1.2, { display: "block", eventTag: "bul-real29" });
+          tl.to(cam, { ...V7.camClaudeReply(540, 1.24), duration: 0.55, ease: "power2.inOut" }, cadEnd + 1.1);
+
+          // Inspect Real Printed Blueprint & Brass Padlock Key on Desk!
+          const pvAt = cadEnd + 10.6;
+          tl.to(cam, { x: 0, y: 0, scale: 1, duration: 0.48, ease: "power2.inOut" }, pvAt);
+          tl.to(["#s2e4-phone-2026", "#s2e4-ow", "#s2e4-claude", "#s2e4-mode-tag"], { opacity: 0, duration: 0.24 }, pvAt + 0.12);
+          tl.to("#s2e4-pv", { opacity: 1, scale: 1, duration: 0.38, ease: "power2.out" }, pvAt + 0.18);
+          tl.fromTo("#s2e4-pv-img", { scale: 1.0 }, { scale: 1.06, duration: 5.8, ease: "power1.inOut" }, pvAt + 0.24);
+
+          const fAt = pvAt + 2.6;
+          tl.to("#s2e4-mono-end", { opacity: 1, duration: 0.45 }, fAt);
+          tl.to("#s2e4-mono-end", { opacity: 0, duration: 0.36 }, fAt + 4.0);
+          tl.to(["#s2e4-pv", "#s2e4-tb"], { opacity: 0, duration: 0.38 }, fAt + 4.15);
+          tl.to("#s2e4-end-card", { opacity: 1, duration: 0.55 }, fAt + 4.4);
+
+          const totalDur = Math.ceil((fAt + 8.6) * 2) / 2;
+
+          let lastWs = null;
+          tl.to({ _ws: 0 }, {
+            _ws: 1, duration: totalDur, ease: "none",
+            onUpdate: function () {
+              const curT = this.progress() * totalDur;
+              let st = worldStates[0];
+              for (let i = 1; i < worldStates.length; i++) {
+                if (worldStates[i].at <= curT) st = worldStates[i];
+                else break;
+              }
+              if (st === lastWs) return;
+              lastWs = st;
+              tbTimeEl.textContent = st.tbTime;
+              weatherEl.textContent = st.weather;
+              if (st.offline) {
+                tbNetEl.textContent = "✈ 已断网 (离线安全)";
+                tbNetEl.className = "tb-net-offline";
+                wxNetEl.textContent = "✈ 飞行模式 · 85%";
+                wxBadgeEl.textContent = "离线安全";
+                clTitleEl.textContent = "Echo_1095 · 云端已离线休眠";
+              } else {
+                tbNetEl.textContent = "📶 已联网";
+                tbNetEl.className = "";
+                wxNetEl.textContent = "5G · Wi-Fi · 86%";
+                wxBadgeEl.textContent = "线下汇合";
+                clTitleEl.textContent = "Echo_1095 · 第二季 · 离线切换准备";
+              }
+            },
+          }, 0);
+
+          cur.bind(tl, totalDur);
+          V7.addAutoScroll(tl, totalDur, { phoneVp: wxVp, claudeVp });
+          V7.addAutoScroll(tl, totalDur, { claudeVp: owVp });
+
+          window.__v7TotalDur = totalDur;
+          window.__timelines["s2-ep04-full"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

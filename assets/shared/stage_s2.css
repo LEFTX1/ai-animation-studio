@@ -1,0 +1,514 @@
+@import url("./stage_v7.css");
+
+/* ================= SEASON 2: DUAL-PHONE REALITY + OFFLINE FORENSIC WORKBENCH ================= */
+
+/* Intact 2026 Modern Smartphone Shell (Zero Cracks, Zero USB Cable -> 2026 Real Su Wan!) */
+.phone-rig-2026 {
+  position: absolute;
+  top: 64px;
+  left: 44px;
+  width: 468px;
+  height: 960px;
+  z-index: 32;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.phone-chassis-2026 {
+  position: relative;
+  width: 454px;
+  height: 816px;
+  border-radius: 44px;
+  padding: 12px;
+  background: linear-gradient(148deg, #4b5563 0%, #1f2937 44%, #111827 78%, #374151 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.34);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.36),
+    inset 0 -2px 5px rgba(0, 0, 0, 0.72),
+    0 34px 90px rgba(0, 0, 0, 0.72),
+    8px 18px 40px rgba(0, 0, 0, 0.45);
+  display: flex;
+}
+
+.phone-oled-wx {
+  position: relative;
+  flex: 1;
+  border-radius: 32px;
+  background: #ededed;
+  overflow: hidden;
+  border: 1px solid #0f172a;
+  display: flex;
+  flex-direction: column;
+  color: #18181b;
+}
+
+.wx-status-bar {
+  height: 32px;
+  padding: 5px 22px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #18181b;
+  background: #ededed;
+  position: relative;
+  z-index: 12;
+  flex-shrink: 0;
+}
+
+.wx-topbar {
+  height: 54px;
+  padding: 0 16px;
+  background: #ededed;
+  border-bottom: 1px solid #dcdcdc;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.wx-peer-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.wx-peer-name {
+  font-size: 17.5px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.wx-peer-sub {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #0f5c2d;
+  font-weight: 600;
+}
+
+.wx-badge-live {
+  background: #dcfce7;
+  border: 1px solid #86efac;
+  color: #166534;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.wx-chat-body {
+  flex: 1;
+  padding: 12px 13px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  background: #ededed;
+}
+
+.wx-chat-body::-webkit-scrollbar {
+  display: none;
+}
+
+.wx-chat-scroll {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wx-date-pill {
+  align-self: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #374151;
+  background: rgba(0, 0, 0, 0.05);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin: 2px 0;
+}
+
+.wx-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  max-width: 88%;
+}
+
+.wx-row.them {
+  align-self: flex-start;
+}
+
+.wx-row.me {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.wx-bubble {
+  padding: 10px 13px;
+  border-radius: 10px;
+  font-size: 16.5px;
+  line-height: 1.48;
+  word-break: break-word;
+}
+
+.wx-row.them .wx-bubble {
+  background: #ffffff;
+  color: #18181b;
+  border: 1px solid #e4e4e7;
+  border-top-left-radius: 3px;
+}
+
+.wx-row.me .wx-bubble {
+  background: #95ec69;
+  color: #111827;
+  border: 1px solid #7dd854;
+  border-top-right-radius: 3px;
+}
+
+.wx-time {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #374151;
+}
+
+.wx-voice-card {
+  background: #ffffff;
+  border: 1px solid #d4d4d8;
+  border-radius: 10px;
+  border-top-left-radius: 3px;
+  padding: 9px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.wx-voice-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: #15803d;
+}
+
+.wx-voice-txt {
+  font-size: 15.5px;
+  line-height: 1.48;
+  color: #18181b;
+  padding-top: 5px;
+  border-top: 1px dashed #e4e4e7;
+}
+
+.wx-photo-card {
+  width: 248px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1.5px solid #d4d4d8;
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.wx-photo-card img {
+  width: 100%;
+  height: 152px;
+  object-fit: cover;
+  display: block;
+}
+
+.wx-photo-cap {
+  padding: 5px 9px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #52525b;
+  background: #fafafa;
+}
+
+.wx-call-banner {
+  background: linear-gradient(135deg, #14532d, #166534);
+  color: #f0fdf4;
+  border-radius: 10px;
+  padding: 9px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(20, 83, 45, 0.25);
+}
+
+.wx-input-bar {
+  min-height: 58px;
+  padding: 9px 11px 12px;
+  background: #f7f7f7;
+  border-top: 1px solid #dcdcdc;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.wx-input-box {
+  flex: 1;
+  min-height: 36px;
+  max-height: 108px;
+  background: #ffffff;
+  border: 1px solid #d4d4d8;
+  border-radius: 8px;
+  padding: 7px 11px;
+  font-size: 16px;
+  line-height: 1.44;
+  color: #18181b;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.wx-send-btn {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 7px;
+  background: #057a3d;
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Season 2 WCAG AA+ Contrast Hardening on Editorial Pills & Alerts */
+.cl-think-pill {
+  color: #3f3a36 !important;
+}
+.cl-tool-header {
+  color: #3f3a36 !important;
+}
+.cl-step-sub {
+  color: #44403c !important;
+}
+.cl-live-alert {
+  color: #991b1b !important;
+}
+.ep-stat-k,
+.ep-stat-lbl,
+.ep-card-head {
+  color: #3f3a36 !important;
+}
+
+/* Device Switch Label Pill right above phone */
+.phone-mode-tag {
+  position: absolute;
+  top: 26px;
+  left: 48px;
+  z-index: 38;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid rgba(148, 163, 184, 0.36);
+  color: #e2e8f0;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.phone-mode-tag.real26 {
+  background: rgba(20, 83, 45, 0.92);
+  border-color: rgba(134, 239, 172, 0.55);
+  color: #dcfce7;
+}
+
+.phone-mode-tag.meridian {
+  background: rgba(8, 47, 73, 0.94);
+  border-color: rgba(56, 189, 248, 0.65);
+  color: #bae6fd;
+}
+
+/* MERIDIAN Cold Ice-Cyan Echo Message Bubble */
+.msg-bubble.meridian {
+  background: linear-gradient(150deg, #091322, #0d1d33) !important;
+  border: 1.5px solid rgba(56, 189, 248, 0.62) !important;
+  color: #e0f2fe !important;
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.16) !important;
+}
+
+.msg-meridian-hdr {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: #38bdf8;
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+}
+
+.msg-bubble.suwan29-real {
+  background: linear-gradient(150deg, #102a1d, #133524) !important;
+  border: 1.5px solid rgba(74, 222, 128, 0.65) !important;
+  color: #f0fdf4 !important;
+  box-shadow: 0 0 18px rgba(74, 222, 128, 0.18) !important;
+}
+
+/* Dark Obsidian Retina Canvas Deck inside Claude Editorial Cards */
+.s2-canvas-deck {
+  background: #0b111b !important;
+  border: 1.5px solid #1e293b !important;
+  border-radius: 10px !important;
+  padding: 7px 9px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.s2-canvas-deck canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 7px;
+}
+
+/* S2E4 Authentic Zero-Network Offline Local Forensics Workbench */
+.offline-workbench {
+  position: absolute;
+  top: 32px;
+  left: 552px;
+  right: 46px;
+  height: 958px;
+  background: #0b111b;
+  color: #e2e8f0;
+  border-radius: 12px;
+  border: 1.5px solid rgba(56, 189, 248, 0.42);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.78);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  z-index: 22;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ow-topbar {
+  height: 46px;
+  background: #0f172a;
+  border-bottom: 1px solid #1e293b;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  color: #93c5fd;
+  flex-shrink: 0;
+}
+
+.ow-offline-pill {
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(251, 191, 36, 0.55);
+  color: #fde68a;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 13.5px;
+}
+
+.ow-body {
+  flex: 1;
+  padding: 18px 26px 190px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.ow-body::-webkit-scrollbar {
+  display: none;
+}
+
+.ow-card {
+  background: #111a29;
+  border: 1px solid #243248;
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ow-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 700;
+  color: #cbd5e1;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #1e293b;
+}
+
+.ow-note-box {
+  background: #0f2419;
+  border: 1.5px solid #22c55e;
+  border-radius: 10px;
+  padding: 14px 18px;
+  font-size: 19px;
+  line-height: 1.62;
+  color: #ecfdf5;
+}
+
+/* Taskbar Offline Mode Pill */
+.tb-net-offline {
+  background: rgba(245, 158, 11, 0.22) !important;
+  border: 1px solid rgba(251, 191, 36, 0.65) !important;
+  color: #fde68a !important;
+  padding: 3px 11px !important;
+  border-radius: 6px !important;
+  font-weight: 700 !important;
+}
+
+/* Season 2 Layout Micro-Polishes */
+.echo-badge {
+  align-self: flex-start;
+  width: fit-content;
+  margin-top: 2px;
+}
+.tb-clock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.15;
+  gap: 1px;
+}
+
+/* Season 2 End-Card Unified Styling */
+.s2-end-card {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 42%, #131824 0%, #04060b 80%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+  padding: 0 120px;
+  text-align: center;
+  z-index: 95;
+  pointer-events: none;
+}
+
+.s2-end-card.warm {
+  background: radial-gradient(circle at 50% 42%, #1e1915 0%, #060507 80%);
+}

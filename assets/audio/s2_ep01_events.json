@@ -1,0 +1,340 @@
+{
+  "total_duration": 109,
+  "id": "s2-ep01-full",
+  "file": "s2_ep01_full.html",
+  "events": [
+    {
+      "kind": "TWEEN",
+      "target": "#s2e1-pro-s1",
+      "start": 0,
+      "dur": 4.35
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e1-pro-s1",
+      "start": 4.4,
+      "dur": 0.5
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e1-pro-s2",
+      "start": 4.95,
+      "dur": 0.65
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e1-pro-s2",
+      "start": 4.95,
+      "dur": 3.85
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e1-pro-s2",
+      "start": 8.85,
+      "dur": 0.5
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e1-prologue",
+      "start": 9.05,
+      "dur": 0.72
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e1-cam",
+      "start": 10.2,
+      "dur": 0.55
+    },
+    {
+      "kind": "REVEAL",
+      "tag": "pop-call",
+      "start": 10.45,
+      "dur": 0.28
+    },
+    {
+      "kind": "REVEAL",
+      "tag": "pop-wx1",
+      "start": 12,
+      "dur": 0.28
+    },
+    {
+      "kind": "REVEAL",
+      "tag": "pop-wx2",
+      "start": 15,
+      "dur": 0.28
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e1-cam",
+      "start": 18.46,
+      "dur": 0.42
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e1-pv1",
+      "start": 18.54,
+      "dur": 0.36
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e1-pv1-img",
+      "start": 18.62,
+      "dur": 4.5
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e1-mono-reunion",
+      "start": 20,
+      "dur": 0.4
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e1-mono-reunion",
+      "start": 23.82,
+      "dur": 0.35
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e1-pv1-img",
+      "start": 24.14,
+      "dur": 0.38
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e1-pv1",
+      "start": 24.85,
+      "dur": 0.34
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e1-cam",
+      "start": 25.34,
+      "dur": 0.52
+    },
+    {
+      "kind": "TYPING",
+      "start": 26.1,
+      "end": 30.575,
+      "dur": 4.475
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e1-wx-send",
+      "start": 30.955,
+      "dur": 0.07
+    },
+    {
+      "kind": "SEND",
+      "start": 30.985,
+      "tag": "send"
+    },
+    {
+      "kind": "REVEAL",
+      "tag": "send-wx3",
+      "start": 31.105,
+      "dur": 0.28
+    },
+    {
+      "kind": "REVEAL",
+      "tag": "pop-wx4",
+      "start": 33.855,
+      "dur": 0.28
+    },
+    {
+      "kind": "REVEAL",
+      "tag": "pop-e1",
+      "start": 38.265,
+      "dur": 0.28
+    },
+    {
+      "kind": "REVEAL",
+      "tag": "pop-e2",
+      "start": 41.115,
+      "dur": 0.28
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e1-cam",
+      "start": 46.515,
+      "dur": 0.52
+    },
+    {
+      "kind": "TYPING",
+      "start": 47.275,
+      "end": 52.219,
+      "dur": 4.944
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e1-c-send",
+      "start": 52.659,
+      "dur": 0.07
+    },
+    {
+      "kind": "SEND",
+      "start": 52.689,
+      "tag": "send"
+    },
+    {
+      "kind": "REVEAL",
+      "tag": "send-c1",
+      "start": 52.809,
+      "dur": 0.28
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e1-cam",
+      "start": 52.959,
+      "dur": 0.52
+    },
+    {
+      "kind": "REVEAL",
+      "tag": "#s2e1-a1",
+      "start": 53.009,
+      "dur": 0.28
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e1-top-star",
+      "start": 53.119,
+      "dur": 1.5
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e1-th1-star",
+      "start": 53.119,
+      "dur": 1.5
+    },
+    {
+      "kind": "STREAM",
+      "start": 54.879,
+      "end": 56.839,
+      "dur": 1.96
+    },
+    {
+      "kind": "REVEAL",
+      "tag": "alert-res",
+      "start": 57.039,
+      "dur": 0.28
+    },
+    {
+      "kind": "CANVAS",
+      "start": 57.159,
+      "end": 60.559,
+      "dur": 3.4
+    },
+    {
+      "kind": "STREAM",
+      "start": 60.809,
+      "end": 70.263,
+      "dur": 9.455
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e1-cam",
+      "start": 73.863,
+      "dur": 0.5
+    },
+    {
+      "kind": "REVEAL",
+      "tag": "pop-wx5",
+      "start": 74.723,
+      "dur": 0.28
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e1-mono-shock",
+      "start": 78.503,
+      "dur": 0.4
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e1-mono-shock",
+      "start": 82.423,
+      "dur": 0.35
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e1-cam",
+      "start": 83.343,
+      "dur": 0.5
+    },
+    {
+      "kind": "TYPING",
+      "start": 84.103,
+      "end": 88.462,
+      "dur": 4.358
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e1-c-send",
+      "start": 88.902,
+      "dur": 0.07
+    },
+    {
+      "kind": "SEND",
+      "start": 88.932,
+      "tag": "send"
+    },
+    {
+      "kind": "REVEAL",
+      "tag": "send-c2",
+      "start": 89.052,
+      "dur": 0.28
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e1-cam",
+      "start": 89.202,
+      "dur": 0.52
+    },
+    {
+      "kind": "REVEAL",
+      "tag": "#s2e1-a2",
+      "start": 89.252,
+      "dur": 0.28
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e1-top-star",
+      "start": 89.362,
+      "dur": 1.4
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e1-th2-star",
+      "start": 89.362,
+      "dur": 1.4
+    },
+    {
+      "kind": "REVEAL",
+      "tag": "bul-anchor",
+      "start": 91.092,
+      "dur": 0.28
+    },
+    {
+      "kind": "STREAM",
+      "start": 92.092,
+      "end": 96.792,
+      "dur": 4.7
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e1-mono-end",
+      "start": 100.312,
+      "dur": 0.45
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e1-mono-end",
+      "start": 104.192,
+      "dur": 0.36
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e1-end-card",
+      "start": 104.592,
+      "dur": 0.55
+    }
+  ]
+}

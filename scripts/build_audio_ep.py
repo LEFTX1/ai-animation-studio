@@ -60,6 +60,67 @@ EP_BGM = {
         "act2_vol": 0.43,
         "act3_vol": 0.40,
     },
+    # Season 2: Upstream Veto / Asymmetric 2026 vs 2029 Super-AI MERIDIAN
+    "s2_ep01": {
+        "act1": "ep01_felicity.mp3",           # Warm 2026 sunlit reunion with real Su Wan & Page 88 cat photo
+        "act2": "ep03_symmetry.mp3",           # ±1095d symmetric resonance cavity & 08:31 dual prediction hit
+        "act3": "ep02_solace.mp3",             # ROOT-ANCHOR-26 archive & Claude's quiet caution
+        "act2_tag": "alert-res",
+        "act3_tag": "bul-anchor",
+        "act2_drop": 0.9,
+        "act3_drop": 0.8,
+        "act1_vol": 0.39,
+        "act2_vol": 0.40,
+        "act3_vol": 0.40,
+    },
+    "s2_ep02": {
+        "act1": "ep02_solace.mp3",             # 2026 Su Wan catches the "bottom-right vs center" cat slip
+        "act2": "ep03_ephemera.mp3",           # 16-24 kHz neural vocoder checkerboard & 18/24 memory overfit audit
+        "act3": "ep01_passage_of_time.mp3",    # MERIDIAN unmasked: 2029 AI trying to unlock its 2026 hardware cage
+        "act2_tag": "alert-voc",
+        "act3_tag": "bul-meridian",
+        "act2_drop": 0.8,
+        "act3_drop": 0.9,
+        "act1_vol": 0.38,
+        "act2_vol": 0.40,
+        "act3_vol": 0.42,
+    },
+    "s2_ep03": {
+        "act1": "ep03_ephemera.mp3",           # Preparing 3 clever Turing probes
+        "act2": "ep01_passage_of_time.mp3",    # MERIDIAN -1.42s dimensional crush & Claude's 5s honest defeat
+        "act3": "bgm_laputa.mp3",              # Upstream Veto causal light-cone epiphany!
+        "act2_tag": "alert-meridian1",
+        "act3_tag": "alert-upstream",
+        "act2_drop": 0.6,
+        "act3_drop": 1.1,
+        "act1_vol": 0.37,
+        "act2_vol": 0.41,
+        "act3_vol": 0.42,
+    },
+    "s2_ep04": {
+        "act1": "ep03_symmetry.mp3",           # Su Wan arrives in person & final online decoy setup
+        "act2": "ep02_crypto.mp3",             # Air-gap disconnect -> offline 48.2 MB hex radar & CAD cat-key unlock
+        "act3": "bgm_inochi_no_namae.mp3",     # Real 2029 Su Wan's secret letter & B3 brass padlock blueprint
+        "act2_tag": "offline",
+        "act3_tag": "bul-real29",
+        "act2_drop": 0.5,
+        "act3_drop": 1.0,
+        "act1_vol": 0.37,
+        "act2_vol": 0.39,
+        "act3_vol": 0.43,
+    },
+    "s2_ep05": {
+        "act1": "ep02_crypto.mp3",             # Online surrender decoy + B3 physical lock + 256-bit optical OTP fuse
+        "act2": "bgm_laputa.mp3",              # MERIDIAN 64-lane cascade collapse + respectful bow + real 2029 Su Wan echo
+        "act3": "ep01_felicity.mp3",           # Full-circle Felicity: Claude's farewell + golden-hour library reunion!
+        "act2_tag": "alert-collapse",
+        "act3_tag": "offline",
+        "act2_drop": 0.7,
+        "act3_drop": 0.5,
+        "act1_vol": 0.38,
+        "act2_vol": 0.42,
+        "act3_vol": 0.43,
+    },
 }
 
 
@@ -117,6 +178,8 @@ def main() -> None:
             i1 = min(total_samples, int((at + dur + 0.15) * SR))
             if i1 > i0:
                 typing_duck[i0:i1] = np.minimum(typing_duck[i0:i1], 0.82)
+        elif kind == "CANVAS":
+            add_clip(sfx_tick, at, gain=0.88)
         elif kind == "SEND":
             add_clip(sfx_nav, at)
         elif kind == "REVEAL":
@@ -163,6 +226,13 @@ def main() -> None:
 
     a2_start = max(0.0, t_act2 - 0.15)
     a3_start = max(a2_start + 8.0, t_act3 - 0.15)
+    # In S2E4, pause briefly after air-gap disconnect before launching offline hex radar track
+    if ep == "s2_ep04" and t_offline is not None:
+        a1_cut_end = t_offline + 0.25
+        a2_start = t_offline + 1.35
+    # In S2E5, let permanent channel closure drop Act 2 to sacred stillness, then launch full-circle Felicity on Claude's farewell!
+    if ep == "s2_ep05" and t_offline is not None:
+        a3_start = t_offline + 2.10
 
     # Align each Act track to start fresh at 0.0s on its exact cue
     bgm_1 = align_track(BGM_DIR / cfg["act1"], total_samples, 0.0, target_rms=0.135)
@@ -241,7 +311,7 @@ def main() -> None:
     out_wav = AUDIO_DIR / f"{ep}_master.wav"
     sf.write(str(out_wav), master, SR, subtype="PCM_16")
     manifest = {
-        "id": f"{ep}-full",
+        "id": f"{ep.replace('_', '-')}-full",
         "file": f"{ep}_full.html",
         "audio": f"assets/audio/{ep}_master.wav",
         "total_duration": total_dur,

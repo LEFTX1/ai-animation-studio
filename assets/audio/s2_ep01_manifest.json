@@ -1,0 +1,12 @@
+{
+  "id": "s2-ep01-full",
+  "file": "s2_ep01_full.html",
+  "audio": "assets/audio/s2_ep01_master.wav",
+  "total_duration": 109.0,
+  "bgm_act1": "ep01_felicity.mp3",
+  "bgm_act2": "ep03_symmetry.mp3",
+  "bgm_act3": "ep02_solace.mp3",
+  "act2_sec": 56.89,
+  "act3_sec": 90.94,
+  "offline_sec": null
+}

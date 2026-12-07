@@ -33,6 +33,14 @@ ALL_EP_SPECS = [
     ("ep04", "compositions/ep04_full.html",   "assets/audio/ep04_master.wav",    "assets/audio/ep04_manifest.json",    "out/_new_ep04.mp4"),
 ]
 
+S2_EP_SPECS = [
+    ("s2_ep01", "compositions/s2_ep01_full.html", "assets/audio/s2_ep01_master.wav", "assets/audio/s2_ep01_manifest.json", "out/_new_s2_ep01.mp4"),
+    ("s2_ep02", "compositions/s2_ep02_full.html", "assets/audio/s2_ep02_master.wav", "assets/audio/s2_ep02_manifest.json", "out/_new_s2_ep02.mp4"),
+    ("s2_ep03", "compositions/s2_ep03_full.html", "assets/audio/s2_ep03_master.wav", "assets/audio/s2_ep03_manifest.json", "out/_new_s2_ep03.mp4"),
+    ("s2_ep04", "compositions/s2_ep04_full.html", "assets/audio/s2_ep04_master.wav", "assets/audio/s2_ep04_manifest.json", "out/_new_s2_ep04.mp4"),
+    ("s2_ep05", "compositions/s2_ep05_full.html", "assets/audio/s2_ep05_master.wav", "assets/audio/s2_ep05_manifest.json", "out/_new_s2_ep05.mp4"),
+]
+
 
 def get_node() -> str:
     if DEFAULT_NODE.exists():
@@ -42,8 +50,9 @@ def get_node() -> str:
 
 def main() -> int:
     p = argparse.ArgumentParser(description="echo-1095 v5.2 Ultra-Sharp Zero-Barrier Warm-Fleet CUDA GPU Renderer")
-    p.add_argument("--ep", choices=["ep01", "ep02", "ep03", "ep04"], default=None, help="Rebuild index.html for this episode first")
-    p.add_argument("--all", action="store_true", help="Render ALL 4 episodes in ONE warm Chrome fleet!")
+    p.add_argument("--ep", choices=["ep01", "ep02", "ep03", "ep04", "s2_ep01", "s2_ep02", "s2_ep03", "s2_ep04", "s2_ep05"], default=None, help="Rebuild index.html for this episode first")
+    p.add_argument("--all", action="store_true", help="Render ALL 4 Season 1 episodes in ONE warm Chrome fleet!")
+    p.add_argument("--all-s2", action="store_true", help="Render ALL 5 Season 2 episodes in ONE warm Chrome fleet!")
     p.add_argument("-o", "--output", default=None, help="Output MP4 path (single episode mode)")
     p.add_argument("--stitch", default=None, help="With --all, auto-stitch all 4 MP4s to this path via -c copy")
     p.add_argument("-w", "--workers", type=int, default=12, help="Dedicated 1:1 GPU Chrome workers (default: 12, 9800X3D peak)")
@@ -81,9 +90,10 @@ def main() -> int:
 
     batch_tmp = None
     try:
-        if args.all:
+        if args.all or args.all_s2:
+            specs = S2_EP_SPECS if args.all_s2 else ALL_EP_SPECS
             jobs = []
-            for ep_key, comp, aud, man_rel, out_rel in ALL_EP_SPECS:
+            for ep_key, comp, aud, man_rel, out_rel in specs:
                 man = json.loads((ROOT / man_rel).read_text(encoding="utf-8"))
                 jobs.append({
                     "epKey": ep_key,
