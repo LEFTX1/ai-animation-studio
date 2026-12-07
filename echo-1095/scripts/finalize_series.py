@@ -12,23 +12,30 @@ mapping = [
 locked = []
 final_eps = []
 
+def replace_or_unlock(src: Path, dst: Path) -> bool:
+    try:
+        src.replace(dst)
+        return True
+    except PermissionError:
+        r = subprocess.run(["fdel", "replace", str(src), str(dst), "--no-kill", "--json"], capture_output=True, text=True)
+        if r.returncode == 0 and dst.exists() and not src.exists():
+            print("UNLOCKED_AND_REPLACED (fdel):", dst.name)
+            return True
+        return False
+
+
 for tmp_name, dst_name in mapping:
     src = out / tmp_name
     dst = out / dst_name
     alt_name = dst_name.replace(".mp4", "_精修版.mp4")
     alt = out / alt_name
     if src.exists():
-        try:
-            src.replace(dst)
+        if replace_or_unlock(src, dst):
             print("REPLACED:", dst_name)
             if alt.exists():
-                try:
-                    alt.unlink()
-                    print("REMOVED_OLD_ALT:", alt_name)
-                except PermissionError:
-                    print("ALT_LOCKED_SKIP_DELETE:", alt_name)
+                subprocess.run(["fdel", "delete", str(alt), "--no-kill", "--permanent", "--json"], capture_output=True)
             final_eps.append(dst_name)
-        except PermissionError:
+        else:
             src.replace(alt)
             print("LOCKED_BY_PLAYER -> SAVED AS:", alt_name)
             locked.append((dst_name, alt_name))
@@ -65,16 +72,11 @@ if res.returncode != 0:
 
 full_dst = out / "1095天的回声_第一季全4集合集.mp4"
 alt_full = out / "1095天的回声_第一季全4集合集_精修版.mp4"
-try:
-    tmp_full.replace(full_dst)
+if replace_or_unlock(tmp_full, full_dst):
     print("REPLACED_FULL:", full_dst.name)
     if alt_full.exists():
-        try:
-            alt_full.unlink()
-            print("REMOVED_OLD_FULL_ALT:", alt_full.name)
-        except PermissionError:
-            pass
-except PermissionError:
+        subprocess.run(["fdel", "delete", str(alt_full), "--no-kill", "--permanent", "--json"], capture_output=True)
+else:
     tmp_full.replace(alt_full)
     print("LOCKED_FULL -> SAVED AS:", alt_full.name)
     locked.append((full_dst.name, alt_full.name))

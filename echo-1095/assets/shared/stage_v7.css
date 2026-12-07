@@ -530,52 +530,76 @@
 
 .prologue-slide {
   position: absolute;
-  width: 1180px;
+  width: 1720px;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 18px;
+  gap: 28px;
   padding: 0 36px;
 }
 
 .prologue-meta {
   font-family: var(--font-mono);
-  font-size: 15px;
-  letter-spacing: 0.16em;
-  color: #e6b89c;
-  background: rgba(217, 119, 87, 0.12);
-  border: 1px solid rgba(217, 119, 87, 0.35);
-  padding: 5px 16px;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #f0c2a6;
+  background: rgba(217, 119, 87, 0.15);
+  border: 1.5px solid rgba(217, 119, 87, 0.44);
+  padding: 10px 28px;
   border-radius: 999px;
 }
 
 .prologue-title {
   font-family: var(--font-serif);
-  font-size: 38px;
+  font-size: 56px;
   font-weight: 700;
-  line-height: 1.5;
+  line-height: 1.42;
   color: #faf8f3;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
+  max-width: 1650px;
+  text-wrap: balance;
 }
 
 .prologue-sub {
-  font-size: 21px;
-  line-height: 1.7;
-  color: #d6d0c4;
-  font-weight: 400;
-  max-width: 920px;
+  font-size: 36px;
+  line-height: 1.62;
+  color: #e7e2d8;
+  font-weight: 500;
+  max-width: 1520px;
+  text-wrap: balance;
 }
 
 .prologue-accent {
-  color: #e89b7c;
+  color: #f2a484;
   font-weight: 700;
 }
 
 .prologue-rule {
-  width: 64px;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, rgba(217, 119, 87, 0.78), transparent);
+  width: 120px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, rgba(217, 119, 87, 0.85), transparent);
+}
+
+/* Full-Screen Day Intertitle Cards (Mobile-Legible Cinema Scale) */
+.day-card-v6 {
+  gap: 24px !important;
+  background: radial-gradient(circle at 50% 44%, #111622 0%, #03050a 76%) !important;
+}
+
+.day-card-main {
+  font-size: 74px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  color: #faf8f3 !important;
+}
+
+.day-card-sub {
+  font-size: 34px !important;
+  font-weight: 500 !important;
+  color: #cbd5e1 !important;
+  letter-spacing: 0.12em !important;
 }
 
 /* ================= EP2-4 CLAUDE EDITORIAL WORKBENCH COMPONENTS ================= */
@@ -962,23 +986,26 @@
   color: #9f4124;
 }
 
-/* Bottom Cinema Subtitle Safe-Zone Pill for Inner Monologues (avoids all chat & phone text!) */
+/* Bottom Cinema Subtitle Safe-Zone Pill for Inner Monologues (max mobile size while staying strictly below y=915px!) */
 .mono-overlay-v4 {
-  bottom: 52px !important;
-  max-width: 1180px !important;
-  background: rgba(16, 15, 13, 0.93) !important;
-  border: 1px solid rgba(217, 119, 87, 0.42) !important;
-  border-radius: 12px !important;
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48) !important;
-  padding: 12px 30px !important;
+  bottom: 20px !important;
+  max-width: 1824px !important;
+  background: rgba(14, 13, 12, 0.94) !important;
+  border: 1.5px solid rgba(217, 119, 87, 0.48) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.56) !important;
+  padding: 13px 32px !important;
+  gap: 4px !important;
 }
 
 .mono-overlay-v4 .mono-overlay-line {
-  font-size: 27px !important;
-  line-height: 1.44 !important;
-  letter-spacing: 0.06em !important;
+  font-size: 42px !important;
+  font-weight: 600 !important;
+  line-height: 1.34 !important;
+  letter-spacing: 0.02em !important;
   color: #faf8f3 !important;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45) !important;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.55) !important;
+  text-wrap: balance;
 }
 
 /* ================= MOBILE-LEGIBLE TYPOGRAPHY BOOST (ALL 4 EPISODES) ================= */
