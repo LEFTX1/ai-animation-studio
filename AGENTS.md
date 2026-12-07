@@ -1,141 +1,35 @@
-# HyperFrames Composition Project
-
-This folder is a [HyperFrames](https://hyperframes.heygen.com) video: HTML, CSS and seekable
-animations (GSAP by default) that the `hyperframes` CLI previews in the browser and renders to
-MP4.
-
-## Skills — read these first
-
-**Invoke the relevant skill before writing or modifying compositions.** Skills encode framework-specific patterns (e.g., `window.__timelines` registration, `data-*` attribute semantics, shader-compatible CSS rules) that generic web docs don't cover, so compositions written without them break.
-
-**Doing anything with HyperFrames?** Start at `/hyperframes`. Make any video by asking for it; the `/hyperframes` skill carries the contract and the references (each kind of film, story, motion, look, sound, review, captions, overlays). Read it first, especially when there's no project context to orient you.
-
-- `/hyperframes` — read first for any request to make, edit, animate or render a video, motion graphic, captions or overlays. Holds the render contract and the work loop.
-- `/hyperframes-cli` — the CLI by job: scaffold, check, look at frames, edit the timeline, preview, render, publish, project history.
-- `/hyperframes-registry` — ready-made blocks and components installed as editable source. Search it before hand-building any named visual.
-- `/media-use` — get or make any media (music, sound effects, images, voiceover, avatar and generated video, transcripts, cutouts, colour grades) and mix placed audio.
-- `/reverse-any-video` — rebuild any video file as an editable HyperFrames project and check it against the original frame by frame (HyperFrames Pro).
-- `/style-sampling` — make a new episode on your topic in one of five proven styles (HyperFrames Pro).
-- `/figma` — bring a Figma design, frame, logo or brand into a video.
-- `/slideshow` — a presentation or pitch deck. Output is a navigable deck, not a rendered MP4.
-- `/remotion-to-hyperframes` — bring existing video code or footage into HyperFrames (Remotion first; also Motion Canvas, Lottie, Three.js, canvas, or renders from other tools) and verify it frame by frame against the original.
-
-**Changing how real footage or images look or reveal?** Load `/media-use` and read its `references/media-treatments.md` before editing, even when the request only says dark, flat, boring, retro, private, or “make the reveal cooler.” It governs how footage is treated, never whether media may be used. Use canonical media treatments and seek-safe motion; do not improvise equivalent CSS/SVG filters or overlays.
-
-> **Tailwind v4 projects** (`hyperframes init --tailwind`): see `hyperframes-cli/references/init-and-scaffold.md` (Tailwind).
-
-> Follow the loaded skill’s launcher instructions for every CLI command below.
->
-> **Using a HyperFrames plugin?** Load skills from that installed bundle and follow
-> its `hyperframes/references/plugin-installation.md` execution rules. The person updates
-> the plugin through its plugin manager; the standalone commands below do not apply.
->
-> **Standalone skill missing or stale?** Installing and updating skills is the person's step:
-> tell them which skill is missing or stale, and do not run the install yourself. For the user:
-> `npx hyperframes skills update <name>` installs/refreshes that skill, and bare
-> `npx hyperframes skills update` refreshes the core set plus everything already installed —
-> neither pulls the full set. Newly installed skills load in a new agent session.
-
-## Commands
-
-```bash
-npm run dev          # human-operated foreground preview (blocks until stopped)
-npx hyperframes preview --background  # agent-safe persistent Studio preview
-npx hyperframes preview --status      # verify the persistent preview is listening
-npx hyperframes preview --stop        # stop it when review is finished
-npx hyperframes memory --json         # what the person asked agents to remember, on every project
-npm run check        # lint + runtime + layout + motion + contrast (one command)
-npx hyperframes snapshot --at 1,3,5  # PNG frames at those seconds, to look at before rendering
-npm run render       # render to MP4
-npm run share        # share a rendered video for review and get a link
-npx hyperframes lint --verbose  # include info-level findings
-npx hyperframes lint --json     # machine-readable output for CI
-npx hyperframes docs <topic> # reference docs in terminal
-```
-
-> **Agents must use `npx hyperframes preview --background` for Studio handoff.** It opens
-> Studio the first time for this folder; after that, give the person the link. Do not rely
-> on a shell/tool `run_in_background` wrapper around `npm run dev`: that foreground process
-> remains owned by the invoking session and can disappear while the browser stays open,
-> leaving refreshes at `ERR_CONNECTION_TIMED_OUT`. Verify with `preview --status`. The desktop
-> app can't edit the project while this preview runs, so `npx hyperframes open` stops it first.
-> If you hand the project to the app another way, run `preview --stop` before you do. Otherwise keep it
-> alive through review, and stop it explicitly with `preview --stop` afterward.
-
-> **Back from the desktop app.** Once this project was opened in the HyperFrames desktop app, run `npx hyperframes catch-up` before your next change here: it lists what the person asked Framey in the app and which files changed since.
-
-> **Pinned CLI version.** These scripts pin an exact `hyperframes@X.Y.Z` so this project re-renders identically over time. Weeks later that pin lags fixes shipped since. With standalone skills, run the installed launcher with `--cli-version latest upgrade --project . --check` to see the delta. Repeat without `--check` to rewrite the pins. Plugin workflows keep their bundled CLI.
-
-## Documentation
-
-**For quick reference**, use the local CLI docs command (no network required):
-
-```bash
-npx hyperframes docs <topic>
-```
-
-Topics: `data-attributes`, `gsap`, `compositions`, `rendering`, `examples`, `troubleshooting`
-
-**For full documentation**, discover pages via the machine-readable index — do NOT guess URLs:
-
-```
-https://hyperframes.heygen.com/llms.txt
-```
-
-## Project Structure
-
-- `index.html` — main composition (root timeline)
-- `compositions/` — sub-compositions referenced via `data-composition-src`
-- `meta.json` — project metadata (id, name)
-- `transcript.json` — whisper word-level transcript (if generated)
-
-## Linting — ALWAYS RUN AFTER CHANGES
-
-After creating or editing any `.html` composition, **always** run the full check before considering the task complete:
-
-```bash
-npm run check
-```
-
-Fix all errors before presenting the result. Warnings should be reviewed before rendering.
-
-Then look at what you changed: `npx hyperframes snapshot --at <seconds>` (or `--range START,END`, `--composition <id>`) at the moments you edited, and read the frames before you reply. A passing check does not show how it looks.
-
-## Key Rules
-
-1. Every timed element needs `data-start` and a duration. `data-start` is what marks it as timed; `data-track-index` is an optional Studio display lane the render never reads
-2. Give timed visual elements `class="clip"`. The framework keys visibility off `data-start`, not the class, but the shared `.clip` CSS is what gives a scene its full-frame box, and `lint` warns without it
-3. Register one paused root timeline per composition on `window.__timelines`:
-   ```js
-   window.__timelines = window.__timelines || {};
-   window.__timelines["composition-id"] = gsap.timeline({ paused: true });
-   ```
-   Scene timelines manually added to this root must not be paused. A paused
-   child does not advance when the root is seeked. The runtime activates
-   registered composition siblings, not arbitrary nested scene timelines.
-4. A video with sound keeps it on the `<video>` (`data-has-audio="true"`, no `muted`). Use a separate `<audio>` for music, voiceover, replacement audio, J/L cuts, or audio detached in Studio. Silent footage and b-roll: `muted`.
-5. Sub-compositions use `data-composition-src="compositions/file.html"` to reference other HTML files
-6. Only deterministic logic — no `Date.now()`, no `Math.random()`, no network fetches
-
+---
+description: "《1095 天的回声》（echo-1095）系列级专属制作规范与剧情/资产红线。"
 ---
 
-## 《1095 天的回声》（echo-1095）核心创作与交付红线（最高优先级）
+# 《1095 天的回声》（`echo-1095`）系列级 Rule
 
-> 每次续写、改稿、修 Bug 或制作第 2–4 集前，**必须先读取** `docs/PRODUCTION_BIBLE.md`（完整四集设定、剧本与资产索引）。以下铁律严禁在任何情况下违背：
+> **继承关系**：本文件为本系列专属规范，与全局通用规范 `C:\Users\Administrator\.gemini\config\rules\ai-animation-studio.md` 配套生效。开展复杂改版或制作第二季前，须先读取本目录 `docs/PRODUCTION_BIBLE.md`。
 
-1. **单 DOM 零跳变连续会话**：一整集桌面 POV 必须在**单一不断裂 DOM**内完成（`overflow-y: auto` + `.echo-chat-scroll { margin-top: auto }` + 主轴 `V7.addAutoScroll`），严禁拆成多个子场景拼接导致切镜时清空消息、顶栏突变或双聊天框突兀回滑。
-2. **拟真手腕弧线鼠标引擎**：全片共用唯一 `V7.createCursor` 确定性主调度（三次贝塞尔弧线 + $C^\infty$ 连续 Fitts 非对称加减速 + 微幅手部摆动与长距微过冲；滑块拖拽用 `easeMode: "power2.inOut"`），严禁直线机械移动或跨镜瞬移。
-3. **输入框与发出气泡 100% 逐字完全一致**：镜头内发出的**每一条** Echo / Claude 消息都必须真实打字且与发出气泡逐字 100% 相同（零缩写、零吃字、零跳过打字直接弹窗）。改完必跑 `python scripts/audit_ep01_v7_text.py` 硬校验。
-4. **视觉小说式真实对话节奏**：严禁一秒连弹多条对话赶剧情；必须走「来信 → 主角停顿阅读 → 移动鼠标真实输入 → 发送 → 对方正在输入… → 对方回复 → 留足阅读停顿」。
-5. **参考视频（`BV1hMkWzVEXW`）式 AI 思考与说话**：
-   - 思考栏**只显示状态与秒数**（`✳ 正在思考 · X.Xs` → `✳ 已思考 N 秒 ›`，使用 `V7.addClaudeThinkPill`），**禁止**在思考框内写思考链路段落文字。
-   - 所有分析与反馈整理成**一句一句直接对用户说的话**，自然穿插在工具处理的前与后。
-6. **必须演出 AI「怎么得出结论的处理过程」**：严禁只贴静态图 + 写死数字！图像放大必须演出「锁定 ROI → 放大模糊原图 → 扫描线渐进反卷积清晰到人眼直接认出字样 → OCR 框定」；取证/追踪必须演出真实的测量射线、OpenCV ELA 高通残差扫描、PRNU 波形相位对齐或路由数据包回滚动画。
-7. **刑侦与物理逻辑严密**：402 第二方案统一为「3 号宿舍楼 30 分钟后精准故障调离 → 无外窗老旧公寓 402 隔断间燃气泄漏一氧化碳中毒 + 门从外面卡死」，严禁再出现「宿舍反锁窒息」等物理硬伤；凶手画像为「极懂水电、燃气与老旧建筑设施」。
-8. **禁词与界面铁律**：底部模型名严格仅显示 `Claude`（零 `Opus`/`Sonnet`/版本号）；零 Echo 倒计时器（仅被动时间戳与 `对方正在输入…`）；零开发者命令行语法（`Bash(`/`WebSearch(`/`SnapshotDiff(`/`IF target_alive_at`）；零 Chrome 手动搜索窗（搜索由 AI 工具完成并内嵌卡片）。
-9. **每集专属温情电影级 BGM（严禁阴间恐怖片风！）+ 片头前情提要**：
-   - 音乐基调锚定 **Scott Buckley `Felicity` 式温情清澈钢琴弦乐**，**严禁**阴森恐怖片配乐；本地已持久化 `ep01_felicity.mp3` + `ep01_passage_of_time.mp3`、`ep02_solace.mp3`、`ep03_ephemera.mp3`，严禁廉价合成音效与 `loudnorm`，5.20 断联处抽空静默留白。
-   - 每集开篇必须包含**前情提要 / 背景交代**（Ep1 开场交代搬家翻出三年前碎屏旧手机、拔卡插数据线导老照片、连上 Wi-Fi 后停服两年的 Echo 突然亮红点），自然淡入桌面 POV。
-10. **RTX 5070 加速渲染规范**：默认使用 `python scripts/render_fast.py --output out/echo1095_epXX_vN.mp4`（已固化最优配置 `PRODUCER_WINDOWS_BEGINFRAME=true` + `--gpu` NVENC + `--workers 6`；迭代区间预览加 `--preview --start S --end E`）。**绝不覆盖旧版正在播放的 MP4**，版本号递增。
-11. **交付前完整审片硬门槛**：必须全部跑通 ① 文本/逐字/禁词脚本审计；② `hyperframes check` 全部 7 项 `err=0`；③ 渲染后必须抽取全片等距总览图 + 工具处理过程连帧 + 发送前/发送后对照帧，逐张用 `read_file` 肉眼核验无误后方可交付。
+## 一、系列世界观、人物与剧情逻辑红线
+1. **核心人物与跨时空机制**：
+   - 主角 **周砚**（2026 年，计算机系毕业，搬家翻出三年前摔碎屏旧手机，拔卡连数据线导老照片时连上 Wi-Fi，已停服两年的匿名软件 `Echo` 亮起红点）× 2023 年建筑系大三女生 **苏晚**（时间偏移严格为 `-1095 天`；第一季季终彩蛋触发逆向握手 `+1095 天`，指向 2029 年）。
+   - AI 搭档严格仅落款 **`Claude`**（禁写 `Opus`/版本号），性格严谨敏锐、绝不放过协议与事实细微矛盾，由数据矛盾自然驱动查证，绝不开天眼。
+2. **第一季关键物理/刑侦闭环（第二季及后续返修不得破坏）**：
+   - **Ep1 402 第二方案**：凶手精通水电、燃气与老旧建筑设施；原时间线 5.19 21:40 苏晚遇难，改写后 30 分钟内 3 号宿舍楼校外分支箱精准跳闸调离至无物业老周转楼 402，外墙燃气热水器排烟风帽被建筑防尘膜堵死致无色无味一氧化碳中毒（全程无需进楼道，零监控零闯入，警方按意外结案）。
+   - **Ep2 书脊邮寄与 3.2GB 追凶**：必须按「2026 公开档案碰壁 → 真实询问苏晚由其亲口吐露 5.10 桥梁作业/测绘原图/私信 → 58% 丢包下 3.2GB 传输 1% 中断 → AI 从第 88 页小猫生发《城市管网图志》`TU99-041` 书脊封存 Micro-SD 卡」顺推，锁定真凶 **程峰**。
+   - **Ep3 百万级仿真与 10kV 电路破局**：5.19 21:40 刷出 21:55 2023 周砚踏入酸蚀破损主缆漏电通道身亡；110/95598 因内涝延误 28 分钟；64% 丢包下以 `N = 1,000,000` 百万级蒙特卡洛并行仿真（Retina `<canvas>` 3,400 簇二维相空间云 + 48 柱连续 PDF 曲线 + 大数定律 95% 置信带收敛曲线）推演出重连存活仅 `4.70%`（47,012 次）vs `95.30%`（952,988 次）永久熔断；周砚放弃重连、查其 2026 考研上岸建筑老八校后强装轻松道别；苏晚察觉异常赶赴北口干地拦人，21:54 喊不住南口戴耳机的周砚，用湿伞柄强挑 2 号箱急停闸引发短路断电救下周砚，自己在**市一院老院区神经重症科昏迷三年**；后半集用 **3D 实景街区 GIS + 专业 10kV 单母线电路图**（`QF-104` 耦合市一院抢救室 vs `95598` 仅断 `0.4kV` 开关 `QF-02`）拦下黑电网并主动给出合法零伤亡双通道。
+   - **Ep4 脉冲窗破局与 +1095 彩蛋**：67% 丢包下 6 分钟 4 次清澈脉冲窗发完短帧 + 第 88 页留联收尾，桌面末页手写蓝黑钢笔电话号 `138 - 0517 - 7942` 显现后，USB 数据线指示灯亮起捕获 `+1095 天`（2029.05.16）逆向握手。
 
+## 二、系列专属界面、禁词与引擎约定
+3. **本系列核心引擎与样式文件**：
+   - 共享样式：`assets/shared/stage_v7.css`（继承 `stage_v6.css`）；共享引擎：`assets/shared/v7_engine.js`。
+   - 统一 API：`V7.createCursor`、`V7.addAutoScroll`、`V7.addClaudeThinkPill`、`V7.addPhotoZoom`/`V7.addPhotoZoomOut`、`V7.addLedSuperResProcess`、`V7.addMonteCarloAnim`、`V7.addPulseWindowTimer`。
+   - `.mono-overlay-v4` 独白锚定底部安全带（`bottom: 20px`、`42px`、`max-width: 1824px`、`text-wrap: balance`，严格 `y ≥ 915px`）。
+4. **系列禁词与界面红线**：无 Echo 倒计时器；无 CLI 代码语法（`Bash(`/`WebSearch(`/`SnapshotDiff(`/`IF target_alive_at`）；无 Chrome 手动搜索窗；无虚假失物通告/馆员伏笔/毒药/危化仓横梁等狗血桥段。
+
+## 三、系列专属配乐、审计与构建命令
+5. **专属温情 BGM 资产（锚定 Scott Buckley `Felicity` 基调）**：
+   - 本地素材：`assets/audio/bgm/` 下 `ep01_felicity.mp3` + `ep01_passage_of_time.mp3`、`ep02_solace.mp3`、`ep03_ephemera.mp3`。
+   - 每集片头必须带「前情提要」（`.prologue-screen`）。
+6. **常用校验、渲染与同步命令（目录 `e:\temp\echo-1095`）**：
+   - 逐字与禁词审计：`python scripts/audit_ep01_v7_text.py` 与 `python scripts/audit_ep_text.py [ep02|ep03|ep04]`
+   - 单集/全集 GPU 极速渲染：`python scripts/render_turbo.py --ep <epXX> --output out/_new_<epXX>.mp4 --cache` 或 `python scripts/render_turbo.py --all --cache`
+   - 原子替换与全季合集无损拼接：`python scripts/finalize_series.py`（遇占用自动调用 `fdel replace --no-kill`）
+   - 同步至多作品云端合集仓库：`python e:\temp\ai-animation-studio\sync_project.py echo-1095 --source e:/temp/echo-1095 --push`
+   - QQ 推送（仅用户明确要求时）：目标文件 `e:\temp\echo-1095\out\1095天的回声_第一季全4集合集.mp4`，严格核验聊天对象为「我的手机」。
