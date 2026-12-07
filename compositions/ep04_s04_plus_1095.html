@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="../assets/shared/stage.css" />
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          background: #070810;
+        }
+        .purple-card {
+          background: linear-gradient(135deg, #2e1065, #1e1b4b);
+          border: 2px solid #a855f7;
+          border-radius: 14px;
+          padding: 18px 22px;
+          color: #f3e8ff;
+          box-shadow: 0 0 36px rgba(168, 85, 247, 0.32);
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+        .plus-badge {
+          background: rgba(168, 85, 247, 0.25);
+          border: 1px solid #c084fc;
+          color: #e9d5ff;
+          font-family: var(--font-mono);
+          font-size: 20px;
+          font-weight: 800;
+          padding: 10px 14px;
+          border-radius: 10px;
+          text-align: center;
+          letter-spacing: 0.04em;
+        }
+        .archive-2029-card {
+          background: #172554;
+          border: 1px solid #38bdf8;
+          border-radius: 12px;
+          padding: 12px 14px;
+          color: #e0f2fe;
+          font-family: var(--font-mono);
+          font-size: 13px;
+        }
+        .final-claude-line {
+          background: #1f1b18;
+          border: 1px solid #d97757;
+          border-radius: 14px;
+          padding: 18px 22px;
+          color: #faf8f3;
+          font-size: 21px;
+          font-weight: 700;
+          display: flex;
+          align-items: center;
+          gap: 14px;
+        }
+        #ep04-s04-titlecard {
+          position: absolute;
+          inset: 0;
+          background: #030408;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 18px;
+          z-index: 95;
+        }
+      </style>
+
+      <div id="root" data-composition-id="ep04-s04-plus-1095" data-width="1920" data-height="1080">
+        <div id="ep04-s04-cam" class="scene-camera">
+          <div class="desktop-grid-glow"></div>
+
+          <!-- Left: Scrcpy Echo Re-awakening to #9014 (+1095 Days) -->
+          <div class="scrcpy-window" id="ep04-s04-scrcpy">
+            <div class="scrcpy-titlebar">
+              <span>Scrcpy · Mi_Old_2023 (USB)</span>
+              <span id="ep04-s04-conn" style="color:#c084fc;">WAIT DISCONNECT</span>
+            </div>
+            <div class="phone-screen" id="ep04-s04-pscreen">
+              <div class="phone-statusbar"><span>23:41</span><span id="ep04-s04-pmeta">READY TO UNPLUG</span></div>
+              <div class="echo-header">
+                <div class="echo-peer">
+                  <div class="echo-peer-id" id="ep04-s04-peer">连接已关闭</div>
+                  <div class="echo-peer-sub" id="ep04-s04-peersub">等待拔除 USB 数据线</div>
+                </div>
+                <div class="echo-badge" id="ep04-s04-ebadge" style="color:#94a3b8;border-color:#475569;">IDLE</div>
+              </div>
+              <div class="echo-chat-body">
+                <div class="msg-row them" id="ep04-s04-m1">
+                  <div class="msg-bubble" style="background:#1e1b4b;border-color:#8b5cf6;">周砚，是我，苏晚。准确地说，是三年后——<strong>2029 年的我</strong>。</div>
+                  <div class="msg-time">22:41 · +1095 DAYS</div>
+                </div>
+                <div class="msg-row them" id="ep04-s04-m2">
+                  <div class="msg-bubble" style="background:#1e1b4b;border-color:#8b5cf6;">2026 年的你刚打通 2023 年那通电话，对吧？别挂断——先把我接下来传的压缩包交给你的 Claude。</div>
+                  <div class="msg-time">22:41</div>
+                </div>
+                <div class="msg-row them" id="ep04-s04-m3">
+                  <div class="msg-bubble" style="background:#311042;border-color:#c084fc;"><strong>2029 年这边出事了。这一次，只有 2026 年能拦住它。</strong></div>
+                  <div class="msg-time">22:42</div>
+                </div>
+                <div class="archive-2029-card" id="ep04-s04-zip">
+                  <div style="font-weight:700;color:#7dd3fc;">📦 ARCHIVE_2029_URGENT.7z</div>
+                  <div style="margin-top:4px;color:#bbf7d0;">48.2 MB · 传输速率 100%</div>
+                </div>
+              </div>
+              <div class="echo-input-bar">
+                <div class="echo-input-box" style="color:#c4b5fd;">已接收跨时空来信 #9014</div>
+                <div class="echo-send-btn" style="background:#6d28d9;">保持</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Claude Deep Purple Handshake Card -> Final Starburst Line -->
+          <div class="claude-window" id="ep04-s04-claude">
+            <div class="claude-titlebar">
+              <div class="claude-brand">
+                <svg id="ep04-s04-starburst" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.4">
+                  <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" />
+                </svg>
+                <span>Claude</span>
+              </div>
+              <div class="claude-model-pill" id="ep04-s04-pill">Standby</div>
+            </div>
+
+            <div class="claude-body" style="padding:22px 44px 12px;gap:14px;">
+              <div class="purple-card" id="ep04-s04-purple">
+                <div style="font-family:var(--font-mono);font-size:13px;color:#d8b4fe;">
+                  ▶ 底层端口监控：检测到异常握手包 (USB_Old_Device)
+                </div>
+                <div style="font-size:18px;line-height:1.58;">
+                  <strong>周砚，先别拔数据线。</strong><br />
+                  连向 2023 年的信道确实永久闭合了。但在 3 秒前，旧机底层端口重新握手成功了一条全新连接。
+                </div>
+                <div class="plus-badge" id="ep04-s04-plusbadge">
+                  时差校对：不是 -1095 天 · 是 +1095 天（接入源：2029 年 5 月 16 日）
+                </div>
+              </div>
+
+              <div class="final-claude-line" id="ep04-s04-final">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.5">
+                  <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" />
+                </svg>
+                <span>本地只读快照已重新就绪。准备好了，周砚。</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="taskbar" id="ep04-s04-tb">
+            <div class="tb-left"><div class="tb-weather"><span>🔮</span><span>检测到逆向握手 · +1095 DAYS</span></div></div>
+            <div class="tb-center"><div class="tb-app active">📱</div><div class="tb-app active">✳</div></div>
+            <div class="tb-right"><span>拼</span><span>23:41 · 2026/05/16</span></div>
+          </div>
+
+          <!-- Series Finale Title Card -->
+          <div id="ep04-s04-titlecard">
+            <div style="font-family:var(--font-serif);font-size:66px;font-weight:700;color:#ffffff;letter-spacing:0.12em;">《1095 天的回声》</div>
+            <div style="font-family:var(--font-mono);font-size:26px;color:#c084fc;letter-spacing:0.24em;">ECHO : ±1095</div>
+            <div style="font-size:20px;color:#94a3b8;margin-top:14px;">全剧终</div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          const tl = gsap.timeline({ paused: true });
+          const cam = "#ep04-s04-cam";
+
+          gsap.set(cam, { x: 0, y: 0, scale: 1 });
+          gsap.set(["#ep04-s04-purple", "#ep04-s04-plusbadge", "#ep04-s04-final"], { opacity: 0, y: 16 });
+          gsap.set(["#ep04-s04-m1", "#ep04-s04-m2", "#ep04-s04-m3", "#ep04-s04-zip"], { opacity: 0, y: 12 });
+          gsap.set("#ep04-s04-titlecard", { opacity: 0 });
+
+          // 2.0: Starburst accelerates -> Deep Purple High Priority Log Card drops
+          tl.to("#ep04-s04-starburst", { rotation: 720, duration: 2.8, ease: "power2.inOut" }, 2.0);
+          tl.to("#ep04-s04-purple", { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 2.2);
+
+          // 23.359: "+1095 天（2029.5.16）" reveal
+          tl.to("#ep04-s04-plusbadge", { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.4)" }, 22.8);
+
+          // 27.059: Left Echo ignites #9014 with cold violet glow!
+          tl.to({ w: 0 }, {
+            w: 1, duration: 0.08,
+            onUpdate: function () {
+              const on = this.progress() >= 0.5;
+              document.getElementById("ep04-s04-peer").textContent = on ? "已匹配：#9014" : "连接已关闭";
+              document.getElementById("ep04-s04-peersub").textContent = on ? "跨时空接入源 · 2029.05.16" : "等待拔除 USB 数据线";
+              document.getElementById("ep04-s04-conn").textContent = on ? "+1095 ACTIVE" : "WAIT DISCONNECT";
+              const b = document.getElementById("ep04-s04-ebadge");
+              b.textContent = on ? "#9014" : "IDLE";
+              b.style.color = on ? "#e9d5ff" : "#94a3b8";
+              b.style.borderColor = on ? "#a855f7" : "#475569";
+            }
+          }, 27.059);
+          tl.to("#ep04-s04-scrcpy", { borderColor: "#a855f7", boxShadow: "0 0 42px rgba(168,85,247,0.45)", duration: 0.5 }, 27.059);
+          tl.to("#ep04-s04-m1", { opacity: 1, y: 0, duration: 0.4 }, 27.4);
+          tl.to("#ep04-s04-m2", { opacity: 1, y: 0, duration: 0.4 }, 30.8);
+          tl.to("#ep04-s04-m3", { opacity: 1, y: 0, duration: 0.45 }, 33.4);
+          tl.to("#ep04-s04-zip", { opacity: 1, y: 0, duration: 0.4 }, 35.027);
+
+          // 39.527: Right Claude final line + gentle focus push
+          tl.to("#ep04-s04-final", { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 39.527);
+          tl.to(cam, { x: -420, y: -220, scale: 1.24, duration: 2.2, ease: "power2.inOut" }, 41.2);
+
+          // 46.506: Fade windows cleanly -> Hard black + Series Finale Title Card
+          tl.to(["#ep04-s04-scrcpy", "#ep04-s04-claude", "#ep04-s04-tb"], { opacity: 0, duration: 0.2 }, 46.4);
+          tl.to(cam, { x: 0, y: 0, scale: 1, duration: 0.01 }, 46.5);
+          tl.to("#ep04-s04-titlecard", { opacity: 1, duration: 0.55 }, 46.506);
+
+          window.__timelines["ep04-s04-plus-1095"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

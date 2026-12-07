@@ -1,0 +1,1973 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="../assets/shared/stage_v7.css" />
+    <script src="../assets/shared/v7_engine.js"></script>
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          background: #060b16;
+        }
+        #ep2-morning-tint {
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(135deg, rgba(254, 240, 138, 0.13) 0%, rgba(14, 165, 233, 0.05) 100%);
+          pointer-events: none;
+          z-index: 8;
+        }
+        #ep2-night-tint {
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(155deg, rgba(6, 11, 22, 0.34) 0%, rgba(15, 23, 42, 0.22) 100%);
+          pointer-events: none;
+          z-index: 8;
+        }
+        #ep2-flash {
+          position: absolute;
+          inset: 0;
+          background: rgba(224, 242, 254, 0.28);
+          pointer-events: none;
+          z-index: 60;
+        }
+        #ep2-echo-app {
+          position: absolute;
+          inset: 32px 0 16px 0;
+          display: flex;
+          flex-direction: column;
+          background: #0b0e15;
+          z-index: 10;
+        }
+        #ep2-usb-toast {
+          position: absolute;
+          top: 66px;
+          right: 64px;
+          width: 410px;
+          background: rgba(24, 32, 48, 0.96);
+          border: 1px solid rgba(255, 255, 255, 0.2);
+          border-radius: 12px;
+          box-shadow: 0 22px 60px rgba(0, 0, 0, 0.72);
+          padding: 14px 18px;
+          z-index: 56;
+        }
+        #ep2-webcam {
+          position: absolute;
+          top: 44px;
+          left: 200px;
+          width: 1520px;
+          height: 856px;
+          background: #0b0f17;
+          border: 1px solid rgba(148, 163, 184, 0.36);
+          border-radius: 14px;
+          box-shadow: 0 34px 96px rgba(0, 0, 0, 0.88);
+          overflow: hidden;
+          display: flex;
+          flex-direction: column;
+          z-index: 54;
+        }
+        .wc-bar {
+          height: 44px;
+          background: #151d2c;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+          padding: 0 20px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          font-family: var(--font-mono);
+          font-size: 14px;
+          color: #cbd5e1;
+        }
+        .wc-stage {
+          position: relative;
+          flex: 1;
+          background: #05070b;
+          overflow: hidden;
+        }
+        .wc-stage img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+        }
+        .bul-shimmer {
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(90deg, transparent 0%, rgba(220, 38, 38, 0.18) 50%, transparent 100%);
+          pointer-events: none;
+        }
+        #ep2-end-card {
+          position: absolute;
+          inset: 0;
+          background: #03050a;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 16px;
+          z-index: 95;
+          pointer-events: none;
+        }
+        .ep2-reconn-wrap {
+          padding: 8px 12px 2px;
+          background: #141925;
+          border-top: 1px solid #263044;
+          flex-shrink: 0;
+        }
+        .ep2-venn-box {
+          background: #faf8f3;
+          border: 1px solid #e5e0d5;
+          border-radius: 9px;
+          padding: 11px 13px;
+          display: flex;
+          flex-direction: column;
+          gap: 6px;
+        }
+        .ep2-venn-title {
+          font-family: var(--font-mono);
+          font-size: 15.5px;
+          font-weight: 700;
+          color: #9f4124;
+        }
+        .ep2-venn-body {
+          font-size: 16.5px;
+          color: #2c2a26;
+          line-height: 1.54;
+        }
+        .ep2-target-banner {
+          background: #fdf0eb;
+          border: 1px solid #d97757;
+          border-radius: 10px;
+          padding: 12px 15px;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 12px;
+        }
+        .ep2-idx-row {
+          display: grid;
+          grid-template-columns: 108px 1fr 144px;
+          gap: 10px;
+          align-items: center;
+          background: #faf8f3;
+          border: 1px solid #e5e0d5;
+          border-radius: 8px;
+          padding: 9px 12px;
+          font-size: 16px;
+          color: #2c2a26;
+        }
+        .ep2-idx-row.hot {
+          background: #fdf6f3;
+          border-color: #f2cfc2;
+        }
+      </style>
+
+      <div id="root" data-composition-id="ep02-full" data-width="1920" data-height="1080">
+        <div id="ep2-cam" class="win11-stage">
+          <div id="ep2-morning-tint"></div>
+          <div id="ep2-night-tint"></div>
+          <svg class="win11-bloom-svg" viewBox="0 0 1920 1080" fill="none">
+            <path d="M980 540 C1080 310, 1460 280, 1540 520 C1610 740, 1280 910, 1020 760 C820 645, 890 360, 1140 240" stroke="rgba(96,165,250,0.22)" stroke-width="48" stroke-linecap="round" />
+          </svg>
+
+          <!-- ============== ONE UNBROKEN CLAUDE DESKTOP WINDOW ============== -->
+          <div class="claude-window-v3" id="ep2-claude">
+            <div class="claude-topbar-v3" data-layout-allow-occlusion="true">
+              <div class="claude-top-left">
+                <svg id="ep2-top-star" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.4">
+                  <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" />
+                </svg>
+                <span>Echo_1095 · 跨时空案情追踪</span>
+              </div>
+              <div class="w11-caption-btns"><span>—</span><span>□</span><span>×</span></div>
+            </div>
+
+            <div class="claude-thread-viewport" id="ep2-claude-vp" data-layout-allow-overflow="true">
+              <div class="claude-thread-inner" id="ep2-claude-thread" data-layout-allow-occlusion="true">
+                <!-- Continuity recap from Ep1 finale -->
+                <div class="claude-ai-turn">
+                  <div class="cl-tool-card">
+                    <div class="cl-tool-header"><span>已锁定只读差分快照 · 世界线 A / B</span><span>⌄</span></div>
+                    <div class="cl-tool-list">
+                      <div class="cl-tool-item">
+                        <div class="cl-tool-left">
+                          <div class="cl-step-icon">🔒</div>
+                          <div class="cl-step-copy">
+                            <div class="cl-step-title">世界线 A / B 控制变量对照完成</div>
+                            <div class="cl-step-sub">5.19 通道漏电 → 30 分钟后 3 号宿舍校外分支箱精准跳闸，分流老周转楼 402 外墙烟道堵塞一氧化碳中毒</div>
+                          </div>
+                        </div>
+                        <div class="cl-step-state done">✓</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="claude-prose-v3">
+                    周砚，不是你害死了她，更不是命运。2023 年的南区，有一个极懂水电、燃气和老旧建筑设施的人一直在盯着她——<span class="hl-red">发现她没走进通道，三十分钟后亲手启动了第二个零破绽方案。</span>
+                  </div>
+                </div>
+
+                <!-- TURN 1 (BEFORE RECONNECT!): Investigate 2023 Cameras, Access & Electrical Contractors -> HIT WALL! -->
+                <div class="claude-user-turn" id="ep2-u2">2026 年的新闻压根没写凶手是谁！能不能查当年楼道监控、外来检修登记，或者查 2023 年 5 月谁同时经手过通道和 3 号楼电路？</div>
+
+                <div class="claude-ai-turn" id="ep2-a2">
+                  <div class="cl-think-pill" id="ep2-th2a-box">
+                    <svg class="cl-star-inline" id="ep2-th2a-star" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.4"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" /></svg>
+                    <span id="ep2-th2a-label">正在思考…</span>
+                  </div>
+                  <div class="claude-pre-prose" id="ep2-pre2a"></div>
+                  <div class="cl-tool-card" id="ep2-tc2a">
+                    <div class="cl-tool-header"><span id="ep2-tc2a-hdr">正在使用工具</span><span>⌄</span></div>
+                    <div class="cl-tool-list">
+                      <div class="cl-tool-item" id="ep2-tc2a-i1">
+                        <div class="cl-tool-left">
+                          <div class="cl-step-icon">🔀</div>
+                          <div class="cl-step-copy">
+                            <div class="cl-step-title">核查 2023.05 监控留存、外包招投标与高校电路检修归档</div>
+                            <div class="cl-step-sub" id="ep2-tc2a-s1">三年民用监控已覆盖 · 两起按意外结案无笔录 · 外包机电持证 89 人无个人派工明细</div>
+                          </div>
+                        </div>
+                        <div class="cl-step-state running" id="ep2-tc2a-st1"></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="ep-card" id="ep2-art2a">
+                    <div class="ep-card-head">
+                      <span>2026 公开线索排查 · 两处现场均无个人入楼记录</span>
+                      <span class="ep-pill red">线索彻底断线 · 89 人无法收窄</span>
+                    </div>
+                    <div class="ep-grid-2">
+                      <div class="ep2-venn-box">
+                        <div class="ep2-venn-title">世界线 A · 5.19 北侧地下通道</div>
+                        <div class="ep2-venn-body">暴雨倒灌配电箱漏电 · 当年按设施老化意外结案 · 外包机电团队 5 月巡检</div>
+                      </div>
+                      <div class="ep2-venn-box">
+                        <div class="ep2-venn-title">世界线 B · 5.20 老周转楼 402</div>
+                        <div class="ep2-venn-body">校外分支箱精准跳闸转宿 · 外墙烟道风帽被堵死（零入楼痕迹、监控早已覆盖）</div>
+                      </div>
+                    </div>
+                    <div class="led-hud-bar">
+                      <span class="led-hud-phase">两处共用外包：2023.05 南区智慧机电持证运维团队</span>
+                      <span class="led-hud-metric" style="color:#b91c1c;">共 89 人 · 无个人派工单可查 ✕</span>
+                    </div>
+                  </div>
+                  <div class="claude-prose-v3" id="ep2-stream2a"></div>
+                </div>
+
+                <!-- TURN 2 (AFTER DESPERATE RECONNECT!): Rolled back to 5.16 + Missing chars -> Claude discovers 58% loss! -->
+                <div class="claude-user-turn" id="ep2-u1">我点了重新匹配，旧手机居然退回 5 月 16 号那晚了！但她的消息缺字乱码了，这是怎么回事？</div>
+
+                <div class="claude-ai-turn" id="ep2-a1">
+                  <div class="cl-think-pill" id="ep2-th1-box">
+                    <svg class="cl-star-inline" id="ep2-th1-star" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.4"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" /></svg>
+                    <span id="ep2-th1-label">正在思考…</span>
+                  </div>
+                  <div class="claude-pre-prose" id="ep2-pre1"></div>
+                  <div class="cl-tool-card" id="ep2-tc1">
+                    <div class="cl-tool-header"><span id="ep2-tc1-hdr">正在使用工具</span><span>⌄</span></div>
+                    <div class="cl-tool-list">
+                      <div class="cl-tool-item" id="ep2-tc1-i1">
+                        <div class="cl-tool-left">
+                          <div class="cl-step-icon">📡</div>
+                          <div class="cl-step-copy">
+                            <div class="cl-step-title">采样 USB 本地回环信噪比与丢包衰减斜率</div>
+                            <div class="cl-step-sub" id="ep2-tc1-s1">第 2 轮丢包飙升至 58.0% · 图像重传超时 · 再断一次重连成功率将跌破 5%</div>
+                          </div>
+                        </div>
+                        <div class="cl-step-state running" id="ep2-tc1-st1"></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="ep-card" id="ep2-art1">
+                    <div class="ep-card-head">
+                      <span>USB_Mi_Old_2023 · 异常重连信道衰减遥测</span>
+                      <span class="ep-pill terra" id="ep2-decay-pill">STEEP DECAY</span>
+                    </div>
+                    <div class="ep-grid-3">
+                      <div class="ep-stat-tile ok">
+                        <span class="ep-stat-lbl">第 1 轮数据完整率</span>
+                        <span class="ep-stat-val">100.0%</span>
+                      </div>
+                      <div class="ep-stat-tile warn">
+                        <span class="ep-stat-lbl">当前第 2 轮丢包率</span>
+                        <span class="ep-stat-val" id="ep2-loss-val">0.0%</span>
+                      </div>
+                      <div class="ep-stat-tile danger">
+                        <span class="ep-stat-lbl">再断开重连成功率</span>
+                        <span class="ep-stat-val">&lt; 5%</span>
+                      </div>
+                    </div>
+                    <div class="ep-plot-box" data-layout-allow-occlusion="true">
+                      <div class="ep-plot-top" data-layout-allow-occlusion="true">
+                        <span data-layout-allow-occlusion="true">信道完整率衰减曲线（第 1 轮 → 第 2 轮 → 第 3 轮悬崖坍塌区）</span>
+                        <span style="color:#9f4124;font-weight:700;">大文件传输已瘫痪</span>
+                      </div>
+                      <svg viewBox="0 0 640 100" style="width:100%;height:162px;display:block;">
+                        <rect x="412" y="8" width="220" height="82" rx="5" fill="rgba(185,28,28,0.08)" />
+                        <line x1="48" y1="20" x2="632" y2="20" stroke="#e5e0d5" stroke-width="1.2" stroke-dasharray="3 3" />
+                        <line x1="48" y1="52" x2="632" y2="52" stroke="#e5e0d5" stroke-width="1.2" stroke-dasharray="3 3" />
+                        <text x="2" y="24" fill="#57524a" font-size="13.5" font-family="CascadiaMono, monospace" font-weight="600">100%</text>
+                        <text x="10" y="56" fill="#57524a" font-size="13.5" font-family="CascadiaMono, monospace" font-weight="600">50%</text>
+                        <text x="18" y="87" fill="#57524a" font-size="13.5" font-family="CascadiaMono, monospace" font-weight="600">0%</text>
+                        <path id="ep2-decay-curve" d="M 54 20 C 152 20, 198 34, 268 59 C 348 75, 428 79, 602 82" fill="none" stroke="#d97757" stroke-width="3" stroke-dasharray="640" stroke-dashoffset="640" />
+                        <circle cx="54" cy="20" r="5" fill="#166534" stroke="#faf8f3" stroke-width="1.8" />
+                        <circle cx="268" cy="59" r="5.5" fill="#d97757" stroke="#faf8f3" stroke-width="2" />
+                        <text x="280" y="55" fill="#9f4124" font-size="14" font-family="CascadiaMono, NotoSansSC, monospace" font-weight="700">第 2 轮 (58% 丢包)</text>
+                        <text x="424" y="30" fill="#b91c1c" font-size="14" font-family="NotoSansSC, sans-serif" font-weight="700">第 3 轮悬崖熔断区 (&lt;5%)</text>
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="claude-prose-v3" id="ep2-stream1"></div>
+                </div>
+
+                <!-- TURN 2B: Zhou Yan decides to ask Su Wan directly -> Claude gives realistic non-spoiler advice -->
+                <div class="claude-user-turn" id="ep2-u2b">既然退回 5 月 16 号了，2026 年又查不动，那我直接去问她？可她现在根本不信我，而且她自己多半也不知道得罪了谁。</div>
+
+                <div class="claude-ai-turn" id="ep2-a2b">
+                  <div class="cl-think-pill" id="ep2-th2b-box">
+                    <svg class="cl-star-inline" id="ep2-th2b-star" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.4"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" /></svg>
+                    <span id="ep2-th2b-label">正在思考…</span>
+                  </div>
+                  <div class="claude-prose-v3" id="ep2-stream2b"></div>
+                </div>
+
+                <!-- TURN 2C: AFTER Su Wan's 3.2GB upload FAILS LIVE -> Claude invents Physical Book-Spine Mail! -->
+                <div class="claude-user-turn" id="ep2-u2c">她刚想把结构课作业、通道测绘原图和私信截图打包发我，整整 3.2G，结果 58% 丢包才传 1% 就断了！还有别的办法拿到吗？</div>
+
+                <div class="claude-ai-turn" id="ep2-a2c">
+                  <div class="cl-think-pill" id="ep2-th2c-box">
+                    <svg class="cl-star-inline" id="ep2-th2c-star" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.4"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" /></svg>
+                    <span id="ep2-th2c-label">正在思考…</span>
+                  </div>
+                  <div class="claude-pre-prose" id="ep2-pre2c"></div>
+                  <div class="cl-tool-card" id="ep2-tc2b">
+                    <div class="cl-tool-header"><span id="ep2-tc2b-hdr">正在使用工具</span><span>⌄</span></div>
+                    <div class="cl-tool-list">
+                      <div class="cl-tool-item" id="ep2-tc2b-i1">
+                        <div class="cl-tool-left">
+                          <div class="cl-step-icon">📦</div>
+                          <div class="cl-step-copy">
+                            <div class="cl-step-title">评估 58% 丢包链路传输上限与实体邮寄替代路径</div>
+                            <div class="cl-step-sub" id="ep2-tc2b-s1">线上仅容 ~200 KB · 实体《城市管网图志》TU99-041 书脊夹层可零损耗寄送 3.2 GB</div>
+                          </div>
+                        </div>
+                        <div class="cl-step-state running" id="ep2-tc2b-st1"></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="ep-card" id="ep2-art2b">
+                    <div class="ep-card-head">
+                      <span>跨时空大数据传输路径对比</span>
+                      <span class="ep-pill sage">物理载体绕过丢包 ✓</span>
+                    </div>
+                    <div class="ep-grid-2">
+                      <div class="ep-stat-tile danger">
+                        <span class="ep-stat-lbl">Echo 58% 丢包在线传输</span>
+                        <span class="ep-stat-val" style="font-size:18.5px;">上限 ~200 KB · 传大包即断 ✕</span>
+                      </div>
+                      <div class="ep-stat-tile ok">
+                        <span class="ep-stat-lbl">TU99-041 书脊夹层 · Micro-SD</span>
+                        <span class="ep-stat-val" style="font-size:18.5px;">容量 3.2 GB · 零丢包封存 3 年 ✓</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="claude-prose-v3" id="ep2-stream2c"></div>
+                </div>
+
+                <!-- TURN 3: 4-STAGE CASCADING DETECTIVE DEDUCTION ON 3.2 GB MICRO-SD! -->
+                <div class="claude-user-turn" id="ep2-u3">卡插上电脑了，里面整整 3.2G 一千四百多个文件！快帮我全扫一遍，看看是谁盯上她了！</div>
+
+                <div class="claude-ai-turn" id="ep2-a3">
+                  <!-- STAGE 3A: Index & Filter Noise -> Spot Anomaly #1 (5.15 Tunnel Photos) -->
+                  <div class="cl-think-pill" id="ep2-th3a-box">
+                    <svg class="cl-star-inline" id="ep2-th3a-star" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.4"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" /></svg>
+                    <span id="ep2-th3a-label">正在思考…</span>
+                  </div>
+                  <div class="claude-pre-prose" id="ep2-pre3a"></div>
+                  <div class="cl-tool-card" id="ep2-tc3a">
+                    <div class="cl-tool-header"><span id="ep2-tc3a-hdr">正在使用工具</span><span>⌄</span></div>
+                    <div class="cl-tool-list">
+                      <div class="cl-tool-item" id="ep2-tc3a-i1">
+                        <div class="cl-tool-left">
+                          <div class="cl-step-icon">🗂</div>
+                          <div class="cl-step-copy">
+                            <div class="cl-step-title">按 5 月时间轴索引 E:\SUWAN_BACKUP_2023（1,428 个文件）</div>
+                            <div class="cl-step-sub" id="ep2-tc3a-s1">过滤 1,425 份常规课件与照片 · 筛出 3 条 5.10–5.16 异常记录</div>
+                          </div>
+                        </div>
+                        <div class="cl-step-state running" id="ep2-tc3a-st1"></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="ep-card" id="ep2-art3a">
+                    <div class="ep-card-head">
+                      <span>E:\SUWAN_BACKUP_2023 · 5 月异常文件初筛（1,428 → 3）</span>
+                      <span class="ep-pill terra">发现暗部像素异常</span>
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:6px;">
+                      <div class="ep2-idx-row" id="ep2-idx1">
+                        <span style="font-family:var(--font-mono);font-weight:700;color:#6b645a;">5.10 23:14</span>
+                        <span>匿名技术求助帖草稿 + 3.2GB 课程公开数据集</span>
+                        <span class="ep-pill">待查内容</span>
+                      </div>
+                      <div class="ep2-idx-row hot" id="ep2-idx2">
+                        <span style="font-family:var(--font-mono);font-weight:700;color:#9f4124;">5.15 18:42</span>
+                        <span>北侧地下通道给排水测绘作业原片（第 4 张扫到 2 号箱底角）</span>
+                        <span class="ep-pill terra">暗部噪点异常</span>
+                      </div>
+                      <div class="ep2-idx-row" id="ep2-idx3">
+                        <span style="font-family:var(--font-mono);font-weight:700;color:#6b645a;">5.15 21:18</span>
+                        <span>陌生虚拟号私信截图（自称设计院前辈，精准约 5.19 晚 21:30 去北侧通道口交接图纸）</span>
+                        <span class="ep-pill">诱骗入局</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="claude-prose-v3" id="ep2-stream3a"></div>
+
+                  <!-- STAGE 3B: +800% Retinex Boost -> Uncover 4G Wireless Relay & Acid Seepage! -->
+                  <div class="cl-think-pill" id="ep2-th3b-box">
+                    <svg class="cl-star-inline" id="ep2-th3b-star" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.4"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" /></svg>
+                    <span id="ep2-th3b-label">正在思考…</span>
+                  </div>
+                  <div class="cl-tool-card" id="ep2-tc3b">
+                    <div class="cl-tool-header"><span id="ep2-tc3b-hdr">正在使用工具</span><span>⌄</span></div>
+                    <div class="cl-tool-list">
+                      <div class="cl-tool-item" id="ep2-tc3b-i1">
+                        <div class="cl-tool-left">
+                          <div class="cl-step-icon">🔦</div>
+                          <div class="cl-step-copy">
+                            <div class="cl-step-title">对 5.15 通道原片 #4 执行暗影光子提亮 (+800% Retinex)</div>
+                            <div class="cl-step-sub" id="ep2-tc3b-s1">检出 2 号箱底外挂磁吸黑盒：改装 4G 无线延时合闸继电器 + 5.15 强蚀刻液渗痕</div>
+                          </div>
+                        </div>
+                        <div class="cl-step-state running" id="ep2-tc3b-st1"></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="ep-card" id="ep2-art3b">
+                    <div class="ep-card-head">
+                      <span>IMG_0515_TUNNEL_04.RAW · 暗影光子提亮与构件识别</span>
+                      <span class="ep-pill terra">VISION +800%</span>
+                    </div>
+                    <div class="ep-wipe-stage">
+                      <div class="ep-wipe-base"><img src="assets/images/relay_box_corner.png" alt="配电箱暗部原片" /></div>
+                      <div class="ep-wipe-after" id="ep2-relay-after"><img src="assets/images/proc_relay_boosted.png" alt="配电箱暗影提亮+800%" /></div>
+                      <div class="ep-wipe-beam" id="ep2-relay-beam"></div>
+                      <svg class="ep-wipe-svg" id="ep2-relay-svg" viewBox="0 0 880 256">
+                        <rect x="492" y="118" width="176" height="44" rx="5" fill="rgba(217,119,87,0.18)" stroke="#d97757" stroke-width="2.8" stroke-dasharray="7 4" />
+                        <line x1="492" y1="140" x2="454" y2="108" stroke="#d97757" stroke-width="2.4" />
+                        <circle cx="492" cy="140" r="5" fill="#d97757" />
+                        <rect x="26" y="70" width="430" height="68" rx="8" fill="rgba(250,248,243,0.97)" stroke="#d97757" stroke-width="2" />
+                        <text x="44" y="99" fill="#1f1e1c" font-size="18.5" font-family="NotoSansSC, sans-serif" font-weight="700">检出外挂黑盒：改装 4G 无线延时合闸继电器</text>
+                        <text x="44" y="125" fill="#9f4124" font-size="15.5" font-family="CascadiaMono, NotoSansSC, monospace" font-weight="700">磁吸于 2 号箱底盲区 · 另见 5.15 强蚀刻液渗痕</text>
+                      </svg>
+                    </div>
+                    <div class="led-hud-bar">
+                      <span class="led-hud-phase" id="ep2-relay-phase">OPTICAL LIFT · 暗影光子提亮 (+800% Retinex)</span>
+                      <span class="led-hud-metric" id="ep2-relay-metric">暗部增益 0%</span>
+                    </div>
+                  </div>
+                  <div class="claude-prose-v3" id="ep2-stream3b"></div>
+
+                  <!-- STAGE 3C: Motive Discovery -> 5.10 Post & 0.42Hz Bridge Collapse Waveform Inversion! -->
+                  <div class="cl-think-pill" id="ep2-th3c-box">
+                    <svg class="cl-star-inline" id="ep2-th3c-star" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.4"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" /></svg>
+                    <span id="ep2-th3c-label">正在思考…</span>
+                  </div>
+                  <div class="claude-pre-prose" id="ep2-pre3c"></div>
+                  <div class="cl-tool-card" id="ep2-tc3c">
+                    <div class="cl-tool-header"><span id="ep2-tc3c-hdr">正在使用工具</span><span>⌄</span></div>
+                    <div class="cl-tool-list">
+                      <div class="cl-tool-item" id="ep2-tc3c-i1">
+                        <div class="cl-tool-left">
+                          <div class="cl-step-icon">📈</div>
+                          <div class="cl-step-copy">
+                            <div class="cl-step-title">反演 5.10 课程样本频谱并与 2022 重大工程归档比对</div>
+                            <div class="cl-step-sub" id="ep2-tc3c-s1">命中 2022.11 城东跨江立交桥支座坍塌案 · 人为注入 0.42Hz 平滑滤波抹平塌前峰值</div>
+                          </div>
+                        </div>
+                        <div class="cl-step-state running" id="ep2-tc3c-st1"></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="ep-card" id="ep2-art3c">
+                    <div class="ep-card-head">
+                      <span>SIGNAL INVERSION · 2022.11 城东跨江立交桥支座坍塌样本反演</span>
+                      <span class="ep-pill red">数据造假实锤</span>
+                    </div>
+                    <div class="ep-plot-box" data-layout-allow-occlusion="true">
+                      <div class="ep-plot-top" data-layout-allow-occlusion="true">
+                        <span data-layout-allow-occlusion="true">绿虚线：伪合格曲线 · 陶土红：剥离 0.42Hz 滤波后的真实共振峰值</span>
+                        <span style="color:#9f4124;font-weight:700;" id="ep2-sig-score">0.42 Hz 滤波剥离中…</span>
+                      </div>
+                      <svg viewBox="0 0 640 84" style="width:100%;height:136px;display:block;">
+                        <line x1="20" y1="24" x2="628" y2="24" stroke="#b91c1c" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.75" />
+                        <text x="24" y="18" fill="#b91c1c" font-size="14" font-family="NotoSansSC, sans-serif" font-weight="700">坍塌前 18h 预警红线</text>
+                        <polyline fill="none" stroke="#166534" stroke-width="2.2" stroke-dasharray="4 3" points="20,64 90,61 160,59 230,56 300,54 370,56 440,58 510,60 620,63" />
+                        <path id="ep2-sig-real" d="M 20 64 L 110 61 L 180 57 L 250 49 L 296 12 L 332 46 L 368 10 L 408 53 L 470 59 L 620 63" fill="none" stroke="#d97757" stroke-width="2.8" stroke-dasharray="720" stroke-dashoffset="720" />
+                      </svg>
+                      <div style="font-size:17px;color:#3f3b35;background:#ffffff;border:1px solid #ebe6dc;border-radius:6px;padding:9px 13px;line-height:1.54;">
+                        <strong>5 月 10 日 · 苏晚匿名求助帖草稿</strong>：“做大作业跑公开样本，为什么这一段滤波系数怪怪的，感觉像手动平滑过？附部分参数……”
+                      </div>
+                    </div>
+                  </div>
+                  <div class="claude-prose-v3" id="ep2-stream3c"></div>
+
+                  <!-- STAGE 3D: Plain-Language Two-List Cross-Check -> CHENG FENG! -->
+                  <div class="cl-think-pill" id="ep2-th3d-box">
+                    <svg class="cl-star-inline" id="ep2-th3d-star" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.4"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" /></svg>
+                    <span id="ep2-th3d-label">正在思考…</span>
+                  </div>
+                  <div class="claude-pre-prose" id="ep2-pre3d"></div>
+                  <div class="cl-tool-card" id="ep2-tc3d">
+                    <div class="cl-tool-header"><span id="ep2-tc3d-hdr">正在使用工具</span><span>⌄</span></div>
+                    <div class="cl-tool-list">
+                      <div class="cl-tool-item" id="ep2-tc3d-i1">
+                        <div class="cl-tool-left">
+                          <div class="cl-step-icon">🎯</div>
+                          <div class="cl-step-copy">
+                            <div class="cl-step-title">逐名比对两份名单：17 名立交桥签字复核人 × 89 名南区机电持证人</div>
+                            <div class="cl-step-sub" id="ep2-tc3d-s1">两份名单同时出现的唯一人选：程峰（39 岁）</div>
+                          </div>
+                        </div>
+                        <div class="cl-step-state running" id="ep2-tc3d-st1"></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="ep-card" id="ep2-art3d">
+                    <div class="ep-grid-3">
+                      <div class="ep-stat-tile">
+                        <span class="ep-stat-lbl">立交桥签字复核名单</span>
+                        <span class="ep-stat-val">17 人</span>
+                      </div>
+                      <div class="ep-stat-tile">
+                        <span class="ep-stat-lbl">南区机电持证名单</span>
+                        <span class="ep-stat-val">89 人</span>
+                      </div>
+                      <div class="ep-stat-tile danger">
+                        <span class="ep-stat-lbl">两份名单同时出现</span>
+                        <span class="ep-stat-val" id="ep2-conv-val">89 人</span>
+                      </div>
+                    </div>
+                    <div class="ep2-target-banner" id="ep2-target-box">
+                      <div>
+                        <div style="font-family:var(--font-mono);font-size:15.5px;color:#9f4124;font-weight:700;">UNIQUE MATCH · 手法 × 动机 × 资质四环闭合</div>
+                        <div style="font-size:22px;font-weight:800;color:#1f1e1c;margin-top:4px;">程峰（39 岁）· 高级机电与结构安全复核工程师</div>
+                        <div style="font-size:16.5px;color:#57524a;margin-top:4px;">既在 2022 立交桥无责报告签字，又于 2023.05 持南区市政机电通行证</div>
+                      </div>
+                      <div class="ep-pill red" style="font-size:15.5px;padding:7px 14px;">= 1 锁定</div>
+                    </div>
+                  </div>
+                  <div class="claude-prose-v3" id="ep2-stream3d"></div>
+                </div>
+
+                <!-- LIVE WORLDLINE #2 ARCHIVE WATCHER (Relief -> Devastating Backlash + Deduction!) -->
+                <div class="claude-ai-turn" id="ep2-a-watch">
+                  <div class="cl-live-alert safe" id="ep2-watch-alert">
+                    <span id="ep2-watch-ico">✓</span>
+                    <span id="ep2-watch-txt">公开归档监测 · 2023.05.18–19 历史记录已更新</span>
+                  </div>
+                  <div class="cl-artifact-card" id="ep2-art-diff2">
+                    <div class="cl-art-title"><span>世界线 #2 历史差分回执</span><span style="color:#166534;">5.18 警方收网</span></div>
+                    <div class="cc-diff-box">
+                      <div class="cc-diff-del" id="ep2-dl1">－ 5.19 21:40  地下通道漏电，苏晚身亡（已消除）</div>
+                      <div class="cc-diff-del" id="ep2-dl2">－ 5.20 14:20  老周转楼 402 烟道堵塞一氧化碳中毒，苏晚身亡（已消除）</div>
+                      <div class="cc-diff-add" id="ep2-dl3">＋ 5.18 11:30  警方在通道箱底起获非法无线触发器并刑拘程峰！</div>
+                      <div class="cc-diff-add" id="ep2-dl4">＋ 5.19 21:40  南区暴雨，苏晚平安待在宿舍，无伤亡。</div>
+                    </div>
+                  </div>
+                  <div class="claude-prose-v3" id="ep2-stream-ok"></div>
+                  <div class="cl-bulletin-card" id="ep2-bul-icu">
+                    <div class="bul-shimmer" id="ep2-bul-shim"></div>
+                    <div class="cl-bul-tag">南区突发警情通报 · 2023 年 5 月 19 日 21:55 · 因果反噬</div>
+                    <div class="cl-bul-title">北侧地下通道主缆旧损漏电，一名计算机系男生触电身亡</div>
+                    <div class="cl-bul-body">
+                      死者：<strong>周砚（21 岁，计算机系大三）</strong> · 21:55 暴雨倒灌途经北侧通道触电<br/>
+                      诱因：5.18 仅拆外挂黑盒未封箱，5.15 <strong>酸蚀破损的主缆内层</strong>遇积水全面漏电。
+                    </div>
+                  </div>
+                  <div class="claude-prose-v3" id="ep2-stream-shock"></div>
+                  <div class="cl-think-pill" id="ep2-th4-box">
+                    <svg class="cl-star-inline" id="ep2-th4-star" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.4"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" /></svg>
+                    <span id="ep2-th4-label">正在思考…</span>
+                  </div>
+                  <div class="claude-prose-v3" id="ep2-stream4"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="claude-input-area-v3">
+              <div class="claude-composer-v3">
+                <div class="claude-composer-text">
+                  <span id="ep2-c-ph" style="color:#332f2a;">回复 Claude…</span><span id="ep2-c-typed"></span><span class="caret" id="ep2-c-caret"></span>
+                </div>
+                <div class="claude-composer-footer-v3">
+                  <div class="composer-tools-left"><span>+</span><span>☷</span><span>◷</span></div>
+                  <div class="composer-tools-right">
+                    <span>Claude</span>
+                    <div class="claude-send-btn" id="ep2-c-send">↑</div>
+                  </div>
+                </div>
+                <div class="sogou-ime-v4" id="ep2-c-sogou" data-layout-allow-overlap="true" style="bottom:112px;left:16px;">
+                  <div class="sogou-pinyin" id="ep2-c-py">w</div>
+                  <div class="sogou-cands" id="ep2-c-cands"><span class="sel">1.我</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ============== ONE UNBROKEN CRACKED PHONE ============== -->
+          <div class="phone-rig" id="ep2-phone-rig">
+            <div class="phone-chassis">
+              <div class="phone-btn-vol"></div>
+              <div class="phone-btn-pwr"></div>
+              <div class="phone-oled">
+                <div class="phone-earpiece"></div>
+                <div class="phone-punch-hole"></div>
+                <div class="phone-notch-row">
+                  <span id="ep2-ptime">14:07</span>
+                  <span id="ep2-pstat">无服务 · Wi-Fi · 39%</span>
+                </div>
+
+                <div id="ep2-echo-app">
+                  <div class="echo-header" data-layout-allow-occlusion="true">
+                    <div>
+                      <div class="echo-peer-id" id="ep2-peer">已匹配：#7942 (苏晚)</div>
+                      <div class="echo-peer-sub" id="ep2-peer-sub">2023.05.20 · 连接已断开</div>
+                    </div>
+                    <div class="echo-badge" id="ep2-badge">OFFLINE</div>
+                  </div>
+                  <div class="echo-chat-body" id="ep2-p-vp" data-layout-allow-overflow="true">
+                    <div class="echo-chat-scroll" id="ep2-p-scroll" data-layout-allow-occlusion="true">
+                      <div class="echo-date-pill" data-layout-allow-occlusion="true">── 2023年5月20日 ──</div>
+                      <div class="msg-row them" data-layout-allow-occlusion="true">
+                        <div class="msg-bubble" data-layout-allow-occlusion="true">刚洗完澡出来头突然晕得厉害，眼前发黑、手脚一点力气都没了，门把手都拧不动……我先躺会儿——</div>
+                        <div class="msg-time">5.20 14:05</div>
+                      </div>
+                      <div class="msg-row me" data-layout-allow-occlusion="true">
+                        <div class="msg-failed-row">
+                          <span class="msg-failed-bang">!</span>
+                          <div class="msg-bubble" style="background:#334155;color:#cbd5e1;" data-layout-allow-occlusion="true">苏晚？！别躺下！是不是燃气热水器中毒了？快开窗打120！！</div>
+                        </div>
+                        <div class="msg-err-tag" style="text-align:right;">✕ 发送失败 · 对方已离线</div>
+                      </div>
+                      <div style="background:rgba(148,163,184,0.16);border:1px solid #64748b;border-radius:10px;padding:7px;text-align:center;font-family:var(--font-mono);font-size:13.5px;color:#cbd5e1;" data-layout-allow-occlusion="true">
+                        对方已离线 · 会话终止
+                      </div>
+
+                      <div class="echo-date-pill" id="ep2-r2-pill" data-layout-allow-occlusion="true">── 第 2 轮重连 · 2023年5月16日 ──</div>
+                      <div class="msg-row them" id="ep2-m1" data-layout-allow-occlusion="true">
+                        <div class="msg-bubble" data-layout-allow-occlusion="true">外面雷雨突然停电了，宿舍楼下黑得<span class="msg-corrupt-byte">[□]</span>人。刚才群里说明天发暴雨<span class="msg-corrupt-byte">[□]</span>色预警，真的假的？<div class="msg-err-tag" data-layout-allow-occlusion="true">CRC 残缺 2 字节 · 58% 丢包</div></div>
+                        <div class="msg-time" data-layout-allow-occlusion="true">22:36</div>
+                      </div>
+                      <div class="msg-row me" id="ep2-m2" data-layout-allow-occlusion="true">
+                        <div class="msg-bubble" data-layout-allow-occlusion="true">我从三年后来，23:05整走廊灯连闪三下后复电并收到移动短信，信我照做能救你命！</div>
+                        <div class="msg-time" data-layout-allow-occlusion="true">23:04</div>
+                      </div>
+                      <div class="msg-row them" id="ep2-m3" data-layout-allow-occlusion="true">
+                        <div class="msg-bubble" data-layout-allow-occlusion="true">天哪灯真的闪了三下！！短信也来了！！你是谁？到底发生什么了？！</div>
+                        <div class="msg-time" data-layout-allow-occlusion="true">23:05</div>
+                      </div>
+                      <div class="msg-row me" id="ep2-m3b" data-layout-allow-occlusion="true">
+                        <div class="msg-bubble" data-layout-allow-occlusion="true">别慌，5月19号晚北侧地下通道会出致命漏电事故，我们怀疑是懂机电的人蓄意针对你。你这周有没有碰到怪事，或者和工程那边打过交道？</div>
+                        <div class="msg-time" data-layout-allow-occlusion="true">23:06</div>
+                      </div>
+                      <div class="msg-row them" id="ep2-m3c" data-layout-allow-occlusion="true">
+                        <div class="msg-bubble" data-layout-allow-occlusion="true">我一个大三学生哪认识市政的人啊……硬要说的话，5月10号写结构课作业在论坛发帖质疑了一组公开桥梁数据怪怪的；前天去北侧通道拍了作业原图；昨天就有个自称设计院前辈的陌生号私信我，约我周五晚九点半去北侧通道口交接老图纸……我把这几个文件夹打包发你看看？</div>
+                        <div class="msg-time" data-layout-allow-occlusion="true">23:08</div>
+                      </div>
+                      <div class="msg-row them" id="ep2-m3d">
+                        <div class="msg-bubble" style="background:#172336;border:1px solid rgba(248,113,113,0.5);">
+                          <div style="font-family:var(--font-mono);font-size:13.5px;font-weight:700;color:#e2e8f0;">📦 课程作业与测绘原图.zip (3.2 GB)</div>
+                          <div class="msg-err-tag">✕ 传输中断 · 58% 丢包下大文件超限（1% 断连）</div>
+                        </div>
+                        <div class="msg-time">23:09</div>
+                      </div>
+                      <div class="msg-row them" id="ep2-m3e">
+                        <div class="msg-bubble">传不动直接断了，文件太大怎么办？</div>
+                        <div class="msg-time">23:09</div>
+                      </div>
+                      <div class="msg-row me" id="ep2-m3f">
+                        <div class="msg-bubble">别慌，先别硬传了，我马上想办法！</div>
+                        <div class="msg-time">23:10</div>
+                      </div>
+                      <div class="msg-row me" id="ep2-m4">
+                        <div class="msg-bubble">想到办法了！明早把那几个文件夹全拷进Micro-SD卡，用白乳胶封进老图书馆《城市管网图志》TU99-041书脊夹层，还回书架！</div>
+                        <div class="msg-time">23:14</div>
+                      </div>
+                      <div class="msg-row them" id="ep2-m4b">
+                        <div class="msg-bubble">明白！我这就先拷进卡里，明早八点图书馆一开门就去粘好还回架子上！</div>
+                        <div class="msg-time">23:16</div>
+                      </div>
+                      <div class="echo-date-pill" id="ep2-d17-pill">── 2023年5月17日 ──</div>
+                      <div class="msg-row them" id="ep2-m5">
+                        <div class="msg-bubble">粘好了！白乳胶按平了完全看不出来，刚已经还回老图书馆三楼架子上了，你快拆你桌上的书脊看看！</div>
+                        <div class="msg-time">09:05 · 重传 ×4</div>
+                      </div>
+                      <div class="msg-row me" id="ep2-m6">
+                        <div class="msg-bubble" style="background:#dc2626;">查出来了！是程峰，你5月10号作业撞破了他2022年立交桥数据造假！立刻带SD卡备份和通道2号箱底黑盒照片实名报公安经侦，千万别单独出门！</div>
+                        <div class="msg-time">09:45</div>
+                      </div>
+                      <div class="msg-row them" id="ep2-m7">
+                        <div class="msg-bubble">我全记下来了！现在就叫辅导员陪我一起去市局报案！谢谢你！</div>
+                        <div class="msg-time">09:47</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="ep2-reconn-wrap" id="ep2-reconn-wrap">
+                    <div class="echo-reconnect-btn" id="ep2-reconn-btn">↻ 重新匹配</div>
+                  </div>
+
+                  <div class="echo-input-bar">
+                    <div class="echo-input-box"><span id="ep2-p-ph" style="color:#64748b;">无法发送消息</span><span id="ep2-p-typed"></span><span class="caret" id="ep2-p-caret"></span></div>
+                    <div class="echo-send-btn" id="ep2-p-send">发送</div>
+                    <div class="sogou-ime-v4" id="ep2-p-sogou" data-layout-allow-overlap="true" style="bottom:66px;left:14px;">
+                      <div class="sogou-pinyin" id="ep2-p-py">w</div>
+                      <div class="sogou-cands" id="ep2-p-cands"><span class="sel">1.我</span></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="android-nav-pill"></div>
+                <div class="phone-glass-glare"></div>
+                <svg class="phone-shatter-svg" viewBox="0 0 428 790" fill="none">
+                  <g stroke="rgba(0,0,0,0.55)" stroke-width="2.2" stroke-linecap="round">
+                    <path d="M388 54 L338 78 L292 74 L252 98" />
+                    <path d="M388 54 L412 112 L398 156" />
+                    <path d="M26 680 L76 650 L128 660 L178 630" />
+                  </g>
+                  <g stroke="rgba(225,242,255,0.62)" stroke-width="1.05" stroke-linecap="round">
+                    <path d="M388 54 L338 78 L292 74 L252 98" />
+                    <path d="M388 54 L412 112 L398 156" />
+                    <path d="M26 680 L76 650 L128 660 L178 630" />
+                  </g>
+                </svg>
+              </div>
+            </div>
+            <svg class="usb-cable-svg" viewBox="0 0 660 180" fill="none">
+              <path d="M 227 56 C 227 104, 290 112, 658 112" stroke="rgba(0,0,0,0.65)" stroke-width="15" stroke-linecap="round" />
+              <path d="M 227 54 C 227 102, 290 110, 658 110" stroke="#222938" stroke-width="10.5" stroke-linecap="round" />
+              <path d="M 227 54 C 227 102, 290 110, 658 110" stroke="rgba(148,163,184,0.34)" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round" />
+              <rect x="213" y="-2" width="28" height="8" rx="2" fill="#94a3b8" />
+              <rect x="208" y="4" width="38" height="38" rx="6" fill="#2b3344" stroke="#64748b" stroke-width="1" />
+              <rect x="218" y="42" width="18" height="16" rx="3" fill="#171d29" />
+              <circle id="ep2-led" cx="227" cy="22" r="3.5" fill="#64748b" />
+            </svg>
+          </div>
+
+          <!-- Desktop Camera App: Spine-Hidden Micro-SD Recovery -->
+          <div id="ep2-webcam">
+            <div class="wc-bar">
+              <span>📷 桌面实拍 · 《城市管网图志》TU99-041 书脊夹层回收（2023 年 Micro-SD 卡）</span>
+              <div class="w11-caption-btns dark" id="ep2-wc-close"><span>—</span><span>□</span><span>×</span></div>
+            </div>
+            <div class="wc-stage">
+              <img id="ep2-sd-img" src="assets/images/sdcard_book_spine.png" alt="书脊夹层MicroSD卡" />
+            </div>
+          </div>
+
+          <div id="ep2-usb-toast" data-layout-allow-overlap="true">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:16px;font-weight:700;color:#f8fafc;">
+              <span>💾 已挂载可移动磁盘 E:\SUWAN_BACKUP_2023</span>
+              <span style="color:#4ade80;font-family:var(--font-mono);font-size:14px;">3.2 GB</span>
+            </div>
+            <div style="font-family:var(--font-mono);font-size:14px;color:#cbd5e1;margin-top:6px;">共 1,428 个文件 · 含课程样本、照片原件与通知备份</div>
+          </div>
+
+          <div id="ep2-flash"></div>
+
+          <div class="win11-taskbar" id="ep2-tb">
+            <div class="w11-tb-left">
+              <div class="w11-weather-pill"><span id="ep2-w-ico">☁</span><span id="ep2-weather">25°C 多云</span></div>
+            </div>
+            <div class="w11-tb-center">
+              <div class="w11-tb-icon">⊞</div>
+              <div class="w11-search-pill"><span>🔍</span><span>搜索</span></div>
+              <div class="w11-tb-icon">📁</div>
+              <div class="w11-tb-icon" id="ep2-cam-icon" title="相机">📷</div>
+              <div class="w11-tb-icon active">✳</div>
+            </div>
+            <div class="w11-tb-right">
+              <span>^</span><span>📶</span><span>🔊</span><span>中</span>
+              <div class="w11-clock"><span id="ep2-tb-time">14:07</span><span id="ep2-tb-date">2026/5/20</span></div>
+            </div>
+          </div>
+
+          <svg class="ui-cursor" id="ep2-cursor" viewBox="0 0 28 32">
+            <path d="M3 2 L3 25 L9 19 L14 29 L18 27 L13 17 L22 17 Z" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+          </svg>
+        </div>
+
+        <!-- Opening Prologue -->
+        <div class="prologue-screen" id="ep2-prologue">
+          <div class="prologue-slide" id="ep2-pro-s1">
+            <div class="prologue-meta">前情提要 · 第二集《书脊里的三年物证》</div>
+            <div class="prologue-title">我提醒苏晚躲过了 5 月 19 日的地下通道漏电。</div>
+            <div class="prologue-rule"></div>
+            <div class="prologue-sub">可三十分钟后，3 号宿舍校外分支箱精准跳闸把她分流到老周转楼 402——外墙排烟风帽被堵死致无色无味一氧化碳中毒，2026 年的简报在我眼前自己改写了。</div>
+          </div>
+          <div class="prologue-slide" id="ep2-pro-s2">
+            <div class="prologue-meta">2026.05.20 · 下午 14:07</div>
+            <div class="prologue-title">Claude 说，那不是命运，2023 年有一个精通水电燃气的老手在追杀她。</div>
+            <div class="prologue-rule"></div>
+            <div class="prologue-sub">旧手机已经灰成了「对方已离线」。当务之急，是先在 2026 年把这个藏在暗处的凶手揪出来。</div>
+          </div>
+        </div>
+
+        <div class="day-card-v6" id="ep2-day17">
+          <div class="day-card-main">5 月 17 日，上午 09:05。</div>
+          <div class="day-card-sub">次日清晨 · 老图书馆三楼 · 书脊回收</div>
+        </div>
+        <div class="day-card-v6" id="ep2-day19">
+          <div class="day-card-main">5 月 19 日，晚 21:40。</div>
+          <div class="day-card-sub">两天后 · 程峰已于 5.18 落网 · 暴雨夜</div>
+        </div>
+
+        <!-- Rich Zhou Yan Inner Monologues (自言自语) -->
+        <div class="mono-overlay-v4" id="ep2-mono-reconn" data-layout-allow-overlap="true">
+          <div class="mono-overlay-line">2026 年彻底断了线……可旧手机底下的「重新匹配」居然还亮着。点下去，还能连到她吗？</div>
+        </div>
+        <div class="mono-overlay-v4" id="ep2-mono-reset" data-layout-allow-overlap="true">
+          <div class="mono-overlay-line">22:36、暴雨停电……这不是三天前第一句话吗？！时间退回 5 月 16 号了——可字怎么缺了？</div>
+        </div>
+        <div class="mono-overlay-v4" id="ep2-mono-wall" data-layout-allow-overlap="true">
+          <div class="mono-overlay-line">89 个人，三年监控早覆盖了……单靠 2026 年的公开档案，根本抓不到真凶。</div>
+        </div>
+        <div class="mono-overlay-v4" id="ep2-mono-fail3g" data-layout-allow-overlap="true">
+          <div class="mono-overlay-line">她电脑里真有 3.2G 的桥梁作业和通道原图……可 58% 丢包才传 1% 就断了，网线根本运不过来！</div>
+        </div>
+        <div class="mono-overlay-v4" id="ep2-mono-sd" data-layout-allow-overlap="true">
+          <div class="mono-overlay-line">三年前她亲手按平的白乳胶，刚刚在我指尖裂开了。真凶的名字，就在这张指甲盖大的黑卡里。</div>
+        </div>
+        <div class="mono-overlay-v4" id="ep2-mono-motive" data-layout-allow-overlap="true">
+          <div class="mono-overlay-line">改装 4G 无线继电器……这根本不是临时起意。她才大三，到底挡了谁的活路？</div>
+        </div>
+        <div class="mono-overlay-v4" id="ep2-mono-suspect" data-layout-allow-overlap="true">
+          <div class="mono-overlay-line">一边 17 个人，一边 89 个人，两份名单对到最后……整座城里只剩这一个名字。<span class="mono-em-red">程峰。</span></div>
+        </div>
+        <div class="mono-overlay-v4" id="ep2-mono-relief" data-layout-allow-overlap="true">
+          <div class="mono-overlay-line">抓到了……5 月 19 号晚上九点四十已经过了，她平安待在宿舍里……我们终于赢了？</div>
+        </div>
+        <div class="mono-overlay-v4" id="ep2-mono-bul-read" data-layout-allow-overlap="true">
+          <div class="mono-overlay-line">……北侧通道漏电……遇难者怎么是我——<span class="mono-em-red">周砚，21 岁，计算机系大三？！</span></div>
+        </div>
+        <div class="mono-overlay-v4" id="ep2-mono-icu-shock" data-layout-allow-overlap="true">
+          <div class="mono-overlay-line">21 点 55 分……十五分钟后走过那条通道的人，是我？<span class="mono-em-red">……桌面上的颜色，怎么在变灰？</span></div>
+        </div>
+        <div class="mono-overlay-v4" id="ep2-mono-final" data-layout-allow-overlap="true">
+          <div class="mono-overlay-line">在最初的世界线里……是早十五分钟走进去的苏晚，<span class="mono-em-red">用自己的死把我挡在了通道外。</span></div>
+        </div>
+
+        <div id="ep2-end-card">
+          <div style="font-family:var(--font-serif);font-size:54px;font-weight:700;color:#ffffff;letter-spacing:0.1em;">第二集 完</div>
+          <div style="font-family:var(--font-mono);font-size:20px;color:#e89b7c;">《书脊里的三年物证》</div>
+          <div style="font-size:18px;color:#94a3b8;margin-top:8px;">下集：《乱码里的最后一句话》</div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          const tl = gsap.timeline({ paused: true });
+          const cam = "#ep2-cam";
+          const cur = V7.createCursor("#ep2-cursor", 960, 480);
+
+          const pTyped = document.getElementById("ep2-p-typed");
+          const pPh = document.getElementById("ep2-p-ph");
+          const cTyped = document.getElementById("ep2-c-typed");
+          const cPh = document.getElementById("ep2-c-ph");
+          const ptimeEl = document.getElementById("ep2-ptime");
+          const pstatEl = document.getElementById("ep2-pstat");
+          const peerEl = document.getElementById("ep2-peer");
+          const peerSub = document.getElementById("ep2-peer-sub");
+          const badgeEl = document.getElementById("ep2-badge");
+          const ledEl = document.getElementById("ep2-led");
+          const tbTimeEl = document.getElementById("ep2-tb-time");
+          const tbDateEl = document.getElementById("ep2-tb-date");
+          const weatherEl = document.getElementById("ep2-weather");
+          const weatherIco = document.getElementById("ep2-w-ico");
+          const pSendEl = document.getElementById("ep2-p-send");
+          const reconnWrap = document.getElementById("ep2-reconn-wrap");
+          const reconnBtn = document.getElementById("ep2-reconn-btn");
+
+          const phoneVp = document.getElementById("ep2-p-vp");
+          const claudeVp = document.getElementById("ep2-claude-vp");
+
+          gsap.set(cam, { x: 0, y: 0, scale: 1, filter: "none" });
+          gsap.set(["#ep2-phone-rig", "#ep2-claude", "#ep2-tb"], { opacity: 0 });
+          gsap.set(["#ep2-morning-tint", "#ep2-night-tint", "#ep2-flash", "#ep2-usb-toast"], { opacity: 0 });
+          gsap.set(["#ep2-p-caret", "#ep2-p-sogou", "#ep2-c-caret", "#ep2-c-sogou"], { opacity: 0 });
+          gsap.set("#ep2-webcam", { opacity: 0, scale: 0.96 });
+          gsap.set(["#ep2-bul-shim", "#ep2-day17", "#ep2-day19", "#ep2-end-card"], { opacity: 0 });
+          gsap.set(["#ep2-mono-reconn", "#ep2-mono-reset", "#ep2-mono-wall", "#ep2-mono-fail3g", "#ep2-mono-sd", "#ep2-mono-motive", "#ep2-mono-suspect", "#ep2-mono-relief", "#ep2-mono-bul-read", "#ep2-mono-icu-shock", "#ep2-mono-final"], { opacity: 0 });
+          gsap.set(["#ep2-idx1", "#ep2-idx2", "#ep2-idx3", "#ep2-dl1", "#ep2-dl2", "#ep2-dl3", "#ep2-dl4"], { opacity: 0 });
+          gsap.set("#ep2-prologue", { opacity: 1 });
+          gsap.set("#ep2-pro-s1", { opacity: 1, y: 0 });
+          gsap.set("#ep2-pro-s2", { opacity: 0, y: 12 });
+
+          function addMono(sel, at, holdDur = 3.5) {
+            tl.to(["#ep2-claude", "#ep2-phone-rig"], { filter: "brightness(0.84)", duration: 0.42 }, at);
+            tl.to(sel, { opacity: 1, duration: 0.42 }, at + 0.1);
+            tl.to(sel, { opacity: 0, duration: 0.36 }, at + 0.52 + holdDur);
+            tl.to(["#ep2-claude", "#ep2-phone-rig"], { filter: "brightness(1)", duration: 0.36 }, at + 0.56 + holdDur);
+            return at + 0.96 + holdDur;
+          }
+
+          const worldStates = [
+            { at: 0, ptime: "14:07", pstat: "无服务 · Wi-Fi · 39%", peer: "已匹配：#7942 (苏晚)", sub: "2023.05.20 · 连接已断开", badge: "OFFLINE", led: "#64748b", tbTime: "14:07", tbDate: "2026/5/20", wIco: "☁", weather: "25°C 多云", offline: true, showReconn: true, reconnLabel: "↻ 重新匹配", mTint: 0, nTint: 0 },
+          ];
+          function pushState(at, patch) {
+            const prev = worldStates[worldStates.length - 1];
+            worldStates.push({ ...prev, ...patch, at });
+          }
+
+          // =========================================================================
+          // PROLOGUE (0.0s -> 9.4s)
+          // =========================================================================
+          tl.fromTo("#ep2-pro-s1", { scale: 0.992 }, { scale: 1.022, duration: 4.35, ease: "none" }, 0);
+          tl.to("#ep2-pro-s1", { opacity: 0, y: -8, duration: 0.5, ease: "power2.in" }, 4.4);
+          tl.to("#ep2-pro-s2", { opacity: 1, y: 0, duration: 0.65, ease: "power2.out" }, 4.95);
+          tl.fromTo("#ep2-pro-s2", { scale: 0.992 }, { scale: 1.02, duration: 3.85, ease: "none" }, 4.95);
+          tl.to("#ep2-pro-s2", { opacity: 0, y: -8, duration: 0.5, ease: "power2.in" }, 8.85);
+          tl.to("#ep2-prologue", { opacity: 0, duration: 0.72, ease: "power2.inOut" }, 9.05);
+          tl.to(["#ep2-phone-rig", "#ep2-claude", "#ep2-tb"], { opacity: 1, duration: 0.68, ease: "power2.out" }, 9.1);
+
+          // =========================================================================
+          // ACT 1: Investigate 2026 First (Hit Camera & 89-Tech Wall) -> Desperate Reconnect -> 58% Loss Decay
+          // =========================================================================
+          const ask2aAt = 10.2;
+          tl.to(cam, { ...V7.camClaudeComposer(), duration: 0.55, ease: "power2.inOut" }, ask2aAt);
+          const c2aAim = cur.moveTo(tl, 1180, 912, ask2aAt + 0.14, { duration: 0.58 });
+          // AUDIT_PAIR: c2Res -> ep2-u2
+          const c2Res = V7.addPinyinTyping(tl, {
+            start: c2aAim + 0.06,
+            typedEl: cTyped,
+            placeholderEl: cPh,
+            imeEl: document.getElementById("ep2-c-sogou"),
+            pyEl: document.getElementById("ep2-c-py"),
+            candsEl: document.getElementById("ep2-c-cands"),
+            caretEl: document.getElementById("ep2-c-caret"),
+            charDur: 0.03,
+            commitPause: 0.034,
+            baseLeft: 16,
+            maxLeft: 540,
+            charWidth: 16,
+            segments: [
+              { raw: "2026 " },
+              { py: "nian'de'xin'wen", cands: ["1.年的新闻", "2.念的新", "3.黏的"], commit: "年的新闻" },
+              { py: "ya'gen'mei'xie", cands: ["1.压根没写", "2.牙根没", "3.雅根"], commit: "压根没写" },
+              { py: "xiong'shou'shi'shei", cands: ["1.凶手是谁", "2.雄手是", "3.胸手"], commit: "凶手是谁" },
+              { raw: "！" },
+              { py: "neng'bu'neng'cha", cands: ["1.能不能查", "2.能不冷", "3.嫩不"], commit: "能不能查" },
+              { py: "dang'nian'lou'dao", cands: ["1.当年楼道", "2.当念楼", "3.档年"], commit: "当年楼道" },
+              { py: "jian'kong", cands: ["1.监控", "2.间空", "3.健控"], commit: "监控" },
+              { raw: "、" },
+              { py: "wai'lai'jian'xiu", cands: ["1.外来检修", "2.外莱兼", "3.歪来"], commit: "外来检修" },
+              { py: "deng'ji", cands: ["1.登记", "2.等机", "3.灯急"], commit: "登记" },
+              { raw: "，" },
+              { py: "huo'zhe'cha", cands: ["1.或者查", "2.活者查", "3.货者"], commit: "或者查" },
+              { raw: " 2023 " },
+              { py: "nian", cands: ["1.年", "2.念", "3.粘"], commit: "年" },
+              { raw: " 5 " },
+              { py: "yue'shei'tong'shi", cands: ["1.月谁同时", "2.越谁同", "3.约谁"], commit: "月谁同时" },
+              { py: "jing'shou'guo", cands: ["1.经手过", "2.精瘦过", "3.惊手"], commit: "经手过" },
+              { py: "tong'dao'he", cands: ["1.通道和", "2.同道和", "3.通到"], commit: "通道和" },
+              { raw: " 3 " },
+              { py: "hao'lou'dian'lu", cands: ["1.号楼电路", "2.好楼电", "3.耗楼"], commit: "号楼电路" },
+              { raw: "？" },
+            ],
+          });
+          const c2aSend = V7.addSendClick(tl, {
+            start: c2Res.endTime + 0.12,
+            cursor: cur,
+            btnX: 1789,
+            btnY: 942,
+            moveDur: 0.4,
+            sendBtnEl: "#ep2-c-send",
+            typedEl: cTyped,
+            placeholderEl: cPh,
+            caretEl: document.getElementById("ep2-c-caret"),
+            fullText: c2Res.fullText,
+          });
+          V7.revealEl(tl, "#ep2-u2", c2aSend + 0.04);
+          tl.to(cam, { ...V7.camClaudeReply(), duration: 0.5, ease: "power2.inOut" }, c2aSend + 0.08);
+          V7.revealEl(tl, "#ep2-a2", c2aSend + 0.24);
+
+          const th2aEnd = V7.addClaudeThinkPill(tl, {
+            start: c2aSend + 0.34,
+            pillEl: "#ep2-th2a-box",
+            starEl: "#ep2-th2a-star",
+            topStarEl: "#ep2-top-star",
+            labelEl: document.getElementById("ep2-th2a-label"),
+            dur: 1.5,
+            finalSecs: 2,
+          });
+          const pre2aEnd = V7.addClaudeStream(tl, {
+            start: th2aEnd + 0.08,
+            containerEl: document.getElementById("ep2-pre2a"),
+            charsPerSec: 25,
+            html: "思路对——先从 2026 年的公开归档里硬挖。我立刻核查当年监控留存、老楼外来登记，以及 2023 年 5 月同时覆盖通道和 3 号楼电路的检修名单。",
+          });
+          const tc2aEnd = V7.addRefToolCard(tl, {
+            start: pre2aEnd + 0.14,
+            cardEl: "#ep2-tc2a",
+            headerEl: document.getElementById("ep2-tc2a-hdr"),
+            doneHeaderText: "使用了 1 个工具",
+            steps: [
+              { itemEl: document.getElementById("ep2-tc2a-i1"), subEl: document.getElementById("ep2-tc2a-s1"), stateEl: document.getElementById("ep2-tc2a-st1"), dur: 1.8 },
+            ],
+          });
+          V7.revealEl(tl, "#ep2-art2a", tc2aEnd + 0.04);
+          const st2aEnd = V7.addClaudeStream(tl, {
+            start: tc2aEnd + 0.55,
+            containerEl: document.getElementById("ep2-stream2a"),
+            charsPerSec: 22,
+            html: "查不动了，周砚。三年民用监控早被覆盖，当年两起都按意外结案没立刑案；而且他动的是校外分支箱和外墙风帽，根本没进 402 楼道。<br/>公开招投标只查到同一批外包机电团队——当年持证在岗 <strong>89 人</strong>，没有公开个人派工单。<strong>在 2026 年，线索彻底断了。</strong>",
+          });
+
+          const mWallEnd = addMono("#ep2-mono-wall", st2aEnd + 1.35, 3.0);
+
+          // Desperate Reconnect -> Rolled back to 5.16 22:36 with corrupted bytes!
+          tl.to(cam, { ...V7.camPhoneFocus(), duration: 0.6, ease: "power2.inOut" }, mWallEnd + 0.15);
+          const m1End = addMono("#ep2-mono-reconn", mWallEnd + 0.7, 3.0);
+          const clickReconnAt = cur.moveTo(tl, 270, 756, m1End + 0.1, { duration: 0.72 });
+          tl.to("#ep2-reconn-btn", { scale: 0.94, duration: 0.08, yoyo: true, repeat: 1 }, clickReconnAt);
+          pushState(clickReconnAt + 0.08, { reconnLabel: "正在重新握手历史回环…", led: "#d97757" });
+
+          const reconnDoneAt = clickReconnAt + 1.65;
+          pushState(reconnDoneAt, {
+            ptime: "22:36",
+            pstat: "无服务 · Wi-Fi · 38%",
+            peer: "已匹配：#7942",
+            sub: "第 2 轮重连 · 丢包 58%",
+            badge: "58% LOSS",
+            led: "#f59e0b",
+            tbTime: "22:42",
+            tbDate: "2026/5/16",
+            wIco: "☀",
+            weather: "26°C 晴 · 连续 9 日无降水",
+            offline: false,
+            showReconn: false,
+          });
+          V7.revealEl(tl, "#ep2-r2-pill", reconnDoneAt + 0.08, { display: "block" });
+          V7.revealEl(tl, "#ep2-m1", reconnDoneAt + 0.35, { eventTag: "pop-m1" });
+          const m2End = addMono("#ep2-mono-reset", reconnDoneAt + 2.3, 3.1);
+
+          // Turn 2: Natural bewildered question (NO premature "how many retries?") -> Claude probes & warns <5%!
+          const ask1At = m2End + 0.25;
+          tl.to(cam, { ...V7.camClaudeComposer(), duration: 0.55, ease: "power2.inOut" }, ask1At);
+          const c1AimAt = cur.moveTo(tl, 1180, 912, ask1At + 0.14, { duration: 0.6 });
+          // AUDIT_PAIR: c1Res -> ep2-u1
+          const c1Res = V7.addPinyinTyping(tl, {
+            start: c1AimAt + 0.06,
+            typedEl: cTyped,
+            placeholderEl: cPh,
+            imeEl: document.getElementById("ep2-c-sogou"),
+            pyEl: document.getElementById("ep2-c-py"),
+            candsEl: document.getElementById("ep2-c-cands"),
+            caretEl: document.getElementById("ep2-c-caret"),
+            charDur: 0.034,
+            commitPause: 0.038,
+            baseLeft: 16,
+            maxLeft: 540,
+            charWidth: 16,
+            segments: [
+              { py: "wo'dian'le", cands: ["1.我点了", "2.窝点了", "3.握点"], commit: "我点了" },
+              { py: "chong'xin'pi'pei", cands: ["1.重新匹配", "2.从新匹", "3.重信"], commit: "重新匹配" },
+              { raw: "，" },
+              { py: "jiu'shou'ji", cands: ["1.旧手机", "2.就手机", "3.救手"], commit: "旧手机" },
+              { py: "ju'ran'tui'hui", cands: ["1.居然退回", "2.举然退", "3.句然"], commit: "居然退回" },
+              { raw: " 5 " },
+              { py: "yue", cands: ["1.月", "2.越", "3.约"], commit: "月" },
+              { raw: " 16 " },
+              { py: "hao'na'wan'le", cands: ["1.号那晚了", "2.好那晚", "3.耗那"], commit: "号那晚了" },
+              { raw: "！" },
+              { py: "dan'ta'de", cands: ["1.但她的", "2.弹她的", "3.淡她"], commit: "但她的" },
+              { py: "xiao'xi'que'zi", cands: ["1.消息缺字", "2.小溪缺", "3.校系"], commit: "消息缺字" },
+              { py: "luan'ma'le", cands: ["1.乱码了", "2.卵马了", "3.挛马"], commit: "乱码了" },
+              { raw: "，" },
+              { py: "zhe'shi'zen'me", cands: ["1.这是怎么", "2.着是怎", "3.折是"], commit: "这是怎么" },
+              { py: "hui'shi", cands: ["1.回事", "2.会是", "3.回时"], commit: "回事" },
+              { raw: "？" },
+            ],
+          });
+          const c1Send = V7.addSendClick(tl, {
+            start: c1Res.endTime + 0.12,
+            cursor: cur,
+            btnX: 1789,
+            btnY: 942,
+            moveDur: 0.4,
+            sendBtnEl: "#ep2-c-send",
+            typedEl: cTyped,
+            placeholderEl: cPh,
+            caretEl: document.getElementById("ep2-c-caret"),
+            fullText: c1Res.fullText,
+          });
+          V7.revealEl(tl, "#ep2-u1", c1Send + 0.04);
+          tl.to(cam, { ...V7.camClaudeReply(), duration: 0.52, ease: "power2.inOut" }, c1Send + 0.08);
+          V7.revealEl(tl, "#ep2-a1", c1Send + 0.24);
+
+          const th1End = V7.addClaudeThinkPill(tl, {
+            start: c1Send + 0.34,
+            pillEl: "#ep2-th1-box",
+            starEl: "#ep2-th1-star",
+            topStarEl: "#ep2-top-star",
+            labelEl: document.getElementById("ep2-th1-label"),
+            dur: 1.5,
+            finalSecs: 2,
+          });
+          const pre1End = V7.addClaudeStream(tl, {
+            start: th1End + 0.08,
+            containerEl: document.getElementById("ep2-pre1"),
+            charsPerSec: 25,
+            html: "我抓一下旧机 USB 端口现在的底层回包状态，看看重连之后信道到底发生了什么。",
+          });
+          const tc1End = V7.addRefToolCard(tl, {
+            start: pre1End + 0.14,
+            cardEl: "#ep2-tc1",
+            headerEl: document.getElementById("ep2-tc1-hdr"),
+            doneHeaderText: "使用了 1 个工具",
+            steps: [
+              { itemEl: document.getElementById("ep2-tc1-i1"), subEl: document.getElementById("ep2-tc1-s1"), stateEl: document.getElementById("ep2-tc1-st1"), dur: 2.1 },
+            ],
+          });
+          V7.revealEl(tl, "#ep2-art1", pre1End + 0.22);
+          tl.to({ d: 0 }, {
+            d: 1, duration: 2.1, ease: "power2.out",
+            onUpdate: function () {
+              const p = this.progress();
+              document.getElementById("ep2-decay-curve").style.strokeDashoffset = String(Math.round(640 * (1 - p)));
+              document.getElementById("ep2-loss-val").textContent = (p * 58.0).toFixed(1) + "%";
+            },
+          }, pre1End + 0.35);
+          const st1End = V7.addClaudeStream(tl, {
+            start: tc1End + 0.28,
+            containerEl: document.getElementById("ep2-stream1"),
+            charsPerSec: 22,
+            html: "我不理解为什么「重新匹配」能把连接退回 5 月 16 日——但我测出了一条坏消息：信道正在剧烈坍塌。<br/>当前丢包率已经从零飙升到 <strong>58%</strong>。按这个衰减斜率，如果再断一次，下一轮重连成功率会跌破 <strong>5%</strong>——<strong>别想着还能重来，把这一轮当成最后一次机会！</strong>",
+          });
+
+          // =========================================================================
+          // ACT 2: Ask Su Wan -> Same-Night 3.2GB Failure & Immediate Comfort -> Same-Night Book-Spine Plan!
+          // =========================================================================
+          const ask2bAt = st1End + 1.8;
+          tl.to(cam, { ...V7.camClaudeComposer(), duration: 0.5, ease: "power2.inOut" }, ask2bAt);
+          const c2bAim = cur.moveTo(tl, 1180, 912, ask2bAt + 0.12, { duration: 0.56 });
+          // AUDIT_PAIR: c2bRes -> ep2-u2b
+          const c2bRes = V7.addPinyinTyping(tl, {
+            start: c2bAim + 0.06,
+            typedEl: cTyped,
+            placeholderEl: cPh,
+            imeEl: document.getElementById("ep2-c-sogou"),
+            pyEl: document.getElementById("ep2-c-py"),
+            candsEl: document.getElementById("ep2-c-cands"),
+            caretEl: document.getElementById("ep2-c-caret"),
+            charDur: 0.032,
+            commitPause: 0.036,
+            baseLeft: 16,
+            maxLeft: 540,
+            charWidth: 16,
+            segments: [
+              { py: "ji'ran'tui'hui", cands: ["1.既然退回", "2.即然退", "3.依然"], commit: "既然退回" },
+              { raw: " 5 " },
+              { py: "yue", cands: ["1.月", "2.越", "3.约"], commit: "月" },
+              { raw: " 16 " },
+              { py: "hao'le", cands: ["1.号了", "2.好了", "3.耗了"], commit: "号了" },
+              { raw: "，2026 " },
+              { py: "nian'you'cha'bu'dong", cands: ["1.年又查不动", "2.念有查", "3.年游"], commit: "年又查不动" },
+              { raw: "，" },
+              { py: "na'wo'zhi'jie", cands: ["1.那我直接", "2.哪我直", "3.拿我"], commit: "那我直接" },
+              { py: "qu'wen'ta", cands: ["1.去问她", "2.去闻她", "3.取问"], commit: "去问她" },
+              { raw: "？" },
+              { py: "ke'ta'xian'zai", cands: ["1.可她现在", "2.可他现", "3.客她"], commit: "可她现在" },
+              { py: "gen'ben'bu'xin'wo", cands: ["1.根本不信我", "2.跟本不", "3.根笨"], commit: "根本不信我" },
+              { raw: "，" },
+              { py: "er'qie'ta'zi'ji", cands: ["1.而且她自己", "2.而切她", "3.儿且"], commit: "而且她自己" },
+              { py: "duo'ban'ye'bu'zhi'dao", cands: ["1.多半也不知道", "2.夺半也", "3.躲半"], commit: "多半也不知道" },
+              { py: "de'zui'le'shei", cands: ["1.得罪了谁", "2.德最了", "3.的罪"], commit: "得罪了谁" },
+              { raw: "。" },
+            ],
+          });
+          const c2bSend = V7.addSendClick(tl, {
+            start: c2bRes.endTime + 0.12,
+            cursor: cur,
+            btnX: 1789,
+            btnY: 942,
+            moveDur: 0.4,
+            sendBtnEl: "#ep2-c-send",
+            typedEl: cTyped,
+            placeholderEl: cPh,
+            caretEl: document.getElementById("ep2-c-caret"),
+            fullText: c2bRes.fullText,
+          });
+          V7.revealEl(tl, "#ep2-u2b", c2bSend + 0.04);
+          tl.to(cam, { ...V7.camClaudeReply(), duration: 0.5, ease: "power2.inOut" }, c2bSend + 0.08);
+          V7.revealEl(tl, "#ep2-a2b", c2bSend + 0.24);
+
+          const th2bEnd = V7.addClaudeThinkPill(tl, {
+            start: c2bSend + 0.34,
+            pillEl: "#ep2-th2b-box",
+            starEl: "#ep2-th2b-star",
+            topStarEl: "#ep2-top-star",
+            labelEl: document.getElementById("ep2-th2b-label"),
+            dur: 1.45,
+            finalSecs: 2,
+          });
+          const st2bEnd = V7.addClaudeStream(tl, {
+            start: th2bEnd + 0.08,
+            containerEl: document.getElementById("ep2-stream2b"),
+            charsPerSec: 23,
+            html: "对，别在 2026 年干猜了。先用 <strong>23:05 复电和移动短信</strong>快速立信，然后别直接问「谁想害你」——改问她这周有没有去过施工现场、或者在专业课和日常里碰到过什么怪事。<br/>当事人往往有盲区，但她亲口说出的细节，才是最可靠的起点。",
+          });
+
+          // Phone: 23:05 trust proof -> Flash -> Zhou Yan asks Su Wan -> Su Wan drops the REAL leads & 3.2GB upload FAILS LIVE!
+          const pTrustAt = st2bEnd + 1.4;
+          tl.to(cam, { ...V7.camPhoneFocus(), duration: 0.52, ease: "power2.inOut" }, pTrustAt);
+          const p1Aim = cur.moveTo(tl, 270, 819, pTrustAt + 0.14, { duration: 0.58 });
+          // AUDIT_PAIR: p1Res -> ep2-m2
+          const p1Res = V7.addPinyinTyping(tl, {
+            start: p1Aim + 0.06,
+            typedEl: pTyped,
+            imeEl: document.getElementById("ep2-p-sogou"),
+            pyEl: document.getElementById("ep2-p-py"),
+            candsEl: document.getElementById("ep2-p-cands"),
+            caretEl: document.getElementById("ep2-p-caret"),
+            charDur: 0.032,
+            commitPause: 0.036,
+            baseLeft: 14,
+            maxLeft: 185,
+            charWidth: 11,
+            segments: [
+              { py: "wo'cong", cands: ["1.我从", "2.窝从", "3.握从"], commit: "我从" },
+              { py: "san'nian'hou'lai", cands: ["1.三年后来", "2.散年后", "3.伞年"], commit: "三年后来" },
+              { raw: "，23:05" },
+              { py: "zheng'zou'lang'deng", cands: ["1.整走廊灯", "2.正走廊", "3.症走"], commit: "整走廊灯" },
+              { py: "lian'shan'san'xia'hou", cands: ["1.连闪三下后", "2.连山三", "3.联闪"], commit: "连闪三下后" },
+              { py: "fu'dian'bing'shou'dao", cands: ["1.复电并收到", "2.付店并", "3.负电"], commit: "复电并收到" },
+              { py: "yi'dong'duan'xin", cands: ["1.移动短信", "2.异动短", "3.一动"], commit: "移动短信" },
+              { raw: "，" },
+              { py: "xin'wo'zhao'zuo", cands: ["1.信我照做", "2.新我照", "3.心我"], commit: "信我照做" },
+              { py: "neng'jiu'ni'ming", cands: ["1.能救你命", "2.能就你", "3.能旧"], commit: "能救你命" },
+              { raw: "！" },
+            ],
+          });
+          const p1Send = V7.addSendClick(tl, {
+            start: p1Res.endTime + 0.1,
+            cursor: cur,
+            btnX: 432,
+            btnY: 819,
+            moveDur: 0.28,
+            sendBtnEl: "#ep2-p-send",
+            typedEl: pTyped,
+            caretEl: document.getElementById("ep2-p-caret"),
+            fullText: p1Res.fullText,
+          });
+          pushState(p1Send + 0.04, { ptime: "23:04", tbTime: "23:04" });
+          V7.revealEl(tl, "#ep2-m2", p1Send + 0.05, { eventTag: "send-m2" });
+          const flashAt = p1Send + 1.15;
+          pushState(flashAt, { ptime: "23:05", tbTime: "23:05", peer: "已匹配：#7942 (苏晚)", sub: "第 2 轮 · 23:05 信任重建" });
+          tl.to("#ep2-flash", { opacity: 1, duration: 0.09, yoyo: true, repeat: 5 }, flashAt);
+          tl.to("#ep2-flash", { opacity: 0, duration: 0.06 }, flashAt + 0.58);
+          V7.revealEl(tl, "#ep2-m3", flashAt + 0.72, { eventTag: "pop-m3" });
+
+          // Zhou Yan asks Su Wan naturally on Echo!
+          const p1bAim = cur.moveTo(tl, 270, 819, flashAt + 2.4, { duration: 0.48 });
+          // AUDIT_PAIR: p1bRes -> ep2-m3b
+          const p1bRes = V7.addPinyinTyping(tl, {
+            start: p1bAim + 0.06,
+            typedEl: pTyped,
+            imeEl: document.getElementById("ep2-p-sogou"),
+            pyEl: document.getElementById("ep2-p-py"),
+            candsEl: document.getElementById("ep2-p-cands"),
+            caretEl: document.getElementById("ep2-p-caret"),
+            charDur: 0.028,
+            commitPause: 0.032,
+            baseLeft: 14,
+            maxLeft: 185,
+            charWidth: 11,
+            segments: [
+              { py: "bie'huang", cands: ["1.别慌", "2.别黄", "3.别荒"], commit: "别慌" },
+              { raw: "，5" },
+              { py: "yue", cands: ["1.月", "2.越", "3.约"], commit: "月" },
+              { raw: "19" },
+              { py: "hao'wan'bei'ce", cands: ["1.号晚北侧", "2.好晚北", "3.耗晚"], commit: "号晚北侧" },
+              { py: "di'xia'tong'dao", cands: ["1.地下通道", "2.低下通", "3.递下"], commit: "地下通道" },
+              { py: "hui'chu'zhi'ming", cands: ["1.会出致命", "2.回出致", "3.汇出"], commit: "会出致命" },
+              { py: "lou'dian'shi'gu", cands: ["1.漏电事故", "2.楼店事", "3.露电"], commit: "漏电事故" },
+              { raw: "，" },
+              { py: "wo'men'huai'yi", cands: ["1.我们怀疑", "2.握门怀", "3.沃门"], commit: "我们怀疑" },
+              { py: "shi'dong'ji'dian'de'ren", cands: ["1.是懂机电的人", "2.事东机", "3.市懂"], commit: "是懂机电的人" },
+              { py: "xu'yi'zhen'dui'ni", cands: ["1.蓄意针对你", "2.续意针", "3.需意"], commit: "蓄意针对你" },
+              { raw: "。" },
+              { py: "ni'zhe'zhou", cands: ["1.你这周", "2.拟这周", "3.尼这"], commit: "你这周" },
+              { py: "you'mei'you", cands: ["1.有没有", "2.又没有", "3.由没"], commit: "有没有" },
+              { py: "peng'dao'guai'shi", cands: ["1.碰到怪事", "2.棚到怪", "3.膨到"], commit: "碰到怪事" },
+              { raw: "，" },
+              { py: "huo'zhe'he", cands: ["1.或者和", "2.活者和", "3.货者"], commit: "或者和" },
+              { py: "gong'cheng'na'bian", cands: ["1.工程那边", "2.功成那", "3.攻城"], commit: "工程那边" },
+              { py: "da'guo'jiao'dao", cands: ["1.打过交道", "2.大过交", "3.达过"], commit: "打过交道" },
+              { raw: "？" },
+            ],
+          });
+          const p1bSend = V7.addSendClick(tl, {
+            start: p1bRes.endTime + 0.1,
+            cursor: cur,
+            btnX: 432,
+            btnY: 819,
+            moveDur: 0.28,
+            sendBtnEl: "#ep2-p-send",
+            typedEl: pTyped,
+            caretEl: document.getElementById("ep2-p-caret"),
+            fullText: p1bRes.fullText,
+          });
+          pushState(p1bSend + 0.04, { ptime: "23:06", tbTime: "23:06" });
+          V7.revealEl(tl, "#ep2-m3b", p1bSend + 0.05, { eventTag: "send-m3b" });
+          pushState(p1bSend + 0.85, { sub: "对方正在输入…" });
+          pushState(p1bSend + 2.45, { ptime: "23:08", tbTime: "23:08", sub: "第 2 轮 · 丢包 58%" });
+          V7.revealEl(tl, "#ep2-m3c", p1bSend + 2.5, { eventTag: "pop-m3c" });
+
+          // Wait so viewer reads Su Wan's organic reply -> then her 3.2GB zip FAILS LIVE -> IMMEDIATE COMFORT!
+          pushState(p1bSend + 7.2, { ptime: "23:09", tbTime: "23:09" });
+          V7.revealEl(tl, "#ep2-m3d", p1bSend + 7.25, { eventTag: "fail-3g" });
+          V7.revealEl(tl, "#ep2-m3e", p1bSend + 8.65, { eventTag: "pop-m3e" });
+
+          // Zhou Yan IMMEDIATELY reassures Su Wan on Echo before turning to Claude (never ghosts her!)
+          const p1cAim = cur.moveTo(tl, 270, 819, p1bSend + 9.6, { duration: 0.42 });
+          // AUDIT_PAIR: p1cRes -> ep2-m3f
+          const p1cRes = V7.addPinyinTyping(tl, {
+            start: p1cAim + 0.05,
+            typedEl: pTyped,
+            imeEl: document.getElementById("ep2-p-sogou"),
+            pyEl: document.getElementById("ep2-p-py"),
+            candsEl: document.getElementById("ep2-p-cands"),
+            caretEl: document.getElementById("ep2-p-caret"),
+            charDur: 0.028,
+            commitPause: 0.032,
+            baseLeft: 14,
+            maxLeft: 185,
+            charWidth: 11,
+            segments: [
+              { py: "bie'huang", cands: ["1.别慌", "2.别黄", "3.别荒"], commit: "别慌" },
+              { raw: "，" },
+              { py: "xian'bie'ying'chuan'le", cands: ["1.先别硬传了", "2.现别应", "3.显别"], commit: "先别硬传了" },
+              { raw: "，" },
+              { py: "wo'ma'shang", cands: ["1.我马上", "2.握马上", "3.窝马"], commit: "我马上" },
+              { py: "xiang'ban'fa", cands: ["1.想办法", "2.向班法", "3.像办"], commit: "想办法" },
+              { raw: "！" },
+            ],
+          });
+          const p1cSend = V7.addSendClick(tl, {
+            start: p1cRes.endTime + 0.08,
+            cursor: cur,
+            btnX: 432,
+            btnY: 819,
+            moveDur: 0.25,
+            sendBtnEl: "#ep2-p-send",
+            typedEl: pTyped,
+            caretEl: document.getElementById("ep2-p-caret"),
+            fullText: p1cRes.fullText,
+          });
+          pushState(p1cSend + 0.04, { ptime: "23:10", tbTime: "23:10" });
+          V7.revealEl(tl, "#ep2-m3f", p1cSend + 0.05, { eventTag: "send-m3f" });
+
+          const mFail3gEnd = addMono("#ep2-mono-fail3g", p1cSend + 1.1, 2.8);
+
+          // Turn 2C: SAME NIGHT -> Zhou Yan turns to Claude with the REAL 3.2GB transfer problem -> Physical Mail Eureka!
+          const ask2cAt = mFail3gEnd + 0.25;
+          tl.to(cam, { ...V7.camClaudeComposer(), duration: 0.5, ease: "power2.inOut" }, ask2cAt);
+          const c2cAim = cur.moveTo(tl, 1180, 912, ask2cAt + 0.12, { duration: 0.56 });
+          // AUDIT_PAIR: c2cRes -> ep2-u2c
+          const c2cRes = V7.addPinyinTyping(tl, {
+            start: c2cAim + 0.06,
+            typedEl: cTyped,
+            placeholderEl: cPh,
+            imeEl: document.getElementById("ep2-c-sogou"),
+            pyEl: document.getElementById("ep2-c-py"),
+            candsEl: document.getElementById("ep2-c-cands"),
+            caretEl: document.getElementById("ep2-c-caret"),
+            charDur: 0.032,
+            commitPause: 0.036,
+            baseLeft: 16,
+            maxLeft: 540,
+            charWidth: 16,
+            segments: [
+              { py: "ta'gang'xiang'ba", cands: ["1.她刚想把", "2.他刚想", "3.它刚"], commit: "她刚想把" },
+              { py: "jie'gou'ke'zuo'ye", cands: ["1.结构课作业", "2.解构课", "3.接狗"], commit: "结构课作业" },
+              { raw: "、" },
+              { py: "tong'dao'ce'hui", cands: ["1.通道测绘", "2.同道测", "3.通到"], commit: "通道测绘" },
+              { py: "yuan'tu'he'si'xin", cands: ["1.原图和私信", "2.圆图和", "3.源图"], commit: "原图和私信" },
+              { py: "jie'tu'da'bao'fa'wo", cands: ["1.截图打包发我", "2.阶图打", "3.节图"], commit: "截图打包发我" },
+              { raw: "，" },
+              { py: "zheng'zheng", cands: ["1.整整", "2.正正", "3.政政"], commit: "整整" },
+              { raw: " 3.2G，" },
+              { py: "jie'guo", cands: ["1.结果", "2.节果", "3.接果"], commit: "结果" },
+              { raw: " 58% " },
+              { py: "diu'bao'cai'chuan", cands: ["1.丢包才传", "2.丢包采", "3.丢保"], commit: "丢包才传" },
+              { raw: " 1% " },
+              { py: "jiu'duan'le", cands: ["1.就断了", "2.旧断了", "3.救断"], commit: "就断了" },
+              { raw: "！" },
+              { py: "hai'you'bie'de", cands: ["1.还有别的", "2.海有别", "3.害有"], commit: "还有别的" },
+              { py: "ban'fa'na'dao'ma", cands: ["1.办法拿到吗", "2.班法拿", "3.板法"], commit: "办法拿到吗" },
+              { raw: "？" },
+            ],
+          });
+          const c2cSend = V7.addSendClick(tl, {
+            start: c2cRes.endTime + 0.12,
+            cursor: cur,
+            btnX: 1789,
+            btnY: 942,
+            moveDur: 0.4,
+            sendBtnEl: "#ep2-c-send",
+            typedEl: cTyped,
+            placeholderEl: cPh,
+            caretEl: document.getElementById("ep2-c-caret"),
+            fullText: c2cRes.fullText,
+          });
+          V7.revealEl(tl, "#ep2-u2c", c2cSend + 0.04);
+          tl.to(cam, { ...V7.camClaudeReply(), duration: 0.5, ease: "power2.inOut" }, c2cSend + 0.08);
+          V7.revealEl(tl, "#ep2-a2c", c2cSend + 0.24);
+
+          const th2cEnd = V7.addClaudeThinkPill(tl, {
+            start: c2cSend + 0.34,
+            pillEl: "#ep2-th2c-box",
+            starEl: "#ep2-th2c-star",
+            topStarEl: "#ep2-top-star",
+            labelEl: document.getElementById("ep2-th2c-label"),
+            dur: 1.75,
+            finalSecs: 3,
+          });
+          const pre2cEnd = V7.addClaudeStream(tl, {
+            start: th2cEnd + 0.08,
+            containerEl: document.getElementById("ep2-pre2c"),
+            charsPerSec: 23,
+            html: "别硬走网线了！58% 丢包率下传 3.2G，重传风暴会把信道直接撑死。<br/>……等等！昨天她用蓝黑钢笔画在第 88 页的小猫，是怎么跨过三年来到你桌上的？",
+          });
+          const tc2bEnd = V7.addRefToolCard(tl, {
+            start: pre2cEnd + 0.14,
+            cardEl: "#ep2-tc2b",
+            headerEl: document.getElementById("ep2-tc2b-hdr"),
+            doneHeaderText: "使用了 1 个工具",
+            steps: [
+              { itemEl: document.getElementById("ep2-tc2b-i1"), subEl: document.getElementById("ep2-tc2b-s1"), stateEl: document.getElementById("ep2-tc2b-st1"), dur: 1.5 },
+            ],
+          });
+          V7.revealEl(tl, "#ep2-art2b", tc2bEnd + 0.04);
+          const st2cEnd = V7.addClaudeStream(tl, {
+            start: tc2bEnd + 0.45,
+            containerEl: document.getElementById("ep2-stream2c"),
+            charsPerSec: 22,
+            html: "靠那本实体的<strong>《城市管网图志》（TU99-041）</strong>当物理邮筒！网线传不了 3.2G，但一张 Micro-SD 卡可以塞进书脊夹层、用白乳胶粘平——今晚就告诉她，明天一早她放回图书馆，卡就会直接出现在你书里！",
+          });
+
+          // SAME NIGHT (23:14) -> Zhou Yan IMMEDIATELY sends the Book-Spine plan to Su Wan -> Su Wan agrees -> THEN Day 17!
+          const planSendAt = st2cEnd + 1.25;
+          tl.to(cam, { ...V7.camPhoneFocus(), duration: 0.48, ease: "power2.inOut" }, planSendAt);
+          const p2Aim = cur.moveTo(tl, 270, 819, planSendAt + 0.14, { duration: 0.5 });
+          // AUDIT_PAIR: p2Res -> ep2-m4
+          const p2Res = V7.addPinyinTyping(tl, {
+            start: p2Aim + 0.06,
+            typedEl: pTyped,
+            imeEl: document.getElementById("ep2-p-sogou"),
+            pyEl: document.getElementById("ep2-p-py"),
+            candsEl: document.getElementById("ep2-p-cands"),
+            caretEl: document.getElementById("ep2-p-caret"),
+            charDur: 0.028,
+            commitPause: 0.032,
+            baseLeft: 14,
+            maxLeft: 185,
+            charWidth: 11,
+            segments: [
+              { py: "xiang'dao'ban'fa'le", cands: ["1.想到办法了", "2.向到办", "3.像到"], commit: "想到办法了" },
+              { raw: "！" },
+              { py: "ming'zao'ba", cands: ["1.明早把", "2.鸣早吧", "3.名早"], commit: "明早把" },
+              { py: "na'ji'ge'wen'jian'jia", cands: ["1.那几个文件夹", "2.哪几个", "3.拿几"], commit: "那几个文件夹" },
+              { py: "quan'kao'jin", cands: ["1.全拷进", "2.泉拷进", "3.拳拷"], commit: "全拷进" },
+              { raw: "Micro-SD" },
+              { py: "ka", cands: ["1.卡", "2.喀", "3.咔"], commit: "卡" },
+              { raw: "，" },
+              { py: "yong'bai'ru'jiao", cands: ["1.用白乳胶", "2.永白乳", "3.拥白"], commit: "用白乳胶" },
+              { py: "feng'jin'lao'tu'shu'guan", cands: ["1.封进老图书馆", "2.风进老", "3.峰进"], commit: "封进老图书馆" },
+              { raw: "《" },
+              { py: "cheng'shi'guan'wang'tu'zhi", cands: ["1.城市管网图志", "2.成事管", "3.呈示"], commit: "城市管网图志" },
+              { raw: "》TU99-041" },
+              { py: "shu'ji'jia'ceng", cands: ["1.书脊夹层", "2.书记夹", "3.输籍"], commit: "书脊夹层" },
+              { raw: "，" },
+              { py: "huan'hui'shu'jia", cands: ["1.还回书架", "2.换回书", "3.缓回"], commit: "还回书架" },
+              { raw: "！" },
+            ],
+          });
+          const p2Send = V7.addSendClick(tl, {
+            start: p2Res.endTime + 0.1,
+            cursor: cur,
+            btnX: 432,
+            btnY: 819,
+            moveDur: 0.28,
+            sendBtnEl: "#ep2-p-send",
+            typedEl: pTyped,
+            caretEl: document.getElementById("ep2-p-caret"),
+            fullText: p2Res.fullText,
+          });
+          pushState(p2Send + 0.04, { ptime: "23:14", tbTime: "23:14" });
+          V7.revealEl(tl, "#ep2-m4", p2Send + 0.05, { eventTag: "send-m4" });
+          pushState(p2Send + 0.75, { sub: "对方正在输入…" });
+          pushState(p2Send + 2.05, { ptime: "23:16", tbTime: "23:16", sub: "2023.05.16 · 准备拷卡" });
+          V7.revealEl(tl, "#ep2-m4b", p2Send + 2.1, { eventTag: "pop-m4b" });
+
+          // NEXT MORNING (5.17 09:05) -> Su Wan has placed the book back -> Zhou Yan slits spine!
+          const d17Start = p2Send + 4.5;
+          pushState(d17Start + 1.05, { ptime: "09:05", tbTime: "09:05", tbDate: "2026/5/17", sub: "2023.05.17 · 老图书馆", mTint: 1, nTint: 0 });
+          const d17End = V7.addDayCard(tl, {
+            start: d17Start,
+            cardEl: "#ep2-day17",
+            hideEls: ["#ep2-phone-rig", "#ep2-claude", "#ep2-tb"],
+            holdDur: 1.55,
+          });
+          tl.to(cam, { ...V7.camPhoneFocus(), duration: 0.45, ease: "power2.out" }, d17End - 0.08);
+          V7.revealEl(tl, "#ep2-d17-pill", d17End + 0.1, { display: "block" });
+          V7.revealEl(tl, "#ep2-m5", d17End + 0.4, { eventTag: "pop-m5" });
+
+          // Desktop Camera -> Slit Spine & Recover 2023 Micro-SD Card!
+          const camOpenAt = d17End + 3.6;
+          tl.to(cam, { x: 0, y: 0, scale: 1, duration: 0.45, ease: "power2.out" }, camOpenAt);
+          const camHitAt = cur.moveTo(tl, 1022, 1054, camOpenAt + 0.12, { duration: 0.56 });
+          tl.to("#ep2-cam-icon", { scale: 0.88, duration: 0.08, yoyo: true, repeat: 1 }, camHitAt);
+          tl.to(["#ep2-phone-rig", "#ep2-claude"], { opacity: 0, duration: 0.2 }, camHitAt + 0.08);
+          tl.to("#ep2-webcam", { opacity: 1, scale: 1, duration: 0.38, ease: "power2.out" }, camHitAt + 0.12);
+          tl.fromTo("#ep2-sd-img", { scale: 1.0 }, { scale: 1.08, duration: 4.5, ease: "power1.inOut" }, camHitAt + 0.2);
+          tl.to("#ep2-sd-img", { filter: "brightness(0.74)", duration: 0.45 }, camHitAt + 1.35);
+          tl.to("#ep2-mono-sd", { opacity: 1, duration: 0.45 }, camHitAt + 1.45);
+          tl.to("#ep2-mono-sd", { opacity: 0, duration: 0.35 }, camHitAt + 4.85);
+          tl.to("#ep2-sd-img", { filter: "brightness(1)", duration: 0.3 }, camHitAt + 4.9);
+
+          tl.to("#ep2-sd-img", { scale: 1.0, duration: 0.45, ease: "power2.inOut" }, camHitAt + 4.9);
+          const wcCloseHit = cur.moveTo(tl, 1694, 66, camHitAt + 5.15, { duration: 0.56 });
+          tl.to("#ep2-wc-close", { scale: 0.9, duration: 0.07, yoyo: true, repeat: 1 }, wcCloseHit);
+          tl.to("#ep2-webcam", { opacity: 0, scale: 0.94, duration: 0.4, ease: "power2.inOut" }, wcCloseHit + 0.1);
+          tl.to(["#ep2-phone-rig", "#ep2-claude"], { opacity: 1, duration: 0.36, ease: "power2.out" }, wcCloseHit + 0.18);
+
+          // =========================================================================
+          // ACT 3: EXPANDED 4-STAGE DETECTIVE DEDUCTION ON 3.2 GB MICRO-SD!
+          // =========================================================================
+          const usbMountAt = wcCloseHit + 0.55;
+          pushState(usbMountAt, { tbTime: "09:18", mTint: 0.5, nTint: 0 });
+          tl.to("#ep2-usb-toast", { opacity: 1, y: 0, duration: 0.32, ease: "power2.out" }, usbMountAt);
+          tl.to("#ep2-usb-toast", { opacity: 0, duration: 0.35 }, usbMountAt + 2.6);
+
+          const ask3At = usbMountAt + 1.1;
+          tl.to(cam, { ...V7.camClaudeComposer(), duration: 0.52, ease: "power2.inOut" }, ask3At);
+          const c3AimAt = cur.moveTo(tl, 1180, 912, ask3At + 0.14, { duration: 0.58 });
+          // AUDIT_PAIR: c3Res -> ep2-u3
+          const c3Res = V7.addPinyinTyping(tl, {
+            start: c3AimAt + 0.06,
+            typedEl: cTyped,
+            placeholderEl: cPh,
+            imeEl: document.getElementById("ep2-c-sogou"),
+            pyEl: document.getElementById("ep2-c-py"),
+            candsEl: document.getElementById("ep2-c-cands"),
+            caretEl: document.getElementById("ep2-c-caret"),
+            charDur: 0.036,
+            commitPause: 0.042,
+            baseLeft: 16,
+            maxLeft: 540,
+            charWidth: 16,
+            segments: [
+              { py: "ka'cha'shang", cands: ["1.卡插上", "2.喀插上", "3.卡茶"], commit: "卡插上" },
+              { py: "dian'nao'le", cands: ["1.电脑了", "2.电闹了", "3.点脑"], commit: "电脑了" },
+              { raw: "，" },
+              { py: "li'mian'zheng'zheng", cands: ["1.里面整整", "2.理面整", "3.立面"], commit: "里面整整" },
+              { raw: " 3.2G " },
+              { py: "yi'qian'si'bai", cands: ["1.一千四百", "2.一前四", "3.以前"], commit: "一千四百" },
+              { py: "duo'ge'wen'jian", cands: ["1.多个文件", "2.多哥文", "3.躲个"], commit: "多个文件" },
+              { raw: "！" },
+              { py: "kuai'bang'wo", cands: ["1.快帮我", "2.块帮我", "3.筷帮"], commit: "快帮我" },
+              { py: "quan'sao'yi'bian", cands: ["1.全扫一遍", "2.全嫂一", "3.泉扫"], commit: "全扫一遍" },
+              { raw: "，" },
+              { py: "kan'kan'shi'shei", cands: ["1.看看是谁", "2.侃侃是", "3.砍看"], commit: "看看是谁" },
+              { py: "ding'shang'ta'le", cands: ["1.盯上她了", "2.定上她", "3.顶上"], commit: "盯上她了" },
+              { raw: "！" },
+            ],
+          });
+          const c3Send = V7.addSendClick(tl, {
+            start: c3Res.endTime + 0.12,
+            cursor: cur,
+            btnX: 1789,
+            btnY: 942,
+            moveDur: 0.4,
+            sendBtnEl: "#ep2-c-send",
+            typedEl: cTyped,
+            placeholderEl: cPh,
+            caretEl: document.getElementById("ep2-c-caret"),
+            fullText: c3Res.fullText,
+          });
+          V7.revealEl(tl, "#ep2-u3", c3Send + 0.04);
+          tl.to(cam, { ...V7.camClaudeReply(), duration: 0.52, ease: "power2.inOut" }, c3Send + 0.08);
+          V7.revealEl(tl, "#ep2-a3", c3Send + 0.24);
+
+          // STAGE 3A: Index & Filter 1,428 -> 3 anomalies -> Notice dark pixel anomaly on Photo #4!
+          const th3aEnd = V7.addClaudeThinkPill(tl, {
+            start: c3Send + 0.34,
+            pillEl: "#ep2-th3a-box",
+            starEl: "#ep2-th3a-star",
+            topStarEl: "#ep2-top-star",
+            labelEl: document.getElementById("ep2-th3a-label"),
+            dur: 1.45,
+            finalSecs: 2,
+          });
+          const pre3aEnd = V7.addClaudeStream(tl, {
+            start: th3aEnd + 0.08,
+            containerEl: document.getElementById("ep2-pre3a"),
+            charsPerSec: 25,
+            html: "1,428 个文件先别盲翻。我就顺着她刚才亲口提到的三条线索——5.10 结构课桥梁数据、5.15 北侧通道原图、5.16 陌生私信——先按时间轴拎出来。",
+          });
+          const tc3aEnd = V7.addRefToolCard(tl, {
+            start: pre3aEnd + 0.12,
+            cardEl: "#ep2-tc3a",
+            headerEl: document.getElementById("ep2-tc3a-hdr"),
+            doneHeaderText: "使用了 1 个工具",
+            steps: [
+              { itemEl: document.getElementById("ep2-tc3a-i1"), subEl: document.getElementById("ep2-tc3a-s1"), stateEl: document.getElementById("ep2-tc3a-st1"), dur: 1.65 },
+            ],
+          });
+          V7.revealEl(tl, "#ep2-art3a", tc3aEnd + 0.04);
+          tl.to("#ep2-idx1", { opacity: 1, duration: 0.25 }, tc3aEnd + 0.25);
+          tl.to("#ep2-idx2", { opacity: 1, duration: 0.25 }, tc3aEnd + 0.65);
+          tl.to("#ep2-idx3", { opacity: 1, duration: 0.25 }, tc3aEnd + 1.05);
+          const st3aEnd = V7.addClaudeStream(tl, {
+            start: tc3aEnd + 1.45,
+            containerEl: document.getElementById("ep2-stream3a"),
+            charsPerSec: 22,
+            html: "……等等。这七张 5 月 15 号傍晚的通道测绘作业图里，第 4 张刚好扫到 2 号配电箱底角。<br/>肉眼看底下一团死黑，但我测了那块区域的像素分布——像是多贴了一块硬质方物。我把暗部曝光拉高 800% 看看。",
+          });
+
+          // STAGE 3B: +800% Shadow Recovery -> Uncover 4G Wireless Relay + Acid Seepage!
+          const th3bEnd = V7.addClaudeThinkPill(tl, {
+            start: st3aEnd + 0.95,
+            pillEl: "#ep2-th3b-box",
+            starEl: "#ep2-th3b-star",
+            topStarEl: "#ep2-top-star",
+            labelEl: document.getElementById("ep2-th3b-label"),
+            dur: 1.35,
+            finalSecs: 2,
+          });
+          const tc3bEnd = V7.addRefToolCard(tl, {
+            start: th3bEnd + 0.1,
+            cardEl: "#ep2-tc3b",
+            headerEl: document.getElementById("ep2-tc3b-hdr"),
+            doneHeaderText: "使用了 1 个工具",
+            steps: [
+              { itemEl: document.getElementById("ep2-tc3b-i1"), subEl: document.getElementById("ep2-tc3b-s1"), stateEl: document.getElementById("ep2-tc3b-st1"), dur: 3.3 },
+            ],
+          });
+          V7.revealEl(tl, "#ep2-art3b", th3bEnd + 0.2);
+          const wipeEnd = V7.addWiperReveal(tl, {
+            start: th3bEnd + 0.4,
+            dur: 3.3,
+            afterEl: "#ep2-relay-after",
+            beamEl: "#ep2-relay-beam",
+            svgEl: "#ep2-relay-svg",
+            phaseEl: "#ep2-relay-phase",
+            metricEl: "#ep2-relay-metric",
+            phase1: "OPTICAL LIFT · 暗影光子提亮 (+800% Retinex)",
+            phase2: "TARGET LOCK · 检出 2 号箱底 4G 无线延时合闸黑盒",
+            metricFn: (p) => p < 0.72 ? `暗影增益 +${Math.round(p / 0.72 * 800)}%` : "外挂触发器 + 5.15 蚀刻渗痕 ✓",
+          });
+          const st3bEnd = V7.addClaudeStream(tl, {
+            start: Math.max(tc3bEnd, wipeEnd) + 0.25,
+            containerEl: document.getElementById("ep2-stream3b"),
+            charsPerSec: 22,
+            html: "看箱底右下角——一只磁吸的<strong>改装 4G 无线延时合闸继电器</strong>，箱底还沾着 5.15 强酸蚀刻渗痕。再配上那条 5.15 晚约她周五 21:30 去北侧通道口的虚拟号私信——<strong>凶手根本不用亲临现场，算准她走进通道就能远程合闸！</strong>可一个市政机电老手，为什么非要杀一个大三女生？",
+          });
+
+          // Zhou Yan self-talk questioning motive!
+          const mMotiveEnd = addMono("#ep2-mono-motive", st3bEnd + 1.35, 3.0);
+
+          // STAGE 3C: Motive Discovery -> 5.10 Draft + 0.42Hz Bridge Collapse Inversion!
+          const th3cEnd = V7.addClaudeThinkPill(tl, {
+            start: mMotiveEnd + 0.2,
+            pillEl: "#ep2-th3c-box",
+            starEl: "#ep2-th3c-star",
+            topStarEl: "#ep2-top-star",
+            labelEl: document.getElementById("ep2-th3c-label"),
+            dur: 1.6,
+            finalSecs: 3,
+          });
+          const pre3cEnd = V7.addClaudeStream(tl, {
+            start: th3cEnd + 0.08,
+            containerEl: document.getElementById("ep2-pre3c"),
+            charsPerSec: 24,
+            html: "我立刻去查她刚提过「觉得怪怪的」那份 5 月 10 号结构课桥梁数据——她的草稿里写着「滤波系数怪怪的，像手动平滑过」，我把原始监测数据拆开做频谱反演。",
+          });
+          const tc3cEnd = V7.addRefToolCard(tl, {
+            start: pre3cEnd + 0.12,
+            cardEl: "#ep2-tc3c",
+            headerEl: document.getElementById("ep2-tc3c-hdr"),
+            doneHeaderText: "使用了 1 个工具",
+            steps: [
+              { itemEl: document.getElementById("ep2-tc3c-i1"), subEl: document.getElementById("ep2-tc3c-s1"), stateEl: document.getElementById("ep2-tc3c-st1"), dur: 2.5 },
+            ],
+          });
+          V7.revealEl(tl, "#ep2-art3c", pre3cEnd + 0.22);
+          tl.to({ sg: 0 }, {
+            sg: 1, duration: 2.4, ease: "power2.out",
+            onUpdate: function () {
+              const p = this.progress();
+              document.getElementById("ep2-sig-real").style.strokeDashoffset = String(Math.round(720 * (1 - p)));
+              document.getElementById("ep2-sig-score").textContent = p > 0.9 ? "实锤：0.42Hz 人为平滑抹平塌桥前峰值 ✓" : `反演频谱残差 ${Math.round(p * 100)}%`;
+            },
+          }, pre3cEnd + 0.4);
+          const st3cEnd = V7.addClaudeStream(tl, {
+            start: tc3cEnd + 0.3,
+            containerEl: document.getElementById("ep2-stream3c"),
+            charsPerSec: 21,
+            html: "周砚，动机找到了——这份公开样本来自 <strong>2022 年 11 月城东跨江立交桥支座坍塌案</strong>。当年定性为突发疲劳断裂、全员免责。<br/>可真实数据在坍塌前 18 小时就爆表了，有人往原始数据里塞进一道 <strong>0.42Hz 平滑滤波器</strong>抹平了峰值！<strong>苏晚只是认真做大作业，无意间捅破了一起致死工程数据造假案。</strong>",
+          });
+
+          // STAGE 3D: 17 ∩ 89 Final Convergence -> CHENG FENG!
+          const th3dEnd = V7.addClaudeThinkPill(tl, {
+            start: st3cEnd + 1.2,
+            pillEl: "#ep2-th3d-box",
+            starEl: "#ep2-th3d-star",
+            topStarEl: "#ep2-top-star",
+            labelEl: document.getElementById("ep2-th3d-label"),
+            dur: 1.45,
+            finalSecs: 2,
+          });
+          const pre3dEnd = V7.addClaudeStream(tl, {
+            start: th3dEnd + 0.08,
+            containerEl: document.getElementById("ep2-pre3d"),
+            charsPerSec: 23,
+            html: "现在手法、诱饵和动机彻底扣死了！你看两份名单：2022 立交桥坍塌案里，能改数据并签字放行无责报告的技术复核人，全市只有 <strong>17 个</strong>；而刚才查到的 2023.05 南区市政机电持证人员，一共 <strong>89 个</strong>。真凶必须<strong>同时出现在这两份名单里</strong>——我把这两份名单逐个名字一对照：",
+          });
+          const tc3dEnd = V7.addRefToolCard(tl, {
+            start: pre3dEnd + 0.12,
+            cardEl: "#ep2-tc3d",
+            headerEl: document.getElementById("ep2-tc3d-hdr"),
+            doneHeaderText: "使用了 1 个工具",
+            steps: [
+              { itemEl: document.getElementById("ep2-tc3d-i1"), subEl: document.getElementById("ep2-tc3d-s1"), stateEl: document.getElementById("ep2-tc3d-st1"), dur: 1.8 },
+            ],
+          });
+          V7.revealEl(tl, "#ep2-art3d", pre3dEnd + 0.22);
+          tl.to({ cv: 0 }, {
+            cv: 1, duration: 1.6, ease: "power3.out",
+            onUpdate: function () {
+              const rem = Math.max(1, Math.round(89 - this.progress() * 88));
+              document.getElementById("ep2-conv-val").textContent = rem === 1 ? "= 1 人" : rem + " 人";
+            },
+          }, pre3dEnd + 0.35);
+          V7.revealEl(tl, "#ep2-target-box", pre3dEnd + 1.95, { dur: 0.42, display: "flex" });
+          const st3dEnd = V7.addClaudeStream(tl, {
+            start: Math.max(tc3dEnd, pre3dEnd + 2.4) + 0.2,
+            containerEl: document.getElementById("ep2-stream3d"),
+            charsPerSec: 22,
+            html: "两份名单对到最后，全城 140 万人只剩下唯一一个名字：<strong>程峰（39 岁）</strong>。人、动机、工具、诱饵四环全扣死了——立刻让她把三份实锤交去市局经侦与公安，人赃并获！",
+          });
+
+          // Zhou Yan stunned self-talk on seeing Cheng Feng's name!
+          const mSuspEnd = addMono("#ep2-mono-suspect", st3dEnd + 1.3, 2.8);
+
+          // =========================================================================
+          // ACT 4: Send Warning -> 5.18 Arrest Relief Self-Talk -> ICU BACKLASH!
+          // =========================================================================
+          const sendEvAt = mSuspEnd + 0.25;
+          tl.to(cam, { ...V7.camPhoneFocus(), duration: 0.52, ease: "power2.inOut" }, sendEvAt);
+          const p3Aim = cur.moveTo(tl, 270, 819, sendEvAt + 0.14, { duration: 0.58 });
+          // AUDIT_PAIR: p3Res -> ep2-m6
+          const p3Res = V7.addPinyinTyping(tl, {
+            start: p3Aim + 0.06,
+            typedEl: pTyped,
+            imeEl: document.getElementById("ep2-p-sogou"),
+            pyEl: document.getElementById("ep2-p-py"),
+            candsEl: document.getElementById("ep2-p-cands"),
+            caretEl: document.getElementById("ep2-p-caret"),
+            charDur: 0.028,
+            commitPause: 0.032,
+            baseLeft: 14,
+            maxLeft: 185,
+            charWidth: 11,
+            segments: [
+              { py: "cha'chu'lai'le", cands: ["1.查出来了", "2.差出来", "3.插出"], commit: "查出来了" },
+              { raw: "！" },
+              { py: "shi'cheng'feng", cands: ["1.是程峰", "2.是成风", "3.事成"], commit: "是程峰" },
+              { raw: "，" },
+              { py: "ni", cands: ["1.你", "2.那", "3.年"], commit: "你" },
+              { raw: "5" },
+              { py: "yue", cands: ["1.月", "2.越", "3.约"], commit: "月" },
+              { raw: "10" },
+              { py: "hao'zuo'ye", cands: ["1.号作业", "2.好作业", "3.耗作"], commit: "号作业" },
+              { py: "zhuang'po'le'ta", cands: ["1.撞破了他", "2.装破了", "3.壮破"], commit: "撞破了他" },
+              { raw: "2022" },
+              { py: "nian'li'jiao'qiao", cands: ["1.年立交桥", "2.年理交", "3.念立"], commit: "年立交桥" },
+              { py: "shu'ju'zao'jia", cands: ["1.数据造假", "2.数句造", "3.输据"], commit: "数据造假" },
+              { raw: "！" },
+              { py: "li'ke'dai", cands: ["1.立刻带", "2.立客带", "3.力可"], commit: "立刻带" },
+              { raw: "SD" },
+              { py: "ka'bei'fen'he", cands: ["1.卡备份和", "2.喀备份", "3.卡北"], commit: "卡备份和" },
+              { py: "tong'dao", cands: ["1.通道", "2.同道", "3.通到"], commit: "通道" },
+              { raw: "2" },
+              { py: "hao'xiang'di", cands: ["1.号箱底", "2.好箱底", "3.耗箱"], commit: "号箱底" },
+              { py: "hei'he'zhao'pian", cands: ["1.黑盒照片", "2.黑河照", "3.黑核"], commit: "黑盒照片" },
+              { py: "shi'ming'bao", cands: ["1.实名报", "2.时名报", "3.市名"], commit: "实名报" },
+              { py: "gong'an'jing'zhen", cands: ["1.公安经侦", "2.工安经", "3.供安"], commit: "公安经侦" },
+              { raw: "，" },
+              { py: "qian'wan'bie", cands: ["1.千万别", "2.前万别", "3.浅万"], commit: "千万别" },
+              { py: "dan'du'chu'men", cands: ["1.单独出门", "2.担独出", "3.淡独"], commit: "单独出门" },
+              { raw: "！" },
+            ],
+          });
+          const p3Send = V7.addSendClick(tl, {
+            start: p3Res.endTime + 0.1,
+            cursor: cur,
+            btnX: 432,
+            btnY: 819,
+            moveDur: 0.28,
+            sendBtnEl: "#ep2-p-send",
+            typedEl: pTyped,
+            caretEl: document.getElementById("ep2-p-caret"),
+            fullText: p3Res.fullText,
+          });
+          pushState(p3Send + 0.04, { ptime: "09:45", tbTime: "09:45" });
+          V7.revealEl(tl, "#ep2-m6", p3Send + 0.05, { eventTag: "send-m6" });
+          pushState(p3Send + 0.75, { sub: "对方正在输入…" });
+          pushState(p3Send + 2.0, { ptime: "09:47", sub: "2023.05.17 · 准备报案" });
+          V7.revealEl(tl, "#ep2-m7", p3Send + 2.05, { eventTag: "pop-m7" });
+
+          const d19Start = p3Send + 4.4;
+          pushState(d19Start + 1.05, {
+            ptime: "21:40",
+            sub: "2023.05.19 · 程峰已刑拘",
+            tbTime: "21:40",
+            tbDate: "2026/5/19",
+            wIco: "☁",
+            weather: "26°C · 因果索引重构中…",
+            mTint: 0,
+            nTint: 1,
+          });
+          const d19End = V7.addDayCard(tl, {
+            start: d19Start,
+            cardEl: "#ep2-day19",
+            hideEls: ["#ep2-phone-rig", "#ep2-claude", "#ep2-tb"],
+            holdDur: 1.65,
+          });
+
+          tl.to(cam, { ...V7.camClaudeReply(), duration: 0.55, ease: "power2.out" }, d19End - 0.05);
+          V7.revealEl(tl, "#ep2-a-watch", d19End + 0.22);
+          tl.to("#ep2-dl1", { opacity: 1, duration: 0.28 }, d19End + 0.65);
+          tl.to("#ep2-dl2", { opacity: 1, duration: 0.28 }, d19End + 1.45);
+          tl.to("#ep2-dl3", { opacity: 1, duration: 0.3 }, d19End + 2.3);
+          tl.to("#ep2-dl4", { opacity: 1, duration: 0.3 }, d19End + 3.15);
+
+          // Claude walks the viewer through the 5.18 arrest diff sentence by sentence!
+          const stOkEnd = V7.addClaudeStream(tl, {
+            start: d19End + 3.85,
+            containerEl: document.getElementById("ep2-stream-ok"),
+            charsPerSec: 21,
+            html: "好消息，周砚！历史档案刚刚刷新完毕——5 月 18 日中午，警方在通道箱底起获了无线触发器并当场刑拘程峰。5 月 19 日晚 21:40 的暴雨，苏晚平安待在宿舍。两条死亡记录全都抹除了！",
+          });
+
+          // Genuine relief self-talk BEFORE the devastating ICU whiplash!
+          const mRelEnd = addMono("#ep2-mono-relief", stOkEnd + 1.4, 3.2);
+
+          const icuAt = mRelEnd + 0.35;
+          tl.to({ al: 0 }, {
+            al: 1, duration: 0.06,
+            onUpdate: function () {
+              const hot = this.progress() >= 0.5;
+              const box = document.getElementById("ep2-watch-alert");
+              box.className = hot ? "cl-live-alert" : "cl-live-alert safe";
+              document.getElementById("ep2-watch-ico").textContent = hot ? "⚠️" : "✓";
+              document.getElementById("ep2-watch-txt").textContent = hot ? "因果反噬告警 · 15 分钟后（21:55）2023 年宿主将触发致命历史收束！" : "公开归档监测 · 2023.05.18–19 历史记录已更新";
+            },
+          }, icuAt);
+          V7.revealEl(tl, "#ep2-bul-icu", icuAt + 0.1, { dur: 0.45, eventTag: "bul-icu" });
+          tl.to("#ep2-bul-shim", { opacity: 1, duration: 0.1, yoyo: true, repeat: 3 }, icuAt + 0.16);
+          tl.to("#ep2-bul-shim", { opacity: 0, duration: 0.08 }, icuAt + 0.6);
+          tl.to(cam, { filter: "saturate(0.56) brightness(0.96)", duration: 2.2, ease: "power1.inOut" }, icuAt + 0.45);
+
+          // Guided shock monologue FIRST so viewers absorb the 21:55 Zhou Yan death bulletin unhurriedly!
+          const mBulReadEnd = addMono("#ep2-mono-bul-read", icuAt + 0.85, 2.7);
+
+          // Claude immediately reads & unpacks the compact ICU bulletin line-by-line (zero pausing needed!)
+          const stShockEnd = V7.addClaudeStream(tl, {
+            start: mBulReadEnd + 0.25,
+            containerEl: document.getElementById("ep2-stream-shock"),
+            charsPerSec: 20,
+            html: "……不对！周砚，警情通报刚刷新出一条你没见过的新记录——就在今晚 <strong>21:55</strong>，也就是离现在只剩十五分钟，暴雨倒灌进北侧通道后主缆依然漏电了。<br/>遇难者栏里写的不是苏晚——是 <strong>南区大学计算机系大三，周砚，21 岁</strong>！",
+          });
+
+          const mIcuShockEnd = addMono("#ep2-mono-icu-shock", stShockEnd + 1.4, 3.2);
+
+          const th4End = V7.addClaudeThinkPill(tl, {
+            start: mIcuShockEnd + 0.35,
+            pillEl: "#ep2-th4-box",
+            starEl: "#ep2-th4-star",
+            topStarEl: "#ep2-top-star",
+            labelEl: document.getElementById("ep2-th4-label"),
+            dur: 1.55,
+            finalSecs: 2,
+          });
+          const st4End = V7.addClaudeStream(tl, {
+            start: th4End + 0.08,
+            containerEl: document.getElementById("ep2-stream4"),
+            charsPerSec: 19,
+            html: "……是我漏算了刚才箱底那几道 5 月 15 日的酸蚀渗痕。警方 5.18 拆掉了外挂黑盒，却没发现主缆绝缘层四天前就已被蚀破，今晚通道压根没封。<br/>在最初的世界线里，是早十五分钟走进通道的苏晚，拉响了跳闸与警戒线——<strong>把 21:55 路过的你，挡在了外面。</strong>",
+          });
+
+          const fMonoAt = st4End + 2.4;
+          tl.to(["#ep2-claude", "#ep2-phone-rig"], { filter: "brightness(0.84)", duration: 0.5 }, fMonoAt);
+          tl.to("#ep2-mono-final", { opacity: 1, duration: 0.45 }, fMonoAt + 0.12);
+          tl.to("#ep2-mono-final", { opacity: 0, duration: 0.38 }, fMonoAt + 4.0);
+          tl.to(["#ep2-phone-rig", "#ep2-claude", "#ep2-tb"], { opacity: 0, duration: 0.32 }, fMonoAt + 4.1);
+          tl.to("#ep2-end-card", { opacity: 1, duration: 0.5 }, fMonoAt + 4.3);
+
+          const totalDur = Math.ceil((fMonoAt + 7.2) * 2) / 2;
+
+          let lastWsState = null;
+          tl.to({ _ws: 0 }, {
+            _ws: 1, duration: totalDur, ease: "none",
+            onUpdate: function () {
+              const curT = this.progress() * totalDur;
+              let st = worldStates[0];
+              for (let i = 1; i < worldStates.length; i++) {
+                if (worldStates[i].at <= curT) st = worldStates[i];
+                else break;
+              }
+              if (st === lastWsState) return;
+              lastWsState = st;
+              ptimeEl.textContent = st.ptime;
+              pstatEl.textContent = st.pstat;
+              peerEl.textContent = st.peer;
+              peerSub.textContent = st.sub;
+              badgeEl.textContent = st.badge;
+              ledEl.setAttribute("fill", st.led);
+              tbTimeEl.textContent = st.tbTime;
+              tbDateEl.textContent = st.tbDate;
+              weatherIco.textContent = st.wIco;
+              weatherEl.textContent = st.weather;
+              document.getElementById("ep2-morning-tint").style.opacity = String(st.mTint);
+              document.getElementById("ep2-night-tint").style.opacity = String(st.nTint);
+              reconnWrap.style.display = st.showReconn ? "block" : "none";
+              reconnBtn.textContent = st.reconnLabel;
+              if (st.offline) {
+                pPh.textContent = "无法发送消息";
+                pSendEl.style.background = "#334155";
+              } else {
+                pPh.textContent = "";
+                pSendEl.style.background = "#1d4ed8";
+              }
+            },
+          }, 0);
+
+          cur.bind(tl, totalDur);
+          V7.addAutoScroll(tl, totalDur, { phoneVp, claudeVp });
+
+          window.__v7TotalDur = totalDur;
+          window.__timelines["ep02-full"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

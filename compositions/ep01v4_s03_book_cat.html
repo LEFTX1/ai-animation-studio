@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="../assets/shared/stage_v4.css" />
+    <script src="../assets/shared/v4_engine.js"></script>
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          background: #060b16;
+        }
+        #v4s3-morning-tint {
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(135deg, rgba(254, 240, 138, 0.16) 0%, rgba(14, 165, 233, 0.08) 100%);
+          pointer-events: none;
+          z-index: 8;
+        }
+        #v4s3-flash {
+          position: absolute;
+          inset: 0;
+          background: rgba(224, 242, 254, 0.28);
+          pointer-events: none;
+          z-index: 60;
+        }
+        .voice-transcript-box {
+          background: #1d2534;
+          border: 1px solid rgba(56, 189, 248, 0.55);
+          border-radius: 14px;
+          border-top-left-radius: 4px;
+          padding: 10px 13px;
+          display: flex;
+          flex-direction: column;
+          gap: 6px;
+        }
+        .wave-bars {
+          display: flex;
+          align-items: center;
+          gap: 3px;
+          height: 16px;
+        }
+        .wave-bar {
+          width: 4px;
+          height: 12px;
+          border-radius: 2px;
+          background: #38bdf8;
+        }
+        /* Clean Desktop Camera App (User opens via Taskbar Camera icon) */
+        #v4s3-webcam {
+          position: absolute;
+          top: 44px;
+          left: 200px;
+          width: 1520px;
+          height: 856px;
+          background: #0b0f17;
+          border: 1px solid rgba(148, 163, 184, 0.36);
+          border-radius: 14px;
+          box-shadow: 0 34px 96px rgba(0, 0, 0, 0.88);
+          overflow: hidden;
+          display: flex;
+          flex-direction: column;
+          z-index: 54;
+        }
+        .wc-bar {
+          height: 44px;
+          background: #151d2c;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+          padding: 0 20px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          font-family: var(--font-mono);
+          font-size: 14px;
+          color: #cbd5e1;
+        }
+        .wc-stage {
+          position: relative;
+          flex: 1;
+          background: #05070b;
+          overflow: hidden;
+        }
+        .wc-stage img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+        }
+        #v4s3-ink-svg {
+          position: absolute;
+          left: 53%;
+          top: 25%;
+          width: 410px;
+        }
+      </style>
+
+      <div id="root" data-composition-id="ep01v4-s03-book-cat" data-width="1920" data-height="1080">
+        <div id="v4s3-cam" class="win11-stage">
+          <div id="v4s3-morning-tint"></div>
+          <svg class="win11-bloom-svg" viewBox="0 0 1920 1080" fill="none">
+            <path d="M980 540 C1080 310, 1460 280, 1540 520 C1610 740, 1280 910, 1020 760" stroke="rgba(96,165,250,0.22)" stroke-width="48" stroke-linecap="round" />
+          </svg>
+
+          <!-- Right: Authentic Claude Code / Desktop Thread -->
+          <div class="claude-window-v3" id="v4s3-claude">
+            <div class="claude-topbar-v3">
+              <div class="claude-top-left">
+                <svg id="v4s3-star" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.4">
+                  <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" />
+                </svg>
+                <span>公开日志检索与实体物证锚定</span>
+              </div>
+              <div class="w11-caption-btns"><span>—</span><span>□</span><span>×</span></div>
+            </div>
+
+            <div class="claude-thread-viewport">
+              <div class="claude-thread-inner" id="v4s3-thread">
+                <!-- Beat 1 -->
+                <div class="claude-user-turn" id="v4s3-u1">她根本不信，让我预言下一分钟发生什么！快帮我想个她马上能亲眼看到的铁证！</div>
+
+                <div class="claude-ai-turn" id="v4s3-a1">
+                  <div class="claude-think-block-v4" id="v4s3-t1-box">
+                    <div class="claude-think-toggle" id="v4s3-t1-toggle">正在思考…</div>
+                    <div class="claude-think-trace" id="v4s3-t1-trace"></div>
+                  </div>
+                  <div class="cc-tool-block" id="v4s3-tool1">
+                    <div class="cc-tool-head">
+                      <div class="cc-tool-title"><span class="cc-dot" id="v4s3-d1"></span><span>WebSearch("国网 南区供电所 2023-05-16 跳闸 复电 日志")</span></div>
+                      <span class="cc-tool-meta" id="v4s3-m1-meta">运行中…</span>
+                    </div>
+                    <div class="cc-stdout" id="v4s3-t1-o1">└ 22:32 南区 10kV 主干线雷击跳闸</div>
+                    <div class="cc-stdout" id="v4s3-t1-o2">└ 23:05:00 自动重合闸复电：瞬时波动致应急灯连闪 3 下</div>
+                  </div>
+                  <div class="cc-tool-block" id="v4s3-tool2">
+                    <div class="cc-tool-head">
+                      <div class="cc-tool-title"><span class="cc-dot" id="v4s3-d2"></span><span>WebSearch("2023年5月16日 23:05 南区 停电 致歉短信")</span></div>
+                      <span class="cc-tool-meta" id="v4s3-m2-meta">运行中…</span>
+                    </div>
+                    <div class="cc-stdout" id="v4s3-t2-o1">└ [校园贴吧归档] 23:05:12：“闪三下来电，移动立马发了致歉短信！”</div>
+                  </div>
+                  <div class="claude-prose-v3" id="v4s3-stream1"></div>
+                </div>
+
+                <!-- Beat 2: Natural Moving-Box Book Double-Blind Test -->
+                <div class="claude-user-turn" id="v4s3-u2">她信了！但怎么确认我们真的是同一条世界线，而不是平行宇宙？有没有现实里的东西能做双盲验证？</div>
+
+                <div class="claude-ai-turn" id="v4s3-a2">
+                  <div class="claude-think-block-v4" id="v4s3-t2a-box">
+                    <div class="claude-think-toggle" id="v4s3-t2a-toggle">正在思考…</div>
+                    <div class="claude-think-trace" id="v4s3-t2a-trace"></div>
+                  </div>
+                  <div class="cc-tool-block" id="v4s3-tool3">
+                    <div class="cc-tool-head">
+                      <div class="cc-tool-title"><span class="cc-dot" id="v4s3-d3"></span><span>Read("D:/搬家整理/旧物装箱清单_2026.md")</span></div>
+                      <span class="cc-tool-meta" id="v4s3-m3-meta">运行中…</span>
+                    </div>
+                    <div class="cc-stdout" id="v4s3-t3-o1">└ [纸箱 #04 · 大学旧书] 2023.09 毕业旧书摊购入二手书 6 本</div>
+                    <div class="cc-stdout" id="v4s3-t3-o2">└ 含南区老图书馆注销书《城市管网图志》（TU99-041）</div>
+                  </div>
+                  <div class="claude-think-block-v4" id="v4s3-t2b-box">
+                    <div class="claude-think-toggle" id="v4s3-t2b-toggle">正在思考…</div>
+                    <div class="claude-think-trace" id="v4s3-t2b-trace"></div>
+                  </div>
+                  <div class="claude-prose-v3" id="v4s3-stream2"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="claude-input-area-v3">
+              <div class="claude-composer-v3">
+                <div class="claude-composer-text"><span id="v4s3-c-typed"></span><span class="caret" id="v4s3-c-caret"></span></div>
+                <div class="claude-composer-footer-v3">
+                  <div class="composer-tools-left"><span>+</span><span>☷</span><span>◷</span></div>
+                  <div class="composer-tools-right">
+                    <span>Opus 4.6 ∨</span>
+                    <div class="claude-send-btn" id="v4s3-c-send">↑</div>
+                  </div>
+                </div>
+                <div class="sogou-ime-v4" id="v4s3-c-sogou" style="bottom:112px;left:16px;">
+                  <div class="sogou-pinyin" id="v4s3-c-py">t</div>
+                  <div class="sogou-cands" id="v4s3-c-cands"><span class="sel">1.她</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Left Foreground: Cracked Phone -->
+          <div class="phone-rig" id="v4s3-phone-rig">
+            <div class="phone-chassis">
+              <div class="phone-btn-vol"></div>
+              <div class="phone-btn-pwr"></div>
+              <div class="phone-oled">
+                <div class="phone-earpiece"></div>
+                <div class="phone-punch-hole"></div>
+                <div class="phone-notch-row"><span id="v4s3-ptime">23:04:55</span><span>无服务 · Wi-Fi · 41%</span></div>
+                <div class="echo-header">
+                  <div>
+                    <div class="echo-peer-id" id="v4s3-peer">已匹配：#7942</div>
+                    <div class="echo-peer-sub" id="v4s3-peer-sub">2023.05.16 → 2026.05.16</div>
+                  </div>
+                  <div class="echo-badge">LIVE</div>
+                </div>
+                <div class="echo-chat-body">
+                  <div class="echo-chat-scroll" id="v4s3-p-scroll">
+                    <div class="msg-row me" id="v4s3-m0">
+                      <div class="msg-bubble">我这边是 2026 年。你手机连到了三年后。</div>
+                    </div>
+                    <div class="msg-row them" id="v4s3-m0b">
+                      <div class="msg-bubble">神经病吧？那你倒是说说下一分钟会发生什么？</div>
+                    </div>
+                    <div class="msg-row me" id="v4s3-m1">
+                      <div class="msg-bubble">23:05 整你们走廊应急灯会连闪三下后复电，紧接着收到移动致歉短信。</div>
+                    </div>
+                    <div class="msg-row them" id="v4s3-voice">
+                      <div class="voice-transcript-box">
+                        <div style="display:flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:12.5px;color:#7dd3fc;">
+                          <span>🎙 0:03</span>
+                          <div class="wave-bars">
+                            <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+                          </div>
+                          <span>语音转文字</span>
+                        </div>
+                        <div style="font-size:15px;color:#ffffff;font-weight:600;">“真来电了！灯闪了三下！！短信也来了！！”</div>
+                      </div>
+                    </div>
+                    <div class="msg-row them" id="v4s3-m1b">
+                      <div class="msg-bubble">天哪……你真是 2026 年的？！我叫苏晚，建筑系大三！</div>
+                    </div>
+                    <div class="msg-row me" id="v4s3-m1c">
+                      <div class="msg-bubble">明天去老图书馆三楼找《城市管网图志》TU99-041，在第 88 页随便画个图案，别先说画了什么！</div>
+                    </div>
+                    <div class="msg-row them" id="v4s3-m1d">
+                      <div class="msg-bubble">好神秘哈哈哈，行！明早八点下课就去，晚安未来人！</div>
+                    </div>
+                    <div class="echo-date-pill" id="v4s3-day2-pill">── 2023年5月17日 ──</div>
+                    <div class="msg-row them" id="v4s3-m2a">
+                      <div class="msg-bubble">早安！雨停啦，刚下早八往老图书馆走~</div>
+                      <div class="msg-time">08:16</div>
+                    </div>
+                    <div class="msg-row me" id="v4s3-m2b">
+                      <div class="msg-bubble">早，书已翻到第 88 页摊桌上，还是全白的。</div>
+                      <div class="msg-time">08:18</div>
+                    </div>
+                    <div class="msg-row them" id="v4s3-m2">
+                      <div class="msg-bubble">找到了！刚用蓝黑钢笔画完啦，你现在低头看书！！</div>
+                      <div class="msg-time">09:41</div>
+                    </div>
+                    <div class="msg-row them" id="v4s3-m3">
+                      <div class="msg-photo-card" style="width:205px;"><img src="assets/images/library_book_hand.png" alt="图书馆借书" /></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="echo-input-bar">
+                  <div class="echo-input-box"><span id="v4s3-p-typed"></span><span class="caret" id="v4s3-p-caret"></span></div>
+                  <div class="echo-send-btn" id="v4s3-p-send">发送</div>
+                  <div class="sogou-ime-v4" id="v4s3-p-sogou" style="bottom:68px;left:14px;">
+                    <div class="sogou-pinyin" id="v4s3-p-py">w</div>
+                    <div class="sogou-cands" id="v4s3-p-cands"><span class="sel">1.我</span></div>
+                  </div>
+                </div>
+                <div class="android-nav-pill"></div>
+                <div class="phone-glass-glare"></div>
+                <svg class="phone-shatter-svg" viewBox="0 0 428 878" fill="none">
+                  <g stroke="rgba(0,0,0,0.55)" stroke-width="2.2" stroke-linecap="round">
+                    <path d="M388 58 L338 82 L292 78 L252 104" />
+                    <path d="M388 58 L412 118 L398 164" />
+                    <path d="M26 758 L76 728 L128 738 L178 708" />
+                  </g>
+                  <g stroke="rgba(225,242,255,0.62)" stroke-width="1.05" stroke-linecap="round">
+                    <path d="M388 58 L338 82 L292 78 L252 104" />
+                    <path d="M388 58 L412 118 L398 164" />
+                    <path d="M26 758 L76 728 L128 738 L178 708" />
+                  </g>
+                </svg>
+              </div>
+            </div>
+            <svg class="usb-cable-svg" viewBox="0 0 660 180" fill="none">
+              <path d="M 227 56 C 227 104, 290 112, 658 112" stroke="rgba(0,0,0,0.65)" stroke-width="15" stroke-linecap="round" />
+              <path d="M 227 54 C 227 102, 290 110, 658 110" stroke="#222938" stroke-width="10.5" stroke-linecap="round" />
+              <path d="M 227 54 C 227 102, 290 110, 658 110" stroke="rgba(148,163,184,0.34)" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round" />
+              <rect x="213" y="-2" width="28" height="8" rx="2" fill="#94a3b8" />
+              <rect x="208" y="4" width="38" height="38" rx="6" fill="#2b3344" stroke="#64748b" stroke-width="1" />
+              <rect x="218" y="42" width="18" height="16" rx="3" fill="#171d29" />
+              <circle cx="227" cy="22" r="3.5" fill="#38bdf8" />
+            </svg>
+          </div>
+
+          <div id="v4s3-flash"></div>
+
+          <!-- User-Opened Desktop Camera App -->
+          <div id="v4s3-webcam">
+            <div class="wc-bar">
+              <span>📷 桌面俯拍相机 · 《城市管网图志》TU99-041 第 88 页</span>
+              <div class="w11-caption-btns dark"><span>—</span><span>□</span><span>×</span></div>
+            </div>
+            <div class="wc-stage">
+              <img id="v4s3-book-img" src="assets/images/book_blank_p88.png" alt="第88页空白纸" />
+              <svg id="v4s3-ink-svg" viewBox="0 0 380 280" fill="none">
+                <path d="M125 148 C108 136, 104 98, 128 82 L123 48 L152 67 C165 62, 188 62, 200 67 L228 48 L223 82 C248 98, 244 136, 226 148 C215 168, 136 168, 125 148 Z" stroke="#26406b" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="155" cy="108" r="4.5" fill="#26406b" />
+                <circle cx="196" cy="108" r="4.5" fill="#26406b" />
+                <path d="M168 122 Q175 130 182 122" stroke="#26406b" stroke-width="2.8" stroke-linecap="round" />
+                <text x="64" y="218" fill="#26406b" font-size="24" font-family="NotoSerifSC">2023.5.17 你好，未来</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="win11-taskbar" id="v4s3-tb">
+            <div class="w11-tb-left"><div class="w11-weather-pill"><span>☀</span><span id="v4s3-weather">26°C 晴 · 连续 9 日无降水</span></div></div>
+            <div class="w11-tb-center">
+              <div class="w11-tb-icon">⊞</div>
+              <div class="w11-search-pill"><span>🔍</span><span>搜索</span></div>
+              <div class="w11-tb-icon">📁</div>
+              <div class="w11-tb-icon" id="v4s3-cam-icon" title="相机">📷</div>
+              <div class="w11-tb-icon active">✳</div>
+            </div>
+            <div class="w11-tb-right">
+              <span>^</span><span>📶</span><span>🔊</span><span>中</span>
+              <div class="w11-clock"><span id="v4s3-tb-time">23:06</span><span id="v4s3-tb-date">2026/5/16</span></div>
+            </div>
+          </div>
+
+          <svg class="ui-cursor" id="v4s3-cursor" viewBox="0 0 28 32">
+            <path d="M3 2 L3 25 L9 19 L14 29 L18 27 L13 17 L22 17 Z" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+          </svg>
+        </div>
+
+        <div class="mono-overlay-v4" id="v4s3-whisper">
+          <div class="mono-overlay-line">三年前落下的墨水，刚刚在我眼前干透了。</div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          const tl = gsap.timeline({ paused: true });
+          const cam = "#v4s3-cam";
+          const cur = "#v4s3-cursor";
+          const pTyped = document.getElementById("v4s3-p-typed");
+          const cTyped = document.getElementById("v4s3-c-typed");
+          const ptimeEl = document.getElementById("v4s3-ptime");
+          const peerEl = document.getElementById("v4s3-peer");
+          const peerSub = document.getElementById("v4s3-peer-sub");
+
+          gsap.set(cam, { x: 0, y: 0, scale: 1 });
+          gsap.set(cur, { x: 245, y: 868 });
+          gsap.set(
+            ["#v4s3-m0", "#v4s3-m0b", "#v4s3-m1", "#v4s3-voice", "#v4s3-m1b", "#v4s3-m1c", "#v4s3-m1d", "#v4s3-day2-pill", "#v4s3-m2a", "#v4s3-m2b", "#v4s3-m2", "#v4s3-m3"],
+            { opacity: 0, y: 10 }
+          );
+          gsap.set(["#v4s3-u1", "#v4s3-a1", "#v4s3-tool1", "#v4s3-tool2", "#v4s3-u2", "#v4s3-a2", "#v4s3-tool3", "#v4s3-t2b-box"], { opacity: 0, y: 10 });
+          gsap.set(["#v4s3-p-caret", "#v4s3-p-sogou", "#v4s3-c-caret", "#v4s3-c-sogou"], { opacity: 0 });
+          gsap.set(["#v4s3-flash", "#v4s3-morning-tint", "#v4s3-whisper"], { opacity: 0 });
+          gsap.set("#v4s3-webcam", { opacity: 0, scale: 0.96 });
+          gsap.set("#v4s3-ink-svg", { opacity: 0, scale: 0.95 });
+
+          // ===== BEAT 1: Phone Pinyin claim -> post-send focus UP -> #7942 scoffs -> Ask Claude -> Search 23:05 -> Proof! =====
+          tl.to(cam, { ...V4.camPhoneType(), duration: 0.45, ease: "power2.inOut" }, 0.15);
+          tl.to(cur, { x: 348, y: 882, duration: 0.4, ease: "power2.out" }, 0.25);
+
+          const p0Res = V4.addPinyinTyping(tl, {
+            start: 0.65,
+            typedEl: pTyped,
+            imeEl: document.getElementById("v4s3-p-sogou"),
+            pyEl: document.getElementById("v4s3-p-py"),
+            candsEl: document.getElementById("v4s3-p-cands"),
+            caretEl: document.getElementById("v4s3-p-caret"),
+            charDur: 0.044,
+            commitPause: 0.05,
+            baseLeft: 14,
+            maxLeft: 175,
+            charWidth: 11,
+            segments: [
+              { py: "wo'zhe'bian", cands: ["1.我这边", "2.窝这边", "3.握着"], commit: "我这边" },
+              { py: "shi", cands: ["1.是", "2.时", "3.事"], commit: "是" },
+              { raw: " 2026 " },
+              { py: "nian", cands: ["1.年", "2.念", "3.粘"], commit: "年" },
+              { raw: "，" },
+              { py: "lian'dao'le", cands: ["1.连到了", "2.练到", "3.联到"], commit: "连到了" },
+              { py: "san'nian'hou", cands: ["1.三年后", "2.散年", "3.伞年"], commit: "三年后" },
+              { raw: "。" },
+            ],
+          });
+          const p0Send = V4.addSendClick(tl, {
+            start: p0Res.endTime + 0.12,
+            moveDur: 0.28,
+            curEl: cur,
+            btnX: 432,
+            btnY: 868,
+            sendBtnEl: "#v4s3-p-send",
+            typedEl: pTyped,
+            caretEl: document.getElementById("v4s3-p-caret"),
+            fullText: p0Res.fullText,
+          });
+          tl.to(cam, { ...V4.camPhoneChat(290, 1.38), duration: 0.44, ease: "power2.inOut" }, p0Send + 0.04);
+          tl.to("#v4s3-m0", { opacity: 1, y: 0, duration: 0.25 }, p0Send + 0.04);
+          tl.to("#v4s3-m0b", { opacity: 1, y: 0, duration: 0.25 }, p0Send + 0.75);
+
+          // Focus Claude composer -> ask for live verifiable prediction
+          const cq1Start = p0Send + 1.65;
+          tl.to(cam, { ...V4.camFocus(1185, 865, 1.44, 960, 620), duration: 0.5, ease: "power2.inOut" }, cq1Start);
+          const c1Res = V4.addPinyinTyping(tl, {
+            start: cq1Start + 0.52,
+            typedEl: cTyped,
+            imeEl: document.getElementById("v4s3-c-sogou"),
+            pyEl: document.getElementById("v4s3-c-py"),
+            candsEl: document.getElementById("v4s3-c-cands"),
+            caretEl: document.getElementById("v4s3-c-caret"),
+            charDur: 0.042,
+            commitPause: 0.05,
+            baseLeft: 16,
+            maxLeft: 520,
+            charWidth: 16,
+            segments: [
+              { py: "ta'bu'xin", cands: ["1.她不信", "2.他不信", "3.踏步"], commit: "她不信" },
+              { raw: "，" },
+              { py: "bang'wo", cands: ["1.帮我", "2.傍晚", "3.榜文"], commit: "帮我" },
+              { py: "xiang'ge", cands: ["1.想个", "2.像个", "3.相隔"], commit: "想个" },
+              { py: "xia'yi'fen'zhong", cands: ["1.下一分钟", "2.下一分", "3.夏一"], commit: "下一分钟" },
+              { py: "ma'shang", cands: ["1.马上", "2.麻上", "3.马商"], commit: "马上" },
+              { py: "neng'kan'dao'de", cands: ["1.能看到的", "2.能砍到", "3.农看"], commit: "能看到的" },
+              { py: "tie'zheng", cands: ["1.铁证", "2.贴正", "3.帖证"], commit: "铁证" },
+              { raw: "！" },
+            ],
+          });
+          const c1Send = V4.addSendClick(tl, {
+            start: c1Res.endTime + 0.12,
+            moveDur: 0.3,
+            curEl: cur,
+            btnX: 1789,
+            btnY: 945,
+            sendBtnEl: "#v4s3-c-send",
+            typedEl: cTyped,
+            caretEl: document.getElementById("v4s3-c-caret"),
+            fullText: c1Res.fullText,
+          });
+
+          tl.to("#v4s3-u1", { opacity: 1, y: 0, duration: 0.25 }, c1Send + 0.04);
+          tl.to(cam, { ...V4.camFocus(1195, 360, 1.40, 960, 440), duration: 0.5, ease: "power2.inOut" }, c1Send + 0.08);
+          tl.to("#v4s3-a1", { opacity: 1, y: 0, duration: 0.25 }, c1Send + 0.3);
+
+          const th1End = V4.addClaudeThinking(tl, {
+            start: c1Send + 0.35,
+            duration: 2.0,
+            starEl: "#v4s3-star",
+            toggleEl: document.getElementById("v4s3-t1-toggle"),
+            traceEl: document.getElementById("v4s3-t1-trace"),
+            thoughts: "对面是 2023-05-16 23:04。不能猜天气，必须找精确到秒、她肉眼立刻可见且绝不可能瞎蒙的突发归档——停电后的自动重合闸复电时刻。",
+            finalLabel: "已思考 2 秒 ›",
+            startSec: 0,
+            endSec: 2.0,
+          });
+          const tool1End = V4.addToolCall(tl, {
+            start: th1End + 0.06,
+            runDur: 1.0,
+            blockEl: "#v4s3-tool1",
+            dotEl: document.getElementById("v4s3-d1"),
+            metaEl: document.getElementById("v4s3-m1-meta"),
+            stdoutEls: ["#v4s3-t1-o1", "#v4s3-t1-o2"],
+            elapsedText: "0.7s",
+          });
+          const tool2End = V4.addToolCall(tl, {
+            start: tool1End + 0.06,
+            runDur: 0.9,
+            blockEl: "#v4s3-tool2",
+            dotEl: document.getElementById("v4s3-d2"),
+            metaEl: document.getElementById("v4s3-m2-meta"),
+            stdoutEls: ["#v4s3-t2-o1"],
+            elapsedText: "0.5s",
+          });
+          const st1End = V4.addClaudeStream(tl, {
+            start: tool2End + 0.06,
+            containerEl: document.getElementById("v4s3-stream1"),
+            html: "来不及解释了，距离复电只剩 45 秒，把这句立刻发她：<br/><strong>「23:05 整你们走廊应急灯会连闪三下后复电，紧接着收到移动致歉短信。」</strong>",
+          });
+
+          // Send prediction to phone -> clock hits 23:05:00 -> starter flicker + voice burst!
+          const predTime = st1End + 0.45;
+          tl.to(cam, { ...V4.camPhoneChat(370, 1.36), duration: 0.48, ease: "power2.inOut" }, predTime);
+          tl.to("#v4s3-m1", { opacity: 1, y: 0, duration: 0.28 }, predTime + 0.4);
+          tl.to({ s: 0 }, {
+            s: 5, duration: 2.2, ease: "none",
+            onUpdate: function () {
+              const sec = Math.min(5, Math.floor(this.progress() * 5.2));
+              ptimeEl.textContent = sec >= 5 ? "23:05:00" : ("23:04:" + String(55 + sec).padStart(2, "0"));
+            }
+          }, predTime + 0.7);
+          const flashAt = predTime + 2.9;
+          tl.to("#v4s3-flash", { opacity: 1, duration: 0.09, yoyo: true, repeat: 5 }, flashAt);
+          tl.to("#v4s3-flash", { opacity: 0, duration: 0.06 }, flashAt + 0.58);
+          tl.to("#v4s3-voice", { opacity: 1, y: 0, duration: 0.3 }, flashAt + 0.55);
+          tl.to([".wave-bar"], { scaleY: 1.65, stagger: 0.07, duration: 0.16, yoyo: true, repeat: 7 }, flashAt + 0.6);
+          tl.to("#v4s3-m1b", { opacity: 1, y: 0, duration: 0.28 }, flashAt + 1.55);
+          tl.to({ p: 0 }, {
+            p: 1, duration: 0.06,
+            onUpdate: function () { peerEl.textContent = this.progress() >= 0.5 ? "已匹配：#7942 (苏晚)" : "已匹配：#7942"; }
+          }, flashAt + 1.55);
+
+          // ===== BEAT 2 (24.8 .. 41.5): Moving-Box Library Book Experiment inside Claude =====
+          const b2Start = flashAt + 2.3;
+          tl.to(cam, { ...V4.camFocus(1185, 865, 1.44, 960, 620), duration: 0.48, ease: "power2.inOut" }, b2Start);
+          const c2Res = V4.addPinyinTyping(tl, {
+            start: b2Start + 0.48,
+            typedEl: cTyped,
+            imeEl: document.getElementById("v4s3-c-sogou"),
+            pyEl: document.getElementById("v4s3-c-py"),
+            candsEl: document.getElementById("v4s3-c-cands"),
+            caretEl: document.getElementById("v4s3-c-caret"),
+            charDur: 0.042,
+            commitPause: 0.045,
+            baseLeft: 16,
+            maxLeft: 520,
+            charWidth: 16,
+            segments: [
+              { py: "ta'xin'le", cands: ["1.她信了", "2.他信了", "3.踏新"], commit: "她信了" },
+              { raw: "！" },
+              { py: "zen'me'que'ren", cands: ["1.怎么确认", "2.怎么缺", "3.怎没"], commit: "怎么确认" },
+              { py: "shi'tong'yi'tiao", cands: ["1.是同一条", "2.是统一", "3.事同"], commit: "是同一条" },
+              { py: "shi'jie'xian", cands: ["1.世界线", "2.视觉线", "3.市界"], commit: "世界线" },
+              { raw: "，" },
+              { py: "zuo'ci", cands: ["1.做次", "2.坐次", "3.作词"], commit: "做次" },
+              { py: "shuang'mang", cands: ["1.双盲", "2.双忙", "3.爽忙"], commit: "双盲" },
+              { py: "yan'zheng", cands: ["1.验证", "2.严正", "3.延正"], commit: "验证" },
+              { raw: "？" },
+            ],
+          });
+          const c2Send = V4.addSendClick(tl, {
+            start: c2Res.endTime + 0.12,
+            moveDur: 0.3,
+            curEl: cur,
+            btnX: 1789,
+            btnY: 945,
+            sendBtnEl: "#v4s3-c-send",
+            typedEl: cTyped,
+            caretEl: document.getElementById("v4s3-c-caret"),
+            fullText: c2Res.fullText,
+          });
+
+          tl.to("#v4s3-thread", { y: -368, duration: 0.65, ease: "power2.inOut" }, c2Send);
+          tl.to("#v4s3-u2", { opacity: 1, y: 0, duration: 0.25 }, c2Send + 0.05);
+          tl.to(cam, { ...V4.camFocus(1195, 390, 1.40, 960, 450), duration: 0.5, ease: "power2.inOut" }, c2Send + 0.1);
+          tl.to("#v4s3-a2", { opacity: 1, y: 0, duration: 0.25 }, c2Send + 0.3);
+
+          const th2aEnd = V4.addClaudeThinking(tl, {
+            start: c2Send + 0.35,
+            duration: 2.2,
+            starEl: "#v4s3-star",
+            toggleEl: document.getElementById("v4s3-t2a-toggle"),
+            traceEl: document.getElementById("v4s3-t2a-trace"),
+            thoughts: "要证明因果连通，需要实体锚点：① 2023 年她明天能接触到；② 后来流入周砚手里且就在身边；③ 留有空白页。查一下刚才他搬家整理上传过的装箱清单，有没有母校流出的二手书。",
+            finalLabel: "已思考 2 秒 ›",
+            startSec: 0,
+            endSec: 2.2,
+          });
+          const tool3End = V4.addToolCall(tl, {
+            start: th2aEnd + 0.06,
+            runDur: 1.05,
+            blockEl: "#v4s3-tool3",
+            dotEl: document.getElementById("v4s3-d3"),
+            metaEl: document.getElementById("v4s3-m3-meta"),
+            stdoutEls: ["#v4s3-t3-o1", "#v4s3-t3-o2"],
+            elapsedText: "0.4s",
+          });
+          tl.to("#v4s3-t2b-box", { opacity: 1, y: 0, duration: 0.2 }, tool3End + 0.06);
+          const th2bEnd = V4.addClaudeThinking(tl, {
+            start: tool3End + 0.1,
+            duration: 1.3,
+            starEl: "#v4s3-star",
+            toggleEl: document.getElementById("v4s3-t2b-toggle"),
+            traceEl: document.getElementById("v4s3-t2b-trace"),
+            thoughts: "2023.09 才从老图书馆注销，说明明天（5.17）它还稳稳躺在三楼书架上。让周砚自己翻开第 88 页确认空白，让苏晚盲画记号——零信息泄露。",
+            finalLabel: "已思考 4 秒 ›",
+            startSec: 2.2,
+            endSec: 3.5,
+          });
+          const st2End = V4.addClaudeStream(tl, {
+            start: th2bEnd + 0.06,
+            containerEl: document.getElementById("v4s3-stream2"),
+            html: "你搬家纸箱 #04 里有本毕业旧书摊收来的《城市管网图志》（TU99-041），2023 年 9 月才从老图书馆注销——也就是说，<strong>明天它还躺在老图书馆三楼</strong>。<br/>你先翻开第 88 页确认白纸，让她明天借出来，<strong>随便画个记号，别提前告诉你画什么</strong>。",
+          });
+
+          // ===== BEAT 3: Explicit Book Request -> post-send focus UP -> Overnight Morning Continuity -> Ink Dries! =====
+          const b3Start = st2End + 0.55;
+          tl.to(cam, { ...V4.camPhoneType(), duration: 0.48, ease: "power2.inOut" }, b3Start);
+          tl.to(cur, { x: 348, y: 882, duration: 0.4, ease: "power2.out" }, b3Start + 0.15);
+          const p3Res = V4.addPinyinTyping(tl, {
+            start: b3Start + 0.52,
+            typedEl: pTyped,
+            imeEl: document.getElementById("v4s3-p-sogou"),
+            pyEl: document.getElementById("v4s3-p-py"),
+            candsEl: document.getElementById("v4s3-p-cands"),
+            caretEl: document.getElementById("v4s3-p-caret"),
+            charDur: 0.042,
+            commitPause: 0.045,
+            baseLeft: 14,
+            maxLeft: 175,
+            charWidth: 11,
+            segments: [
+              { py: "ming'tian", cands: ["1.明天", "2.名天", "3.明添"], commit: "明天" },
+              { py: "qu'lao'tu'shu'guan", cands: ["1.去老图书馆", "2.去老图", "3.区老"], commit: "去老图书馆" },
+              { py: "zhao", cands: ["1.找", "2.照", "3.招"], commit: "找" },
+              { raw: " TU99-041，" },
+              { py: "di", cands: ["1.第", "2.地", "3.低"], commit: "第" },
+              { raw: " 88 " },
+              { py: "ye'hua'ge", cands: ["1.页画个", "2.夜话哥", "3.业化"], commit: "页画个" },
+              { py: "tu'an", cands: ["1.图案", "2.涂案", "3.徒安"], commit: "图案" },
+              { raw: "！" },
+            ],
+          });
+          const p3Send = V4.addSendClick(tl, {
+            start: p3Res.endTime + 0.12,
+            moveDur: 0.28,
+            curEl: cur,
+            btnX: 432,
+            btnY: 868,
+            sendBtnEl: "#v4s3-p-send",
+            typedEl: pTyped,
+            caretEl: document.getElementById("v4s3-p-caret"),
+            fullText: p3Res.fullText,
+          });
+
+          // Scroll phone cleanly and focus UP onto Suwan's nightly reply -> overnight morning transition!
+          tl.to(cam, { ...V4.camPhoneChat(375, 1.38), duration: 0.46, ease: "power2.inOut" }, p3Send + 0.04);
+          tl.to("#v4s3-p-scroll", { y: -155, duration: 0.45, ease: "power2.out" }, p3Send + 0.02);
+          tl.to("#v4s3-m1c", { opacity: 1, y: 0, duration: 0.25 }, p3Send + 0.05);
+          tl.to("#v4s3-m1d", { opacity: 1, y: 0, duration: 0.25 }, p3Send + 0.65);
+
+          // Overnight 5.16 -> 5.17 morning continuity
+          const mornAt = p3Send + 1.35;
+          tl.to("#v4s3-morning-tint", { opacity: 1, duration: 0.55 }, mornAt);
+          tl.to({ m: 0 }, {
+            m: 1, duration: 0.06,
+            onUpdate: function () {
+              const isDay2 = this.progress() >= 0.5;
+              ptimeEl.textContent = isDay2 ? "09:42" : "23:06";
+              peerSub.textContent = isDay2 ? "2023.05.17 · 早安" : "2023.05.16 → 2026.05.16";
+              document.getElementById("v4s3-tb-time").textContent = isDay2 ? "09:42" : "23:06";
+              document.getElementById("v4s3-tb-date").textContent = isDay2 ? "2026/5/17" : "2026/5/16";
+              document.getElementById("v4s3-weather").textContent = isDay2 ? "28°C 晴 · 连续 10 日无降水" : "26°C 晴 · 连续 9 日无降水";
+            }
+          }, mornAt + 0.25);
+
+          tl.to("#v4s3-p-scroll", { y: -320, duration: 0.75, ease: "power2.inOut" }, mornAt + 0.4);
+          tl.to("#v4s3-day2-pill", { opacity: 1, y: 0, duration: 0.25 }, mornAt + 0.5);
+          tl.to("#v4s3-m2a", { opacity: 1, y: 0, duration: 0.24 }, mornAt + 0.7);
+          tl.to("#v4s3-m2b", { opacity: 1, y: 0, duration: 0.24 }, mornAt + 0.95);
+          tl.to("#v4s3-m2", { opacity: 1, y: 0, duration: 0.28 }, mornAt + 1.45);
+          tl.to("#v4s3-m3", { opacity: 1, y: 0, duration: 0.3 }, mornAt + 1.95);
+
+          // User clicks Win11 Taskbar Camera Icon himself -> Page 88 ink materializes!
+          const camOpenAt = mornAt + 2.55;
+          tl.to(cam, { x: 0, y: 0, scale: 1, duration: 0.45, ease: "power2.out" }, camOpenAt);
+          tl.to(cur, { x: 1022, y: 1054, duration: 0.42, ease: "power2.out" }, camOpenAt + 0.15);
+          tl.to("#v4s3-cam-icon", { scale: 0.88, duration: 0.08, yoyo: true, repeat: 1 }, camOpenAt + 0.6);
+          tl.to(["#v4s3-phone-rig", "#v4s3-claude"], { opacity: 0, duration: 0.2 }, camOpenAt + 0.64);
+          tl.to("#v4s3-webcam", { opacity: 1, scale: 1, duration: 0.38, ease: "power2.out" }, camOpenAt + 0.68);
+
+          // Subtle ink stroke bleed onto Page 88
+          tl.to("#v4s3-ink-svg", { opacity: 0.82, scale: 1, duration: 2.0, ease: "power1.inOut" }, camOpenAt + 1.25);
+          tl.to("#v4s3-book-img", { filter: "brightness(0.8)", duration: 0.5 }, camOpenAt + 3.0);
+          tl.to("#v4s3-whisper", { opacity: 1, duration: 0.5 }, camOpenAt + 3.15);
+
+          window.__timelines["ep01v4-s03-book-cat"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

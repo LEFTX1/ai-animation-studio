@@ -1,0 +1,1272 @@
+@import url("./stage_v6.css");
+
+/* v9 Unified Single-DOM Continuous Scrolling & Multi-Line Auto-Expanding Input */
+.claude-thread-viewport {
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  scrollbar-width: none;
+}
+
+.claude-thread-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.claude-thread-inner {
+  padding: 20px 52px 64px !important;
+}
+
+.cl-step-state.done {
+  color: #166534 !important;
+}
+
+/* Safe CSS Flexbox bottom-pinning + native upward scroll (margin-top: auto!) */
+.echo-chat-body {
+  justify-content: flex-start !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  scrollbar-width: none;
+}
+
+.echo-chat-body::-webkit-scrollbar {
+  display: none;
+}
+
+.echo-chat-scroll {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Auto-expanding multi-line Echo phone input bar (ZERO horizontal text clipping!) */
+.echo-input-bar {
+  height: auto !important;
+  min-height: 60px !important;
+  align-items: flex-end !important;
+  padding: 9px 12px 11px !important;
+}
+
+.echo-input-box {
+  height: auto !important;
+  min-height: 38px !important;
+  max-height: 112px !important;
+  padding: 8px 12px !important;
+  display: block !important;
+  white-space: pre-wrap !important;
+  word-break: break-word !important;
+  overflow-y: auto !important;
+  line-height: 1.44 !important;
+  scrollbar-width: none;
+}
+
+.echo-input-box::-webkit-scrollbar {
+  display: none;
+}
+
+.echo-send-btn {
+  margin-bottom: 1px;
+  flex-shrink: 0;
+}
+
+.claude-composer-text {
+  white-space: pre-wrap !important;
+  word-break: break-word !important;
+}
+
+/* Compact reference-style Thinking Pill ONLY ("正在思考 · 1.2s" -> "已思考 2 秒 ›") */
+.cl-think-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #7c756b;
+  padding: 2px 0;
+  margin-bottom: 2px;
+}
+
+.cl-think-pill.active {
+  color: #c25937;
+}
+
+/* Pre-tool conversational lead-in sentence */
+.claude-pre-prose {
+  font-size: 16px;
+  line-height: 1.72;
+  color: #1f1e1c;
+  margin: 2px 0 4px;
+}
+
+/* Live Archive Alert Banner inside Continuous Claude Thread */
+.cl-live-alert {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #b91c1c;
+}
+
+/* ================= CLAUDE EDITORIAL ARTIFACT #1: LED SUPER-RESOLUTION ================= */
+.led-proc-card {
+  background: #ffffff;
+  border: 1px solid #e5e0d5;
+  border-radius: 13px;
+  padding: 13px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  box-shadow: 0 2px 10px rgba(31, 30, 28, 0.035);
+}
+
+.led-proc-stage {
+  position: relative;
+  width: 100%;
+  height: 320px;
+  border-radius: 9px;
+  overflow: hidden;
+  background: #141311;
+  border: 1px solid #ddd6c9;
+}
+
+.led-layer-full,
+.led-layer-full-clean,
+.led-layer-raw,
+.led-layer-sharp-wrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.led-layer-full img,
+.led-layer-full-clean img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 34%;
+  transform-origin: 53.5% 26%;
+  display: block;
+}
+
+.led-layer-full img {
+  filter: blur(2.2px) brightness(0.76) contrast(0.84) saturate(0.75);
+}
+
+.led-layer-full-clean {
+  clip-path: inset(0 100% 0 0);
+}
+
+.led-layer-full-clean img {
+  filter: contrast(1.16) brightness(1.12) saturate(1.15);
+}
+
+.led-roi-tag {
+  position: absolute;
+  left: 50%;
+  bottom: -34px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background: rgba(250, 248, 243, 0.96);
+  color: #b85334;
+  border: 1.5px solid #d97757;
+  border-radius: 6px;
+  padding: 2px 10px;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.led-layer-raw {
+  opacity: 0;
+}
+
+.led-layer-raw img,
+.led-layer-sharp-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.led-layer-sharp-wrap {
+  opacity: 0;
+  clip-path: inset(0 100% 0 0);
+}
+
+/* Anthropic Terracotta ROI targeting reticle & deconvolution scan beam */
+.led-roi-box {
+  position: absolute;
+  left: 46.5%;
+  top: 12%;
+  width: 14.5%;
+  height: 29%;
+  border: 2.2px solid #d97757;
+  border-radius: 4px;
+  box-shadow: 0 0 0 999px rgba(18, 16, 14, 0.44), 0 0 18px rgba(217, 119, 87, 0.55);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.led-wiper-bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0%;
+  width: 2.5px;
+  background: linear-gradient(180deg, rgba(217, 119, 87, 0.3), #d97757 50%, rgba(217, 119, 87, 0.3));
+  box-shadow: 0 0 18px 3px rgba(217, 119, 87, 0.65);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.led-ocr-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+}
+
+/* Warm Claude Alabaster HUD Strip (ZERO dark navy hacker bars!) */
+.led-hud-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  background: #f6f3ec;
+  border: 1px solid #e5e0d5;
+  color: #2c2a26;
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.led-hud-phase {
+  color: #b85334;
+  font-weight: 700;
+}
+
+.led-hud-metric {
+  color: #1f5c3e;
+  font-weight: 700;
+}
+
+/* ================= CLAUDE EDITORIAL ARTIFACT #2: 7391 PHYSICAL FORENSICS ================= */
+.for-bench-card {
+  background: #ffffff;
+  border: 1px solid #e5e0d5;
+  border-radius: 13px;
+  padding: 13px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  box-shadow: 0 2px 10px rgba(31, 30, 28, 0.035);
+}
+
+.for-dual-wrap {
+  position: relative;
+  width: 100%;
+  height: 260px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.for-pane {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #171614;
+  border: 1px solid #ded8cc;
+}
+
+.for-pane img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.for-ela-overlay {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 100% 0 0);
+  opacity: 0;
+}
+
+.for-ela-overlay img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.for-ela-beam {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0%;
+  width: 2.5px;
+  background: #d97757;
+  box-shadow: 0 0 18px 3px rgba(217, 119, 87, 0.72);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.for-pane-cap {
+  position: absolute;
+  top: 7px;
+  left: 8px;
+  background: rgba(28, 25, 23, 0.84);
+  color: #faf8f3;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 5px;
+  border: 1px solid rgba(250, 248, 243, 0.14);
+  z-index: 4;
+}
+
+.for-pane-cap.hot {
+  background: rgba(184, 83, 52, 0.92);
+  border-color: rgba(255, 240, 232, 0.25);
+}
+
+.for-svg-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Anthropic Research Paper-Grade PRNU Oscilloscope on Warm Alabaster Grid */
+.for-prnu-box {
+  background-color: #faf8f3;
+  background-image:
+    linear-gradient(to right, rgba(168, 158, 142, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(168, 158, 142, 0.14) 1px, transparent 1px);
+  background-size: 24px 16px;
+  border: 1px solid #e5e0d5;
+  border-radius: 9px;
+  padding: 8px 12px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.for-prnu-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: #57524a;
+}
+
+.for-prnu-score {
+  color: #166534;
+  font-weight: 700;
+}
+
+.for-metrics-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+
+.for-metric-chip {
+  background: #faf8f3;
+  border: 1px solid #e5e0d5;
+  border-radius: 8px;
+  padding: 6px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: var(--font-mono);
+}
+
+.for-metric-chip.pass {
+  background: #f0f7f2;
+  border-color: #b7ddc4;
+}
+
+.for-metric-lbl {
+  font-size: 10.5px;
+  color: #6b645a;
+}
+
+.for-metric-val {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #166534;
+}
+
+/* ================= CLAUDE EDITORIAL ARTIFACT #3: ECHO KERNEL PACKET & DRIFT FORENSICS ================= */
+.net-trace-card {
+  background: #faf8f3;
+  border: 1px solid #e5e0d5;
+  border-radius: 13px;
+  padding: 13px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: #1f1e1c;
+  font-family: var(--font-mono);
+  box-shadow: 0 2px 10px rgba(31, 30, 28, 0.035);
+}
+
+.net-trace-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: #57524a;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #ebe6dc;
+}
+
+.net-trace-clock {
+  color: #b85334;
+  background: #fdf0eb;
+  border: 1px solid #f2cfc2;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.net-pkt-table {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: #ffffff;
+  border: 1px solid #e8e3d9;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 11.2px;
+}
+
+.net-pkt-row {
+  display: grid;
+  grid-template-columns: 74px 1.25fr 1.25fr 1.1fr;
+  gap: 8px;
+  align-items: center;
+  padding: 3px 4px;
+  border-radius: 4px;
+  color: #3f3b35;
+}
+
+.net-pkt-row.hdr {
+  color: #7c756b;
+  font-weight: 700;
+  font-size: 10.5px;
+  border-bottom: 1px solid #efebe2;
+  padding-bottom: 4px;
+  margin-bottom: 2px;
+}
+
+.net-pkt-row.live {
+  background: #fdf6f3;
+}
+
+.net-pkt-delta {
+  color: #b85334;
+  font-weight: 700;
+  text-align: right;
+}
+
+.net-drift-box {
+  background-color: #ffffff;
+  background-image: linear-gradient(to right, rgba(168, 158, 142, 0.12) 1px, transparent 1px);
+  background-size: 32px 100%;
+  border: 1px solid #e8e3d9;
+  border-radius: 8px;
+  padding: 6px 10px 4px;
+}
+
+/* Animated timeline progress track for Turn 3 (23:05) — Claude Terracotta */
+.tl-beam-track {
+  position: relative;
+  height: 4px;
+  background: #ece7dc;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 2px;
+}
+
+.tl-beam-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0%;
+  background: linear-gradient(90deg, #e59b7e, #c25937);
+  border-radius: 999px;
+}
+
+/* ================= OPENING CONTEXT PROLOGUE (前情提要 — Warm Editorial Night) ================= */
+.prologue-screen {
+  position: absolute;
+  inset: 0;
+  z-index: 620;
+  background: radial-gradient(circle at 50% 42%, #1a1816 0%, #0b0a09 80%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.prologue-slide {
+  position: absolute;
+  width: 1180px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 0 36px;
+}
+
+.prologue-meta {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  letter-spacing: 0.16em;
+  color: #e6b89c;
+  background: rgba(217, 119, 87, 0.12);
+  border: 1px solid rgba(217, 119, 87, 0.35);
+  padding: 5px 16px;
+  border-radius: 999px;
+}
+
+.prologue-title {
+  font-family: var(--font-serif);
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #faf8f3;
+  letter-spacing: 0.04em;
+}
+
+.prologue-sub {
+  font-size: 21px;
+  line-height: 1.7;
+  color: #d6d0c4;
+  font-weight: 400;
+  max-width: 920px;
+}
+
+.prologue-accent {
+  color: #e89b7c;
+  font-weight: 700;
+}
+
+.prologue-rule {
+  width: 64px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(217, 119, 87, 0.78), transparent);
+}
+
+/* ================= EP2-4 CLAUDE EDITORIAL WORKBENCH COMPONENTS ================= */
+.ep-card {
+  background: #ffffff;
+  border: 1px solid #e5e0d5;
+  border-radius: 13px;
+  padding: 13px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: #1f1e1c;
+  box-shadow: 0 2px 10px rgba(31, 30, 28, 0.035);
+}
+
+.ep-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #57524a;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #ebe6dc;
+}
+
+.ep-pill {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #f6f3ec;
+  border: 1px solid #e5e0d5;
+  color: #57524a;
+}
+
+.ep-pill.terra {
+  background: #fdf0eb;
+  border-color: #f2cfc2;
+  color: #9f4124;
+}
+
+.ep-pill.sage {
+  background: #f0f7f2;
+  border-color: #b7ddc4;
+  color: #166534;
+}
+
+.ep-pill.red {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+
+.ep-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.ep-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.ep-stat-tile {
+  background: #faf8f3;
+  border: 1px solid #e5e0d5;
+  border-radius: 9px;
+  padding: 8px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ep-stat-tile.warn {
+  background: #fdf6f3;
+  border-color: #f2cfc2;
+}
+
+.ep-stat-tile.danger {
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+.ep-stat-tile.ok {
+  background: #f0f7f2;
+  border-color: #b7ddc4;
+}
+
+.ep-stat-lbl {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #6b645a;
+}
+
+.ep-stat-val {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 800;
+  color: #1f1e1c;
+}
+
+.ep-stat-tile.warn .ep-stat-val {
+  color: #b85334;
+}
+
+.ep-stat-tile.danger .ep-stat-val {
+  color: #b91c1c;
+}
+
+.ep-stat-tile.ok .ep-stat-val {
+  color: #166534;
+}
+
+.ep-plot-box {
+  background-color: #faf8f3;
+  background-image:
+    linear-gradient(to right, rgba(168, 158, 142, 0.13) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(168, 158, 142, 0.13) 1px, transparent 1px);
+  background-size: 24px 18px;
+  border: 1px solid #e5e0d5;
+  border-radius: 9px;
+  padding: 9px 12px 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ep-plot-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: #57524a;
+}
+
+/* Live before/after optical wiper stage (Ep2 Relay +800% / Ep3 Puddle 400%) */
+.ep-wipe-stage {
+  position: relative;
+  width: 100%;
+  height: 256px;
+  border-radius: 9px;
+  overflow: hidden;
+  background: #141311;
+  border: 1px solid #ded8cc;
+}
+
+.ep-wipe-base,
+.ep-wipe-after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ep-wipe-base img,
+.ep-wipe-after img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ep-wipe-after {
+  clip-path: inset(0 100% 0 0);
+}
+
+.ep-wipe-beam {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0%;
+  width: 2.5px;
+  background: linear-gradient(180deg, rgba(217, 119, 87, 0.35), #d97757 50%, rgba(217, 119, 87, 0.35));
+  box-shadow: 0 0 18px 3px rgba(217, 119, 87, 0.72);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.ep-wipe-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 5;
+}
+
+/* Ep3 Viterbi Corrupted UTF-8 Decoding Rows */
+.viterbi-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.viterbi-row {
+  display: grid;
+  grid-template-columns: 54px 1fr 78px;
+  gap: 10px;
+  align-items: center;
+  background: #faf8f3;
+  border: 1px solid #e5e0d5;
+  border-radius: 8px;
+  padding: 7px 11px;
+  font-size: 13.5px;
+}
+
+.viterbi-row.decoded {
+  background: #ffffff;
+  border-color: #d97757;
+}
+
+.viterbi-row.final-line {
+  background: #fdf0eb;
+  border-color: #d97757;
+  font-weight: 700;
+}
+
+.viterbi-time {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: #6b645a;
+}
+
+.viterbi-txt {
+  color: #1f1e1c;
+  line-height: 1.48;
+}
+
+.viterbi-hl {
+  color: #b85334;
+  font-weight: 700;
+  background: #fdf0eb;
+  padding: 0 4px;
+  border-radius: 4px;
+}
+
+.viterbi-conf {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-align: right;
+  color: #166534;
+}
+
+/* Ep4 Golden Short Frame Burst Launcher */
+.burst-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.burst-row {
+  display: grid;
+  grid-template-columns: 44px 1fr 86px;
+  gap: 10px;
+  align-items: center;
+  background: #faf8f3;
+  border: 1px solid #e5e0d5;
+  border-radius: 9px;
+  padding: 8px 11px;
+}
+
+.burst-row.active {
+  background: #fdf0eb;
+  border-color: #d97757;
+}
+
+.burst-row.sent {
+  background: #f0f7f2;
+  border-color: #b7ddc4;
+}
+
+.burst-idx {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 800;
+  color: #b85334;
+  text-align: center;
+}
+
+.burst-msg {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #1f1e1c;
+  line-height: 1.4;
+}
+
+.burst-sub {
+  font-size: 11.5px;
+  color: #6b645a;
+  margin-top: 2px;
+}
+
+.burst-state {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: #eeeae0;
+  color: #57524a;
+}
+
+.burst-row.active .burst-state {
+  background: #d97757;
+  color: #ffffff;
+}
+
+.burst-row.sent .burst-state {
+  background: #166534;
+  color: #ffffff;
+}
+
+/* Echo phone Reconnect / Action Button + Corrupt Message Styling */
+.echo-reconnect-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  border: 1px solid rgba(147, 197, 253, 0.55);
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 700;
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+}
+
+.echo-reconnect-btn.danger {
+  background: linear-gradient(135deg, #c25937, #9a3412);
+  border-color: rgba(251, 191, 36, 0.45);
+  box-shadow: 0 6px 20px rgba(194, 89, 55, 0.42);
+}
+
+.msg-corrupt-byte {
+  display: inline-block;
+  padding: 0 3px;
+  margin: 0 1px;
+  border-radius: 3px;
+  background: rgba(248, 113, 113, 0.24);
+  color: #fca5a5;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+
+.msg-err-tag {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: #f87171;
+  margin-top: 3px;
+}
+
+/* Ep2/3/4 Green Saved Archive Bulletin Variant */
+.cl-bulletin-card.safe {
+  border-left-color: #166534 !important;
+  background: #f5fbf7 !important;
+}
+
+.cl-bulletin-card.safe .cl-bul-tag {
+  color: #166534 !important;
+}
+
+.cl-live-alert.safe {
+  background: #f0f7f2;
+  border-color: #b7ddc4;
+  color: #166534;
+}
+
+.cl-live-alert.terra {
+  background: #fdf0eb;
+  border-color: #f2cfc2;
+  color: #9f4124;
+}
+
+/* Bottom Cinema Subtitle Safe-Zone Pill for Inner Monologues (avoids all chat & phone text!) */
+.mono-overlay-v4 {
+  bottom: 52px !important;
+  max-width: 1180px !important;
+  background: rgba(16, 15, 13, 0.93) !important;
+  border: 1px solid rgba(217, 119, 87, 0.42) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48) !important;
+  padding: 12px 30px !important;
+}
+
+.mono-overlay-v4 .mono-overlay-line {
+  font-size: 27px !important;
+  line-height: 1.44 !important;
+  letter-spacing: 0.06em !important;
+  color: #faf8f3 !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* ================= MOBILE-LEGIBLE TYPOGRAPHY BOOST (ALL 4 EPISODES) ================= */
+.claude-thread-inner {
+  padding: 20px 40px 68px !important;
+  gap: 16px !important;
+}
+
+.claude-user-turn {
+  font-size: 21px !important;
+  line-height: 1.54 !important;
+  padding: 13px 19px !important;
+}
+
+.claude-prose-v3 {
+  font-size: 22.5px !important;
+  line-height: 1.62 !important;
+  color: #191816 !important;
+}
+
+.claude-pre-prose {
+  font-size: 21.5px !important;
+  line-height: 1.62 !important;
+  color: #1b1a18 !important;
+}
+
+.claude-composer-text {
+  font-size: 21px !important;
+  line-height: 1.48 !important;
+}
+
+.cl-think-pill {
+  font-size: 19px !important;
+  font-weight: 600 !important;
+  gap: 9px !important;
+}
+
+.cl-star-inline {
+  width: 19px !important;
+  height: 19px !important;
+}
+
+.cl-tool-header {
+  font-size: 17.5px !important;
+  padding: 10px 17px !important;
+}
+
+.cl-step-title {
+  font-size: 20px !important;
+  line-height: 1.4 !important;
+}
+
+.cl-step-sub {
+  font-size: 17.5px !important;
+  line-height: 1.48 !important;
+}
+
+.cl-live-alert {
+  font-size: 18px !important;
+  padding: 11px 16px !important;
+}
+
+.cl-art-title {
+  font-size: 18.5px !important;
+}
+
+.cl-bul-tag {
+  font-size: 16px !important;
+}
+
+.cl-bul-title {
+  font-size: 23.5px !important;
+  line-height: 1.38 !important;
+}
+
+.cl-bul-body {
+  font-size: 19px !important;
+  line-height: 1.6 !important;
+}
+
+.cc-diff-box {
+  font-size: 18px !important;
+  line-height: 1.56 !important;
+  padding: 11px 15px !important;
+  gap: 7px !important;
+}
+
+.net-trace-head,
+.ep-card-head {
+  font-size: 18px !important;
+}
+
+.net-trace-clock,
+.ep-pill {
+  font-size: 15.5px !important;
+  padding: 4px 12px !important;
+}
+
+.net-pkt-row {
+  grid-template-columns: 126px 1.25fr 1.25fr 1.15fr !important;
+  font-size: 17px !important;
+  padding: 7px 11px !important;
+}
+
+.net-pkt-row.hdr {
+  font-size: 15.5px !important;
+}
+
+.net-plot-top,
+.ep-plot-top,
+.for-prnu-top,
+.led-hud-bar {
+  font-size: 17px !important;
+  padding: 8px 14px !important;
+}
+
+.for-metric-lbl,
+.for-m-lbl {
+  font-size: 15.5px !important;
+}
+
+.for-metric-val,
+.for-m-val {
+  font-size: 17.5px !important;
+}
+
+.for-pane-cap {
+  font-size: 15px !important;
+  padding: 4px 10px !important;
+}
+
+.art-pill {
+  font-size: 17px !important;
+  padding: 8px 13px !important;
+}
+
+.cl-quote-pill {
+  font-size: 19.5px !important;
+  line-height: 1.54 !important;
+}
+
+.echo-input-box {
+  font-size: 16px !important;
+}
+
+.ep-stat-lbl {
+  font-size: 16px !important;
+}
+
+.ep-stat-val {
+  font-size: 26px !important;
+}
+
+.viterbi-row {
+  font-size: 18.5px !important;
+  grid-template-columns: 68px 1fr 104px !important;
+  padding: 9px 14px !important;
+}
+
+.viterbi-time {
+  font-size: 16px !important;
+}
+
+.viterbi-conf {
+  font-size: 15px !important;
+}
+
+.burst-row {
+  grid-template-columns: 56px 1fr 108px !important;
+  padding: 10px 14px !important;
+}
+
+.burst-idx {
+  font-size: 16px !important;
+}
+
+.burst-msg {
+  font-size: 18.5px !important;
+  line-height: 1.44 !important;
+}
+
+.burst-sub {
+  font-size: 16px !important;
+}
+
+.burst-state {
+  font-size: 15px !important;
+  padding: 5px 9px !important;
+}
+
+.msg-bubble {
+  font-size: 16.5px !important;
+  line-height: 1.48 !important;
+}
+
+.msg-time,
+.msg-err-tag {
+  font-size: 13.5px !important;
+}
+
+.art-tl-time {
+  font-size: 17px !important;
+}
+
+.art-tl-desc {
+  font-size: 17.5px !important;
+  line-height: 1.46 !important;
+}
+
+.art-file-box {
+  font-size: 18.5px !important;
+  line-height: 1.58 !important;
+}
+
+.cl-branch-row {
+  font-size: 18px !important;
+}
+
+.cl-branch-arrow {
+  font-size: 14.5px !important;
+}
+
+.composer-chip {
+  font-size: 15px !important;
+  padding: 8px 13px !important;
+  background: #fff9f5 !important;
+  border: 1.5px solid #d97757 !important;
+  box-shadow: 0 3px 12px rgba(217, 119, 87, 0.16) !important;
+}
+
+.composer-chip img {
+  width: 38px !important;
+  height: 38px !important;
+}
+
+.msg-failed-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+}
+
+.msg-failed-bang {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #dc2626;
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 0 10px rgba(220, 38, 38, 0.55);
+}
+
+/* Realistic Windows Text Selection Highlight & Compact Copy/Paste Keycap Pill */
+.copy-quote-hl {
+  background-image: linear-gradient(90deg, rgba(37, 99, 235, 0.28) 0%, rgba(37, 99, 235, 0.28) 100%);
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: 0% 100%;
+  border-radius: 4px;
+  padding: 1px 3px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.copy-kbd-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 88;
+  pointer-events: none;
+  opacity: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px;
+  border-radius: 9px;
+  background: rgba(17, 24, 39, 0.94);
+  border: 1px solid rgba(147, 197, 253, 0.45);
+  color: #f8fafc;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  font-weight: 700;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
+  white-space: nowrap;
+}

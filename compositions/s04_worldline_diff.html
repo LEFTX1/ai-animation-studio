@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="../assets/shared/stage.css" />
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          background: #0b0f17;
+        }
+        .chrome-body {
+          flex: 1;
+          padding: 30px 48px;
+          background: #f8fafc;
+          display: flex;
+          flex-direction: column;
+          gap: 20px;
+          overflow: hidden;
+        }
+        .search-bar-mock {
+          display: flex;
+          align-items: center;
+          gap: 14px;
+          padding: 12px 20px;
+          background: #ffffff;
+          border: 1px solid #cbd5e1;
+          border-radius: 12px;
+          font-size: 19px;
+          color: #0f172a;
+        }
+        .bulletin-card {
+          background: #ffffff;
+          border: 1px solid #e2e8f0;
+          border-left: 6px solid #dc2626;
+          border-radius: 12px;
+          padding: 24px 28px;
+          box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+        }
+        .bulletin-tag {
+          font-family: var(--font-mono);
+          font-size: 13px;
+          color: #dc2626;
+          font-weight: 700;
+        }
+        .bulletin-title {
+          font-size: 24px;
+          font-weight: 700;
+          color: #0f172a;
+          line-height: 1.4;
+        }
+        .bulletin-text {
+          font-size: 18px;
+          line-height: 1.75;
+          color: #334155;
+        }
+        .bulletin-sub {
+          font-size: 14px;
+          color: #64748b;
+          font-family: var(--font-mono);
+        }
+        #s04-date-jump {
+          position: absolute;
+          top: 86px;
+          left: 620px;
+          background: rgba(15, 23, 42, 0.94);
+          border: 1px solid #22c55e;
+          border-radius: 12px;
+          padding: 12px 24px;
+          font-family: var(--font-mono);
+          font-size: 22px;
+          color: #bbf7d0;
+          z-index: 48;
+        }
+        /* Glitch tear layer */
+        #s04-glitch-layer {
+          position: absolute;
+          inset: 0;
+          pointer-events: none;
+          z-index: 70;
+          overflow: hidden;
+        }
+        .glitch-slice {
+          position: absolute;
+          left: 0;
+          right: 0;
+          background: rgba(239, 68, 68, 0.28);
+          border-top: 2px solid rgba(56, 189, 248, 0.75);
+          border-bottom: 2px solid rgba(244, 63, 94, 0.75);
+        }
+        /* Worldline Diff Modal */
+        #s04-diff-panel {
+          position: absolute;
+          top: 72px;
+          left: 616px;
+          width: 1244px;
+          height: 874px;
+          background: rgba(10, 14, 22, 0.97);
+          border: 1px solid rgba(239, 68, 68, 0.5);
+          border-radius: 16px;
+          box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85);
+          padding: 26px 32px;
+          display: flex;
+          flex-direction: column;
+          gap: 18px;
+          z-index: 50;
+          color: #e2e8f0;
+        }
+        .diff-head {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+          padding-bottom: 12px;
+        }
+        .diff-badge {
+          background: rgba(239, 68, 68, 0.18);
+          border: 1px solid rgba(239, 68, 68, 0.55);
+          color: #fca5a5;
+          font-family: var(--font-mono);
+          font-size: 14px;
+          padding: 5px 12px;
+          border-radius: 999px;
+          font-weight: 700;
+        }
+        .diff-code {
+          background: #070a10;
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          border-radius: 12px;
+          padding: 18px 20px;
+          font-family: var(--font-mono);
+          font-size: 16px;
+          line-height: 1.75;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+        .diff-del {
+          background: rgba(239, 68, 68, 0.15);
+          color: #fca5a5;
+          padding: 6px 12px;
+          border-radius: 6px;
+          border-left: 4px solid #ef4444;
+        }
+        .diff-add {
+          background: rgba(34, 197, 94, 0.14);
+          color: #bbf7d0;
+          padding: 6px 12px;
+          border-radius: 6px;
+          border-left: 4px solid #22c55e;
+        }
+        .diff-add-danger {
+          background: rgba(245, 158, 11, 0.16);
+          color: #fde68a;
+          padding: 8px 12px;
+          border-radius: 6px;
+          border-left: 4px solid #f59e0b;
+          font-weight: 700;
+        }
+        /* Control variable side-by-side table */
+        #s04-cv-panel {
+          background: #111827;
+          border: 1px solid rgba(96, 165, 250, 0.35);
+          border-radius: 12px;
+          padding: 18px 22px;
+          display: flex;
+          flex-direction: column;
+          gap: 14px;
+        }
+        .cv-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 18px;
+        }
+        .cv-col {
+          background: rgba(255, 255, 255, 0.03);
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          border-radius: 10px;
+          padding: 14px 16px;
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+          font-size: 15px;
+          line-height: 1.55;
+        }
+        #s04-if-banner {
+          background: rgba(127, 29, 29, 0.35);
+          border: 2px solid #ef4444;
+          border-radius: 12px;
+          padding: 16px 24px;
+          font-family: var(--font-mono);
+          font-size: 26px;
+          font-weight: 700;
+          color: #fecaca;
+          text-align: center;
+          box-shadow: 0 0 40px rgba(239, 68, 68, 0.35);
+        }
+        /* Final Black End Card */
+        #s04-end-card {
+          position: absolute;
+          inset: 0;
+          background: #04060a;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 18px;
+          z-index: 90;
+        }
+        .end-title {
+          font-family: var(--font-serif);
+          font-size: 64px;
+          font-weight: 700;
+          color: #f8fafc;
+          letter-spacing: 0.12em;
+        }
+        .end-sub {
+          font-family: var(--font-mono);
+          font-size: 20px;
+          color: #94a3b8;
+          letter-spacing: 0.25em;
+        }
+      </style>
+
+      <div id="root" data-composition-id="s04-worldline-diff" data-width="1920" data-height="1080">
+        <div id="s04-camera" class="scene-camera">
+          <div class="desktop-grid-glow"></div>
+
+          <!-- Left: Scrcpy Echo -->
+          <div class="scrcpy-window">
+            <div class="scrcpy-titlebar">
+              <span>Scrcpy · Mi_Old_2023 (USB)</span>
+              <span id="s04-echo-conn">LIVE</span>
+            </div>
+            <div class="phone-screen">
+              <div class="phone-statusbar">
+                <span id="s04-phone-clock">14:26</span>
+                <span>Wi-Fi</span>
+              </div>
+              <div class="echo-header">
+                <div class="echo-peer">
+                  <div class="echo-peer-id">苏晚（#7942）</div>
+                  <div class="echo-peer-sub" id="s04-peer-sub">在线 · 2023年5月</div>
+                </div>
+                <div class="echo-badge" id="s04-status-badge">LIVE</div>
+              </div>
+              <div class="echo-chat-body">
+                <div class="msg-row them" id="s04-m1">
+                  <div class="msg-bubble">未来人先生，能帮我查查吗？三年后的我考上研了吗？</div>
+                  <div class="msg-time">14:25</div>
+                </div>
+
+                <div class="msg-row me" id="s04-m2">
+                  <div class="msg-bubble">苏晚，听我说！5 月 19 号晚上，无论发生什么事，绝对不要去南区地下通道！死守在宿舍一步都别出门！</div>
+                  <div class="msg-time">14:28</div>
+                </div>
+
+                <div class="echo-notice" id="s04-519-sep">2023年5月19日 21:40</div>
+
+                <div class="msg-row them" id="s04-m3">
+                  <div class="msg-photo-card" style="width:224px;">
+                    <img src="assets/images/dorm_desk_safe.png" alt="宿舍安全" />
+                  </div>
+                  <div class="msg-bubble" style="margin-top:6px;">放心，我锁好门了，一步都没出去！</div>
+                  <div class="msg-time">21:40</div>
+                </div>
+
+                <div class="msg-row them" id="s04-m4">
+                  <div class="msg-bubble" style="border-color:#ef4444;color:#fecaca;">奇怪，昨晚宿舍突然说电路坏了让我搬来校外住……这房间门怎么从外面卡死了？打不开——</div>
+                  <div class="msg-time">5月20日 14:05</div>
+                </div>
+
+                <div class="echo-notice" id="s04-offline-bar" style="color:#f87171;border:1px solid rgba(239,68,68,0.4);">对方已离线 · 会话终止</div>
+              </div>
+              <div class="echo-input-bar">
+                <div class="echo-input-box"><span id="s04-echo-typed"></span></div>
+                <div class="echo-send-btn">发送</div>
+              </div>
+              <svg class="phone-crack-svg" viewBox="0 0 438 906" fill="none">
+                <path d="M438 140 L312 204 L268 188 L195 256" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" />
+                <path d="M0 720 L92 675 L146 690" stroke="rgba(255,255,255,0.32)" stroke-width="1.0" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Center/Right: 2026 Chrome Browser -->
+          <div class="chrome-window" id="s04-chrome" style="left:626px;width:1234px;">
+            <div class="chrome-top">
+              <div class="chrome-tab">
+                <span>🌐</span>
+                <span id="s04-tab-title">2026 历史新闻检索</span>
+              </div>
+              <div class="chrome-omnibox">https://archive.citynews.example/search?q=<span id="s04-omnibox-q"></span></div>
+            </div>
+            <div class="chrome-body">
+              <div class="search-bar-mock">
+                <span>🔍</span>
+                <span id="s04-search-box" style="color:#64748b;"></span>
+              </div>
+
+              <div class="bulletin-stack" style="position:relative;flex:1;">
+                <!-- Worldline A Bulletin -->
+                <div class="bulletin-card" id="s04-bulletin-a" style="position:absolute;top:0;left:0;right:0;">
+                  <div class="bulletin-tag">市应急管理与警方简报 · 2023年5月20日</div>
+                  <div class="bulletin-title">南区临江地下通道因暴雨积水引发漏电，一名路过女大学生意外身亡</div>
+                  <div class="bulletin-text">5月19日晚 21:40，南区临江老旧地下人行通道因强降雨倒灌触发老化配电箱漏电，致路过学生苏晚（21岁，南区大学建筑系）触电身亡。经警方现场勘查，已排除他杀，定性为市政设施老化意外。</div>
+                  <div class="bulletin-sub">归档编号：NQD-20230520-04 · 死因定性：意外事故</div>
+                </div>
+
+                <!-- Worldline B Reloaded Bulletin (replaces A in same slot after glitch!) -->
+                <div class="bulletin-card" id="s04-bulletin-b" style="position:absolute;top:0;left:0;right:0;border-left-color:#f59e0b;">
+                  <div class="bulletin-tag" style="color:#d97706;">页面已重载 · 新历史快照 · 2023年5月20日</div>
+                  <div class="bulletin-title">南区校外公寓 402 室突发电路短路反锁与窒息事故，一名女生遇难</div>
+                  <div class="bulletin-text">5月19日晚 22:10，南区大学 3 号女生宿舍楼突发电路检修，部分学生临时转住校外公寓。5月20日 14:20，校外公寓 402 室门锁故障反锁叠加冷媒泄漏，致租住女生苏晚身亡。</div>
+                  <div class="bulletin-sub">原 5.19 地下通道记录已变更：无人员伤亡</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Date Jump Indicator -->
+          <div id="s04-date-jump">2023.05.19 · <span id="s04-jump-clock">21:38</span></div>
+
+          <!-- Glitch Tear Overlay -->
+          <div id="s04-glitch-layer">
+            <div class="glitch-slice" style="top:180px;height:36px;"></div>
+            <div class="glitch-slice" style="top:390px;height:62px;"></div>
+            <div class="glitch-slice" style="top:640px;height:28px;"></div>
+          </div>
+
+          <!-- Visual Set Piece #3: Claude Worldline Diff + Control Variable Proof -->
+          <div id="s04-diff-panel">
+            <div class="diff-head">
+              <div class="claude-brand" style="color:#f8fafc;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.2">
+                  <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" />
+                </svg>
+                <span>Claude · 本地只读快照捕获到外部历史改写</span>
+              </div>
+              <div class="diff-badge">WORLDLINE DIFF</div>
+            </div>
+
+            <div class="diff-code" id="s04-diff-lines">
+              <div class="diff-del">- [2023.05.19 21:40] 南区临江地下通道漏电，路过女生苏晚触电身亡</div>
+              <div class="diff-add">+ [2023.05.19 21:40] 南区临江地下通道漏电跳闸，现场无人员伤亡</div>
+              <div class="diff-add-danger">+ [2023.05.19 22:10] 南区大学 3 号女生宿舍楼 4 层突发电路检修，学生临时转住校外公寓</div>
+              <div class="diff-add-danger">+ [2023.05.20 14:20] 校外公寓 402 室门锁电路短路反锁 + 窒息事故，死者：苏晚</div>
+            </div>
+
+            <div id="s04-cv-panel">
+              <div style="font-family:var(--font-mono);font-size:15px;color:#93c5fd;font-weight:700;">
+                CONTROL VARIABLE AUDIT · 双世界线校园后勤水电公示对比
+              </div>
+              <div class="cv-grid">
+                <div class="cv-col">
+                  <div style="font-weight:700;color:#94a3b8;">世界线 A（苏晚 21:40 死于地下通道）</div>
+                  <div>• 21:40 地下通道漏电（苏晚身亡）</div>
+                  <div class="status-ok">• 22:10 3 号女生宿舍楼电路：完好无损，零报修</div>
+                </div>
+                <div class="cv-col" style="border-color:rgba(239,68,68,0.5);">
+                  <div style="font-weight:700;color:#fca5a5;">世界线 B（苏晚 21:40 活着待在宿舍）</div>
+                  <div>• 21:40 地下通道漏电（无人伤亡）</div>
+                  <div class="status-crit">• 仅 30 分钟后（22:10）宿舍楼突发“电路检修”将其调出</div>
+                </div>
+              </div>
+            </div>
+
+            <div id="s04-if-banner">IF target_alive_at(21:40) THEN trigger_plan_B()</div>
+          </div>
+
+          <div class="taskbar">
+            <div class="tb-left"><div class="tb-weather"><span>☀</span><span>本市 晴 26°C</span></div></div>
+            <div class="tb-center"><div class="tb-app">⊞</div><div class="tb-app active">📱</div><div class="tb-app active">✳</div><div class="tb-app active">🌐</div></div>
+            <div class="tb-right"><span>拼</span><span>22:48 · 2026/05/16</span></div>
+          </div>
+
+          <svg class="ui-cursor" id="s04-cursor" viewBox="0 0 28 32">
+            <path d="M3 2 L3 25 L9 19 L14 29 L18 27 L13 17 L22 17 Z" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+          </svg>
+
+          <!-- Final Black End Card -->
+          <div id="s04-end-card">
+            <div class="end-title">1095 天的回声</div>
+            <div class="end-sub">第一集 完 · ECHO : -1095</div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          const tl = gsap.timeline({ paused: true });
+          const cam = "#s04-camera";
+          const cur = "#s04-cursor";
+
+          gsap.set(cam, { x: 0, y: 0, scale: 1 });
+          gsap.set(cur, { x: 400, y: 400 });
+          gsap.set(["#s04-m1", "#s04-m2", "#s04-519-sep", "#s04-m3", "#s04-m4", "#s04-offline-bar"], { opacity: 0, y: 14 });
+          gsap.set(["#s04-bulletin-a", "#s04-bulletin-b"], { opacity: 0, y: 14 });
+          gsap.set("#s04-date-jump", { opacity: 0 });
+          gsap.set("#s04-glitch-layer", { opacity: 0 });
+          gsap.set("#s04-diff-panel", { opacity: 0, scale: 0.96 });
+          gsap.set("#s04-cv-panel", { opacity: 0, y: 16 });
+          gsap.set("#s04-if-banner", { opacity: 0, scale: 0.92 });
+          gsap.set("#s04-end-card", { opacity: 0 });
+
+          // 0.6: Suwan asks about her 2026 future
+          tl.to("#s04-m1", { opacity: 1, y: 0, duration: 0.3 }, 0.6);
+
+          // 3.0: Browser search "苏晚 南区大学 2023"
+          const qText = "苏晚 南区大学 2023";
+          const sb = document.getElementById("s04-search-box");
+          const omni = document.getElementById("s04-omnibox-q");
+          tl.to(cur, { x: 900, y: 205, duration: 0.7 }, 2.2);
+          tl.to({ p: 0 }, {
+            p: 1, duration: 1.2, ease: "none",
+            onUpdate: function () {
+              const s = qText.slice(0, Math.floor(this.progress() * qText.length));
+              sb.textContent = s;
+              omni.textContent = s;
+            }
+          }, 3.0);
+
+          // 9.31: Death bulletin hits + camera punches in
+          tl.to("#s04-bulletin-a", { opacity: 1, y: 0, duration: 0.35 }, 9.31);
+          tl.to(cam, { x: -490, y: -155, scale: 1.42, duration: 1.2, ease: "power2.inOut" }, 9.5);
+          tl.to(cam, { x: 0, y: 0, scale: 1, duration: 0.8, ease: "power2.inOut" }, 15.0);
+
+          // 15.91: Frantic warning typed in Echo
+          const warnTxt = "5月19号晚上，绝对不要去南区地下通道！死守在宿舍一步都别出门！";
+          const eBox = document.getElementById("s04-echo-typed");
+          tl.to(cur, { x: 300, y: 940, duration: 0.45 }, 15.4);
+          tl.to({ p: 0 }, {
+            p: 1, duration: 1.3, ease: "none",
+            onUpdate: function () { eBox.textContent = warnTxt.slice(0, Math.floor(this.progress() * warnTxt.length)); }
+          }, 15.91);
+          tl.to({ v: 0 }, { v: 1, duration: 0.05, onComplete: function () { eBox.textContent = ""; } }, 17.3);
+          tl.to("#s04-m2", { opacity: 1, y: 0, duration: 0.3 }, 17.35);
+
+          // 23.39: Jump to 5.19 21:38 -> 21:40 + safe dorm photo
+          tl.to("#s04-date-jump", { opacity: 1, duration: 0.2 }, 22.8);
+          const jc = document.getElementById("s04-jump-clock");
+          const pc = document.getElementById("s04-phone-clock");
+          tl.to({ p: 0 }, {
+            p: 1, duration: 1.2, ease: "none",
+            onUpdate: function () {
+              const pr = this.progress();
+              const val = pr < 0.5 ? "21:38" : (pr < 0.85 ? "21:39" : "21:40");
+              jc.textContent = val;
+              pc.textContent = val;
+            }
+          }, 23.0);
+          tl.to("#s04-519-sep", { opacity: 1, y: 0, duration: 0.25 }, 23.3);
+          tl.to("#s04-m3", { opacity: 1, y: 0, duration: 0.35 }, 23.5);
+          tl.to("#s04-date-jump", { opacity: 0, duration: 0.25 }, 27.5);
+
+          // 32.98: Glitch rewrite tears across Chrome -> Bulletin B replaces A!
+          tl.to("#s04-glitch-layer", { opacity: 1, duration: 0.08, yoyo: true, repeat: 7 }, 32.98);
+          tl.to("#s04-bulletin-a", { opacity: 0, duration: 0.15 }, 33.4);
+          tl.to("#s04-bulletin-b", { opacity: 1, y: 0, duration: 0.35 }, 33.5);
+
+          // 35.58: Diff panel opens cleanly over faded Chrome + Echo locks offline on "门从外面卡死了"
+          tl.to("#s04-chrome", { opacity: 0, duration: 0.25 }, 35.45);
+          tl.to("#s04-diff-panel", { opacity: 1, scale: 1, duration: 0.45, ease: "power2.out" }, 35.58);
+          tl.to("#s04-m4", { opacity: 1, y: 0, duration: 0.3 }, 38.0);
+          tl.to("#s04-offline-bar", { opacity: 1, y: 0, duration: 0.3 }, 39.2);
+          tl.to({ v: 0 }, {
+            v: 1, duration: 0.05,
+            onComplete: function () {
+              document.getElementById("s04-status-badge").textContent = "OFFLINE";
+              document.getElementById("s04-echo-conn").textContent = "DISCONNECTED";
+            }
+          }, 39.2);
+
+          // 48.06: Control variable A/B comparison
+          tl.to("#s04-cv-panel", { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 48.06);
+
+          // 64.46: Stark glowing logic line punch (clamped so right CV panel stays cleanly inside frame!)
+          tl.to("#s04-if-banner", { opacity: 1, scale: 1, duration: 0.4, ease: "power2.out" }, 64.46);
+          tl.to(cam, { x: -610, y: -330, scale: 1.32, duration: 1.4, ease: "power2.inOut" }, 64.8);
+
+          // 69.93: Hard cut to black + Episode 1 end card
+          tl.to(["#s04-diff-panel", ".scrcpy-window"], { opacity: 0, duration: 0.25 }, 69.85);
+          tl.to("#s04-end-card", { opacity: 1, duration: 0.45 }, 69.93);
+          tl.to(cam, { x: 0, y: 0, scale: 1, duration: 0.01 }, 69.93);
+
+          window.__timelines["s04-worldline-diff"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

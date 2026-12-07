@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="../assets/shared/stage_v6.css" />
+    <script src="../assets/shared/v6_engine.js"></script>
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          background: #060b16;
+        }
+        #v6s5-end-card {
+          position: absolute;
+          inset: 0;
+          background: #03050a;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 16px;
+          z-index: 95;
+          pointer-events: none;
+        }
+      </style>
+
+      <div id="root" data-composition-id="ep01v6-s05-claude-deduction" data-width="1920" data-height="1080">
+        <div id="v6s5-cam" class="win11-stage">
+          <svg class="win11-bloom-svg" viewBox="0 0 1920 1080" fill="none">
+            <path d="M980 540 C1080 310, 1460 280, 1540 520 C1610 740, 1280 910, 1020 760" stroke="rgba(96,165,250,0.22)" stroke-width="48" stroke-linecap="round" />
+          </svg>
+
+          <!-- Right: Authentic Claude Desktop Carrying Over Exact End of S4 (Rewritten Bulletin) -->
+          <div class="claude-window-v3" id="v6s5-claude">
+            <div class="claude-topbar-v3">
+              <div class="claude-top-left">
+                <svg id="v6s5-star" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.4">
+                  <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" />
+                </svg>
+                <span>log_stream.py · 图像与时间核验</span>
+              </div>
+              <div class="w11-caption-btns"><span>—</span><span>□</span><span>×</span></div>
+            </div>
+
+            <div class="claude-thread-viewport">
+              <div class="claude-thread-inner" id="v6s5-thread">
+                <!-- CARRY-OVER FROM END OF S4 -->
+                <div class="claude-ai-turn history-dim">
+                  <div class="cl-bulletin-card">
+                    <div class="cl-bul-tag">市应急与警方简报 · 历史归档已更正</div>
+                    <div class="cl-bul-title">校外公寓 402 室门锁故障窒息事故，一名女大学生身亡</div>
+                    <div class="cl-bul-body">
+                      2023 年 5 月 20 日下午 <strong>14:20</strong>，因前夜 3 号宿舍楼突发电路检修而临时安置至校外公寓 402 室的女生（<strong>苏晚，21 岁，建筑系</strong>），被发现门锁反锁窒息身亡。
+                    </div>
+                  </div>
+                </div>
+
+                <!-- PROTAGONIST PANICKED PROMPT -->
+                <div class="claude-user-turn" id="v6s5-u1">简报在我眼前自己变了……我明明让她反锁在宿舍里了，怎么还会死？难道命运注定她一定要死吗？</div>
+
+                <!-- 4-LAYER GRADUAL DEDUCTION -->
+                <div class="claude-ai-turn" id="v6s5-a1">
+                  <!-- LAYER 1: Confirm warning worked via snapshot diff -->
+                  <div class="cl-think-v6" id="v6s5-th1-box">
+                    <div class="cl-think-head">
+                      <svg class="cl-star-inline" id="v6s5-th1-star" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.4">
+                        <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" />
+                      </svg>
+                      <span id="v6s5-th1-label">正在思考…</span>
+                    </div>
+                    <div class="cl-think-steps" id="v6s5-th1-steps"></div>
+                  </div>
+
+                  <div class="cl-tool-card" id="v6s5-tc1">
+                    <div class="cl-tool-header"><span id="v6s5-tc1-hdr">正在使用工具</span><span>⌄</span></div>
+                    <div class="cl-tool-list">
+                      <div class="cl-tool-item" id="v6s5-tc1-i1">
+                        <div class="cl-tool-left">
+                          <div class="cl-step-icon">📑</div>
+                          <div class="cl-step-copy">
+                            <div class="cl-step-title">比对 5.17 只读快照与最新公开归档</div>
+                            <div class="cl-step-sub" id="v6s5-tc1-s1">已锁定 4 处外部时间线改写记录</div>
+                          </div>
+                        </div>
+                        <div class="cl-step-state running" id="v6s5-tc1-st1"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="cl-artifact-card" id="v6s5-art-diff">
+                    <div class="cl-art-title"><span>两版归档逐条比对</span><span style="color:#635c52;">5.17 快照 → 5.20 现版</span></div>
+                    <div class="cc-diff-box">
+                      <div class="cc-diff-del" id="v6s5-dl1">－ 5.19 21:40  地下通道漏电，路过女生苏晚身亡</div>
+                      <div class="cc-diff-add" id="v6s5-dl2">＋ 5.19 21:40  地下通道漏电跳闸，无人员伤亡</div>
+                      <div class="cc-diff-add" id="v6s5-dl3">＋ 5.19 22:10  3 号女生宿舍突发电路检修，转住校外 402</div>
+                      <div class="cc-diff-crit" id="v6s5-dl4">＋ 5.20 14:20  校外公寓 402 室门锁反锁，苏晚窒息身亡</div>
+                    </div>
+                  </div>
+
+                  <div class="claude-prose-v3" id="v6s5-stream1"></div>
+
+                  <!-- LAYER 2: Dormitory power-log contradiction -->
+                  <div class="cl-think-v6" id="v6s5-th2-box">
+                    <div class="cl-think-head">
+                      <svg class="cl-star-inline" id="v6s5-th2-star" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.4">
+                        <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" />
+                      </svg>
+                      <span id="v6s5-th2-label">正在思考…</span>
+                    </div>
+                    <div class="cl-think-steps" id="v6s5-th2-steps"></div>
+                  </div>
+
+                  <div class="cl-tool-card" id="v6s5-tc2">
+                    <div class="cl-tool-header"><span id="v6s5-tc2-hdr">正在使用工具</span><span>⌄</span></div>
+                    <div class="cl-tool-list">
+                      <div class="cl-tool-item" id="v6s5-tc2-i1">
+                        <div class="cl-tool-left">
+                          <div class="cl-step-icon">🔌</div>
+                          <div class="cl-step-copy">
+                            <div class="cl-step-title">检索 2023.05.19 南区大学后勤水电检修记录</div>
+                            <div class="cl-step-sub" id="v6s5-tc2-s1">原时间线当晚 3 号楼水电完好，无任何报修或跳闸记录</div>
+                          </div>
+                        </div>
+                        <div class="cl-step-state running" id="v6s5-tc2-st1"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="cl-branch-card" id="v6s5-branch-card">
+                    <div class="cl-art-title"><span>两条时间线的反常对照</span><span style="color:#b91c1c;">仅隔 30 分钟</span></div>
+                    <div class="cl-branch-row">
+                      <span class="cl-branch-badge">原本的 5.19</span>
+                      <span>21:40 她在通道遇难</span>
+                      <span>→</span>
+                      <span>22:10 <strong>3 号宿舍楼完好，零检修</strong></span>
+                    </div>
+                    <div class="cl-branch-row alt">
+                      <span class="cl-branch-badge">改写后的 5.19</span>
+                      <span>21:40 她躲过通道</span>
+                      <span class="cl-branch-arrow">仅 30 分钟后</span>
+                      <span>22:10 <strong>精准故障调离至校外 402</strong></span>
+                    </div>
+                  </div>
+
+                  <div class="claude-prose-v3" id="v6s5-stream2"></div>
+
+                  <!-- LAYER 3: Connect final message quote ("从外面卡死了") -->
+                  <div class="cl-quote-pill" id="v6s5-quote">「这房间门怎么从外面卡死了？打不开——」</div>
+                  <div class="claude-prose-v3" id="v6s5-stream3"></div>
+
+                  <!-- LAYER 4: Earned chilling conclusion -->
+                  <div class="claude-prose-v3" id="v6s5-stream4"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="claude-input-area-v3">
+              <div class="claude-composer-v3">
+                <div class="claude-composer-text"><span id="v6s5-c-typed"></span><span class="caret" id="v6s5-c-caret"></span></div>
+                <div class="claude-composer-footer-v3">
+                  <div class="composer-tools-left"><span>+</span><span>☷</span><span>◷</span></div>
+                  <div class="composer-tools-right">
+                    <span>Claude</span>
+                    <div class="claude-send-btn" id="v6s5-c-send">↑</div>
+                  </div>
+                </div>
+                <div class="sogou-ime-v4" id="v6s5-c-sogou" style="bottom:112px;left:16px;">
+                  <div class="sogou-pinyin" id="v6s5-c-py">j</div>
+                  <div class="sogou-cands" id="v6s5-c-cands"><span class="sel">1.简</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Left Foreground: Exact S4 End State (Phone Offline at 5.20 14:05) -->
+          <div class="phone-rig" id="v6s5-phone-rig">
+            <div class="phone-chassis">
+              <div class="phone-btn-vol"></div>
+              <div class="phone-btn-pwr"></div>
+              <div class="phone-oled">
+                <div class="phone-earpiece"></div>
+                <div class="phone-punch-hole"></div>
+                <div class="phone-notch-row"><span>14:05</span><span>无服务 · Wi-Fi · 40%</span></div>
+                <div class="echo-header">
+                  <div>
+                    <div class="echo-peer-id">已匹配：#7942 (苏晚)</div>
+                    <div class="echo-peer-sub">2023.05.20 · 连接已断开</div>
+                  </div>
+                  <div class="echo-badge">OFFLINE</div>
+                </div>
+                <div class="echo-chat-body">
+                  <div class="echo-chat-scroll">
+                    <div class="echo-date-pill history-dim">── 2023年5月19日 ──</div>
+                    <div class="msg-row them history-dim">
+                      <div class="msg-photo-card" style="width:170px;"><img src="assets/images/dorm_desk_safe.png" alt="宿舍" /></div>
+                      <div class="msg-bubble" style="margin-top:5px;">放心，反锁好门了，一步都没出去！</div>
+                      <div class="msg-time">5.19 21:38</div>
+                    </div>
+                    <div class="echo-date-pill">── 2023年5月20日 ──</div>
+                    <div class="msg-row them">
+                      <div class="msg-bubble">奇怪，昨晚宿舍突然电路坏了让我搬来校外住……这房间门怎么从外面卡死了？打不开——</div>
+                      <div class="msg-time">5.20 14:05</div>
+                    </div>
+                    <div style="background:rgba(148,163,184,0.16);border:1px solid #64748b;border-radius:10px;padding:8px;text-align:center;font-family:var(--font-mono);font-size:13px;color:#cbd5e1;">
+                      对方已离线 · 会话终止
+                    </div>
+                  </div>
+                </div>
+                <div class="echo-input-bar">
+                  <div class="echo-input-box" style="color:#64748b;">无法发送消息</div>
+                  <div class="echo-send-btn" style="background:#334155;">发送</div>
+                </div>
+                <div class="android-nav-pill"></div>
+                <div class="phone-glass-glare"></div>
+                <svg class="phone-shatter-svg" viewBox="0 0 428 790" fill="none">
+                  <g stroke="rgba(0,0,0,0.55)" stroke-width="2.2" stroke-linecap="round">
+                    <path d="M388 54 L338 78 L292 74 L252 98" />
+                    <path d="M388 54 L412 112 L398 156" />
+                    <path d="M26 680 L76 650 L128 660 L178 630" />
+                  </g>
+                  <g stroke="rgba(225,242,255,0.62)" stroke-width="1.05" stroke-linecap="round">
+                    <path d="M388 54 L338 78 L292 74 L252 98" />
+                    <path d="M388 54 L412 112 L398 156" />
+                    <path d="M26 680 L76 650 L128 660 L178 630" />
+                  </g>
+                </svg>
+              </div>
+            </div>
+            <svg class="usb-cable-svg" viewBox="0 0 660 180" fill="none">
+              <path d="M 227 56 C 227 104, 290 112, 658 112" stroke="rgba(0,0,0,0.65)" stroke-width="15" stroke-linecap="round" />
+              <path d="M 227 54 C 227 102, 290 110, 658 110" stroke="#222938" stroke-width="10.5" stroke-linecap="round" />
+              <path d="M 227 54 C 227 102, 290 110, 658 110" stroke="rgba(148,163,184,0.34)" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round" />
+              <rect x="213" y="-2" width="28" height="8" rx="2" fill="#94a3b8" />
+              <rect x="208" y="4" width="38" height="38" rx="6" fill="#2b3344" stroke="#64748b" stroke-width="1" />
+              <rect x="218" y="42" width="18" height="16" rx="3" fill="#171d29" />
+              <circle cx="227" cy="22" r="3.5" fill="#64748b" />
+            </svg>
+          </div>
+
+          <div class="win11-taskbar" id="v6s5-tb">
+            <div class="w11-tb-left"><div class="w11-weather-pill"><span>☁</span><span>25°C 多云</span></div></div>
+            <div class="w11-tb-center">
+              <div class="w11-tb-icon">⊞</div>
+              <div class="w11-search-pill"><span>🔍</span><span>搜索</span></div>
+              <div class="w11-tb-icon">📁</div>
+              <div class="w11-tb-icon">📷</div>
+              <div class="w11-tb-icon active">✳</div>
+            </div>
+            <div class="w11-tb-right">
+              <span>^</span><span>📶</span><span>🔊</span><span>中</span>
+              <div class="w11-clock"><span>14:06</span><span>2026/5/20</span></div>
+            </div>
+          </div>
+
+          <svg class="ui-cursor" id="v6s5-cursor" viewBox="0 0 28 32">
+            <path d="M3 2 L3 25 L9 19 L14 29 L18 27 L13 17 L22 17 Z" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+          </svg>
+        </div>
+
+        <div class="mono-overlay-v4" id="v6s5-mono4">
+          <div class="mono-overlay-line">不是意外，也不是命运。<span class="mono-em-red">2023 年，有人正在追杀她。</span></div>
+        </div>
+
+        <div id="v6s5-end-card">
+          <div style="font-family:var(--font-serif);font-size:54px;font-weight:700;color:#ffffff;letter-spacing:0.1em;">第一集 完</div>
+          <div style="font-family:var(--font-mono);font-size:20px;color:#93c5fd;">《第 88 页的蓝黑小猫》</div>
+          <div style="font-size:18px;color:#94a3b8;margin-top:8px;">下集：《书脊里的三年物证》</div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          const tl = gsap.timeline({ paused: true });
+          const cam = "#v6s5-cam";
+          const cur = "#v6s5-cursor";
+          const cTyped = document.getElementById("v6s5-c-typed");
+
+          gsap.set(cam, { x: 0, y: 0, scale: 1 });
+          gsap.set(cur, { x: 1120, y: 420 });
+          gsap.set(["#v6s5-u1", "#v6s5-a1", "#v6s5-th1-box", "#v6s5-tc1", "#v6s5-art-diff", "#v6s5-th2-box", "#v6s5-tc2", "#v6s5-branch-card", "#v6s5-quote"], { opacity: 0, y: 10 });
+          gsap.set(["#v6s5-dl1", "#v6s5-dl2", "#v6s5-dl3", "#v6s5-dl4"], { opacity: 0, y: 6 });
+          gsap.set(["#v6s5-c-caret", "#v6s5-c-sogou"], { opacity: 0 });
+          gsap.set(["#v6s5-mono4", "#v6s5-end-card"], { opacity: 0 });
+
+          // Hold brief beat on unbroken split desktop -> focus Claude composer -> Zhou Yan types panicked question
+          tl.to(cam, { ...V6.camClaudeComposer(), duration: 0.55, ease: "power2.inOut" }, 0.85);
+          tl.to(cur, { x: 1420, y: 912, duration: 0.4, ease: "power2.out" }, 0.95);
+
+          const cRes = V6.addPinyinTyping(tl, {
+            start: 1.45,
+            typedEl: cTyped,
+            imeEl: document.getElementById("v6s5-c-sogou"),
+            pyEl: document.getElementById("v6s5-c-py"),
+            candsEl: document.getElementById("v6s5-c-cands"),
+            caretEl: document.getElementById("v6s5-c-caret"),
+            charDur: 0.04,
+            commitPause: 0.045,
+            baseLeft: 16,
+            maxLeft: 540,
+            charWidth: 16,
+            segments: [
+              { py: "jian'bao", cands: ["1.简报", "2.肩包", "3.见报"], commit: "简报" },
+              { py: "zai'wo", cands: ["1.在我", "2.再握", "3.载我"], commit: "在我" },
+              { py: "yan'qian", cands: ["1.眼前", "2.演前", "3.严签"], commit: "眼前" },
+              { py: "zi'ji'bian'le", cands: ["1.自己变了", "2.字迹变", "3.自己编"], commit: "自己变了" },
+              { raw: "……" },
+              { py: "ming'yun", cands: ["1.命运", "2.明云", "3.名运"], commit: "命运" },
+              { py: "zhu'ding", cands: ["1.注定", "2.住定", "3.助定"], commit: "注定" },
+              { py: "ta'yi'ding", cands: ["1.她一定", "2.他一定", "3.踏一"], commit: "她一定" },
+              { py: "yao'si'ma", cands: ["1.要死吗", "2.要四吗", "3.药死"], commit: "要死吗" },
+              { raw: "？" },
+            ],
+          });
+
+          const cSend = V6.addSendClick(tl, {
+            start: cRes.endTime + 0.14,
+            moveDur: 0.3,
+            curEl: cur,
+            btnX: 1789,
+            btnY: 942,
+            sendBtnEl: "#v6s5-c-send",
+            typedEl: cTyped,
+            caretEl: document.getElementById("v6s5-c-caret"),
+            fullText: cRes.fullText,
+          });
+
+          // Scroll gently over carry-over bulletin -> Reveal Layer 1
+          tl.to("#v6s5-thread", { y: -155, duration: 0.55, ease: "power2.inOut" }, cSend);
+          tl.to("#v6s5-u1", { opacity: 1, y: 0, duration: 0.25 }, cSend + 0.04);
+          tl.to(cam, { ...V6.camClaudeReply(380, 1.38), duration: 0.5, ease: "power2.inOut" }, cSend + 0.08);
+          tl.to("#v6s5-a1", { opacity: 1, y: 0, duration: 0.25 }, cSend + 0.3);
+
+          const th1End = V6.addClaudeThinkSteps(tl, {
+            start: cSend + 0.36,
+            boxEl: "#v6s5-th1-box",
+            starEl: "#v6s5-th1-star",
+            topStarEl: "#v6s5-star",
+            labelEl: document.getElementById("v6s5-th1-label"),
+            stepsEl: document.getElementById("v6s5-th1-steps"),
+            lineDur: 1.4,
+            collapseAfter: true,
+            collapseHold: 0.4,
+            lines: [
+              "他快撑不住了，先稳住他。把前天锁好的只读快照调出来，和刚才刷新的版本逐条核对。",
+              "先弄清昨天晚上到底改写了什么，再判断是不是‘命运’。"
+            ],
+            finalSecs: 3,
+          });
+
+          const tc1End = V6.addRefToolCard(tl, {
+            start: th1End + 0.06,
+            cardEl: "#v6s5-tc1",
+            headerEl: document.getElementById("v6s5-tc1-hdr"),
+            doneHeaderText: "使用了 1 个工具",
+            steps: [
+              { itemEl: document.getElementById("v6s5-tc1-i1"), subEl: document.getElementById("v6s5-tc1-s1"), stateEl: document.getElementById("v6s5-tc1-st1"), dur: 1.35 },
+            ],
+          });
+
+          tl.to("#v6s5-art-diff", { opacity: 1, y: 0, duration: 0.25 }, tc1End);
+          tl.to("#v6s5-dl1", { opacity: 1, y: 0, duration: 0.25 }, tc1End + 0.2);
+          tl.to("#v6s5-dl2", { opacity: 1, y: 0, duration: 0.25 }, tc1End + 0.6);
+          tl.to("#v6s5-dl3", { opacity: 1, y: 0, duration: 0.25 }, tc1End + 1.0);
+          tl.to("#v6s5-dl4", { opacity: 1, y: 0, duration: 0.3 }, tc1End + 1.45);
+
+          const st1End = V6.addClaudeStream(tl, {
+            start: tc1End + 1.85,
+            containerEl: document.getElementById("v6s5-stream1"),
+            charsPerSec: 22,
+            html: "先冷静一下。我拿前天存的快照逐句比了一遍——<strong>你的警告其实生效了。</strong>昨晚 21:40 通道照样漏电跳闸，但她没去，通道里没人出事。",
+          });
+
+          // ===== LAYER 2: Exposes 30-min power-log contradiction =====
+          const l2At = st1End + 1.4;
+          tl.to("#v6s5-thread", { y: -620, duration: 0.65, ease: "power2.inOut" }, l2At);
+          const th2End = V6.addClaudeThinkSteps(tl, {
+            start: l2At + 0.15,
+            boxEl: "#v6s5-th2-box",
+            starEl: "#v6s5-th2-star",
+            topStarEl: "#v6s5-star",
+            labelEl: document.getElementById("v6s5-th2-label"),
+            stepsEl: document.getElementById("v6s5-th2-steps"),
+            lineDur: 1.5,
+            collapseAfter: true,
+            collapseHold: 0.4,
+            lines: [
+              "……不对劲。刚才跳出来一条新的时间差：21:40 她躲过去了，22:10 宿舍楼突然停电把她调离。",
+              "我记得原时间线当晚学校供电正常……调取当年后勤水电检修公开记录验证一下。"
+            ],
+            finalSecs: 3,
+          });
+
+          const tc2End = V6.addRefToolCard(tl, {
+            start: th2End + 0.06,
+            cardEl: "#v6s5-tc2",
+            headerEl: document.getElementById("v6s5-tc2-hdr"),
+            doneHeaderText: "使用了 1 个工具",
+            steps: [
+              { itemEl: document.getElementById("v6s5-tc2-i1"), subEl: document.getElementById("v6s5-tc2-s1"), stateEl: document.getElementById("v6s5-tc2-st1"), dur: 1.4 },
+            ],
+          });
+
+          tl.to("#v6s5-branch-card", { opacity: 1, y: 0, duration: 0.3 }, tc2End + 0.05);
+          const st2End = V6.addClaudeStream(tl, {
+            start: tc2End + 0.65,
+            containerEl: document.getElementById("v6s5-stream2"),
+            charsPerSec: 21,
+            html: "你看这两个时间点。如果宿舍电路老化是自然发生的，不管她昨晚 21:40 死没死，宿舍都该坏。可原本的记录里，<strong>3 号宿舍楼当晚完好无损。</strong>",
+          });
+
+          // ===== LAYER 3: Connect Suwan's last quote ("从外面卡死了") =====
+          const l3At = st2End + 1.3;
+          tl.to("#v6s5-thread", { y: -780, duration: 0.55, ease: "power2.inOut" }, l3At);
+          tl.to("#v6s5-quote", { opacity: 1, y: 0, duration: 0.35 }, l3At + 0.3);
+          const st3End = V6.addClaudeStream(tl, {
+            start: l3At + 0.9,
+            containerEl: document.getElementById("v6s5-stream3"),
+            charsPerSec: 21,
+            html: "偏偏在她躲过通道的<strong>仅仅三十分钟后</strong>，宿舍突然‘故障’，把她单独调去了校外 402——而且她死前最后发你的那句，说那扇门是<strong>从外面卡死的</strong>。",
+          });
+
+          // ===== LAYER 4: Measured push-in onto chilling verdict =====
+          const l4At = st3End + 1.3;
+          tl.to(cam, { ...V6.camFocus(1195, 515, 1.46, 960, 520), duration: 1.2, ease: "power2.out" }, l4At);
+          const st4End = V6.addClaudeStream(tl, {
+            start: l4At + 0.25,
+            containerEl: document.getElementById("v6s5-stream4"),
+            charsPerSec: 19,
+            html: "所以，这不是什么命运。<br/>2023 年的南区，有一个很懂水电和建筑设施的人，一直在盯着她。<br/><span class='hl-red'>昨晚 21:40，他发现她没走进通道——三十分钟后，他亲手启动了第二个方案。</span>",
+          });
+
+          // Hold conclusion -> soft dim + final monologue -> Dignified End Card
+          const fMono = st4End + 2.4;
+          tl.to(["#v6s5-claude", "#v6s5-phone-rig"], { filter: "brightness(0.62)", duration: 0.5 }, fMono);
+          tl.to("#v6s5-mono4", { opacity: 1, duration: 0.45 }, fMono + 0.12);
+          tl.to("#v6s5-mono4", { opacity: 0, duration: 0.38 }, fMono + 3.25);
+          tl.to(["#v6s5-phone-rig", "#v6s5-claude", "#v6s5-tb"], { opacity: 0, duration: 0.32 }, fMono + 3.35);
+          tl.to("#v6s5-end-card", { opacity: 1, duration: 0.5 }, fMono + 3.55);
+
+          window.__timelines["ep01v6-s05-claude-deduction"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

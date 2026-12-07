@@ -1,0 +1,144 @@
+{
+  "total_duration": 186.207,
+  "scenes": {
+    "s01": {
+      "id": "s01-discovery",
+      "start": 0.0,
+      "duration": 30.604,
+      "cues": {
+        "usb_done": 0.8,
+        "open_echo": 2.3,
+        "show_msg1": 8.529,
+        "type_reply": 16.363,
+        "photo_arrives": 18.763,
+        "photo_zoom": 19.763
+      }
+    },
+    "s02": {
+      "id": "s02-forensics",
+      "start": 30.604,
+      "duration": 40.168,
+      "cues": {
+        "drag_to_claude": 0.6,
+        "claude_forensic_open": 6.596,
+        "send_7391_prompt": 12.396,
+        "countdown_start": 14.596,
+        "photo_7391_arrives": 17.596,
+        "claude_1095_verdict": 31.236
+      }
+    },
+    "s03": {
+      "id": "s03-book-cat",
+      "start": 70.773,
+      "duration": 41.303,
+      "cues": {
+        "suwan_challenge": 0.5,
+        "claude_2305_lookup": 3.9,
+        "countdown_2305": 9.305,
+        "suwan_voice_play": 11.455,
+        "claude_book_prop": 18.029,
+        "library_photo": 27.263,
+        "ink_materialize": 32.851
+      }
+    },
+    "s04": {
+      "id": "s04-worldline-diff",
+      "start": 112.076,
+      "duration": 74.131,
+      "cues": {
+        "suwan_ask_future": 0.6,
+        "browser_search": 3.0,
+        "death_bulletin": 9.312,
+        "warn_suwan": 15.912,
+        "safe_photo_519": 23.388,
+        "glitch_rewrite": 32.979,
+        "diff_panel_open": 35.579,
+        "control_var_open": 48.06,
+        "if_code_punch": 64.462,
+        "ep01_end_card": 69.931
+      }
+    }
+  },
+  "speech_events": [
+    {
+      "id": "vo_01",
+      "start": 1.0,
+      "end": 7.929
+    },
+    {
+      "id": "vo_02",
+      "start": 9.329,
+      "end": 15.763
+    },
+    {
+      "id": "vo_03",
+      "start": 20.163,
+      "end": 28.804
+    },
+    {
+      "id": "vo_04",
+      "start": 31.404,
+      "end": 36.6
+    },
+    {
+      "id": "vo_05",
+      "start": 48.9,
+      "end": 60.64
+    },
+    {
+      "id": "vo_06",
+      "start": 62.44,
+      "end": 68.573
+    },
+    {
+      "id": "vo_07",
+      "start": 72.173,
+      "end": 80.077
+    },
+    {
+      "id": "suwan_voice",
+      "start": 82.227,
+      "end": 86.201
+    },
+    {
+      "id": "vo_08",
+      "start": 87.201,
+      "end": 96.835
+    },
+    {
+      "id": "vo_09",
+      "start": 98.835,
+      "end": 109.476
+    },
+    {
+      "id": "vo_10",
+      "start": 113.476,
+      "end": 121.888
+    },
+    {
+      "id": "vo_11",
+      "start": 123.488,
+      "end": 134.264
+    },
+    {
+      "id": "vo_12",
+      "start": 136.464,
+      "end": 145.855
+    },
+    {
+      "id": "vo_13",
+      "start": 147.355,
+      "end": 156.436
+    },
+    {
+      "id": "vo_14",
+      "start": 157.936,
+      "end": 172.838
+    },
+    {
+      "id": "vo_15",
+      "start": 174.038,
+      "end": 181.707
+    }
+  ]
+}

@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="../assets/shared/stage.css" />
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          background: #0b0f17;
+        }
+        #s03-clock-badge {
+          position: absolute;
+          top: 90px;
+          left: 615px;
+          background: rgba(15, 23, 42, 0.94);
+          border: 1px solid #38bdf8;
+          border-radius: 12px;
+          padding: 12px 22px;
+          font-family: var(--font-mono);
+          font-size: 24px;
+          color: #bae6fd;
+          z-index: 48;
+          box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+        }
+        #s03-flash-overlay {
+          position: absolute;
+          inset: 0;
+          background: rgba(224, 242, 254, 0.32);
+          pointer-events: none;
+          z-index: 46;
+        }
+        .voice-bubble {
+          background: #1f2634;
+          border: 1px solid rgba(96, 165, 250, 0.45);
+          border-radius: 14px;
+          border-top-left-radius: 4px;
+          padding: 10px 14px;
+          display: flex;
+          flex-direction: column;
+          gap: 6px;
+        }
+        .voice-top {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          font-family: var(--font-mono);
+          font-size: 13px;
+          color: #93c5fd;
+        }
+        .wave-bars {
+          display: flex;
+          align-items: center;
+          gap: 3px;
+          height: 20px;
+        }
+        .wave-bar {
+          width: 4px;
+          height: 16px;
+          border-radius: 2px;
+          background: #60a5fa;
+          transform-origin: 50% 50%;
+        }
+        .voice-caption {
+          font-size: 14px;
+          color: #e2e8f0;
+          line-height: 1.45;
+        }
+        #s03-webcam-win {
+          position: absolute;
+          top: 64px;
+          left: 620px;
+          width: 1240px;
+          height: 868px;
+          background: #101520;
+          border: 1px solid rgba(148, 163, 184, 0.35);
+          border-radius: 16px;
+          box-shadow: 0 32px 96px rgba(0, 0, 0, 0.85);
+          overflow: hidden;
+          display: flex;
+          flex-direction: column;
+          z-index: 45;
+        }
+        .webcam-head {
+          height: 44px;
+          background: #182030;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+          padding: 0 18px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          font-family: var(--font-mono);
+          font-size: 14px;
+          color: #cbd5e1;
+        }
+        .webcam-live-dot {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          color: #f87171;
+          font-weight: 700;
+        }
+        .webcam-stage {
+          position: relative;
+          flex: 1;
+          background: #070a10;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          overflow: hidden;
+        }
+        .book-wrap {
+          position: relative;
+          width: 1240px;
+          height: 692px;
+        }
+        .book-wrap img {
+          display: block;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+        #s03-ink-svg {
+          position: absolute;
+          left: 53%;
+          top: 27%;
+          width: 28%;
+          height: 44%;
+          mix-blend-mode: multiply;
+          pointer-events: none;
+        }
+        #s03-paper-ripple {
+          position: absolute;
+          left: 53%;
+          top: 25%;
+          width: 28%;
+          height: 46%;
+          border-radius: 50%;
+          background: radial-gradient(circle, rgba(59, 130, 246, 0.16) 0%, transparent 70%);
+          pointer-events: none;
+        }
+      </style>
+
+      <div id="root" data-composition-id="s03-book-cat" data-width="1920" data-height="1080">
+        <div id="s03-camera" class="scene-camera">
+          <div class="desktop-grid-glow"></div>
+
+          <!-- Left: Scrcpy Echo -->
+          <div class="scrcpy-window">
+            <div class="scrcpy-titlebar">
+              <span>Scrcpy · Mi_Old_2023 (USB)</span>
+              <span>2023.05.16 → 05.17</span>
+            </div>
+            <div class="phone-screen">
+              <div class="phone-statusbar">
+                <span id="s03-phone-time">23:04</span>
+                <span>Wi-Fi</span>
+              </div>
+              <div class="echo-header">
+                <div class="echo-peer">
+                  <div class="echo-peer-id" id="s03-peer-title">已匹配：#7942</div>
+                  <div class="echo-peer-sub">连接偏移：-1095 天</div>
+                </div>
+                <div class="echo-badge">LIVE</div>
+              </div>
+              <div class="echo-chat-body">
+                <div class="msg-row them" id="s03-m1">
+                  <div class="msg-bubble">神经病吧？那你倒是说说下一秒会发生什么？</div>
+                  <div class="msg-time">23:03</div>
+                </div>
+
+                <div class="msg-row me" id="s03-m2">
+                  <div class="msg-bubble">23:05 整，供电恢复合闸，你宿舍走廊灯会连闪三下，随后收到运营商致歉短信。</div>
+                  <div class="msg-time">23:04</div>
+                </div>
+
+                <div class="msg-row them" id="s03-m3">
+                  <div class="voice-bubble">
+                    <div class="voice-top">
+                      <span>▶ 语音 4&quot;</span>
+                      <div class="wave-bars">
+                        <div class="wave-bar" id="wb1"></div>
+                        <div class="wave-bar" id="wb2"></div>
+                        <div class="wave-bar" id="wb3"></div>
+                        <div class="wave-bar" id="wb4"></div>
+                        <div class="wave-bar" id="wb5"></div>
+                        <div class="wave-bar" id="wb6"></div>
+                      </div>
+                    </div>
+                    <div class="voice-caption">“真的来电了！走廊灯真的闪了三下！短信也来了！！”</div>
+                  </div>
+                  <div class="msg-time">23:05</div>
+                </div>
+
+                <div class="echo-notice" id="s03-day2-sep">2023年5月17日 14:20</div>
+
+                <div class="msg-row them" id="s03-m4">
+                  <div class="msg-photo-card" style="width:230px;">
+                    <img src="assets/images/library_book_hand.png" alt="图书馆书架" />
+                  </div>
+                  <div class="msg-bubble" style="margin-top:6px;">我叫苏晚，建筑系大三！书找到了，我在第 88 页用蓝黑水笔画了一只小猫，你看到了吗？</div>
+                  <div class="msg-time">14:22</div>
+                </div>
+              </div>
+              <div class="echo-input-bar">
+                <div class="echo-input-box" style="color:#6b768c;">回复 #7942…</div>
+                <div class="echo-send-btn">发送</div>
+              </div>
+              <svg class="phone-crack-svg" viewBox="0 0 438 906" fill="none">
+                <path d="M438 140 L312 204 L268 188 L195 256" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" />
+                <path d="M0 720 L92 675 L146 690" stroke="rgba(255,255,255,0.32)" stroke-width="1.0" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Right: Claude Window -->
+          <div class="claude-window">
+            <div class="claude-titlebar">
+              <div class="claude-brand">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.2">
+                  <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" />
+                </svg>
+                <span>Claude</span>
+              </div>
+              <div class="claude-model-pill">Archive Retrieval &amp; Physical Anchor</div>
+            </div>
+
+            <div class="claude-body">
+              <div class="claude-assistant-msg" id="s03-c-a1">
+                <div class="claude-thinking-row">已思考 1 秒 ›</div>
+                <div class="claude-tool-card">
+                  <div class="claude-tool-item"><span>▶ 检索：国网 2023 停电抢修公开公告 / 校园存档</span><span class="status-ok">HIT</span></div>
+                </div>
+                <div class="claude-prose">
+                  <p>2023 年 5 月 16 日 <strong>23:05:00</strong>，南区供电所恢复合闸，走廊应急灯因电压波动闪烁三次，随后移动运营商推送致歉短信。</p>
+                </div>
+              </div>
+
+              <div class="claude-assistant-msg" id="s03-c-a2">
+                <div class="claude-thinking-row">已思考 2 秒 ›</div>
+                <div class="claude-tool-card">
+                  <div class="claude-tool-item"><span>▶ 检索桌面实物特征：TU99-041《城市管网图志》</span><span class="status-ok">VERIFIED</span></div>
+                  <div class="claude-tool-item"><span>▶ 历史借阅归档：2023.05.18 下午由你本人借出</span><span class="status-ok">MATCH</span></div>
+                </div>
+                <div class="claude-prose">
+                  <p>既然你在 2023 年 5 月 18 日才会借走这本旧书，那么今天（5 月 17 日）它正躺在南区老图书馆三楼书架上。</p>
+                  <p>让她在第 88 页空白处画个记号。如果同一条时间线成立，你桌面上这本旧书会呈现出自然氧化后的墨迹。</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="claude-input-area">
+              <div class="claude-composer">
+                <div class="claude-composer-text" style="color:#9ca3af;">回复 Claude…</div>
+                <div class="claude-composer-footer">
+                  <span>时间线基准锚定中</span>
+                  <div class="claude-send-circle">↑</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 23:05 Clock Badge & Flicker -->
+          <div id="s03-clock-badge">2023.05.16 · <span id="s03-clock-val">23:04:56</span></div>
+          <div id="s03-flash-overlay"></div>
+
+          <!-- Visual Set Piece #2: Desk Webcam showing Page 88 ink materialization -->
+          <div id="s03-webcam-win">
+            <div class="webcam-head">
+              <div class="webcam-live-dot"><span>●</span><span>REC · 2026 书桌摄像头 · 《城市管网图志》第 88 页</span></div>
+              <span>1920 × 1080 · RAW</span>
+            </div>
+            <div class="webcam-stage">
+              <div class="book-wrap">
+                <img src="assets/images/book_blank_p88.png" alt="第88页书本实拍" />
+                <div id="s03-paper-ripple"></div>
+                <svg id="s03-ink-svg" viewBox="0 0 340 260" fill="none">
+                  <!-- Hand-drawn blue-black fountain pen cat (faded 3-year oxidized blue-black ink #25344d) -->
+                  <path id="cat-body" d="M125 116 C118 90, 126 68, 138 56 L146 76 C160 72, 178 72, 192 76 L202 54 C214 66, 220 90, 213 116 C222 132, 218 160, 194 168 L144 168 C120 160, 116 132, 125 116 Z" stroke="#263754" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.82" />
+                  <path id="cat-tail" d="M212 150 C238 148, 250 124, 238 106 C232 98, 224 102, 228 110" stroke="#263754" stroke-width="3.2" stroke-linecap="round" opacity="0.82" />
+                  <circle id="cat-eye1" cx="154" cy="102" r="3" fill="#263754" opacity="0.82" />
+                  <circle id="cat-eye2" cx="184" cy="102" r="3" fill="#263754" opacity="0.82" />
+                  <path id="cat-whiskers" d="M138 114 L114 110 M138 121 L114 124 M200 114 L224 110 M200 121 L224 124 M164 115 L169 120 L174 115" stroke="#263754" stroke-width="2.2" stroke-linecap="round" opacity="0.78" />
+                  <text id="cat-date" x="170" y="214" text-anchor="middle" fill="#263754" font-family="NotoSerifSC, serif" font-size="22" font-weight="600" opacity="0.78" transform="rotate(-2 170 214)">2023.5.17 你好，未来</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="taskbar">
+            <div class="tb-left"><div class="tb-weather"><span>☀</span><span>本市 晴 26°C</span></div></div>
+            <div class="tb-center"><div class="tb-app">⊞</div><div class="tb-app active">📱</div><div class="tb-app active">✳</div><div class="tb-app active">📷</div></div>
+            <div class="tb-right"><span>拼</span><span>22:45 · 2026/05/16</span></div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          const tl = gsap.timeline({ paused: true });
+          const cam = "#s03-camera";
+
+          gsap.set(cam, { x: 0, y: 0, scale: 1 });
+          gsap.set(["#s03-m1", "#s03-m2", "#s03-m3", "#s03-day2-sep", "#s03-m4"], { opacity: 0, y: 16 });
+          gsap.set(["#s03-c-a1", "#s03-c-a2"], { opacity: 0, y: 16 });
+          gsap.set("#s03-clock-badge", { opacity: 0 });
+          gsap.set("#s03-flash-overlay", { opacity: 0 });
+          gsap.set("#s03-webcam-win", { opacity: 0, scale: 0.96 });
+          gsap.set("#s03-paper-ripple", { opacity: 0, scale: 0.6 });
+          gsap.set(["#cat-body", "#cat-tail", "#cat-whiskers"], { strokeDasharray: 600, strokeDashoffset: 600, opacity: 0 });
+          gsap.set(["#cat-eye1", "#cat-eye2", "#cat-date"], { opacity: 0 });
+          gsap.set(".wave-bar", { scaleY: 0.35 });
+
+          // 0.5: Suwan challenge
+          tl.to("#s03-m1", { opacity: 1, y: 0, duration: 0.3 }, 0.5);
+
+          // 3.9: Claude 23:05 lookup + prophecy sent
+          tl.to("#s03-c-a1", { opacity: 1, y: 0, duration: 0.35 }, 3.9);
+          tl.to("#s03-m2", { opacity: 1, y: 0, duration: 0.35 }, 6.8);
+
+          // 9.3: Countdown 23:04:56 -> 23:05:00
+          tl.to("#s03-clock-badge", { opacity: 1, duration: 0.25 }, 9.2);
+          const ck = document.getElementById("s03-clock-val");
+          const pt = document.getElementById("s03-phone-time");
+          tl.to({ p: 0 }, {
+            p: 1, duration: 2.1, ease: "none",
+            onUpdate: function () {
+              const s = Math.min(4, Math.floor(this.progress() * 4.2));
+              if (s < 4) {
+                ck.textContent = "23:04:" + String(56 + s);
+                pt.textContent = "23:04";
+              } else {
+                ck.textContent = "23:05:00";
+                pt.textContent = "23:05";
+              }
+            }
+          }, 9.3);
+
+          // 11.45: Triple light flicker + voice message plays!
+          tl.to("#s03-flash-overlay", { opacity: 0.9, duration: 0.08, yoyo: true, repeat: 5 }, 11.45);
+          tl.to("#s03-m3", { opacity: 1, y: 0, duration: 0.3 }, 11.5);
+          tl.to(".wave-bar", {
+            scaleY: 1.0, duration: 0.24, stagger: { each: 0.05, from: "center" },
+            yoyo: true, repeat: 11, ease: "sine.inOut"
+          }, 11.6);
+          tl.to("#s03-clock-badge", { opacity: 0, duration: 0.3 }, 15.8);
+
+          // 18.03: Claude proposes physical book anchor
+          tl.to("#s03-c-a2", { opacity: 1, y: 0, duration: 0.4 }, 18.03);
+
+          // 27.26: Library photo arrives + Desk Webcam window opens
+          tl.to("#s03-day2-sep", { opacity: 1, y: 0, duration: 0.25 }, 27.0);
+          tl.to("#s03-m4", { opacity: 1, y: 0, duration: 0.35 }, 27.26);
+          tl.to("#s03-webcam-win", { opacity: 1, scale: 1, duration: 0.5, ease: "power2.out" }, 28.5);
+
+          // 32.85: Zoom onto Page 88 & ink materializes onto yellowed paper!
+          tl.to(cam, { x: -1160, y: -420, scale: 1.72, duration: 2.2, ease: "power2.inOut" }, 31.8);
+          tl.to("#s03-paper-ripple", { opacity: 1, scale: 1.25, duration: 1.2, ease: "power2.out" }, 32.85);
+          tl.to("#s03-paper-ripple", { opacity: 0, duration: 1.4, ease: "power2.in" }, 34.4);
+
+          tl.to(["#cat-body", "#cat-tail", "#cat-whiskers"], {
+            opacity: 0.82, strokeDashoffset: 0, duration: 2.4, ease: "power1.inOut"
+          }, 33.1);
+          tl.to(["#cat-eye1", "#cat-eye2", "#cat-date"], { opacity: 0.8, duration: 1.2, ease: "power2.out" }, 34.8);
+
+          window.__timelines["s03-book-cat"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

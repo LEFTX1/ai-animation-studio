@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>1095 天的回声 · 第四集：《6 分钟，60 个字，与 +1095 天》</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <link rel="stylesheet" href="assets/shared/stage.css" />
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #04060a;
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+      .scene-slot {
+        position: absolute;
+        inset: 0;
+      }
+      #subtitle-layer {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 66px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        pointer-events: none;
+        z-index: 500;
+      }
+      #subtitle-text {
+        max-width: 1380px;
+        padding: 8px 22px;
+        border-radius: 10px;
+        background: rgba(5, 8, 14, 0.78);
+        font-family: "NotoSansSC", sans-serif;
+        font-size: 34px;
+        font-weight: 600;
+        line-height: 1.35;
+        color: #ffffff;
+        text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95), 0 0 2px rgba(0, 0, 0, 0.95);
+        letter-spacing: 0.02em;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-width="1920"
+      data-height="1080"
+      data-duration="169.22"
+    >
+      <div
+        id="slot-s01"
+        class="clip scene-slot"
+        data-composition-id="ep04-s01-hell-channel"
+        data-composition-src="compositions/ep04_s01_hell_channel.html"
+        data-start="0.0"
+        data-duration="35.19"
+        data-track-index="0"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="slot-s02"
+        class="clip scene-slot"
+        data-composition-id="ep04-s02-golden-frames"
+        data-composition-src="compositions/ep04_s02_golden_frames.html"
+        data-start="35.19"
+        data-duration="45.817"
+        data-track-index="0"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="slot-s03"
+        class="clip scene-slot"
+        data-composition-id="ep04-s03-warm-closure"
+        data-composition-src="compositions/ep04_s03_warm_closure.html"
+        data-start="81.007"
+        data-duration="36.807"
+        data-track-index="0"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="slot-s04"
+        class="clip scene-slot"
+        data-composition-id="ep04-s04-plus-1095"
+        data-composition-src="compositions/ep04_s04_plus_1095.html"
+        data-start="117.815"
+        data-duration="51.406"
+        data-track-index="0"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <div id="subtitle-layer" class="clip" data-start="0" data-duration="169.22" data-track-index="5">
+        <div id="subtitle-text"></div>
+      </div>
+
+      <audio
+        id="ep-master"
+        src="assets/audio/ep04_master.wav"
+        data-start="0"
+        data-duration="169.22"
+        data-track-index="10"
+        data-volume="1"
+      ></audio>
+    </div>
+
+    <script>
+      (function () {
+        const SUBS = [{"start": 1.0, "end": 4.972, "text": "五秒煎熬的雪花杂音后，我们赌赢了那三成概率"}, {"start": 4.972, "end": 8.377, "text": "屏幕重新接回五月十六日二十二点四十分"}, {"start": 8.377, "end": 11.025, "text": "可丢包率已经冲上百分之六十七"}, {"start": 11.925, "end": 13.651, "text": "图片通道彻底瘫痪"}, {"start": 13.651, "end": 16.886, "text": "我心急敲出的长解释瞬间报错超限"}, {"start": 16.886, "end": 21.2, "text": "信道将在六分钟后永久闭合，再无第四次机会"}, {"start": 22.1, "end": 25.141, "text": "Claude 在波形里摸出了规律："}, {"start": 25.141, "end": 26.035, "text": "每隔十一秒"}, {"start": 26.035, "end": 28.897, "text": "信道会出现一点八秒的低丢包脉冲窗"}, {"start": 28.897, "end": 33.19, "text": "它把全套合法方案压成四条不超过二十五字的黄金短帧"}, {"start": 35.99, "end": 37.692, "text": "第一帧卡着脉冲发出"}, {"start": 37.692, "end": 40.718, "text": "二十三点零五分来电灯闪与短信预言"}, {"start": 40.718, "end": 43.366, "text": "六十秒锁定全新苏晚的绝对信任"}, {"start": 44.266, "end": 47.918, "text": "第二帧把波形异常、程峰与城郊危化仓库"}, {"start": 47.918, "end": 52.585, "text": "投向二零二六年才查到的当年省安监督查组公开专线"}, {"start": 52.585, "end": 56.238, "text": "同时踩中两条最高红线，当天即封仓抓人"}, {"start": 57.138, "end": 61.136, "text": "第三帧让她明早远拍二号配电箱渗液报电力抢修"}, {"start": 61.136, "end": 63.23, "text": "五月十七日当天拉闸换箱"}, {"start": 63.23, "end": 66.276, "text": "从源头拔掉那根要了我命的腐蚀暗线"}, {"start": 67.176, "end": 70.913, "text": "最后十八秒，丢包率突破百分之八十九"}, {"start": 70.913, "end": 73.771, "text": "她焦急问我三年后怎么找到我"}, {"start": 73.771, "end": 76.189, "text": "我没提重症室也没提火场"}, {"start": 76.189, "end": 78.607, "text": "亲手按下了最后一个回车"}, {"start": 81.907, "end": 84.016, "text": "所有死亡通报逐行归零"}, {"start": 84.016, "end": 87.812, "text": "五月十七日十四点二十分，电力拔除暗线"}, {"start": 87.812, "end": 92.029, "text": "十九点整，程峰当场落网；五月十九日暴雨夜"}, {"start": 92.029, "end": 93.505, "text": "地下通道零事故"}, {"start": 94.505, "end": 96.564, "text": "Claude 轻声提醒"}, {"start": 96.564, "end": 99.746, "text": "显示器底下第八十八页的墨迹刚更新了"}, {"start": 99.746, "end": 102.553, "text": "它说后面的内容属于你的私人通信"}, {"start": 102.553, "end": 104.238, "text": "我就不调摄像头看了"}, {"start": 105.238, "end": 106.834, "text": "我翻开泛黄的书页"}, {"start": 106.834, "end": 110.825, "text": "蓝黑小猫旁边多了一行落款五月十八日的字："}, {"start": 110.825, "end": 113.42, "text": "猜下午借走这本书的人就是你"}, {"start": 113.42, "end": 115.615, "text": "我的手机号写在最后一页"}, {"start": 118.715, "end": 120.771, "text": "我笑着拿出手机准备拨号"}, {"start": 120.771, "end": 123.762, "text": "顺手正要拔掉旧手机的数据线。突然"}, {"start": 123.762, "end": 127.127, "text": "Claude 的橙色星爆猛地加速旋转"}, {"start": 127.127, "end": 129.183, "text": "弹出一张深紫色系统日志"}, {"start": 130.183, "end": 131.697, "text": "周砚，先别拔线"}, {"start": 131.697, "end": 135.156, "text": "旧机三秒前重新握手了一条全新会话"}, {"start": 135.156, "end": 138.184, "text": "我核对了气象与世界协调时——"}, {"start": 138.184, "end": 140.779, "text": "这次不是减一千零九十五天"}, {"start": 140.779, "end": 143.374, "text": "而是二零二九年五月十六日"}, {"start": 144.474, "end": 146.799, "text": "停服的手机屏幕再次亮起"}, {"start": 146.799, "end": 150.603, "text": "新编号九零一四发来压缩包：周砚，是我"}, {"start": 150.603, "end": 152.716, "text": "三年后的苏晚。这一次"}, {"start": 152.716, "end": 155.041, "text": "只有二零二六年能拦住它"}, {"start": 156.141, "end": 159.862, "text": "右侧窗口缓缓定格下全剧最后一行字："}, {"start": 159.862, "end": 164.02, "text": "本地只读快照已重新就绪。准备好了，周砚"}];
+        const TOTAL = 169.22;
+        const subEl = document.getElementById("subtitle-text");
+        gsap.set(subEl, { opacity: 0 });
+
+        const tl = gsap.timeline({ paused: true });
+        tl.to({ p: 0 }, {
+          p: 1,
+          duration: TOTAL,
+          ease: "none",
+          onUpdate: function () {
+            const t = this.progress() * TOTAL;
+            let active = "";
+            for (let i = 0; i < SUBS.length; i++) {
+              if (t >= SUBS[i].start && t < SUBS[i].end) {
+                active = SUBS[i].text;
+                break;
+              }
+            }
+            if (active) {
+              subEl.textContent = active;
+              subEl.style.opacity = "1";
+            } else {
+              subEl.textContent = "";
+              subEl.style.opacity = "0";
+            }
+          }
+        }, 0);
+
+        window.__timelines["main"] = tl;
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="../assets/shared/stage.css" />
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          background: #0b0f17;
+        }
+        #ep03-s02-evidence {
+          position: absolute;
+          top: 56px;
+          left: 616px;
+          width: 1244px;
+          height: 874px;
+          background: rgba(10, 15, 25, 0.97);
+          border: 2px solid #f59e0b;
+          border-radius: 16px;
+          box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85);
+          padding: 22px 26px;
+          display: flex;
+          flex-direction: column;
+          gap: 16px;
+          z-index: 44;
+          color: #f1f5f9;
+        }
+        .alert-strip {
+          background: rgba(217, 119, 6, 0.22);
+          border: 1px solid #f59e0b;
+          border-radius: 12px;
+          padding: 12px 18px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          font-size: 18px;
+          font-weight: 700;
+          color: #fde68a;
+        }
+        .ev-grid {
+          flex: 1;
+          display: grid;
+          grid-template-columns: 1.05fr 1fr;
+          gap: 18px;
+        }
+        .ev-card {
+          background: #111827;
+          border: 1px solid #334155;
+          border-radius: 14px;
+          padding: 16px 18px;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+          overflow: hidden;
+        }
+        .puddle-wrap {
+          position: relative;
+          flex: 1;
+          min-height: 290px;
+          border-radius: 12px;
+          overflow: hidden;
+          border: 1px solid #60a5fa;
+          background: #05080f;
+        }
+        .puddle-wrap img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+        }
+        .id-loupe {
+          position: absolute;
+          bottom: 14px;
+          right: 14px;
+          width: 245px;
+          background: rgba(248, 250, 252, 0.96);
+          border: 2px solid #2563eb;
+          border-radius: 10px;
+          padding: 10px 14px;
+          color: #0f172a;
+          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75);
+        }
+        .typing-row {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          font-family: var(--font-mono);
+          font-size: 13px;
+          padding: 7px 10px;
+          border-radius: 8px;
+          background: rgba(255, 255, 255, 0.04);
+          border-left: 4px solid #fbbf24;
+        }
+      </style>
+
+      <div id="root" data-composition-id="ep03-s02-typing-puddle" data-width="1920" data-height="1080">
+        <div id="ep03-s02-cam" class="scene-camera">
+          <div class="desktop-grid-glow"></div>
+
+          <!-- Left: Scrcpy Echo -->
+          <div class="scrcpy-window" id="ep03-s02-scrcpy">
+            <div class="scrcpy-titlebar">
+              <span>Scrcpy · Mi_Old_2023 (USB)</span>
+              <span style="color:#fbbf24;">41% LOSS</span>
+            </div>
+            <div class="phone-screen">
+              <div class="phone-statusbar"><span>22:48</span><span>2023.05.19</span></div>
+              <div class="echo-header">
+                <div class="echo-peer">
+                  <div class="echo-peer-id">已匹配：#7942 (苏晚)</div>
+                  <div class="echo-peer-sub" id="ep03-s02-tsub">已送达 · 对方在线</div>
+                </div>
+                <div class="echo-badge">ONLINE</div>
+              </div>
+              <div class="echo-chat-body">
+                <div class="msg-row me">
+                  <div class="msg-bubble">程峰抓住了，以后没人能伤害你了……好好考你的研，平平安安的，再见。</div>
+                  <div class="msg-time">22:12</div>
+                </div>
+                <div class="msg-row them" id="ep03-s02-reply">
+                  <div class="msg-bubble">听说昨晚学校地下通道还是漏电了，有个大三男生进 ICU 了，好险……谢谢你救了我，你也要好好生活。</div>
+                  <div class="msg-time">22:48</div>
+                </div>
+              </div>
+              <div class="echo-input-bar">
+                <div class="echo-input-box" style="color:#94a3b8;">准备断开 USB 连接…</div>
+                <div class="echo-send-btn">发送</div>
+              </div>
+              <svg class="phone-crack-svg" viewBox="0 0 438 906" fill="none">
+                <path d="M438 140 L312 204 L268 188 L195 256" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Right Base Claude (visible briefly before evidence board opens cleanly over it) -->
+          <div class="claude-window" id="ep03-s02-claude">
+            <div class="claude-titlebar">
+              <div class="claude-brand">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.2">
+                  <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" />
+                </svg>
+                <span>Claude</span>
+              </div>
+              <div class="claude-model-pill">Monitor Ready</div>
+            </div>
+            <div class="claude-body">
+              <div class="claude-assistant-msg">
+                <div class="claude-prose"><p>左边窗口，她回你了。</p></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Visual Highlight 6: Stop Hand Alert + 2 Real-Protocol Forensic Cards -->
+          <div id="ep03-s02-evidence">
+            <div class="alert-strip">
+              <span>⚠ 周砚，停手。别拔线。她在对你撒谎——她早就认出躺在 ICU 里的人是你。</span>
+              <span style="font-family:var(--font-mono);font-size:13px;color:#fcd34d;">ZERO FAKE APIS</span>
+            </div>
+
+            <div class="ev-grid">
+              <!-- Card 1: Real Protocol typing_indicator Heartbeat -->
+              <div class="ev-card" id="ep03-s02-card1">
+                <div style="font-family:var(--font-mono);font-size:13px;color:#7dd3fc;">卡片 1 · 真实状态帧捕获（typing_indicator 亮灭时序）</div>
+                <div style="font-size:16px;font-weight:700;color:#ffffff;">发那句“好险”前，「正在输入…」反复停顿 47 秒</div>
+                <svg viewBox="0 0 520 130" width="100%" height="125" style="background:#050810;border-radius:10px;border:1px solid #1e293b;">
+                  <line x1="20" y1="95" x2="500" y2="95" stroke="#334155" stroke-width="1.5" />
+                  <polyline points="20,95 45,95 45,32 165,32 165,95 195,95 195,32 270,32 270,95 305,95 305,32 435,32 435,95 455,95 455,32 495,32 495,95" fill="none" stroke="#f59e0b" stroke-width="3.5" />
+                  <text x="80" y="24" fill="#fde68a" font-size="12" font-family="CascadiaMono">14s (灭)</text>
+                  <text x="208" y="24" fill="#fde68a" font-size="12" font-family="CascadiaMono">9s (灭)</text>
+                  <text x="342" y="24" fill="#fde68a" font-size="12" font-family="CascadiaMono">18s (灭)</text>
+                  <text x="454" y="24" fill="#4ade80" font-size="12" font-family="CascadiaMono">6s → 发送</text>
+                </svg>
+                <div style="display:flex;flex-direction:column;gap:6px;">
+                  <div class="typing-row"><span>22:47:01 亮起 14 秒 → 熄灭</span><span style="color:#94a3b8;">未发送</span></div>
+                  <div class="typing-row"><span>22:47:19 亮起  9 秒 → 熄灭</span><span style="color:#94a3b8;">未发送</span></div>
+                  <div class="typing-row"><span>22:47:33 亮起 18 秒 → 熄灭</span><span style="color:#94a3b8;">未发送</span></div>
+                  <div class="typing-row" style="border-left-color:#22c55e;"><span>22:47:55 亮起  6 秒 → 发出 28 字</span><span style="color:#4ade80;">SENT</span></div>
+                </div>
+                <div style="font-size:14px;color:#cbd5e1;">“我拿不到她删了什么字，但状态灯时序不会说谎。”</div>
+              </div>
+
+              <!-- Card 2: 400% Puddle Photo + Cat Book + ID Card Overlay -->
+              <div class="ev-card" id="ep03-s02-card2">
+                <div style="font-family:var(--font-mono);font-size:13px;color:#7dd3fc;">卡片 2 · 5.19 校园急救现场图 400% 放大</div>
+                <div class="puddle-wrap">
+                  <img id="ep03-s02-puddleimg" src="assets/images/puddle_cat_idcard.png" alt="雨水里的蓝黑小猫与校园卡" />
+                  <div class="id-loupe" id="ep03-s02-idcard">
+                    <div style="font-size:11px;font-weight:700;color:#1d4ed8;">南区大学校园一卡通</div>
+                    <div style="font-size:17px;font-weight:800;margin-top:3px;">计算机系 · 周砚</div>
+                    <div style="font-family:var(--font-mono);font-size:11px;color:#475569;margin-top:2px;">+ 第 88 页蓝黑小猫实拍</div>
+                  </div>
+                </div>
+                <div style="font-size:15px;line-height:1.55;color:#e2e8f0;">
+                  5 月 18 日下午你从图书馆借走了那本粘了 SD 卡的书。她刷到救援照片的瞬间，<strong>0.1 秒就认出 ICU 里替她挡灾的人是你！</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="taskbar">
+            <div class="tb-left"><div class="tb-weather"><span>⚠</span><span>USB 异常行为阻断 · 协议帧分析</span></div></div>
+            <div class="tb-center"><div class="tb-app active">📱</div><div class="tb-app active">✳</div></div>
+            <div class="tb-right"><span>拼</span><span>23:27 · 2026/05/16</span></div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          const tl = gsap.timeline({ paused: true });
+
+          gsap.set("#ep03-s02-reply", { opacity: 0, y: 12 });
+          gsap.set("#ep03-s02-evidence", { opacity: 0, scale: 0.96 });
+          gsap.set("#ep03-s02-card1", { opacity: 0, y: 14 });
+          gsap.set("#ep03-s02-card2", { opacity: 0, y: 14 });
+          gsap.set("#ep03-s02-puddleimg", { scale: 1.0, transformOrigin: "54% 64%" });
+          gsap.set("#ep03-s02-idcard", { opacity: 0, scale: 0.9 });
+
+          // 0.5: Casual reply pops up in Echo
+          tl.to("#ep03-s02-reply", { opacity: 1, y: 0, duration: 0.45 }, 0.5);
+
+          // 10.058: Urgent Claude alert! Fade underlying right Claude window cleanly to 0 before modal shows
+          tl.to("#ep03-s02-claude", { opacity: 0, duration: 0.2 }, 9.95);
+          tl.to("#ep03-s02-evidence", { opacity: 1, scale: 1, duration: 0.4, ease: "power2.out" }, 10.058);
+
+          // 22.208: Card 1 typing_indicator timeline
+          tl.to("#ep03-s02-card1", { opacity: 1, y: 0, duration: 0.5 }, 22.0);
+          // 32.05: Card 2 400% zoom onto blue-black cat + Zhou Yan student ID
+          tl.to("#ep03-s02-card2", { opacity: 1, y: 0, duration: 0.5 }, 31.8);
+          tl.to("#ep03-s02-puddleimg", { scale: 1.24, duration: 2.5, ease: "power2.inOut" }, 32.5);
+          tl.to("#ep03-s02-idcard", { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.6)" }, 33.8);
+
+          window.__timelines["ep03-s02-typing-puddle"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

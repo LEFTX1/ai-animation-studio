@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="../assets/shared/stage_v6.css" />
+    <script src="../assets/shared/v6_engine.js"></script>
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          background: #060b16;
+        }
+        #v6s1-usb-modal {
+          position: absolute;
+          top: 500px;
+          left: 740px;
+          width: 560px;
+          background: rgba(24, 32, 48, 0.96);
+          border: 1px solid rgba(255, 255, 255, 0.18);
+          border-radius: 12px;
+          box-shadow: 0 24px 70px rgba(0, 0, 0, 0.72);
+          padding: 18px 22px;
+          z-index: 26;
+        }
+        .usb-track {
+          height: 8px;
+          border-radius: 999px;
+          background: #273246;
+          overflow: hidden;
+          margin: 10px 0;
+        }
+        .usb-fill {
+          height: 100%;
+          width: 100%;
+          background: linear-gradient(90deg, #38bdf8, #22c55e);
+          transform-origin: 0 50%;
+        }
+        #v6s1-phone-home {
+          position: relative;
+          flex: 1;
+          padding: 40px 26px;
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          grid-auto-rows: 110px;
+          gap: 18px;
+          background: radial-gradient(circle at 50% 25%, #1d273b 0%, #0b0e15 78%);
+          z-index: 6;
+        }
+        .app-tile {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 7px;
+        }
+        .app-sq {
+          position: relative;
+          width: 64px;
+          height: 64px;
+          border-radius: 16px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 21px;
+          font-weight: 700;
+          border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+        .app-name {
+          font-size: 13px;
+          color: #cbd5e1;
+        }
+        .red-dot {
+          position: absolute;
+          top: -6px;
+          right: -6px;
+          width: 24px;
+          height: 24px;
+          border-radius: 999px;
+          background: #dc2626;
+          color: #ffffff;
+          font-size: 13px;
+          font-weight: 700;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          box-shadow: 0 0 14px rgba(220, 38, 38, 0.85);
+        }
+        #v6s1-echo-app {
+          position: absolute;
+          inset: 32px 0 16px 0;
+          display: flex;
+          flex-direction: column;
+          background: #0b0e15;
+          z-index: 10;
+        }
+        #v6s1-splash {
+          position: absolute;
+          inset: 0;
+          background: #080b10;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 10px;
+          z-index: 18;
+          padding: 24px;
+          text-align: center;
+        }
+        #v6s1-photo-viewer {
+          position: absolute;
+          top: 44px;
+          left: 210px;
+          width: 1500px;
+          height: 928px;
+          background: #141821;
+          border: 1px solid rgba(255, 255, 255, 0.22);
+          border-radius: 12px;
+          box-shadow: 0 34px 96px rgba(0, 0, 0, 0.88);
+          overflow: hidden;
+          display: flex;
+          flex-direction: column;
+          z-index: 52;
+        }
+      </style>
+
+      <div id="root" data-composition-id="ep01v6-s01-discovery" data-width="1920" data-height="1080">
+        <div id="v6s1-cam" class="win11-stage">
+          <svg class="win11-bloom-svg" viewBox="0 0 1920 1080" fill="none">
+            <path d="M980 540 C1080 310, 1460 280, 1540 520 C1610 740, 1280 910, 1020 760 C820 645, 890 360, 1140 240" stroke="rgba(96,165,250,0.22)" stroke-width="48" stroke-linecap="round" />
+          </svg>
+
+          <!-- Right: Reference-Style Claude Desktop -->
+          <div class="claude-window-v3" id="v6s1-claude">
+            <div class="claude-topbar-v3">
+              <div class="claude-top-left">
+                <span>☰</span>
+                <span>log_stream.py · 本地代码分析</span>
+              </div>
+              <div class="w11-caption-btns"><span>—</span><span>□</span><span>×</span></div>
+            </div>
+
+            <div class="claude-thread-viewport">
+              <div class="claude-thread-inner">
+                <div class="claude-greet">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.2">
+                    <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" />
+                  </svg>
+                  <span>晚上好，周砚</span>
+                </div>
+
+                <div class="claude-user-turn">帮我把这套本地日志解析脚本改一下，大文件一跑就占满内存。</div>
+
+                <div class="claude-ai-turn">
+                  <div class="cl-think-v6">
+                    <div class="cl-think-head">已思考 2 秒 ›</div>
+                  </div>
+                  <div class="cl-tool-card">
+                    <div class="cl-tool-header">
+                      <span>使用了 1 个工具</span>
+                      <span>⌄</span>
+                    </div>
+                    <div class="cl-tool-list">
+                      <div class="cl-tool-item">
+                        <div class="cl-tool-left">
+                          <div class="cl-step-icon">📄</div>
+                          <div class="cl-step-copy">
+                            <div class="cl-step-title">读取并重构 log_stream.py</div>
+                            <div class="cl-step-sub">改为逐行流式读取 · 峰值内存 1.4 GB → 18 MB</div>
+                          </div>
+                        </div>
+                        <div class="cl-step-state done">✓</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="claude-prose-v3">改好了，现在十几个 G 的日志文件也能稳稳跑完。还有别的要收拾的吗？</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="claude-input-area-v3">
+              <div class="claude-composer-v3">
+                <div class="claude-composer-text" style="color:#635c52;">回复 Claude…</div>
+                <div class="claude-composer-footer-v3">
+                  <div class="composer-tools-left"><span>+</span><span>☷</span><span>◷</span></div>
+                  <div class="composer-tools-right">
+                    <span>Claude</span>
+                    <div class="claude-send-btn">↑</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Left Foreground: Compact Cracked-Screen Phone + USB-C Cable -->
+          <div class="phone-rig" id="v6s1-phone-rig">
+            <div class="phone-chassis">
+              <div class="phone-btn-vol"></div>
+              <div class="phone-btn-pwr"></div>
+              <div class="phone-oled">
+                <div class="phone-earpiece"></div>
+                <div class="phone-punch-hole"></div>
+                <div class="phone-notch-row">
+                  <span>22:38</span>
+                  <span>无服务 · Wi-Fi · 42%</span>
+                </div>
+
+                <div id="v6s1-phone-home">
+                  <div class="app-tile">
+                    <div class="app-sq" style="background:#1e3a5f;color:#93c5fd;">相册</div>
+                    <div class="app-name">相册</div>
+                  </div>
+                  <div class="app-tile">
+                    <div class="app-sq" style="background:#3f3f46;color:#fde047;">备忘</div>
+                    <div class="app-name">备忘录</div>
+                  </div>
+                  <div class="app-tile" id="v6s1-echo-tile">
+                    <div class="app-sq" style="background:#151d2e;color:#7dd3fc;border-color:#38bdf8;">
+                      <span>E</span>
+                      <div class="red-dot">1</div>
+                    </div>
+                    <div class="app-name">Echo</div>
+                  </div>
+                </div>
+
+                <div id="v6s1-echo-app">
+                  <div id="v6s1-splash">
+                    <div style="font-size:34px;font-weight:800;color:#7dd3fc;letter-spacing:0.12em;">ECHO</div>
+                    <div style="font-size:13px;color:#94a3b8;">随机 1v1 · 退出即永久失联</div>
+                  </div>
+                  <div class="echo-header">
+                    <div>
+                      <div class="echo-peer-id">已匹配：#7942</div>
+                      <div class="echo-peer-sub">匿名随机房间 · 勿泄露个人隐私</div>
+                    </div>
+                    <div class="echo-badge">LIVE</div>
+                  </div>
+                  <div class="echo-chat-body">
+                    <div class="echo-chat-scroll">
+                      <div class="echo-notice">已连接随机对象 #7942</div>
+                      <div class="msg-row them" id="v6s1-m1">
+                        <div class="msg-bubble">外面雷雨突然停电了，宿舍楼下黑得吓人。刚才群里说明天发暴雨红色预警，真的假的？</div>
+                        <div class="msg-time">22:36</div>
+                      </div>
+                      <div class="msg-row me" id="v6s1-m2">
+                        <div class="msg-bubble">你发错频道了吧，我这儿大晴天，热得开空调。</div>
+                        <div class="msg-time">22:39</div>
+                      </div>
+                      <div class="msg-row them" id="v6s1-m3">
+                        <div class="msg-bubble">怎么可能，我就在南区大学城啊，你看窗外。</div>
+                        <div class="msg-time">22:39</div>
+                      </div>
+                      <div class="msg-row them" id="v6s1-m4">
+                        <div class="msg-photo-card" id="v6s1-photo-thumb" style="width:200px;"><img src="assets/images/rainy_mall_2023.png" alt="雨夜商场" /></div>
+                        <div class="msg-time">22:40</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="echo-input-bar">
+                    <div class="echo-input-box"><span id="v6s1-typed"></span><span class="caret" id="v6s1-caret"></span></div>
+                    <div class="echo-send-btn" id="v6s1-p-send">发送</div>
+                    <div class="sogou-ime-v4" id="v6s1-sogou" style="bottom:66px;left:14px;">
+                      <div class="sogou-pinyin" id="v6s1-pinyin">n</div>
+                      <div class="sogou-cands" id="v6s1-cands"><span class="sel">1.你</span><span>2.那</span><span>3.年</span></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="android-nav-pill"></div>
+                <div class="phone-glass-glare"></div>
+                <svg class="phone-shatter-svg" viewBox="0 0 428 790" fill="none">
+                  <g stroke="rgba(0,0,0,0.55)" stroke-width="2.2" stroke-linecap="round">
+                    <path d="M388 54 L338 78 L292 74 L252 98" />
+                    <path d="M388 54 L412 112 L398 156" />
+                    <path d="M26 680 L76 650 L128 660 L178 630" />
+                  </g>
+                  <g stroke="rgba(225,242,255,0.62)" stroke-width="1.05" stroke-linecap="round">
+                    <path d="M388 54 L338 78 L292 74 L252 98" />
+                    <path d="M388 54 L412 112 L398 156" />
+                    <path d="M26 680 L76 650 L128 660 L178 630" />
+                  </g>
+                </svg>
+              </div>
+            </div>
+            <svg class="usb-cable-svg" viewBox="0 0 660 180" fill="none">
+              <path d="M 227 56 C 227 104, 290 112, 658 112" stroke="rgba(0,0,0,0.65)" stroke-width="15" stroke-linecap="round" />
+              <path d="M 227 54 C 227 102, 290 110, 658 110" stroke="#222938" stroke-width="10.5" stroke-linecap="round" />
+              <path d="M 227 54 C 227 102, 290 110, 658 110" stroke="rgba(148,163,184,0.34)" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round" />
+              <rect x="213" y="-2" width="28" height="8" rx="2" fill="#94a3b8" />
+              <rect x="208" y="4" width="38" height="38" rx="6" fill="#2b3344" stroke="#64748b" stroke-width="1" />
+              <rect x="218" y="42" width="18" height="16" rx="3" fill="#171d29" />
+              <circle cx="227" cy="22" r="3.5" fill="#38bdf8" />
+            </svg>
+          </div>
+
+          <!-- Win11 File Copy Dialog -->
+          <div id="v6s1-usb-modal">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:700;color:#f8fafc;">
+              <span>正在从 Mi_Old_2023\DCIM\Camera 复制老照片</span>
+              <span style="color:#4ade80;font-family:var(--font-mono);" id="v6s1-usb-pct">96%</span>
+            </div>
+            <div style="font-family:var(--font-mono);font-size:13px;color:#94a3b8;margin-top:6px;">目标：D:\搬家整理\大学备份 (412 个项目)</div>
+            <div class="usb-track"><div class="usb-fill" id="v6s1-usb-fill"></div></div>
+            <div style="font-family:var(--font-mono);font-size:12px;color:#cbd5e1;">已完成 · 全部照片备份就绪</div>
+          </div>
+
+          <!-- Win11 Photos App w/ Bottom Zoom Slider -->
+          <div id="v6s1-photo-viewer">
+            <div class="pv-bar">
+              <span>照片 · IMG_20230516_2240.jpg (1200 × 896)</span>
+              <div class="w11-caption-btns dark" id="v6s1-pv-close"><span>—</span><span>□</span><span>×</span></div>
+            </div>
+            <div class="pv-canvas">
+              <div class="pv-zoom-toast" id="v6s1-pv-toast">100%</div>
+              <img id="v6s1-pv-img" src="assets/images/rainy_mall_2023.png" alt="雨夜商场照片" style="transform-origin: 58% 28%;" />
+            </div>
+            <div class="pv-footer-bar">
+              <div class="pv-footer-left">
+                <span>1200 × 896</span>
+                <span style="color:#94a3b8;">· 2.4 MB</span>
+              </div>
+              <div class="pv-zoom-controls">
+                <div class="pv-zoom-btn">−</div>
+                <div class="pv-slider-track">
+                  <div class="pv-slider-fill" id="v6s1-pv-fill"></div>
+                  <div class="pv-slider-thumb" id="v6s1-pv-thumb"></div>
+                </div>
+                <div class="pv-zoom-btn">+</div>
+                <div class="pv-zoom-pct" id="v6s1-pv-pct">100%</div>
+              </div>
+              <div class="pv-footer-right">
+                <span>[ ] 适应窗口</span>
+                <span>ⓘ 信息</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="win11-taskbar" id="v6s1-tb">
+            <div class="w11-tb-left">
+              <div class="w11-weather-pill"><span>☀</span><span>26°C 晴 · 连续 9 日无降水</span></div>
+            </div>
+            <div class="w11-tb-center">
+              <div class="w11-tb-icon">⊞</div>
+              <div class="w11-search-pill"><span>🔍</span><span>搜索</span></div>
+              <div class="w11-tb-icon">📁</div>
+              <div class="w11-tb-icon">🌐</div>
+              <div class="w11-tb-icon active">✳</div>
+            </div>
+            <div class="w11-tb-right">
+              <span>^</span><span>📶</span><span>🔊</span><span>中</span>
+              <div class="w11-clock"><span>22:40</span><span>2026/5/16</span></div>
+            </div>
+          </div>
+
+          <svg class="ui-cursor" id="v6s1-cursor" viewBox="0 0 28 32">
+            <path d="M3 2 L3 25 L9 19 L14 29 L18 27 L13 17 L22 17 Z" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+          </svg>
+        </div>
+
+        <div class="mono-overlay-v4" id="v6s1-whisper">
+          <div class="mono-overlay-line">Echo 这款软件，两年前公司就已经倒闭停服了。</div>
+        </div>
+
+        <div class="mono-overlay-v4" id="v6s1-mono-center">
+          <div class="mono-overlay-line" id="v6s1-mc-l1">三公里外的那块楼顶大屏……</div>
+          <div class="mono-overlay-line" id="v6s1-mc-l2">
+            <span class="mono-em-blue">2024 年修地铁口的时候</span>，就已经拆掉了。
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          const tl = gsap.timeline({ paused: true });
+          const cam = "#v6s1-cam";
+          const cur = "#v6s1-cursor";
+          const usbPct = document.getElementById("v6s1-usb-pct");
+
+          gsap.set(cam, { x: 0, y: 0, scale: 1 });
+          gsap.set(cur, { x: 900, y: 420 });
+          gsap.set("#v6s1-usb-modal", { opacity: 1, scale: 1 });
+          gsap.set("#v6s1-usb-fill", { scaleX: 0.94 });
+          gsap.set("#v6s1-echo-app", { opacity: 0 });
+          gsap.set("#v6s1-splash", { opacity: 0 });
+          gsap.set(["#v6s1-m1", "#v6s1-m2", "#v6s1-m3", "#v6s1-m4"], { opacity: 0, y: 12 });
+          gsap.set(["#v6s1-sogou", "#v6s1-caret", "#v6s1-whisper"], { opacity: 0 });
+          gsap.set("#v6s1-photo-viewer", { opacity: 0, scale: 0.96 });
+          gsap.set("#v6s1-pv-toast", { opacity: 0 });
+          gsap.set(["#v6s1-mono-center", "#v6s1-mc-l1", "#v6s1-mc-l2"], { opacity: 0, y: 10 });
+
+          // 0.35 - 3.6: USB finishes -> close modal
+          tl.to("#v6s1-usb-fill", { scaleX: 1, duration: 1.4, ease: "power2.out" }, 0.35);
+          tl.to({ p: 96 }, {
+            p: 100, duration: 1.4, ease: "none",
+            onUpdate: function () { usbPct.textContent = Math.round(96 + 4 * this.progress()) + "%"; }
+          }, 0.35);
+          tl.to(cur, { x: 1270, y: 518, duration: 0.55, ease: "power2.inOut" }, 2.4);
+          tl.to("#v6s1-usb-modal", { opacity: 0, scale: 0.95, duration: 0.25 }, 3.2);
+
+          // 3.9 - 8.1: Move to Echo badge -> monologue -> open Echo
+          tl.to(cur, { x: 382, y: 215, duration: 0.65, ease: "power2.inOut" }, 3.9);
+          tl.to("#v6s1-whisper", { opacity: 1, duration: 0.4 }, 4.65);
+          tl.to("#v6s1-whisper", { opacity: 0, duration: 0.35 }, 7.65);
+
+          // 8.1 - 12.2: Open Echo -> focus compact phone -> hold m1 long enough to read!
+          tl.to("#v6s1-echo-tile", { scale: 0.93, duration: 0.08, yoyo: true, repeat: 1 }, 8.1);
+          tl.to("#v6s1-phone-home", { opacity: 0, duration: 0.18 }, 8.2);
+          tl.to("#v6s1-echo-app", { opacity: 1, duration: 0.22 }, 8.25);
+          tl.to("#v6s1-splash", { opacity: 1, duration: 0.12 }, 8.3);
+          tl.to("#v6s1-splash", { opacity: 0, duration: 0.3 }, 8.95);
+          tl.to(cam, { ...V6.camPhoneFocus(), duration: 0.48, ease: "power2.out" }, 9.45);
+          tl.to("#v6s1-m1", { opacity: 1, y: 0, duration: 0.32 }, 9.55);
+
+          // 12.0 - 18.6: Keep BOTH message and input visible during typing -> Send!
+          tl.to(cur, { x: 348, y: 819, duration: 0.42, ease: "power2.inOut" }, 11.9);
+          const pRes = V6.addPinyinTyping(tl, {
+            start: 12.4,
+            typedEl: document.getElementById("v6s1-typed"),
+            imeEl: document.getElementById("v6s1-sogou"),
+            pyEl: document.getElementById("v6s1-pinyin"),
+            candsEl: document.getElementById("v6s1-cands"),
+            caretEl: document.getElementById("v6s1-caret"),
+            charDur: 0.052,
+            commitPause: 0.065,
+            baseLeft: 14,
+            maxLeft: 180,
+            charWidth: 11,
+            segments: [
+              { py: "ni", cands: ["1.你", "2.那", "3.年"], commit: "你" },
+              { py: "fa'cuo", cands: ["1.发错", "2.发出", "3.罚错"], commit: "发错" },
+              { py: "pin'dao", cands: ["1.频道", "2.品道", "3.贫道"], commit: "频道" },
+              { py: "le'ba", cands: ["1.了吧", "2.乐吧", "3.了把"], commit: "了吧" },
+              { raw: "，" },
+              { py: "wo'zhe'er", cands: ["1.我这儿", "2.卧这儿", "3.我这"], commit: "我这儿" },
+              { py: "da'qing'tian", cands: ["1.大晴天", "2.大清天", "3.打晴"], commit: "大晴天" },
+              { raw: "，" },
+              { py: "re'de", cands: ["1.热的", "2.热得", "3.惹得"], commit: "热得" },
+              { py: "kai'kong'tiao", cands: ["1.开空调", "2.开空条", "3.凯空"], commit: "开空调" },
+              { raw: "。" },
+            ],
+          });
+
+          const s1Done = V6.addSendClick(tl, {
+            start: pRes.endTime + 0.14,
+            curEl: cur,
+            btnX: 432,
+            btnY: 819,
+            sendBtnEl: "#v6s1-p-send",
+            typedEl: document.getElementById("v6s1-typed"),
+            caretEl: document.getElementById("v6s1-caret"),
+            fullText: pRes.fullText,
+          });
+          tl.to("#v6s1-m2", { opacity: 1, y: 0, duration: 0.28 }, s1Done + 0.05);
+
+          // 18.6 - 23.8: Peer replies + sends rainy_mall_2023.png -> comfortable reading hold
+          tl.to("#v6s1-m3", { opacity: 1, y: 0, duration: 0.28 }, s1Done + 0.9);
+          tl.to("#v6s1-m4", { opacity: 1, y: 0, duration: 0.34 }, s1Done + 2.3);
+
+          // 23.8 - 30.2: Open Win11 Photos -> Drag zoom slider 100% -> 228%
+          const pvAt = s1Done + 4.4;
+          tl.to(cur, { x: 205, y: 690, duration: 0.42, ease: "power2.inOut" }, pvAt);
+          tl.to(["#v6s1-phone-rig", "#v6s1-claude"], { opacity: 0, duration: 0.22 }, pvAt + 0.45);
+          tl.to(cam, { x: 0, y: 0, scale: 1, duration: 0.45, ease: "power2.out" }, pvAt + 0.5);
+          tl.to("#v6s1-photo-viewer", { opacity: 1, scale: 1, duration: 0.35, ease: "power2.out" }, pvAt + 0.55);
+
+          const zoomEnd = V6.addPhotoZoom(tl, {
+            start: pvAt + 1.8,
+            imgEl: document.getElementById("v6s1-pv-img"),
+            curEl: cur,
+            thumbEl: document.getElementById("v6s1-pv-thumb"),
+            fillEl: document.getElementById("v6s1-pv-fill"),
+            pctEl: document.getElementById("v6s1-pv-pct"),
+            toastEl: document.getElementById("v6s1-pv-toast"),
+            fromScale: 1.0,
+            toScale: 2.28,
+            trackLeftX: 818,
+            trackW: 220,
+            trackY: 946,
+            zoomDur: 1.45,
+            baseOrigin: "58% 28%",
+            panX: -40,
+            panY: 18,
+            canvasDragFromX: 960,
+            canvasDragFromY: 460,
+          });
+
+          // Monologue floats gently over zoomed LED billboard
+          const mAt = zoomEnd + 0.2;
+          tl.to("#v6s1-pv-img", { filter: "brightness(0.74)", duration: 0.55 }, mAt);
+          tl.to("#v6s1-mono-center", { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, mAt + 0.15);
+          tl.to("#v6s1-mc-l1", { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, mAt + 0.35);
+          tl.to("#v6s1-mc-l2", { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, mAt + 2.35);
+
+          const closeAt = mAt + 5.8;
+          tl.to("#v6s1-mono-center", { opacity: 0, duration: 0.4 }, closeAt);
+          tl.to("#v6s1-pv-img", { filter: "brightness(1)", duration: 0.35 }, closeAt + 0.1);
+          tl.to(cur, { x: 1684, y: 66, duration: 0.42, ease: "power2.out" }, closeAt + 0.55);
+          tl.to("#v6s1-pv-close", { scale: 0.9, duration: 0.07, yoyo: true, repeat: 1 }, closeAt + 1.0);
+          tl.to("#v6s1-photo-viewer", { opacity: 0, scale: 0.96, duration: 0.25 }, closeAt + 1.15);
+          tl.to(["#v6s1-phone-rig", "#v6s1-claude"], { opacity: 1, duration: 0.24 }, closeAt + 1.2);
+
+          window.__timelines["ep01v6-s01-discovery"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

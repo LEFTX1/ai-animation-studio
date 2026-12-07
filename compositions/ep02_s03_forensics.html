@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="../assets/shared/stage.css" />
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          background: #060911;
+        }
+        #ep02-s03-mount-banner {
+          position: absolute;
+          top: 52px;
+          left: 616px;
+          right: 54px;
+          height: 62px;
+          background: #131c2e;
+          border: 1px solid #38bdf8;
+          border-radius: 14px;
+          padding: 0 24px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          font-family: var(--font-mono);
+          font-size: 16px;
+          color: #e0f2fe;
+          z-index: 44;
+        }
+        #ep02-s03-dash {
+          position: absolute;
+          top: 130px;
+          left: 60px;
+          right: 60px;
+          bottom: 136px;
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 22px;
+          z-index: 42;
+        }
+        .track-card {
+          background: rgba(15, 21, 34, 0.96);
+          border: 1px solid rgba(148, 163, 184, 0.28);
+          border-radius: 16px;
+          padding: 20px 22px;
+          display: flex;
+          flex-direction: column;
+          gap: 14px;
+          color: #f1f5f9;
+          box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7);
+          overflow: hidden;
+        }
+        .track-head {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+          padding-bottom: 10px;
+        }
+        .track-tag {
+          font-family: var(--font-mono);
+          font-size: 12px;
+          padding: 3px 10px;
+          border-radius: 999px;
+          background: rgba(56, 189, 248, 0.16);
+          color: #7dd3fc;
+          border: 1px solid rgba(56, 189, 248, 0.4);
+        }
+        .track-title {
+          font-size: 19px;
+          font-weight: 700;
+          color: #f8fafc;
+        }
+        .relay-photo-wrap {
+          position: relative;
+          height: 290px;
+          border-radius: 12px;
+          overflow: hidden;
+          border: 1px solid rgba(251, 191, 36, 0.45);
+          background: #04070d;
+        }
+        .relay-photo-wrap img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+          filter: brightness(1.38) contrast(1.25);
+        }
+        .relay-reticle {
+          position: absolute;
+          top: 136px;
+          left: 274px;
+          width: 122px;
+          height: 68px;
+          border: 3px solid #f59e0b;
+          border-radius: 8px;
+          box-shadow: 0 0 22px rgba(245, 158, 11, 0.7);
+        }
+        .track-callout {
+          background: rgba(255, 255, 255, 0.05);
+          border: 1px solid rgba(255, 255, 255, 0.12);
+          border-radius: 10px;
+          padding: 12px 14px;
+          font-size: 14px;
+          line-height: 1.55;
+          color: #cbd5e1;
+        }
+        .forum-snippet {
+          background: #1e293b;
+          border-left: 4px solid #38bdf8;
+          border-radius: 8px;
+          padding: 10px 12px;
+          font-size: 13px;
+          line-height: 1.5;
+          color: #e2e8f0;
+        }
+        .chengfeng-banner {
+          background: linear-gradient(135deg, rgba(127, 29, 29, 0.92), rgba(69, 10, 10, 0.95));
+          border: 2px solid #ef4444;
+          border-radius: 12px;
+          padding: 14px 16px;
+          color: #fee2e2;
+        }
+      </style>
+
+      <div id="root" data-composition-id="ep02-s03-forensics" data-width="1920" data-height="1080">
+        <div id="ep02-s03-cam" class="scene-camera">
+          <div class="desktop-grid-glow"></div>
+
+          <!-- Top Banner: 3.2 GB SD Card Mounted -->
+          <div id="ep02-s03-mount-banner">
+            <span>▶ 已挂载 E:\SUWAN_BACKUP_2023 (3.2 GB · 1,428 个文件)</span>
+            <span style="color:#4ade80;" id="ep02-s03-timer">PARALLEL 3-TRACK ANALYSIS · 4.1s</span>
+          </div>
+
+          <!-- 3-Column Concurrent Dark Forensic Dashboard -->
+          <div id="ep02-s03-dash">
+            <!-- Module 1: Box #2 Shadow Enhancement +800% -->
+            <div class="track-card" id="ep02-s03-m1">
+              <div class="track-head">
+                <div class="track-title">模块 1 · 配电箱暗影提亮 +800%</div>
+                <div class="track-tag">VISION</div>
+              </div>
+              <div class="relay-photo-wrap">
+                <img src="assets/images/relay_box_corner.png" alt="配电箱底角无线继电器" />
+                <div class="relay-reticle" id="ep02-s03-reticle"></div>
+              </div>
+              <div class="track-callout">
+                <div style="color:#fbbf24;font-weight:700;font-family:var(--font-mono);margin-bottom:4px;">检出异常外挂硬件：</div>
+                火柴盒大小磁吸黑盒——<strong>改装 4G 无线延时合闸继电器</strong>（带操盘者指纹与物联网 SIM 卡），外挂于 2 号箱底角盲区。
+              </div>
+              <div class="track-callout" style="font-family:var(--font-mono);font-size:13px;color:#93c5fd;">
+                备注：箱底另见 5.15 残留蚀刻液渗痕
+              </div>
+            </div>
+
+            <!-- Module 2: 2022 Bridge Collapse Sensor + 0.42Hz Filter Tampering -->
+            <div class="track-card" id="ep02-s03-m2">
+              <div class="track-head">
+                <div class="track-title">模块 2 · 3.2GB 课程样本波形</div>
+                <div class="track-tag" style="background:rgba(245,158,11,0.16);color:#fcd34d;border-color:#f59e0b;">SIGNAL</div>
+              </div>
+              <div style="background:#050810;border:1px solid #1e293b;border-radius:12px;padding:12px;">
+                <div style="font-family:var(--font-mono);font-size:12px;color:#94a3b8;margin-bottom:6px;">
+                  2022.11 城东跨江立交桥支座坍塌 · 公开样本
+                </div>
+                <svg viewBox="0 0 460 220" width="100%" height="215">
+                  <line x1="24" y1="185" x2="440" y2="185" stroke="#334155" stroke-width="1.5" />
+                  <line x1="24" y1="30" x2="24" y2="185" stroke="#334155" stroke-width="1.5" />
+                  <!-- Threshold dashed line -->
+                  <line x1="24" y1="78" x2="440" y2="78" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="6 4" />
+                  <text x="32" y="70" fill="#fbbf24" font-size="12" font-family="CascadiaMono">预警阈值 (坍塌前 18h)</text>
+                  <!-- True spike wave in red -->
+                  <path id="ep02-wave-red" d="M24 150 L80 146 L130 142 L175 110 L215 36 L248 44 L290 132 L350 145 L435 148" fill="none" stroke="#ef4444" stroke-width="3.2" />
+                  <!-- Tampered smoothed wave in green -->
+                  <path id="ep02-wave-green" d="M24 150 Q 130 148, 225 138 T 435 148" fill="none" stroke="#22c55e" stroke-width="3" stroke-dasharray="5 3" />
+                  <circle cx="215" cy="36" r="7" fill="#ef4444" />
+                  <text x="230" y="42" fill="#fca5a5" font-size="13" font-family="NotoSansSC">被抹平的共振峰值</text>
+                  <text x="150" y="166" fill="#4ade80" font-size="12" font-family="NotoSansSC">注入 0.42Hz 异常平滑滤波器 → 伪合格绿线</text>
+                </svg>
+              </div>
+              <div class="forum-snippet">
+                <div style="font-family:var(--font-mono);color:#7dd3fc;margin-bottom:4px;">5 月 10 日 · 苏晚匿名求助帖：</div>
+                “做大作业跑公开样本，为什么这一段滤波系数怪怪的，感觉像手动平滑过？附部分参数……”
+              </div>
+              <div class="track-callout" style="color:#fecaca;border-color:rgba(239,68,68,0.4);">
+                苏晚无意间用课程大作业，捅破了一起致死工程数据造假案。
+              </div>
+            </div>
+
+            <!-- Module 3: 140万人城市集合交集收敛 → 程峰 -->
+            <div class="track-card" id="ep02-s03-m3">
+              <div class="track-head">
+                <div class="track-title">模块 3 · 资质双集合交集</div>
+                <div class="track-tag" style="background:rgba(239,68,68,0.18);color:#fca5a5;border-color:#ef4444;">MATCH</div>
+              </div>
+              <div style="background:#050810;border:1px solid #1e293b;border-radius:12px;padding:10px;">
+                <svg viewBox="0 0 460 225" width="100%" height="220">
+                  <g id="ep02-venn-left">
+                    <circle cx="165" cy="112" r="88" fill="rgba(59,130,246,0.18)" stroke="#60a5fa" stroke-width="2.5" />
+                    <text x="82" y="88" fill="#93c5fd" font-size="13" font-family="NotoSansSC">2022 坍塌案</text>
+                    <text x="74" y="108" fill="#93c5fd" font-size="13" font-family="NotoSansSC">无责报告签字人</text>
+                    <text x="98" y="132" fill="#ffffff" font-size="18" font-weight="700" font-family="CascadiaMono">17 人</text>
+                  </g>
+                  <g id="ep02-venn-right">
+                    <circle cx="295" cy="112" r="88" fill="rgba(245,158,11,0.16)" stroke="#fbbf24" stroke-width="2.5" />
+                    <text x="275" y="88" fill="#fde68a" font-size="13" font-family="NotoSansSC">2023.5 南区市政</text>
+                    <text x="275" y="108" fill="#fde68a" font-size="13" font-family="NotoSansSC">智慧机电通行证</text>
+                    <text x="302" y="132" fill="#ffffff" font-size="18" font-weight="700" font-family="CascadiaMono">89 人</text>
+                  </g>
+                  <circle id="ep02-venn-hit" cx="230" cy="112" r="24" fill="rgba(239,68,68,0.45)" stroke="#ef4444" stroke-width="3" />
+                  <text x="218" y="117" fill="#ffffff" font-size="14" font-weight="700" font-family="CascadiaMono">= 1</text>
+                </svg>
+              </div>
+              <div class="chengfeng-banner" id="ep02-s03-cf">
+                <div style="font-family:var(--font-mono);font-size:12px;color:#fca5a5;">唯一重合嫌疑目标 · 140 万人收敛完成</div>
+                <div style="font-size:24px;font-weight:800;margin-top:4px;">程峰 · 39 岁</div>
+                <div style="font-size:14px;color:#fecaca;margin-top:2px;">高级机电与结构安全复核工程师</div>
+              </div>
+              <div class="track-callout" style="color:#bbf7d0;border-color:#22c55e;">
+                Claude 建议：明早（5.18）带 3 份实锤实名报经侦与公安——人赃并获，毫无翻盘可能。
+              </div>
+            </div>
+          </div>
+
+          <div class="taskbar">
+            <div class="tb-left"><div class="tb-weather"><span>☀</span><span>本市 晴 26°C · 连续 9 日无降水</span></div></div>
+            <div class="tb-center"><div class="tb-app">⊞</div><div class="tb-app">📱</div><div class="tb-app active">✳</div><div class="tb-app active">📁</div></div>
+            <div class="tb-right"><span>拼</span><span>23:20 · 2026/05/16</span></div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          const tl = gsap.timeline({ paused: true });
+          const cam = "#ep02-s03-cam";
+
+          gsap.set(cam, { x: 0, y: 0, scale: 1 });
+          gsap.set("#ep02-s03-mount-banner", { opacity: 0, y: -12 });
+          gsap.set(["#ep02-s03-m1", "#ep02-s03-m2", "#ep02-s03-m3"], { opacity: 0, y: 20 });
+          gsap.set("#ep02-s03-reticle", { opacity: 0, scale: 1.4 });
+          gsap.set("#ep02-wave-red", { opacity: 0 });
+          gsap.set("#ep02-venn-left", { x: -35, opacity: 0 });
+          gsap.set("#ep02-venn-right", { x: 35, opacity: 0 });
+          gsap.set(["#ep02-venn-hit", "#ep02-s03-cf"], { opacity: 0, scale: 0.92 });
+
+          // 0.5: Mount SD banner
+          tl.to("#ep02-s03-mount-banner", { opacity: 1, y: 0, duration: 0.45 }, 0.5);
+          // 2.4: Concurrent 3 tracks appear
+          tl.to("#ep02-s03-m1", { opacity: 1, y: 0, duration: 0.45 }, 2.4);
+          tl.to("#ep02-s03-m2", { opacity: 1, y: 0, duration: 0.45 }, 2.7);
+          tl.to("#ep02-s03-m3", { opacity: 1, y: 0, duration: 0.45 }, 3.0);
+
+          // 8.398: Focus Module 1 reticle
+          tl.to("#ep02-s03-reticle", { opacity: 1, scale: 1, duration: 0.45, ease: "power2.out" }, 8.398);
+          tl.to("#ep02-s03-m1", { borderColor: "#f59e0b", duration: 0.3 }, 8.5);
+
+          // 12.398: Focus Module 2 waveform anomaly
+          tl.to("#ep02-wave-red", { opacity: 1, duration: 0.6 }, 12.6);
+          tl.to("#ep02-s03-m2", { borderColor: "#38bdf8", duration: 0.3 }, 12.6);
+
+          // 21.428: Module 3 Venn convergence -> 29.87 Cheng Feng highlight
+          tl.to("#ep02-venn-left", { x: 0, opacity: 1, duration: 0.9, ease: "power2.out" }, 21.428);
+          tl.to("#ep02-venn-right", { x: 0, opacity: 1, duration: 0.9, ease: "power2.out" }, 21.428);
+          tl.to("#ep02-venn-hit", { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.8)" }, 23.0);
+          tl.to("#ep02-s03-cf", { opacity: 1, scale: 1, duration: 0.45, ease: "power2.out" }, 26.8);
+          tl.to("#ep02-s03-m3", { borderColor: "#ef4444", duration: 0.3 }, 27.0);
+
+          // Punch highlight zoom cleanly clamped toward right 3rd column
+          tl.to(cam, { x: -320, y: -110, scale: 1.24, duration: 1.3, ease: "power2.inOut" }, 29.5);
+
+          window.__timelines["ep02-s03-forensics"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

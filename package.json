@@ -1,0 +1,13 @@
+{
+  "name": "echo-1095",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes hyperframes@0.10.15 preview",
+    "check": "npx --yes hyperframes@0.10.15 check",
+    "render": "python scripts/render_fast.py",
+    "render:fast": "python scripts/render_fast.py",
+    "render:preview": "python scripts/render_fast.py --preview",
+    "share": "npx --yes hyperframes@0.10.15 share"
+  }
+}

@@ -1,0 +1,1612 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="../assets/shared/stage_v7.css" />
+    <script src="../assets/shared/v7_engine.js"></script>
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          background: #060b16;
+        }
+        #ep3-echo-app {
+          position: absolute;
+          inset: 32px 0 16px 0;
+          display: flex;
+          flex-direction: column;
+          background: #0b0e15;
+          z-index: 10;
+        }
+        .bul-shimmer {
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(90deg, transparent 0%, rgba(220, 38, 38, 0.18) 50%, transparent 100%);
+          pointer-events: none;
+        }
+        #ep3-end-card {
+          position: absolute;
+          inset: 0;
+          background: #03050a;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 16px;
+          z-index: 95;
+          pointer-events: none;
+        }
+        .ep3-reconn-wrap {
+          padding: 8px 12px 2px;
+          background: #141925;
+          border-top: 1px solid #263044;
+          flex-shrink: 0;
+        }
+        .ep3-cadence-bar {
+          display: grid;
+          grid-template-columns: 102px 1fr 146px;
+          gap: 10px;
+          align-items: center;
+          font-family: var(--font-mono);
+          font-size: 16.5px;
+          color: #2f2c27;
+        }
+        .ep3-cadence-track {
+          height: 15px;
+          background: #ece7dc;
+          border-radius: 999px;
+          overflow: hidden;
+        }
+        .ep3-cadence-fill {
+          height: 100%;
+          width: 0%;
+          border-radius: 999px;
+          background: #d97757;
+        }
+        .ep3-cadence-fill.sent {
+          background: #166534;
+        }
+        .ep3-kaoyan-box {
+          background: #f5fbf7;
+          border: 1px solid #b7ddc4;
+          border-left: 3.5px solid #166534;
+          border-radius: 9px;
+          padding: 13px 16px;
+          display: flex;
+          flex-direction: column;
+          gap: 7px;
+        }
+        .ep3-kaoyan-meta {
+          display: flex;
+          justify-content: space-between;
+          font-family: var(--font-mono);
+          font-size: 15.5px;
+          color: #166534;
+        }
+        .ep3-kaoyan-title {
+          font-size: 20px;
+          font-weight: 700;
+          color: #14532d;
+        }
+        .ep3-kaoyan-body {
+          font-size: 17.5px;
+          line-height: 1.56;
+          color: #1f4730;
+        }
+        .ep3-anchor-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 10px;
+        }
+        .ep3-anchor-tile {
+          background: #ffffff;
+          border: 1px solid #e5e0d5;
+          border-radius: 9px;
+          padding: 11px 13px;
+          display: flex;
+          flex-direction: column;
+          gap: 6px;
+        }
+        .ep3-anchor-tile.locked {
+          background: #fdf6f3;
+          border-color: #d97757;
+        }
+        .ep3-anchor-tag {
+          font-family: var(--font-mono);
+          font-size: 15px;
+          font-weight: 700;
+          color: #9f4124;
+        }
+        .ep3-anchor-copy {
+          font-size: 16.5px;
+          line-height: 1.5;
+          color: #262420;
+        }
+        /* 3D Isometric GIS Map + Professional 10kV Single-Line Schematic */
+        .ep3-gis-stage {
+          position: relative;
+          width: 100%;
+          height: 326px;
+          border-radius: 9px;
+          overflow: hidden;
+          background: #0c1322;
+          border: 1px solid #d5cdc0;
+        }
+        .ep3-gis-stage img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+          filter: brightness(0.92) contrast(1.06);
+        }
+        .ep3-gis-svg {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          pointer-events: none;
+        }
+        .ep3-schematic-box {
+          background-color: #faf8f3;
+          background-image:
+            linear-gradient(to right, rgba(168, 158, 142, 0.14) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(168, 158, 142, 0.14) 1px, transparent 1px);
+          background-size: 22px 18px;
+          border: 1px solid #dfd8ca;
+          border-radius: 9px;
+          padding: 10px 12px 8px;
+        }
+        .ep3-legal-step {
+          background: #f0f7f2;
+          border: 1px solid #b7ddc4;
+          border-left: 3.5px solid #166534;
+          border-radius: 9px;
+          padding: 13px 16px;
+          display: flex;
+          flex-direction: column;
+          gap: 6px;
+        }
+        .ep3-legal-tag {
+          font-family: var(--font-mono);
+          font-size: 15.5px;
+          font-weight: 700;
+          color: #166534;
+        }
+        .ep3-legal-title {
+          font-size: 19.5px;
+          font-weight: 700;
+          color: #14532d;
+        }
+        .ep3-legal-desc {
+          font-size: 17.5px;
+          line-height: 1.54;
+          color: #1f4730;
+        }
+      </style>
+
+      <div id="root" data-composition-id="ep03-full" data-width="1920" data-height="1080">
+        <div id="ep3-cam" class="win11-stage">
+          <svg class="win11-bloom-svg" viewBox="0 0 1920 1080" fill="none">
+            <path d="M980 540 C1080 310, 1460 280, 1540 520 C1610 740, 1280 910, 1020 760 C820 645, 890 360, 1140 240" stroke="rgba(96,165,250,0.2)" stroke-width="48" stroke-linecap="round" />
+          </svg>
+
+          <!-- ============== ONE UNBROKEN CLAUDE DESKTOP WINDOW ============== -->
+          <div class="claude-window-v3" id="ep3-claude">
+            <div class="claude-topbar-v3" data-layout-allow-occlusion="true">
+              <div class="claude-top-left">
+                <svg id="ep3-top-star" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.4">
+                  <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" />
+                </svg>
+                <span>Echo_1095 · 21:55 因果收束告警</span>
+              </div>
+              <div class="w11-caption-btns"><span>—</span><span>□</span><span>×</span></div>
+            </div>
+
+            <div class="claude-thread-viewport" id="ep3-claude-vp" data-layout-allow-overflow="true">
+              <div class="claude-thread-inner" id="ep3-claude-thread" data-layout-allow-occlusion="true">
+                <!-- Opening continuity card -->
+                <div class="claude-ai-turn">
+                  <div class="cl-live-alert">
+                    <span>⚠️</span>
+                    <span>因果反噬倒计时：2023.05.19 21:55（14 分钟后）2023 年宿主将踏入北侧漏电通道 · 桌面索引灰化中</span>
+                  </div>
+                </div>
+
+                <!-- TURN 1: 4.7% vs 95.3% Real Animated Monte Carlo Simulation -->
+                <div class="claude-user-turn" id="ep3-u1">如果不告诉她通道的事，我现在直接点重新匹配……能接通的概率到底是多少？</div>
+
+                <div class="claude-ai-turn" id="ep3-a1">
+                  <div class="cl-think-pill" id="ep3-th1-box">
+                    <svg class="cl-star-inline" id="ep3-th1-star" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.4"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" /></svg>
+                    <span id="ep3-th1-label">正在思考…</span>
+                  </div>
+                  <div class="claude-pre-prose" id="ep3-pre1"></div>
+                  <div class="cl-tool-card" id="ep3-tc1">
+                    <div class="cl-tool-header"><span id="ep3-tc1-hdr">正在使用工具</span><span>⌄</span></div>
+                    <div class="cl-tool-list">
+                      <div class="cl-tool-item" id="ep3-tc1-i1">
+                        <div class="cl-tool-left">
+                          <div class="cl-step-icon">📊</div>
+                          <div class="cl-step-copy">
+                            <div class="cl-step-title">蒙特卡洛 10,000 次随机抽样仿真与暴雨路况核算</div>
+                            <div class="cl-step-sub" id="ep3-tc1-s1">64.0% 丢包下成功重连仅 4.7% · 永久熔断风险高达 95.3% · 110 应急车内涝延误 28 分钟</div>
+                          </div>
+                        </div>
+                        <div class="cl-step-state running" id="ep3-tc1-st1"></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="ep-card" id="ep3-art1" style="gap:9px;">
+                    <div class="ep-card-head">
+                      <span>MONTE CARLO SIMULATION · 第 3 轮回环重连随机抽样仿真</span>
+                      <span class="ep-pill red" id="ep3-mc-n">N = 0</span>
+                    </div>
+                    <div class="ep-plot-box" data-layout-allow-occlusion="true" style="padding:8px 10px 6px;">
+                      <div class="ep-plot-top" data-layout-allow-occlusion="true">
+                        <span>左：100 组抽样概率矩阵（每格 = 100 次试验 · 红=熔断 / 绿=接通）</span>
+                        <span style="color:#b91c1c;font-weight:700;">右：信噪比分布与 -14dB 熔断壁</span>
+                      </div>
+                      <svg id="ep3-mc-svg" viewBox="0 0 640 152" style="width:100%;height:236px;display:block;">
+                        <!-- Left Frame: 10x10 Stochastic Outcome Lattice -->
+                        <rect x="8" y="6" width="268" height="140" rx="6" fill="#ffffff" stroke="#e5e0d5" stroke-width="1.2" />
+                        <text x="16" y="22" fill="#3f3b35" font-size="13" font-family="NotoSansSC, sans-serif" font-weight="700">10×10 实时结局方阵（绿 = 存活）</text>
+                        <!-- Right Frame: 16-Bin Real-Time SNR Threshold Histogram -->
+                        <rect x="288" y="6" width="344" height="140" rx="6" fill="#ffffff" stroke="#e5e0d5" stroke-width="1.2" />
+                        <rect x="556" y="12" width="70" height="112" rx="4" fill="rgba(22,163,74,0.09)" />
+                        <line x1="556" y1="12" x2="556" y2="128" stroke="#166534" stroke-width="2" stroke-dasharray="4 3" />
+                        <text x="298" y="24" fill="#991b1b" font-size="13.5" font-family="NotoSansSC, sans-serif" font-weight="700">◀ 永久熔断区（95.3%）</text>
+                        <text x="562" y="26" fill="#166534" font-size="13" font-family="NotoSansSC, sans-serif" font-weight="700">存活区</text>
+                        <text x="562" y="44" fill="#166534" font-size="14.5" font-family="CascadiaMono, monospace" font-weight="700">4.7%</text>
+                        <line x1="296" y1="124" x2="624" y2="124" stroke="#d8d0c2" stroke-width="1.4" />
+                        <text x="298" y="140" fill="#57524a" font-size="12.5" font-family="CascadiaMono, monospace" font-weight="600">-24 dB</text>
+                        <text x="518" y="140" fill="#166534" font-size="12.5" font-family="CascadiaMono, monospace" font-weight="700">-14 dB 阈值</text>
+                      </svg>
+                    </div>
+                    <div class="ep-grid-3">
+                      <div class="ep-stat-tile warn">
+                        <span class="ep-stat-lbl">当前丢包率</span>
+                        <span class="ep-stat-val">64.0%</span>
+                      </div>
+                      <div class="ep-stat-tile ok">
+                        <span class="ep-stat-lbl">重连成功概率</span>
+                        <span class="ep-stat-val" id="ep3-prob-ok">0.0%</span>
+                        <div style="height:6px;background:#dcfce7;border-radius:99px;overflow:hidden;margin-top:4px;"><div id="ep3-bar-ok" style="height:100%;width:0%;background:#16a34a;"></div></div>
+                      </div>
+                      <div class="ep-stat-tile danger">
+                        <span class="ep-stat-lbl">永久熔断风险</span>
+                        <span class="ep-stat-val" id="ep3-prob-fail">0.0%</span>
+                        <div style="height:6px;background:#fee2e2;border-radius:99px;overflow:hidden;margin-top:4px;"><div id="ep3-bar-fail" style="height:100%;width:0%;background:#dc2626;"></div></div>
+                      </div>
+                    </div>
+                    <div class="ep-grid-2">
+                      <div style="background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:12px 14px;font-size:17px;line-height:1.56;color:#7f1d1d;">
+                        <strong>选项 A · 点「重新匹配」（回滚 5.16）</strong><br/>
+                        • <strong>仅 4.7% 成功</strong>：程峰恢复自由，但有机会扭转你遇难的结局；<br/>
+                        • <strong>95.3% 永断</strong>：彻底失联 → <strong>苏晚必死，程峰逍遥法外！</strong>
+                      </div>
+                      <div style="background:#f0f7f2;border:1px solid #b7ddc4;border-radius:8px;padding:12px 14px;font-size:17px;line-height:1.56;color:#14532d;">
+                        <strong>选项 B · 接受当前世界线（不重连）</strong><br/>
+                        • <strong>苏晚 100% 平安活下去</strong>，程峰已刑拘坐牢；<br/>
+                        • 唯一代价：21:55 路过通道的 2023 年周砚。
+                      </div>
+                    </div>
+                  </div>
+                  <div class="claude-prose-v3" id="ep3-stream1"></div>
+                </div>
+
+                <!-- TURN 1B: WARM LIGHTHEARTED GRAD-SCHOOL ADMISSION LOOKUP! -->
+                <div class="claude-user-turn" id="ep3-u1k">我不点重连了。趁最后几分钟……帮我查一下 2026 年的公开档案，她明年考研考得怎么样？</div>
+
+                <div class="claude-ai-turn" id="ep3-a1k">
+                  <div class="cl-think-pill" id="ep3-th1k-box">
+                    <svg class="cl-star-inline" id="ep3-th1k-star" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.4"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" /></svg>
+                    <span id="ep3-th1k-label">正在思考…</span>
+                  </div>
+                  <div class="claude-pre-prose" id="ep3-pre1k"></div>
+                  <div class="cl-tool-card" id="ep3-tc1k">
+                    <div class="cl-tool-header"><span id="ep3-tc1k-hdr">正在使用工具</span><span>⌄</span></div>
+                    <div class="cl-tool-list">
+                      <div class="cl-tool-item" id="ep3-tc1k-i1">
+                        <div class="cl-tool-left">
+                          <div class="cl-step-icon">🎓</div>
+                          <div class="cl-step-copy">
+                            <div class="cl-step-title">检索 2024–2026 建筑学硕士公开拟录取与奖学金公示</div>
+                            <div class="cl-step-sub" id="ep3-tc1k-s1">命中 2024 级拟录取名单 · 一志愿高分考入国内顶尖建筑老八校 · 2026 研二在读</div>
+                          </div>
+                        </div>
+                        <div class="cl-step-state running" id="ep3-tc1k-st1"></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="ep-card" id="ep3-art1k">
+                    <div class="ep-card-head">
+                      <span>ACADEMIC ARCHIVE · 2024 年建筑学硕士拟录取公示</span>
+                      <span class="ep-pill sage">一志愿高分上岸 ✓</span>
+                    </div>
+                    <div class="ep3-kaoyan-box">
+                      <div class="ep3-kaoyan-meta">
+                        <span>检索对象：苏晚（南区大学建筑系 2020 级）</span>
+                        <span>2024.04 公示 · 2026 研二在读</span>
+                      </div>
+                      <div class="ep3-kaoyan-title">录取去向：国内顶尖「建筑老八校」建筑设计及其理论（硕士研究生）</div>
+                      <div class="ep3-kaoyan-body">
+                        初试与复试综合排名前列，一志愿顺利上岸；2025 年获国家奖学金，2026 年春参研城市更新作品入选全国高校建筑设计年展。
+                      </div>
+                    </div>
+                  </div>
+                  <div class="claude-prose-v3" id="ep3-stream1k"></div>
+                </div>
+
+                <!-- TURN 2A: CLAUDE CHARACTER-DRIVEN PROACTIVE AUDIT (47s 3x Delete Cadence!) -->
+                <div class="claude-ai-turn" id="ep3-a2a">
+                  <div class="cl-live-alert terra" id="ep3-stop-alert">
+                    <span>✳</span>
+                    <span>周砚，等一下——拔线之前，有个小异常我实在放不下。</span>
+                  </div>
+                  <div class="cl-think-pill" id="ep3-th2a-box">
+                    <svg class="cl-star-inline" id="ep3-th2a-star" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.4"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" /></svg>
+                    <span id="ep3-th2a-label">正在思考…</span>
+                  </div>
+                  <div class="claude-pre-prose" id="ep3-pre2a"></div>
+                  <div class="cl-tool-card" id="ep3-tc2a">
+                    <div class="cl-tool-header"><span id="ep3-tc2a-hdr">正在使用工具</span><span>⌄</span></div>
+                    <div class="cl-tool-list">
+                      <div class="cl-tool-item" id="ep3-tc2a-i1">
+                        <div class="cl-tool-left">
+                          <div class="cl-step-icon">⏱</div>
+                          <div class="cl-step-copy">
+                            <div class="cl-step-title">核对 64% 丢包回执帧与 typing_indicator 亮灭时序</div>
+                            <div class="cl-step-sub" id="ep3-tc2a-s1">未发现缺字，但发送前状态灯连续 3 次亮起又整段清空，僵持整整 47 秒</div>
+                          </div>
+                        </div>
+                        <div class="cl-step-state running" id="ep3-tc2a-st1"></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="ep-card" id="ep3-art2a">
+                    <div class="ep-card-head">
+                      <span>PROTOCOL TIMING · 回环状态帧审计（发那句「哈哈好呀」前清空 3 次）</span>
+                      <span class="ep-pill terra">ANOMALY · 47s 僵持</span>
+                    </div>
+                    <div class="ep-plot-box" style="gap:6px;">
+                      <div class="ep-plot-top" data-layout-allow-occlusion="true">
+                        <span>typing_indicator 亮灭时序记录</span>
+                        <span style="color:#9f4124;font-weight:700;">我拿不到删掉的字，但时序不会撒谎</span>
+                      </div>
+                      <div class="ep3-cadence-bar">
+                        <span>21:44:58</span>
+                        <div class="ep3-cadence-track"><div class="ep3-cadence-fill" id="ep3-cb1"></div></div>
+                        <span style="color:#9f4124;text-align:right;">14s → 灭(未发)</span>
+                      </div>
+                      <div class="ep3-cadence-bar">
+                        <span>21:45:16</span>
+                        <div class="ep3-cadence-track"><div class="ep3-cadence-fill" id="ep3-cb2"></div></div>
+                        <span style="color:#9f4124;text-align:right;">9s → 灭(未发)</span>
+                      </div>
+                      <div class="ep3-cadence-bar">
+                        <span>21:45:30</span>
+                        <div class="ep3-cadence-track"><div class="ep3-cadence-fill" id="ep3-cb3"></div></div>
+                        <span style="color:#9f4124;text-align:right;">18s → 灭(未发)</span>
+                      </div>
+                      <div class="ep3-cadence-bar">
+                        <span>21:45:52</span>
+                        <div class="ep3-cadence-track"><div class="ep3-cadence-fill sent" id="ep3-cb4"></div></div>
+                        <span style="color:#166534;font-weight:700;text-align:right;">6s → 发出 38 字</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="claude-prose-v3" id="ep3-stream2a"></div>
+                </div>
+
+                <!-- TURN 2B: ZHOU YAN PUSHES BACK -> 100% REALISTIC RAINSTORM DEDUCTION (ZERO FAKE LIBRARIAN/LOST&FOUND!) -->
+                <div class="claude-user-turn" id="ep3-u1b">不会吧？我一个字都没提北侧通道，她也一直待在宿舍里没出门，还能察觉出什么？</div>
+
+                <div class="claude-ai-turn" id="ep3-a2b">
+                  <div class="cl-think-pill" id="ep3-th2b-box">
+                    <svg class="cl-star-inline" id="ep3-th2b-star" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.4"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" /></svg>
+                    <span id="ep3-th2b-label">正在思考…</span>
+                  </div>
+                  <div class="claude-pre-prose" id="ep3-pre2b"></div>
+                  <div class="cl-tool-card" id="ep3-tc2b">
+                    <div class="cl-tool-header"><span id="ep3-tc2b-hdr">正在使用工具</span><span>⌄</span></div>
+                    <div class="cl-tool-list">
+                      <div class="cl-tool-item" id="ep3-tc2b-i1">
+                        <div class="cl-tool-left">
+                          <div class="cl-step-icon">🌧</div>
+                          <div class="cl-step-copy">
+                            <div class="cl-step-title">核查 2023.05.19 21:40–21:47 校园暴雨动态与 110/95598 接警记录</div>
+                            <div class="cl-step-sub" id="ep3-tc2b-s1">校群刚发「北侧通道积水未封路」· 21:47 苏晚实名致电 110 与 95598 报漏电隐患，应急车堵死</div>
+                          </div>
+                        </div>
+                        <div class="cl-step-state running" id="ep3-tc2b-st1"></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="ep-card" id="ep3-art2b">
+                    <div class="ep-card-head">
+                      <span>LIVE CROSS-CHECK · 2023.05.19 21:47 实时线索拼图</span>
+                      <span class="ep-pill red">她已冒雨冲出宿舍</span>
+                    </div>
+                    <div class="ep3-anchor-grid">
+                      <div class="ep3-anchor-tile" id="ep3-anc1">
+                        <span class="ep3-anchor-tag">线索 ① · 通道根本没封</span>
+                        <span class="ep3-anchor-copy">她手握 5.17 箱底渗液原图，刚看到校群提醒「暴雨倒灌北侧通道，警方昨日仅拆黑盒未封路」</span>
+                      </div>
+                      <div class="ep3-anchor-tile" id="ep3-anc2">
+                        <span class="ep3-anchor-tag">线索 ② · 21:44 反常永别</span>
+                        <span class="ep3-anchor-copy">偏偏在原本出事的 21:40 刚过，你强装轻松交代她明年考研上岸、说信号马上断</span>
+                      </div>
+                      <div class="ep3-anchor-tile" id="ep3-anc3">
+                        <span class="ep3-anchor-tag">线索 ③ · 21:47 实名报警</span>
+                        <span class="ep3-anchor-copy">她立刻打了 110 和 95598，得知内涝堵车半小时到不了，而老图书馆 21:30 刚闭馆正散场</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="claude-prose-v3" id="ep3-stream2b"></div>
+                </div>
+
+                <!-- TURN 3: NON-CLICHE NORTH-BOX UMBRELLA ARC TRIP -> 3-YEAR COMA IN HOSPITAL + 4 CURB MESSAGES! -->
+                <div class="claude-ai-turn" id="ep3-a3a">
+                  <div class="cl-live-alert safe" id="ep3-host-alert">
+                    <span>✓</span>
+                    <span>世界线 #3 实时差分 · 2023 年宿主已脱离危险 · 2026 桌面色彩恢复</span>
+                  </div>
+                  <div class="cl-bulletin-card safe" id="ep3-bul-saved">
+                    <div class="cl-bul-tag">南区突发应急简报 · 2023 年 5 月 19 日 21:56</div>
+                    <div class="cl-bul-title">北侧通道 2 号箱突发短路电弧跳闸断电，南口涉水男生脱险</div>
+                    <div class="cl-bul-body">
+                      21:54 暴雨中，戴降噪耳机经过南口的计算机系大三男生（<strong>周砚，21 岁</strong>）踏入积水前瞬间，通道北口突响电弧并全线断电，本人毫发无损。
+                    </div>
+                  </div>
+                  <div class="claude-prose-v3" id="ep3-stream3a"></div>
+                </div>
+
+                <div class="claude-ai-turn" id="ep3-a3b">
+                  <div class="cl-bulletin-card" id="ep3-bul-warehouse">
+                    <div class="bul-shimmer" id="ep3-bul-shim"></div>
+                    <div class="cl-bul-tag">市一院老院区神经重症科 · 2026 年校友公益归档</div>
+                    <div class="cl-bul-title">北口拦人女生雨夜急挑 2 号箱急停闸断电，遭电弧击伤持续昏迷三年</div>
+                    <div class="cl-bul-body">
+                      现场目击者称，在北口干地拦人的建筑系女生（<strong>苏晚，21 岁</strong>）发现对面南口戴耳机路人喊不住即将涉水，情急之下以湿伞柄强挑北口 2 号箱急停闸致短路跳闸。截至 <strong>2026 年 5 月</strong>，仍在<strong>市一院老院区</strong>神经重症科昏迷，已满三年。
+                    </div>
+                  </div>
+                  <div class="claude-prose-v3" id="ep3-stream3b"></div>
+
+                  <div class="cl-think-pill" id="ep3-th3-box">
+                    <svg class="cl-star-inline" id="ep3-th3-star" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.4"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" /></svg>
+                    <span id="ep3-th3-label">正在思考…</span>
+                  </div>
+                  <div class="claude-pre-prose" id="ep3-pre3"></div>
+                  <div class="ep-card" id="ep3-art3">
+                    <div class="ep-card-head">
+                      <span id="ep3-vit-phase">VITERBI BEAM SEARCH · 21:48–21:53 北口干地守候消息重构</span>
+                      <span class="ep-pill terra" id="ep3-vit-metric">解码初始化…</span>
+                    </div>
+                    <div class="viterbi-list">
+                      <div class="viterbi-row" id="ep3-vr1"><span class="viterbi-time">21:48</span><span class="viterbi-txt" id="ep3-vt1">[□□骗人□x9F□九点四十□永别□]</span><span class="viterbi-conf" id="ep3-vc1">损坏 64%</span></div>
+                      <div class="viterbi-row" id="ep3-vr2"><span class="viterbi-time">21:49</span><span class="viterbi-txt" id="ep3-vt2">[□□黑盒□xC4□没封通道□漏电□]</span><span class="viterbi-conf" id="ep3-vc2">损坏 64%</span></div>
+                      <div class="viterbi-row" id="ep3-vr3"><span class="viterbi-time">21:51</span><span class="viterbi-txt" id="ep3-vt3">[□□110□95598□x8B□图书馆闭馆□]</span><span class="viterbi-conf" id="ep3-vc3">损坏 64%</span></div>
+                      <div class="viterbi-row final-line" id="ep3-vr4"><span class="viterbi-time">21:53</span><span class="viterbi-txt" id="ep3-vt4">[□□不敢碰箱□xD2□北口干地□等抢修□]</span><span class="viterbi-conf" id="ep3-vc4">损坏 64%</span></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- TURN 4: 3D REAL CITY MAP + 10kV SCHEMATIC -> CLAUDE PROACTIVELY PIVOTS TO QF-02 (ZERO WAITING!) -->
+                <div class="claude-user-turn" id="ep3-u2">不管剩 4% 还是 1%，我要按重新匹配！重连后你立刻写脚本黑进 2023 年市政电网把整个南区全断电——只要能救下我们两个人，管它违不违规！</div>
+
+                <div class="claude-ai-turn" id="ep3-a4a">
+                  <div class="cl-think-pill" id="ep3-th4a-box">
+                    <svg class="cl-star-inline" id="ep3-th4a-star" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.4"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" /></svg>
+                    <span id="ep3-th4a-label">正在思考…</span>
+                  </div>
+                  <div class="claude-pre-prose" id="ep3-pre4a"></div>
+                  <div class="cl-tool-card" id="ep3-tc4a">
+                    <div class="cl-tool-header"><span id="ep3-tc4a-hdr">正在使用工具</span><span>⌄</span></div>
+                    <div class="cl-tool-list">
+                      <div class="cl-tool-item" id="ep3-tc4a-i1">
+                        <div class="cl-tool-left">
+                          <div class="cl-step-icon">⚡</div>
+                          <div class="cl-step-copy">
+                            <div class="cl-step-title">叠加 2023 南区 3D 实景街区 GIS 与 10kV 单母线配电电路解析图</div>
+                            <div class="cl-step-sub" id="ep3-tc4a-s1">10kV I段母线（主闸 QF-104）同时直供：通道 2 号箱、妇幼保健院、市一院老院区抢救室</div>
+                          </div>
+                        </div>
+                        <div class="cl-step-state running" id="ep3-tc4a-st1"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="ep-card" id="ep3-art4a" style="gap:8px;padding:11px 13px;">
+                    <div class="ep-card-head">
+                      <span>3D GIS &amp; 10kV CIRCUIT ANALYSIS · 南区实景管网与高压单线解析图</span>
+                      <span class="ep-pill red">10kV 同源耦合 · 严禁拉总闸</span>
+                    </div>
+
+                    <!-- TOP: 3D Isometric Real-World Map with Animated Underground 10kV Cable Overlay -->
+                    <div class="ep3-gis-stage">
+                      <img src="assets/images/south_district_10kv_3dmap.png" alt="南区10kV变电站与医院3D实景地图" />
+                      <svg class="ep3-gis-svg" viewBox="0 0 688 384">
+                        <defs>
+                          <filter id="glowRed" x="-20%" y="-20%" width="140%" height="140%">
+                            <feGaussianBlur stdDeviation="2.5" result="blur" />
+                            <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+                          </filter>
+                        </defs>
+                        <!-- Animated 10kV Feeder Paths along actual 3D isometric streets -->
+                        <!-- F1: Substation -> North Tunnel Box #2 -->
+                        <path id="ep3-m1-path" d="M 252 194 L 336 144 L 418 96 L 432 86" fill="none" stroke="#f59e0b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="280" stroke-dashoffset="280" filter="url(#glowRed)" />
+                        <!-- F2: Substation -> Maternal Hospital -->
+                        <path id="ep3-m2-path" d="M 252 194 L 348 242 L 424 198 L 468 214" fill="none" stroke="#fb923c" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="320" stroke-dashoffset="320" filter="url(#glowRed)" />
+                        <!-- F3: Substation -> First Municipal Hospital Old Wing ICU (CRITICAL RED!) -->
+                        <path id="ep3-m3-path" d="M 252 194 L 348 242 L 462 308 L 544 338 L 574 316" fill="none" stroke="#ef4444" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="460" stroke-dashoffset="460" filter="url(#glowRed)" />
+
+                        <!-- Larger Mobile-Legible Dark-Glass GIS Callout Pills -->
+                        <g id="ep3-pin-sub">
+                          <circle cx="252" cy="194" r="7" fill="#d97757" stroke="#ffffff" stroke-width="2.2" />
+                          <rect x="10" y="10" width="246" height="58" rx="8" fill="rgba(15,23,42,0.94)" stroke="#d97757" stroke-width="1.8" />
+                          <text x="22" y="34" fill="#fed7aa" font-size="16.5" font-family="NotoSansSC, sans-serif" font-weight="700">⚡ 南区 10kV 变电站</text>
+                          <text x="22" y="56" fill="#e2e8f0" font-size="14" font-family="CascadiaMono, monospace">主断路器 QF-104</text>
+                        </g>
+                        <g id="ep3-pin-box">
+                          <circle cx="432" cy="86" r="6.5" fill="#f59e0b" stroke="#ffffff" stroke-width="2" />
+                          <rect x="410" y="10" width="268" height="58" rx="8" fill="rgba(15,23,42,0.94)" stroke="#f59e0b" stroke-width="1.8" />
+                          <text x="422" y="34" fill="#fde68a" font-size="16.5" font-family="NotoSansSC, sans-serif" font-weight="700">北侧通道 · 2 号配电箱</text>
+                          <text x="422" y="56" fill="#e2e8f0" font-size="14" font-family="CascadiaMono, monospace">支路 F1 · 独立开关 QF-02</text>
+                        </g>
+                        <g id="ep3-pin-mat">
+                          <circle cx="468" cy="214" r="6.5" fill="#fb923c" stroke="#ffffff" stroke-width="2" />
+                          <rect x="466" y="132" width="212" height="54" rx="8" fill="rgba(15,23,42,0.93)" stroke="#fb923c" stroke-width="1.8" />
+                          <text x="478" y="156" fill="#fed7aa" font-size="16" font-family="NotoSansSC, sans-serif" font-weight="700">⚠ 妇幼保健院</text>
+                          <text x="478" y="176" fill="#e2e8f0" font-size="13.5" font-family="CascadiaMono, monospace">支路 F2 · 备用回路</text>
+                        </g>
+                        <g id="ep3-pin-icu">
+                          <circle cx="574" cy="316" r="7.5" fill="#ef4444" stroke="#ffffff" stroke-width="2.2" />
+                          <rect x="196" y="312" width="340" height="60" rx="8" fill="rgba(69,10,10,0.96)" stroke="#ef4444" stroke-width="2.2" />
+                          <text x="208" y="338" fill="#fecaca" font-size="16.5" font-family="NotoSansSC, sans-serif" font-weight="700">⛔ 市一院老院区 · 抢救室与重症</text>
+                          <text x="208" y="360" fill="#fca5a5" font-size="14" font-family="CascadiaMono, monospace">支路 F3 · 与 2 号箱挂同一 10kV 母线</text>
+                        </g>
+                      </svg>
+                    </div>
+
+                    <!-- BOTTOM: Authentic IEC/GB 10kV Single-Line Electrical Schematic -->
+                    <div class="ep3-schematic-box">
+                      <svg viewBox="0 0 688 158" style="width:100%;height:244px;display:block;">
+                        <!-- 10kV Busbar -->
+                        <line x1="10" y1="80" x2="78" y2="80" stroke="#991b1b" stroke-width="3" />
+                        <rect x="8" y="42" width="74" height="76" rx="7" fill="#ffffff" stroke="#b91c1c" stroke-width="2" />
+                        <text x="45" y="72" text-anchor="middle" fill="#7f1d1d" font-size="14.5" font-family="CascadiaMono, monospace" font-weight="700">10kV</text>
+                        <text x="45" y="96" text-anchor="middle" fill="#1f1e1c" font-size="13.5" font-family="NotoSansSC, sans-serif" font-weight="700">进线主变</text>
+
+                        <!-- Main Circuit Breaker QF-104 (FORBIDDEN HACK TARGET!) -->
+                        <line x1="82" y1="80" x2="112" y2="80" stroke="#dc2626" stroke-width="2.8" />
+                        <rect x="112" y="62" width="58" height="36" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="2.2" />
+                        <line x1="127" y1="71" x2="155" y2="89" stroke="#dc2626" stroke-width="2.4" />
+                        <line x1="155" y1="71" x2="127" y2="89" stroke="#dc2626" stroke-width="2.4" />
+                        <text x="141" y="52" text-anchor="middle" fill="#b91c1c" font-size="13.5" font-family="CascadiaMono, monospace" font-weight="700">QF-104</text>
+                        <text x="141" y="116" text-anchor="middle" fill="#b91c1c" font-size="13" font-family="NotoSansSC, sans-serif" font-weight="700">✕ 强拉全断</text>
+
+                        <!-- Vertical 10kV I-Section Shared Busbar -->
+                        <line x1="170" y1="80" x2="216" y2="80" stroke="#dc2626" stroke-width="2.8" />
+                        <line x1="216" y1="26" x2="216" y2="136" stroke="#b91c1c" stroke-width="5" stroke-linecap="round" />
+                        <text x="216" y="16" text-anchor="middle" fill="#991b1b" font-size="13" font-family="CascadiaMono, monospace" font-weight="700">10kV I段母线</text>
+
+                        <!-- Branch 1: F1 -> T1 (10/0.4kV) -> QF-02 (SAFE!) -> Tunnel Box #2 -->
+                        <path id="ep3-g1" d="M 216 34 L 278 34 M 316 34 L 368 34 M 446 34 L 478 34" fill="none" stroke="#d97757" stroke-width="2.6" stroke-dasharray="300" stroke-dashoffset="300" />
+                        <circle cx="290" cy="34" r="11" fill="#ffffff" stroke="#b85334" stroke-width="2" />
+                        <circle cx="306" cy="34" r="11" fill="none" stroke="#166534" stroke-width="2" />
+                        <text x="298" y="16" text-anchor="middle" fill="#57524a" font-size="12" font-family="CascadiaMono, monospace" font-weight="700">10/0.4kV</text>
+                        <rect x="368" y="18" width="78" height="32" rx="5" fill="#f0f7f2" stroke="#166534" stroke-width="2.2" />
+                        <text x="407" y="39" text-anchor="middle" fill="#166534" font-size="13.5" font-family="CascadiaMono, monospace" font-weight="700">QF-02 ✓</text>
+                        <rect x="478" y="16" width="204" height="36" rx="6" fill="#ffffff" stroke="#d97757" stroke-width="1.8" />
+                        <text x="580" y="39" text-anchor="middle" fill="#1f1e1c" font-size="14" font-family="NotoSansSC, sans-serif" font-weight="700">北侧通道 2 号箱 (0.4kV)</text>
+
+                        <!-- Branch 2: F2 -> T2 -> Maternal Hospital -->
+                        <path id="ep3-g2" d="M 216 80 L 278 80 M 316 80 L 478 80" fill="none" stroke="#b45309" stroke-width="2.6" stroke-dasharray="300" stroke-dashoffset="300" />
+                        <circle cx="290" cy="80" r="11" fill="#ffffff" stroke="#b45309" stroke-width="2" />
+                        <circle cx="306" cy="80" r="11" fill="none" stroke="#b45309" stroke-width="2" />
+                        <text x="398" y="72" text-anchor="middle" fill="#92400e" font-size="12.5" font-family="CascadiaMono, NotoSansSC, monospace" font-weight="700">F2 备用支线</text>
+                        <rect x="478" y="62" width="204" height="36" rx="6" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.8" />
+                        <text x="580" y="85" text-anchor="middle" fill="#92400e" font-size="14" font-family="NotoSansSC, sans-serif" font-weight="700">⚠ 妇幼保健院备用源</text>
+
+                        <!-- Branch 3: F3 -> T3 -> Hospital ICU (CRITICAL!) -->
+                        <path id="ep3-g3" d="M 216 126 L 278 126 M 316 126 L 478 126" fill="none" stroke="#dc2626" stroke-width="3" stroke-dasharray="300" stroke-dashoffset="300" />
+                        <circle cx="290" cy="126" r="11" fill="#fef2f2" stroke="#dc2626" stroke-width="2.2" />
+                        <circle cx="306" cy="126" r="11" fill="none" stroke="#dc2626" stroke-width="2.2" />
+                        <text x="398" y="118" text-anchor="middle" fill="#991b1b" font-size="12.5" font-family="CascadiaMono, NotoSansSC, monospace" font-weight="700">F3 抢救室主供</text>
+                        <rect x="478" y="108" width="204" height="36" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="2.2" />
+                        <text x="580" y="131" text-anchor="middle" fill="#991b1b" font-size="14" font-family="NotoSansSC, sans-serif" font-weight="700">⛔ 市一院老院区抢救室</text>
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="claude-prose-v3" id="ep3-stream4a"></div>
+
+                  <!-- PROACTIVE CONTINUATION: Claude immediately pivots to QF-02 WITHOUT waiting for a prompt! -->
+                  <div class="cl-think-pill" id="ep3-th4b-box">
+                    <svg class="cl-star-inline" id="ep3-th4b-star" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.4"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" /></svg>
+                    <span id="ep3-th4b-label">正在思考…</span>
+                  </div>
+                  <div class="claude-pre-prose" id="ep3-pre4b"></div>
+                  <div class="cl-tool-card" id="ep3-tc4b">
+                    <div class="cl-tool-header"><span id="ep3-tc4b-hdr">正在使用工具</span><span>⌄</span></div>
+                    <div class="cl-tool-list">
+                      <div class="cl-tool-item" id="ep3-tc4b-i1">
+                        <div class="cl-tool-left">
+                          <div class="cl-step-icon">🏛</div>
+                          <div class="cl-step-copy">
+                            <div class="cl-step-title">核查 2023.05.17 省安全生产专项督查组驻南区直通专线</div>
+                            <div class="cl-step-sub" id="ep3-tc4b-s1">5.17–19 现场驻点直通受理 · 举报 0.42Hz 跨江立交桥造假当日联动刑拘</div>
+                          </div>
+                        </div>
+                        <div class="cl-step-state running" id="ep3-tc4b-st1"></div>
+                      </div>
+                      <div class="cl-tool-item" id="ep3-tc4b-i2">
+                        <div class="cl-tool-left">
+                          <div class="cl-step-icon">🔧</div>
+                          <div class="cl-step-copy">
+                            <div class="cl-step-title">核验市政电力 95598 低压支路 QF-02 特级封箱抢修规程</div>
+                            <div class="cl-step-sub" id="ep3-tc4b-s2">上报箱底酸蚀主缆渗液 → 2 小时内只断 0.4kV 支路 QF-02 换箱，10kV 医院母线零影响</div>
+                          </div>
+                        </div>
+                        <div class="cl-step-state running" id="ep3-tc4b-st2"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- STAGED CARD #1: Provincial Supervision (explained first!) -->
+                  <div class="ep3-legal-step" id="ep3-legal1">
+                    <div class="ep3-legal-tag">STEP 01 · 省安全生产专项督查组直通专线（抓程峰）</div>
+                    <div class="ep3-legal-title">5.17 驻南区现场直通受理 —— 跳过常规慢审批</div>
+                    <div class="ep3-legal-desc">明早 8 点直接上报 0.42Hz 立交桥坍塌数据造假 + 程峰实名线索 → 踩中重大工程安全红线，5.17 当日联合公安抓人。</div>
+                  </div>
+                  <div class="claude-prose-v3" id="ep3-stream4b1"></div>
+
+                  <!-- STAGED CARD #2: 95598 Low-Voltage QF-02 Safe Isolation (explained second!) -->
+                  <div class="ep3-legal-step" id="ep3-legal2">
+                    <div class="ep3-legal-tag">STEP 02 · 市政电力 95598 特级漏电抢修热线（安全拆 2 号箱）</div>
+                    <div class="ep3-legal-title">只断开 2 号箱独立低压开关 QF-02（0.4kV），医院 10kV 母线纹丝不动</div>
+                    <div class="ep3-legal-desc">明早远拍箱底酸蚀渗液报「主缆绝缘强酸蚀破漏电高危隐患」→ 抢修班组当日拉下 QF-02 换箱换缆，彻底拔除 5.15 暗线与黑盒。</div>
+                  </div>
+                  <div class="claude-prose-v3" id="ep3-stream4b2"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="claude-input-area-v3">
+              <div class="claude-composer-v3">
+                <div class="claude-composer-text">
+                  <span id="ep3-c-ph" style="color:#332f2a;">回复 Claude…</span><span id="ep3-c-typed"></span><span class="caret" id="ep3-c-caret"></span>
+                </div>
+                <div class="claude-composer-footer-v3">
+                  <div class="composer-tools-left"><span>+</span><span>☷</span><span>◷</span></div>
+                  <div class="composer-tools-right">
+                    <span>Claude</span>
+                    <div class="claude-send-btn" id="ep3-c-send">↑</div>
+                  </div>
+                </div>
+                <div class="sogou-ime-v4" id="ep3-c-sogou" data-layout-allow-overlap="true" style="bottom:112px;left:16px;">
+                  <div class="sogou-pinyin" id="ep3-c-py">r</div>
+                  <div class="sogou-cands" id="ep3-c-cands"><span class="sel">1.如</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ============== ONE UNBROKEN CRACKED PHONE ============== -->
+          <div class="phone-rig" id="ep3-phone-rig">
+            <div class="phone-chassis">
+              <div class="phone-btn-vol"></div>
+              <div class="phone-btn-pwr"></div>
+              <div class="phone-oled">
+                <div class="phone-earpiece"></div>
+                <div class="phone-punch-hole"></div>
+                <div class="phone-notch-row">
+                  <span id="ep3-ptime">21:41</span>
+                  <span id="ep3-pstat">无服务 · Wi-Fi · 31%</span>
+                </div>
+
+                <div id="ep3-echo-app">
+                  <div class="echo-header" data-layout-allow-occlusion="true">
+                    <div>
+                      <div class="echo-peer-id" id="ep3-peer">已匹配：#7942 (苏晚)</div>
+                      <div class="echo-peer-sub" id="ep3-peer-sub">2023.05.19 · 暴雨夜</div>
+                    </div>
+                    <div class="echo-badge" id="ep3-badge">64% LOSS</div>
+                  </div>
+                  <div class="echo-chat-body" id="ep3-p-vp" data-layout-allow-overflow="true">
+                    <div class="echo-chat-scroll" id="ep3-p-scroll" data-layout-allow-occlusion="true">
+                      <div class="echo-date-pill" data-layout-allow-occlusion="true">── 2023年5月19日 · 暴雨 ──</div>
+                      <div class="msg-row them" id="ep3-m1" data-layout-allow-occlusion="true">
+                        <div class="msg-bubble" data-layout-allow-occlusion="true">今天一直按你说的待在宿舍里没出门，外面雨好大啊……怎么不说话了？</div>
+                        <div class="msg-time" data-layout-allow-occlusion="true">21:41</div>
+                      </div>
+                      <div class="msg-row me" id="ep3-m2" data-layout-allow-occlusion="true">
+                        <div class="msg-bubble" data-layout-allow-occlusion="true">程峰抓住了，以后没人能伤害你了。对了，顺手帮你偷看了一眼——只要你接下来好好复习，明年考研能上岸一所相当不错的建筑名校！具体哪一所嘛，卖个关子咯。我这边破手机撑不住了，信号马上断，平平安安的，拜拜～</div>
+                        <div class="msg-time" data-layout-allow-occlusion="true">21:44</div>
+                      </div>
+                      <div class="msg-row them" id="ep3-m3" data-layout-allow-occlusion="true">
+                        <div class="msg-bubble" data-layout-allow-occlusion="true">哈哈好呀，那我一定好好复习，等你验收录取通知书！谢谢你救了我，你也要平平安安的呀。</div>
+                        <div class="msg-time" data-layout-allow-occlusion="true">21:46</div>
+                      </div>
+
+                      <!-- 4 Corrupted Unread Curb-Waiting Messages (21:48..21:53 — ZERO dictating-while-rescuing!) -->
+                      <div class="echo-date-pill" id="ep3-d20-pill" data-layout-allow-occlusion="true">── 21:48 · 南区暴雨夜 · 北口干地 ──</div>
+                      <div class="msg-row them" id="ep3-mc1" data-layout-allow-occlusion="true">
+                        <div class="msg-bubble" style="font-family:var(--font-mono);font-size:13.5px;color:#fca5a5;" data-layout-allow-occlusion="true">[□□骗人□x9F□九点四十□永别□]</div>
+                        <div class="msg-time" data-layout-allow-occlusion="true">21:48 · 损坏 64%</div>
+                      </div>
+                      <div class="msg-row them" id="ep3-mc2" data-layout-allow-occlusion="true">
+                        <div class="msg-bubble" style="font-family:var(--font-mono);font-size:13.5px;color:#fca5a5;" data-layout-allow-occlusion="true">[□□黑盒□xC4□没封通道□漏电□]</div>
+                        <div class="msg-time" data-layout-allow-occlusion="true">21:49 · 损坏 64%</div>
+                      </div>
+                      <div class="msg-row them" id="ep3-mc3" data-layout-allow-occlusion="true">
+                        <div class="msg-bubble" style="font-family:var(--font-mono);font-size:13.5px;color:#fca5a5;" data-layout-allow-occlusion="true">[□□110□95598□x8B□图书馆闭馆□]</div>
+                        <div class="msg-time" data-layout-allow-occlusion="true">21:51 · 损坏 64%</div>
+                      </div>
+                      <div class="msg-row them" id="ep3-mc4">
+                        <div class="msg-bubble" style="font-family:var(--font-mono);font-size:13.5px;color:#fca5a5;">[□□不敢碰箱□xD2□北口干地□等抢修□]</div>
+                        <div class="msg-time">21:53 · 损坏 64%</div>
+                      </div>
+                      <div id="ep3-offline" style="background:rgba(148,163,184,0.16);border:1px solid #64748b;border-radius:10px;padding:7px;text-align:center;font-family:var(--font-mono);font-size:13px;color:#cbd5e1;">
+                        对方已离线 · 会话终止
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Plain Diegetic Native Echo Reconnect Button (ZERO fake probability text!) -->
+                  <div class="ep3-reconn-wrap" id="ep3-reconn-wrap" style="display:none;">
+                    <div class="echo-reconnect-btn danger" id="ep3-reconn-btn">↻ 重新匹配</div>
+                  </div>
+
+                  <div class="echo-input-bar">
+                    <div class="echo-input-box"><span id="ep3-p-ph" style="color:#94a3b8;"></span><span id="ep3-p-typed"></span><span class="caret" id="ep3-p-caret"></span></div>
+                    <div class="echo-send-btn" id="ep3-p-send">发送</div>
+                    <div class="sogou-ime-v4" id="ep3-p-sogou" data-layout-allow-overlap="true" style="bottom:66px;left:14px;">
+                      <div class="sogou-pinyin" id="ep3-p-py">c</div>
+                      <div class="sogou-cands" id="ep3-p-cands"><span class="sel">1.程</span></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="android-nav-pill"></div>
+                <div class="phone-glass-glare"></div>
+                <svg class="phone-shatter-svg" viewBox="0 0 428 790" fill="none">
+                  <g stroke="rgba(0,0,0,0.55)" stroke-width="2.2" stroke-linecap="round">
+                    <path d="M388 54 L338 78 L292 74 L252 98" />
+                    <path d="M388 54 L412 112 L398 156" />
+                    <path d="M26 680 L76 650 L128 660 L178 630" />
+                  </g>
+                  <g stroke="rgba(225,242,255,0.62)" stroke-width="1.05" stroke-linecap="round">
+                    <path d="M388 54 L338 78 L292 74 L252 98" />
+                    <path d="M388 54 L412 112 L398 156" />
+                    <path d="M26 680 L76 650 L128 660 L178 630" />
+                  </g>
+                </svg>
+              </div>
+            </div>
+            <svg class="usb-cable-svg" viewBox="0 0 660 180" fill="none">
+              <path d="M 227 56 C 227 104, 290 112, 658 112" stroke="rgba(0,0,0,0.65)" stroke-width="15" stroke-linecap="round" />
+              <path d="M 227 54 C 227 102, 290 110, 658 110" stroke="#222938" stroke-width="10.5" stroke-linecap="round" />
+              <path d="M 227 54 C 227 102, 290 110, 658 110" stroke="rgba(148,163,184,0.34)" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round" />
+              <rect x="213" y="-2" width="28" height="8" rx="2" fill="#94a3b8" />
+              <rect x="208" y="4" width="38" height="38" rx="6" fill="#2b3344" stroke="#64748b" stroke-width="1" />
+              <rect x="218" y="42" width="18" height="16" rx="3" fill="#171d29" />
+              <circle id="ep3-led" cx="227" cy="22" r="3.5" fill="#f59e0b" />
+            </svg>
+          </div>
+
+          <div class="win11-taskbar" id="ep3-tb">
+            <div class="w11-tb-left">
+              <div class="w11-weather-pill"><span id="ep3-w-ico">☁</span><span id="ep3-weather">21:55 因果收束倒计时 · 桌面灰化</span></div>
+            </div>
+            <div class="w11-tb-center">
+              <div class="w11-tb-icon">⊞</div>
+              <div class="w11-search-pill"><span>🔍</span><span>搜索</span></div>
+              <div class="w11-tb-icon">📁</div>
+              <div class="w11-tb-icon">📷</div>
+              <div class="w11-tb-icon active">✳</div>
+            </div>
+            <div class="w11-tb-right">
+              <span>^</span><span>📶</span><span>🔊</span><span>中</span>
+              <div class="w11-clock"><span id="ep3-tb-time">21:41</span><span id="ep3-tb-date">2026/5/19</span></div>
+            </div>
+          </div>
+
+          <svg class="ui-cursor" id="ep3-cursor" viewBox="0 0 28 32">
+            <path d="M3 2 L3 25 L9 19 L14 29 L18 27 L13 17 L22 17 Z" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+          </svg>
+        </div>
+
+        <!-- Opening Prologue -->
+        <div class="prologue-screen" id="ep3-prologue">
+          <div class="prologue-slide" id="ep3-pro-s1">
+            <div class="prologue-meta">前情提要 · 第三集《乱码里的最后一句话》</div>
+            <div class="prologue-title">我们靠书脊夹层里的 Micro-SD 卡抓住了程峰，保住了苏晚。</div>
+            <div class="prologue-rule"></div>
+            <div class="prologue-sub">可 5 月 18 日警方只拆了外挂黑盒、没封通道——5 月 19 日晚暴雨峰值，2026 归档突然刷新：十五分钟后（21:55），路过北侧通道的「2023 年的我」将踏入酸蚀破损主缆的漏电积水遇难。</div>
+          </div>
+          <div class="prologue-slide" id="ep3-pro-s2">
+            <div class="prologue-meta">2026.05.19 · 晚 21:41</div>
+            <div class="prologue-title">2026 年的桌面开始一点点失色，旧手机丢包率恶化至 64%。</div>
+            <div class="prologue-rule"></div>
+            <div class="prologue-sub">暴雨红警让全城内涝瘫痪，110 应急车全堵在主干道；而我现在唯一能联系上的人，正在离通道几百米的宿舍里。</div>
+          </div>
+        </div>
+
+        <!-- Bottom-Safe-Zone Inner Monologues (自言自语) -->
+        <div class="mono-overlay-v4" id="ep3-mono-gray" data-layout-allow-overlap="true">
+          <div class="mono-overlay-line">桌面的颜色在一点点变灰……21 点 55 分，只剩十四分钟了。我绝对不能把她再推回那条通道。</div>
+        </div>
+        <div class="mono-overlay-v4" id="ep3-mono-choice" data-layout-allow-overlap="true">
+          <div class="mono-overlay-line">95.3% 的概率把已经平安的她拖回死局，还放跑程峰……这笔账，其实早就不用算了。</div>
+        </div>
+        <div class="mono-overlay-v4" id="ep3-mono-kaoyan" data-layout-allow-overlap="true">
+          <div class="mono-overlay-line">考上了顶尖建筑老八校啊……真好。具体哪一所就卖个关子吧，语气轻松点，别说得那么沉重。</div>
+        </div>
+        <div class="mono-overlay-v4" id="ep3-mono-relief3" data-layout-allow-overlap="true">
+          <div class="mono-overlay-line">真好……她高高兴兴去复习了。这样她一辈子都不用背着我的命往前走。</div>
+        </div>
+        <div class="mono-overlay-v4" id="ep3-mono-shock3" data-layout-allow-overlap="true">
+          <div class="mono-overlay-line">她打完 110 发现堵车赶不及，一个人冲去北侧通道口拦人了？！<span class="mono-em-red">快回去啊苏晚！！</span></div>
+        </div>
+        <div class="mono-overlay-v4" id="ep3-mono-how" data-layout-allow-overlap="true">
+          <div class="mono-overlay-line">21:54 北口突然电弧跳闸断电，我才捡回一条命……可拉断电闸的人，不会是她吧？！</div>
+        </div>
+        <div class="mono-overlay-v4" id="ep3-mono-coma-read" data-layout-allow-overlap="true">
+          <div class="mono-overlay-line">……湿伞柄挑 2 号箱急停闸……市一院重症科，<span class="mono-em-red">昏迷整整三年……苏晚？！</span></div>
+        </div>
+        <div class="mono-overlay-v4" id="ep3-mono-saved" data-layout-allow-overlap="true">
+          <div class="mono-overlay-line">她本来应该去建筑老八校读研的……<span class="mono-em-red">却替那个戴耳机的我，在市一院病床上昏睡了整整三年。</span></div>
+        </div>
+        <div class="mono-overlay-v4" id="ep3-mono-vow" data-layout-allow-overlap="true">
+          <div class="mono-overlay-line">她明明在北口乖乖站着等抢修车，连箱都不敢碰……只因为喊不住南口的我，才拼命挑了闸！</div>
+        </div>
+        <div class="mono-overlay-v4" id="ep3-mono-gamble" data-layout-allow-overlap="true">
+          <div class="mono-overlay-line">4.7%……不到二十分之一的机会。苏晚，等我——这一次，把属于你的人生完完整整还给你。</div>
+        </div>
+
+        <div id="ep3-end-card">
+          <div style="font-family:var(--font-serif);font-size:54px;font-weight:700;color:#ffffff;letter-spacing:0.1em;">第三集 完</div>
+          <div style="font-family:var(--font-mono);font-size:20px;color:#e89b7c;">《乱码里的最后一句话》</div>
+          <div style="font-size:18px;color:#94a3b8;margin-top:8px;">最终章：《6 分钟，4 次脉冲，与 +1095 天》</div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          const tl = gsap.timeline({ paused: true });
+          const cam = "#ep3-cam";
+          const cur = V7.createCursor("#ep3-cursor", 960, 480);
+
+          const pTyped = document.getElementById("ep3-p-typed");
+          const pPh = document.getElementById("ep3-p-ph");
+          const cTyped = document.getElementById("ep3-c-typed");
+          const cPh = document.getElementById("ep3-c-ph");
+          const ptimeEl = document.getElementById("ep3-ptime");
+          const pstatEl = document.getElementById("ep3-pstat");
+          const peerSub = document.getElementById("ep3-peer-sub");
+          const badgeEl = document.getElementById("ep3-badge");
+          const ledEl = document.getElementById("ep3-led");
+          const tbTimeEl = document.getElementById("ep3-tb-time");
+          const weatherEl = document.getElementById("ep3-weather");
+          const weatherIco = document.getElementById("ep3-w-ico");
+          const pSendEl = document.getElementById("ep3-p-send");
+          const reconnWrap = document.getElementById("ep3-reconn-wrap");
+
+          const phoneVp = document.getElementById("ep3-p-vp");
+          const claudeVp = document.getElementById("ep3-claude-vp");
+
+          gsap.set(cam, { x: 0, y: 0, scale: 1, filter: "saturate(0.54) brightness(0.97)" });
+          gsap.set(["#ep3-phone-rig", "#ep3-claude", "#ep3-tb"], { opacity: 0 });
+          gsap.set(["#ep3-p-caret", "#ep3-p-sogou", "#ep3-c-caret", "#ep3-c-sogou"], { opacity: 0 });
+          gsap.set(["#ep3-bul-shim", "#ep3-end-card"], { opacity: 0 });
+          gsap.set(["#ep3-anc1", "#ep3-anc2", "#ep3-anc3"], { opacity: 0, y: 6 });
+          gsap.set(["#ep3-pin-sub", "#ep3-pin-box", "#ep3-pin-mat", "#ep3-pin-icu"], { opacity: 0 });
+          gsap.set(["#ep3-mono-gray", "#ep3-mono-choice", "#ep3-mono-kaoyan", "#ep3-mono-relief3", "#ep3-mono-shock3", "#ep3-mono-how", "#ep3-mono-coma-read", "#ep3-mono-saved", "#ep3-mono-vow", "#ep3-mono-gamble"], { opacity: 0 });
+          gsap.set("#ep3-prologue", { opacity: 1 });
+          gsap.set("#ep3-pro-s1", { opacity: 1, y: 0 });
+          gsap.set("#ep3-pro-s2", { opacity: 0, y: 12 });
+
+          function addMono(sel, at, holdDur = 3.2) {
+            tl.to(["#ep3-claude", "#ep3-phone-rig"], { filter: "brightness(0.88)", duration: 0.36 }, at);
+            tl.to(sel, { opacity: 1, duration: 0.38 }, at + 0.08);
+            tl.to(sel, { opacity: 0, duration: 0.34 }, at + 0.46 + holdDur);
+            tl.to(["#ep3-claude", "#ep3-phone-rig"], { filter: "brightness(1)", duration: 0.34 }, at + 0.5 + holdDur);
+            return at + 0.88 + holdDur;
+          }
+
+          const worldStates = [
+            { at: 0, ptime: "21:41", pstat: "无服务 · Wi-Fi · 31%", sub: "2023.05.19 · 暴雨夜", badge: "64% LOSS", led: "#f59e0b", tbTime: "21:41", wIco: "☁", weather: "21:55 因果收束倒计时 · 桌面灰化", offline: false, showReconn: false },
+          ];
+          function pushState(at, patch) {
+            const prev = worldStates[worldStates.length - 1];
+            worldStates.push({ ...prev, ...patch, at });
+          }
+
+          // =========================================================================
+          // PROLOGUE (0.0s -> 9.4s)
+          // =========================================================================
+          tl.fromTo("#ep3-pro-s1", { scale: 0.992 }, { scale: 1.022, duration: 4.35, ease: "none" }, 0);
+          tl.to("#ep3-pro-s1", { opacity: 0, y: -8, duration: 0.5, ease: "power2.in" }, 4.4);
+          tl.to("#ep3-pro-s2", { opacity: 1, y: 0, duration: 0.65, ease: "power2.out" }, 4.95);
+          tl.fromTo("#ep3-pro-s2", { scale: 0.992 }, { scale: 1.02, duration: 3.85, ease: "none" }, 4.95);
+          tl.to("#ep3-pro-s2", { opacity: 0, y: -8, duration: 0.5, ease: "power2.in" }, 8.85);
+          tl.to("#ep3-prologue", { opacity: 0, duration: 0.72, ease: "power2.inOut" }, 9.05);
+          tl.to(["#ep3-phone-rig", "#ep3-claude", "#ep3-tb"], { opacity: 1, duration: 0.68, ease: "power2.out" }, 9.1);
+
+          // =========================================================================
+          // ACT 1: 4.7% vs 95.3% Risk Logic -> Grad-School Admission -> Lighthearted Farewell!
+          // =========================================================================
+          const mGrayEnd = addMono("#ep3-mono-gray", 10.2, 3.0);
+
+          const ask1At = mGrayEnd + 0.25;
+          tl.to(cam, { ...V7.camClaudeComposer(), duration: 0.55, ease: "power2.inOut" }, ask1At);
+          const c1Aim = cur.moveTo(tl, 1180, 912, ask1At + 0.14, { duration: 0.6 });
+          // AUDIT_PAIR: c1Res -> ep3-u1
+          const c1Res = V7.addPinyinTyping(tl, {
+            start: c1Aim + 0.06,
+            typedEl: cTyped,
+            placeholderEl: cPh,
+            imeEl: document.getElementById("ep3-c-sogou"),
+            pyEl: document.getElementById("ep3-c-py"),
+            candsEl: document.getElementById("ep3-c-cands"),
+            caretEl: document.getElementById("ep3-c-caret"),
+            charDur: 0.035,
+            commitPause: 0.04,
+            baseLeft: 16,
+            maxLeft: 540,
+            charWidth: 16,
+            segments: [
+              { py: "ru'guo'bu'gao'su'ta", cands: ["1.如果不告诉她", "2.入国不", "3.如过"], commit: "如果不告诉她" },
+              { py: "tong'dao'de'shi", cands: ["1.通道的事", "2.同道的", "3.通到"], commit: "通道的事" },
+              { raw: "，" },
+              { py: "wo'xian'zai'zhi'jie", cands: ["1.我现在直接", "2.窝现在", "3.握现"], commit: "我现在直接" },
+              { py: "dian'chong'xin'pi'pei", cands: ["1.点重新匹配", "2.店重新", "3.电重"], commit: "点重新匹配" },
+              { raw: "……" },
+              { py: "neng'jie'tong'de", cands: ["1.能接通的", "2.能结通", "3.能借"], commit: "能接通的" },
+              { py: "gai'lv'dao'di'shi", cands: ["1.概率到底是", "2.改率倒", "3.盖率"], commit: "概率到底是" },
+              { py: "duo'shao", cands: ["1.多少", "2.多烧", "3.夺少"], commit: "多少" },
+              { raw: "？" },
+            ],
+          });
+          const c1Send = V7.addSendClick(tl, {
+            start: c1Res.endTime + 0.12,
+            cursor: cur,
+            btnX: 1789,
+            btnY: 942,
+            moveDur: 0.4,
+            sendBtnEl: "#ep3-c-send",
+            typedEl: cTyped,
+            placeholderEl: cPh,
+            caretEl: document.getElementById("ep3-c-caret"),
+            fullText: c1Res.fullText,
+          });
+          V7.revealEl(tl, "#ep3-u1", c1Send + 0.04);
+          tl.to(cam, { ...V7.camClaudeReply(), duration: 0.52, ease: "power2.inOut" }, c1Send + 0.08);
+          V7.revealEl(tl, "#ep3-a1", c1Send + 0.24);
+
+          const th1End = V7.addClaudeThinkPill(tl, {
+            start: c1Send + 0.34,
+            pillEl: "#ep3-th1-box",
+            starEl: "#ep3-th1-star",
+            topStarEl: "#ep3-top-star",
+            labelEl: document.getElementById("ep3-th1-label"),
+            dur: 1.5,
+            finalSecs: 2,
+          });
+          const pre1End = V7.addClaudeStream(tl, {
+            start: th1End + 0.08,
+            containerEl: document.getElementById("ep3-pre1"),
+            charsPerSec: 25,
+            html: "我按前两轮的非线性衰减斜率和当前 64% 丢包率，现场跑一万次蒙特卡洛随机抽样仿真，把真实概率摆在你面前。",
+          });
+          const tc1End = V7.addRefToolCard(tl, {
+            start: pre1End + 0.12,
+            cardEl: "#ep3-tc1",
+            headerEl: document.getElementById("ep3-tc1-hdr"),
+            doneHeaderText: "使用了 1 个工具",
+            steps: [
+              { itemEl: document.getElementById("ep3-tc1-i1"), subEl: document.getElementById("ep3-tc1-s1"), stateEl: document.getElementById("ep3-tc1-st1"), dur: 3.2 },
+            ],
+          });
+          V7.revealEl(tl, "#ep3-art1", pre1End + 0.22);
+          const mcEnd = V7.addMonteCarloAnim(tl, {
+            start: pre1End + 0.35,
+            dur: 3.3,
+            svgEl: "#ep3-mc-svg",
+            okEl: "#ep3-prob-ok",
+            failEl: "#ep3-prob-fail",
+            nEl: "#ep3-mc-n",
+            barOkEl: "#ep3-bar-ok",
+            barFailEl: "#ep3-bar-fail",
+            targetOk: 4.7,
+          });
+          const st1End = V7.addClaudeStream(tl, {
+            start: Math.max(tc1End, mcEnd) + 0.25,
+            containerEl: document.getElementById("ep3-stream1"),
+            charsPerSec: 21,
+            html: "<strong>4.7% 对 95.3%。</strong>一百组随机方阵里，九十五格全部红灯熔断，只亮起五个绿点。逻辑非常残酷：点重连回 5 月 16 日，程峰立刻恢复自由——只有 <strong>4.7%</strong> 能侥幸接通；一旦掉进 <strong>95.3% 永久熔断</strong>，就没人能再救她，<strong>苏晚必死无疑，程峰也会逍遥法外。</strong><br/>反过来不重连，她 100% 平安，程峰坐牢。110 又全堵在涝区 28 分钟赶不及……不管你怎么选，我都尊重你，周砚。",
+          });
+
+          const mChoiceEnd = addMono("#ep3-mono-choice", st1End + 1.5, 3.2);
+
+          // TURN 1B: Zhou Yan checks her 2026 grad school admission!
+          const ask1kAt = mChoiceEnd + 0.25;
+          tl.to(cam, { ...V7.camClaudeComposer(), duration: 0.5, ease: "power2.inOut" }, ask1kAt);
+          const c1kAim = cur.moveTo(tl, 1180, 912, ask1kAt + 0.14, { duration: 0.55 });
+          // AUDIT_PAIR: c1kRes -> ep3-u1k
+          const c1kRes = V7.addPinyinTyping(tl, {
+            start: c1kAim + 0.06,
+            typedEl: cTyped,
+            placeholderEl: cPh,
+            imeEl: document.getElementById("ep3-c-sogou"),
+            pyEl: document.getElementById("ep3-c-py"),
+            candsEl: document.getElementById("ep3-c-cands"),
+            caretEl: document.getElementById("ep3-c-caret"),
+            charDur: 0.034,
+            commitPause: 0.038,
+            baseLeft: 16,
+            maxLeft: 540,
+            charWidth: 16,
+            segments: [
+              { py: "wo'bu'dian", cands: ["1.我不点", "2.窝不点", "3.握不"], commit: "我不点" },
+              { py: "chong'lian'le", cands: ["1.重连了", "2.从连了", "3.崇连"], commit: "重连了" },
+              { raw: "。" },
+              { py: "chen'zui'hou", cands: ["1.趁最后", "2.陈最后", "3.沉最"], commit: "趁最后" },
+              { py: "ji'fen'zhong", cands: ["1.几分钟", "2.积分中", "3.几分"], commit: "几分钟" },
+              { raw: "……" },
+              { py: "bang'wo'cha'yi'xia", cands: ["1.帮我查一下", "2.邦我查", "3.绑我"], commit: "帮我查一下" },
+              { raw: " 2026 " },
+              { py: "nian'de'gong'kai", cands: ["1.年的公开", "2.念的公", "3.年得"], commit: "年的公开" },
+              { py: "dang'an", cands: ["1.档案", "2.当案", "3.党案"], commit: "档案" },
+              { raw: "，" },
+              { py: "ta'ming'nian'kao'yan", cands: ["1.她明年考研", "2.他明年", "3.它明"], commit: "她明年考研" },
+              { py: "kao'de'zen'me'yang", cands: ["1.考得怎么样", "2.靠得怎", "3.烤得"], commit: "考得怎么样" },
+              { raw: "？" },
+            ],
+          });
+          const c1kSend = V7.addSendClick(tl, {
+            start: c1kRes.endTime + 0.12,
+            cursor: cur,
+            btnX: 1789,
+            btnY: 942,
+            moveDur: 0.38,
+            sendBtnEl: "#ep3-c-send",
+            typedEl: cTyped,
+            placeholderEl: cPh,
+            caretEl: document.getElementById("ep3-c-caret"),
+            fullText: c1kRes.fullText,
+          });
+          V7.revealEl(tl, "#ep3-u1k", c1kSend + 0.04);
+          tl.to(cam, { ...V7.camClaudeReply(), duration: 0.5, ease: "power2.inOut" }, c1kSend + 0.08);
+          V7.revealEl(tl, "#ep3-a1k", c1kSend + 0.24);
+
+          const th1kEnd = V7.addClaudeThinkPill(tl, {
+            start: c1kSend + 0.34,
+            pillEl: "#ep3-th1k-box",
+            starEl: "#ep3-th1k-star",
+            topStarEl: "#ep3-top-star",
+            labelEl: document.getElementById("ep3-th1k-label"),
+            dur: 1.3,
+            finalSecs: 2,
+          });
+          const pre1kEnd = V7.addClaudeStream(tl, {
+            start: th1kEnd + 0.08,
+            containerEl: document.getElementById("ep3-pre1k"),
+            charsPerSec: 25,
+            html: "好，我替你翻一眼 2024 到 2026 年的建筑学硕士公开拟录取与奖学金公示。",
+          });
+          const tc1kEnd = V7.addRefToolCard(tl, {
+            start: pre1kEnd + 0.12,
+            cardEl: "#ep3-tc1k",
+            headerEl: document.getElementById("ep3-tc1k-hdr"),
+            doneHeaderText: "使用了 1 个工具",
+            steps: [
+              { itemEl: document.getElementById("ep3-tc1k-i1"), subEl: document.getElementById("ep3-tc1k-s1"), stateEl: document.getElementById("ep3-tc1k-st1"), dur: 1.75 },
+            ],
+          });
+          V7.revealEl(tl, "#ep3-art1k", pre1kEnd + 0.22);
+          const st1kEnd = V7.addClaudeStream(tl, {
+            start: tc1kEnd + 0.25,
+            containerEl: document.getElementById("ep3-stream1k"),
+            charsPerSec: 22,
+            html: "查到了，周砚——她明年踏踏实实复习完，<strong>一志愿高分考上了国内顶尖的建筑老八校</strong>，今年都研二了，设计作品还进了全国年展。<br/>她以后会走得很远、过得很好。趁信号还没断，跟她好好道个别吧。",
+          });
+
+          const mKaoyanEnd = addMono("#ep3-mono-kaoyan", st1kEnd + 1.4, 3.3);
+
+          // Zhou Yan sends lighthearted, warm, playfully teasing goodbye!
+          const byeAt = mKaoyanEnd + 0.25;
+          tl.to(cam, { ...V7.camPhoneFocus(), duration: 0.52, ease: "power2.inOut" }, byeAt);
+          const p1Aim = cur.moveTo(tl, 270, 819, byeAt + 0.14, { duration: 0.58 });
+          // AUDIT_PAIR: p1Res -> ep3-m2
+          const p1Res = V7.addPinyinTyping(tl, {
+            start: p1Aim + 0.06,
+            typedEl: pTyped,
+            imeEl: document.getElementById("ep3-p-sogou"),
+            pyEl: document.getElementById("ep3-p-py"),
+            candsEl: document.getElementById("ep3-p-cands"),
+            caretEl: document.getElementById("ep3-p-caret"),
+            charDur: 0.025,
+            commitPause: 0.028,
+            baseLeft: 14,
+            maxLeft: 185,
+            charWidth: 11,
+            segments: [
+              { py: "cheng'feng'zhua'zhu'le", cands: ["1.程峰抓住了", "2.成风抓", "3.城风"], commit: "程峰抓住了" },
+              { raw: "，" },
+              { py: "yi'hou'mei'ren", cands: ["1.以后没人", "2.以候没", "3.已后"], commit: "以后没人" },
+              { py: "neng'shang'hai'ni'le", cands: ["1.能伤害你了", "2.能商海", "3.能上"], commit: "能伤害你了" },
+              { raw: "。" },
+              { py: "dui'le", cands: ["1.对了", "2.队了", "3.堆了"], commit: "对了" },
+              { raw: "，" },
+              { py: "shun'shou'bang'ni", cands: ["1.顺手帮你", "2.顺受帮", "3.瞬手"], commit: "顺手帮你" },
+              { py: "tou'kan'le'yi'yan", cands: ["1.偷看了一眼", "2.头看了", "3.投看"], commit: "偷看了一眼" },
+              { raw: "——" },
+              { py: "zhi'yao'ni'jie'xia'lai", cands: ["1.只要你接下来", "2.直要你", "3.指要"], commit: "只要你接下来" },
+              { py: "hao'hao'fu'xi", cands: ["1.好好复习", "2.号好复", "3.耗好"], commit: "好好复习" },
+              { raw: "，" },
+              { py: "ming'nian'kao'yan", cands: ["1.明年考研", "2.名年考", "3.鸣年"], commit: "明年考研" },
+              { py: "neng'shang'an'yi'suo", cands: ["1.能上岸一所", "2.能尚安", "3.能商"], commit: "能上岸一所" },
+              { py: "xiang'dang'bu'cuo'de", cands: ["1.相当不错的", "2.向当不", "3.香当"], commit: "相当不错的" },
+              { py: "jian'zhu'ming'xiao", cands: ["1.建筑名校", "2.建住名", "3.简筑"], commit: "建筑名校" },
+              { raw: "！" },
+              { py: "ju'ti'na'yi'suo'ma", cands: ["1.具体哪一所嘛", "2.句体哪", "3.聚体"], commit: "具体哪一所嘛" },
+              { raw: "，" },
+              { py: "mai'ge'guan'zi'lo", cands: ["1.卖个关子咯", "2.买个关", "3.迈个"], commit: "卖个关子咯" },
+              { raw: "。" },
+              { py: "wo'zhe'bian'po'shou'ji", cands: ["1.我这边破手机", "2.窝这边", "3.握这"], commit: "我这边破手机" },
+              { py: "cheng'bu'zhu'le", cands: ["1.撑不住了", "2.成不住", "3.城不"], commit: "撑不住了" },
+              { raw: "，" },
+              { py: "xin'hao'ma'shang'duan", cands: ["1.信号马上断", "2.新号马", "3.心好"], commit: "信号马上断" },
+              { raw: "，" },
+              { py: "ping'ping'an'an'de", cands: ["1.平平安安的", "2.评平安", "3.瓶平"], commit: "平平安安的" },
+              { raw: "，" },
+              { py: "bai'bai", cands: ["1.拜拜", "2.白白", "3.百百"], commit: "拜拜" },
+              { raw: "～" },
+            ],
+          });
+          const p1Send = V7.addSendClick(tl, {
+            start: p1Res.endTime + 0.14,
+            cursor: cur,
+            btnX: 432,
+            btnY: 819,
+            moveDur: 0.3,
+            sendBtnEl: "#ep3-p-send",
+            typedEl: pTyped,
+            caretEl: document.getElementById("ep3-p-caret"),
+            fullText: p1Res.fullText,
+          });
+          pushState(p1Send + 0.04, { ptime: "21:44", tbTime: "21:44" });
+          V7.revealEl(tl, "#ep3-m2", p1Send + 0.05, { eventTag: "send-m2" });
+
+          // =========================================================================
+          // ACT 2: CLAUDE PROTOCOL RIGOR (47s 3x DELETE) -> REALISTIC RAINSTORM DEDUCTION!
+          // =========================================================================
+          pushState(p1Send + 0.9, { sub: "对方正在输入…" });
+          pushState(p1Send + 1.8, { sub: "2023.05.19 · 在线" });
+          pushState(p1Send + 2.45, { sub: "对方正在输入…" });
+          pushState(p1Send + 3.3, { sub: "2023.05.19 · 在线" });
+          pushState(p1Send + 3.9, { sub: "对方正在输入…" });
+          pushState(p1Send + 4.8, { ptime: "21:46", tbTime: "21:46", sub: "2023.05.19 · 在线" });
+          V7.revealEl(tl, "#ep3-m3", p1Send + 4.85, { eventTag: "pop-m3" });
+
+          const mReliefEnd = addMono("#ep3-mono-relief3", p1Send + 7.2, 3.0);
+
+          const unplugMoveEnd = cur.moveTo(tl, 270, 916, mReliefEnd + 0.15, { duration: 1.0 });
+          tl.to(cam, { ...V7.camClaudeReply(), duration: 0.55, ease: "power2.inOut" }, unplugMoveEnd + 0.25);
+          V7.revealEl(tl, "#ep3-a2a", unplugMoveEnd + 0.35, { eventTag: "alert-lie" });
+
+          const th2aEnd = V7.addClaudeThinkPill(tl, {
+            start: unplugMoveEnd + 0.72,
+            pillEl: "#ep3-th2a-box",
+            starEl: "#ep3-th2a-star",
+            topStarEl: "#ep3-top-star",
+            labelEl: document.getElementById("ep3-th2a-label"),
+            dur: 1.45,
+            finalSecs: 2,
+          });
+          const pre2aEnd = V7.addClaudeStream(tl, {
+            start: th2aEnd + 0.08,
+            containerEl: document.getElementById("ep3-pre2a"),
+            charsPerSec: 24,
+            html: "别误会，我不是瞎起疑。只是职业病——64% 丢包下我顺手核了一遍回执帧，怕系统把她回复里的字吃掉了。结果翻出了一组非常反常的输入时序。",
+          });
+          const tc2aEnd = V7.addRefToolCard(tl, {
+            start: pre2aEnd + 0.12,
+            cardEl: "#ep3-tc2a",
+            headerEl: document.getElementById("ep3-tc2a-hdr"),
+            doneHeaderText: "使用了 1 个工具",
+            steps: [
+              { itemEl: document.getElementById("ep3-tc2a-i1"), subEl: document.getElementById("ep3-tc2a-s1"), stateEl: document.getElementById("ep3-tc2a-st1"), dur: 2.3 },
+            ],
+          });
+          V7.revealEl(tl, "#ep3-art2a", pre2aEnd + 0.24);
+          tl.to("#ep3-cb1", { width: "78%", duration: 0.55, ease: "power2.out" }, pre2aEnd + 0.45);
+          tl.to("#ep3-cb2", { width: "52%", duration: 0.5, ease: "power2.out" }, pre2aEnd + 0.95);
+          tl.to("#ep3-cb3", { width: "96%", duration: 0.6, ease: "power2.out" }, pre2aEnd + 1.4);
+          tl.to("#ep3-cb4", { width: "36%", duration: 0.45, ease: "power2.out" }, pre2aEnd + 1.95);
+
+          const st2aEnd = V7.addClaudeStream(tl, {
+            start: tc2aEnd + 0.28,
+            containerEl: document.getElementById("ep3-stream2a"),
+            charsPerSec: 22,
+            html: "她发那句轻快的「哈哈好呀」只敲了 6 秒，可在这之前，她反复写完又整段清空了三次，僵持了整整 <strong>47 秒</strong>。<br/>你偏偏挑在暴雨最大的 21:44 突然说「破手机撑不住了、拜拜」，还特意交代明年考研上岸——她居然一个字没问你怎么了，反而装得比你还轻松。<strong>周砚，她在压着慌。</strong>",
+          });
+
+          // Zhou Yan pushes back!
+          const ask1bAt = st2aEnd + 1.45;
+          tl.to(cam, { ...V7.camClaudeComposer(), duration: 0.5, ease: "power2.inOut" }, ask1bAt);
+          const c1bAim = cur.moveTo(tl, 1180, 912, ask1bAt + 0.14, { duration: 0.55 });
+          // AUDIT_PAIR: c1bRes -> ep3-u1b
+          const c1bRes = V7.addPinyinTyping(tl, {
+            start: c1bAim + 0.06,
+            typedEl: cTyped,
+            placeholderEl: cPh,
+            imeEl: document.getElementById("ep3-c-sogou"),
+            pyEl: document.getElementById("ep3-c-py"),
+            candsEl: document.getElementById("ep3-c-cands"),
+            caretEl: document.getElementById("ep3-c-caret"),
+            charDur: 0.034,
+            commitPause: 0.038,
+            baseLeft: 16,
+            maxLeft: 540,
+            charWidth: 16,
+            segments: [
+              { py: "bu'hui'ba", cands: ["1.不会吧", "2.不回吧", "3.补会"], commit: "不会吧" },
+              { raw: "？" },
+              { py: "wo'yi'ge'zi", cands: ["1.我一个字", "2.窝一个", "3.握一"], commit: "我一个字" },
+              { py: "dou'mei'ti", cands: ["1.都没提", "2.豆没提", "3.斗没"], commit: "都没提" },
+              { py: "bei'ce'tong'dao", cands: ["1.北侧通道", "2.背侧通", "3.杯侧"], commit: "北侧通道" },
+              { raw: "，" },
+              { py: "ta'ye'yi'zhi", cands: ["1.她也一直", "2.他也一", "3.它也"], commit: "她也一直" },
+              { py: "dai'zai'su'she'li", cands: ["1.待在宿舍里", "2.带在宿", "3.代在"], commit: "待在宿舍里" },
+              { py: "mei'chu'men", cands: ["1.没出门", "2.美出门", "3.每出"], commit: "没出门" },
+              { raw: "，" },
+              { py: "hai'neng'cha'jue", cands: ["1.还能察觉", "2.海能察", "3.孩能"], commit: "还能察觉" },
+              { py: "chu'shen'me", cands: ["1.出什么", "2.除什么", "3.初什"], commit: "出什么" },
+              { raw: "？" },
+            ],
+          });
+          const c1bSend = V7.addSendClick(tl, {
+            start: c1bRes.endTime + 0.12,
+            cursor: cur,
+            btnX: 1789,
+            btnY: 942,
+            moveDur: 0.38,
+            sendBtnEl: "#ep3-c-send",
+            typedEl: cTyped,
+            placeholderEl: cPh,
+            caretEl: document.getElementById("ep3-c-caret"),
+            fullText: c1bRes.fullText,
+          });
+          V7.revealEl(tl, "#ep3-u1b", c1bSend + 0.04);
+          tl.to(cam, { ...V7.camClaudeReply(), duration: 0.5, ease: "power2.inOut" }, c1bSend + 0.08);
+          V7.revealEl(tl, "#ep3-a2b", c1bSend + 0.24);
+
+          const th2bEnd = V7.addClaudeThinkPill(tl, {
+            start: c1bSend + 0.34,
+            pillEl: "#ep3-th2b-box",
+            starEl: "#ep3-th2b-star",
+            topStarEl: "#ep3-top-star",
+            labelEl: document.getElementById("ep3-th2b-label"),
+            dur: 1.65,
+            finalSecs: 3,
+          });
+          const pre2bEnd = V7.addClaudeStream(tl, {
+            start: th2bEnd + 0.08,
+            containerEl: document.getElementById("ep3-pre2b"),
+            charsPerSec: 24,
+            html: "你没提通道，可她手里一直留着 5.17 拍的 2 号箱底渗水原图！我立刻核一下今晚 21:40 到 21:47 的校园网动态和 110 接警记录——",
+          });
+          const tc2bEnd = V7.addRefToolCard(tl, {
+            start: pre2bEnd + 0.12,
+            cardEl: "#ep3-tc2b",
+            headerEl: document.getElementById("ep3-tc2b-hdr"),
+            doneHeaderText: "使用了 1 个工具",
+            steps: [
+              { itemEl: document.getElementById("ep3-tc2b-i1"), subEl: document.getElementById("ep3-tc2b-s1"), stateEl: document.getElementById("ep3-tc2b-st1"), dur: 2.2 },
+            ],
+          });
+          V7.revealEl(tl, "#ep3-art2b", pre2bEnd + 0.24);
+          tl.to("#ep3-anc1", { opacity: 1, y: 0, duration: 0.35, onComplete: () => document.getElementById("ep3-anc1").classList.add("locked") }, pre2bEnd + 0.7);
+          tl.to("#ep3-anc2", { opacity: 1, y: 0, duration: 0.35, onComplete: () => document.getElementById("ep3-anc2").classList.add("locked") }, pre2bEnd + 1.35);
+          tl.to("#ep3-anc3", { opacity: 1, y: 0, duration: 0.35, onComplete: () => document.getElementById("ep3-anc3").classList.add("locked") }, pre2bEnd + 2.0);
+
+          const st2bEnd = V7.addClaudeStream(tl, {
+            start: tc2bEnd + 0.38,
+            containerEl: document.getElementById("ep3-stream2b"),
+            charsPerSec: 21,
+            html: "糟糕，周砚！校群刚连发消息说暴雨灌进了北侧地下通道、警方昨天根本没封路——再叠上你偏偏在 21:44 突然像交代后事一样永别，她立刻猜到通道里还藏着没排干净的漏电！<br/><strong>21:47 她实名打了 110 和 95598，得知抢修车全堵在主干道，老图书馆又刚闭馆散场……她抓着伞冲出宿舍去通道口拦路人了！</strong>",
+          });
+
+          const mShockEnd = addMono("#ep3-mono-shock3", st2bEnd + 1.4, 3.2);
+
+          // =========================================================================
+          // ACT 3: REALISTIC RAINSTORM TUNNEL RESCUE & TRAGEDY -> VITERBI DECODER!
+          // =========================================================================
+          const rushAt = mShockEnd + 0.35;
+          pushState(rushAt, {
+            ptime: "21:56",
+            tbTime: "21:56",
+            wIco: "☀",
+            weather: "26°C 晴 · 2026 宿主状态已恢复",
+            sub: "2023.05.19 · 北侧通道",
+            badge: "OFFLINE",
+            led: "#64748b",
+            offline: true,
+          });
+          tl.to(cam, { filter: "saturate(1) brightness(1)", duration: 1.3, ease: "power2.out" }, rushAt);
+          V7.revealEl(tl, "#ep3-a3a", rushAt + 0.25);
+          V7.revealEl(tl, "#ep3-bul-saved", rushAt + 0.5, { dur: 0.42, eventTag: "bul-saved" });
+
+          const st3aEnd = V7.addClaudeStream(tl, {
+            start: rushAt + 1.35,
+            containerEl: document.getElementById("ep3-stream3a"),
+            charsPerSec: 20,
+            html: "桌面色彩回来了，周砚！你活下来了！就在 <strong>21:54</strong>，2023 年的你戴着降噪耳机踏进南口积水前的一瞬间——北侧通道突然砰地一声电弧跳闸、全线断电，你毫发无损地走了过去！",
+          });
+
+          const mHowEnd = addMono("#ep3-mono-how", st3aEnd + 1.4, 3.0);
+
+          const whAt = mHowEnd + 0.35;
+          V7.revealEl(tl, "#ep3-a3b", whAt);
+          V7.revealEl(tl, "#ep3-bul-warehouse", whAt + 0.1, { dur: 0.42, eventTag: "bul-warehouse" });
+          tl.to("#ep3-bul-shim", { opacity: 1, duration: 0.1, yoyo: true, repeat: 3 }, whAt + 0.16);
+          tl.to("#ep3-bul-shim", { opacity: 0, duration: 0.08 }, whAt + 0.6);
+
+          // Guided shock monologue FIRST so viewers absorb the 3-year hospital coma bulletin unhurriedly!
+          const mComaReadEnd = addMono("#ep3-mono-coma-read", whAt + 0.85, 2.8);
+
+          const st3bEnd = V7.addClaudeStream(tl, {
+            start: mComaReadEnd + 0.25,
+            containerEl: document.getElementById("ep3-stream3b"),
+            charsPerSec: 20,
+            html: "……周砚，坐稳。2026 年的市一院老院区归档也同时刷新了——她在北口看见对面南口的你戴着耳机往下走，雷声太大喊不住也绕不过去；身边没有任何绝缘工具，情急之下她用湿伞柄强挑北口 2 号箱急停闸引发短路跳闸。<strong>她救了你，自己却被 380V 电弧击倒——从 2023 年到现在，已经在市一院老院区昏迷整整三年。</strong>",
+          });
+
+          const mSavedEnd = addMono("#ep3-mono-saved", st3bEnd + 1.5, 3.4);
+
+          // Swing to Phone -> 4 unread 64%-corrupted messages sent SAFELY at the dry North curb (21:48..21:53)!
+          const corrAt = mSavedEnd + 0.35;
+          tl.to(cam, { ...V7.camPhoneFocus(), duration: 0.52, ease: "power2.inOut" }, corrAt);
+          V7.revealEl(tl, "#ep3-d20-pill", corrAt + 0.15, { display: "block" });
+          V7.revealEl(tl, "#ep3-mc1", corrAt + 0.38, { eventTag: "pop-c1" });
+          V7.revealEl(tl, "#ep3-mc2", corrAt + 0.85, { eventTag: "pop-c2" });
+          V7.revealEl(tl, "#ep3-mc3", corrAt + 1.32, { eventTag: "pop-c3" });
+          V7.revealEl(tl, "#ep3-mc4", corrAt + 1.8, { eventTag: "pop-c4" });
+          V7.revealEl(tl, "#ep3-offline", corrAt + 2.45, { display: "block", eventTag: "offline" });
+
+          const vitStart = corrAt + 4.1;
+          tl.to(cam, { ...V7.camClaudeReply(), duration: 0.55, ease: "power2.inOut" }, vitStart);
+          const th3End = V7.addClaudeThinkPill(tl, {
+            start: vitStart + 0.35,
+            pillEl: "#ep3-th3-box",
+            starEl: "#ep3-th3-star",
+            topStarEl: "#ep3-top-star",
+            labelEl: document.getElementById("ep3-th3-label"),
+            dur: 1.45,
+            finalSecs: 2,
+          });
+          const pre3End = V7.addClaudeStream(tl, {
+            start: th3End + 0.08,
+            containerEl: document.getElementById("ep3-pre3"),
+            charsPerSec: 24,
+            html: "周砚，深呼吸……左窗那四条受损消息，是她 21:48 到 21:53 站在北口干地等抢修车时发给你的——21:54 她扔下手机去挑闸，所以再也没发过消息。我用维特比束搜索把这四条残缺字节还原给你。",
+          });
+          const vitEnd = V7.addViterbiDecode(tl, {
+            start: pre3End + 0.25,
+            cardEl: "#ep3-art3",
+            hudPhaseEl: "#ep3-vit-phase",
+            hudMetricEl: "#ep3-vit-metric",
+            rowDur: 2.35,
+            rows: [
+              { rowEl: "#ep3-vr1", txtEl: "#ep3-vt1", confEl: "#ep3-vc1", raw: "[□□骗人□x9F□九点四十□永别□]", plain: "你骗人……破手机根本没坏，你为什么偏挑暴雨最大的九点四十跟我永别？", html: "你骗人……破手机根本没坏，你为什么偏挑暴雨最大的 <span class='viterbi-hl'>九点四十</span> 跟我永别？", conf: "P=0.98 ✓" },
+              { rowEl: "#ep3-vr2", txtEl: "#ep3-vt2", confEl: "#ep3-vc2", raw: "[□□黑盒□xC4□没封通道□漏电□]", plain: "警方昨天只拆了黑盒根本没封通道！校群刚说暴雨全灌进去了，下面一定还在漏电！", html: "警方昨天只拆了黑盒 <span class='viterbi-hl'>根本没封通道</span>！校群刚说暴雨全灌进去了，下面一定还在漏电！", conf: "P=0.98 ✓" },
+              { rowEl: "#ep3-vr3", txtEl: "#ep3-vt3", confEl: "#ep3-vc3", raw: "[□□110□95598□x8B□图书馆闭馆□]", plain: "110 和 95598 都堵在涝区半小时到不了，老图书馆刚闭馆好多同学往那边走，我先去北口拦人！", html: "<span class='viterbi-hl'>110 和 95598</span> 都堵在涝区半小时到不了，老图书馆刚闭馆，我先去北口拦人！", conf: "P=0.97 ✓" },
+              { rowEl: "#ep3-vr4", txtEl: "#ep3-vt4", confEl: "#ep3-vc4", raw: "[□□不敢碰箱□xD2□北口干地□等抢修□]", plain: "别慌，我不敢碰配电箱，就在北口干地上站着等抢修车，拦住下课同学就回宿舍。", html: "别慌，<span class='viterbi-hl'>我不敢碰配电箱</span>，就在 <span class='viterbi-hl'>北口干地</span> 站着等抢修车，拦住同学就回宿舍。", conf: "P=0.99 ✓" },
+            ],
+          });
+
+          const mVowEnd = addMono("#ep3-mono-vow", vitEnd + 2.6, 3.4);
+
+          // =========================================================================
+          // ACT 4: 3D GIS MAP + 10kV SCHEMATIC -> CLAUDE PROACTIVELY PIVOTS TO QF-02 -> 4.7% GAMBLE!
+          // =========================================================================
+          const ask2At = mVowEnd + 0.3;
+          pushState(ask2At, { tbTime: "22:09", showReconn: true });
+          tl.to(cam, { ...V7.camClaudeComposer(), duration: 0.52, ease: "power2.inOut" }, ask2At);
+          const c2Aim = cur.moveTo(tl, 1180, 912, ask2At + 0.14, { duration: 0.58 });
+          // AUDIT_PAIR: c2Res -> ep3-u2
+          const c2Res = V7.addPinyinTyping(tl, {
+            start: c2Aim + 0.06,
+            typedEl: cTyped,
+            placeholderEl: cPh,
+            imeEl: document.getElementById("ep3-c-sogou"),
+            pyEl: document.getElementById("ep3-c-py"),
+            candsEl: document.getElementById("ep3-c-cands"),
+            caretEl: document.getElementById("ep3-c-caret"),
+            charDur: 0.032,
+            commitPause: 0.036,
+            baseLeft: 16,
+            maxLeft: 540,
+            charWidth: 16,
+            segments: [
+              { py: "bu'guan'sheng", cands: ["1.不管剩", "2.不管生", "3.补馆"], commit: "不管剩" },
+              { raw: " 4% " },
+              { py: "hai'shi", cands: ["1.还是", "2.海市", "3.孩儿"], commit: "还是" },
+              { raw: " 1%，" },
+              { py: "wo'yao'an", cands: ["1.我要按", "2.窝要按", "3.握要"], commit: "我要按" },
+              { py: "chong'xin'pi'pei", cands: ["1.重新匹配", "2.从新匹", "3.重信"], commit: "重新匹配" },
+              { raw: "！" },
+              { py: "chong'lian'hou", cands: ["1.重连后", "2.从连后", "3.崇连"], commit: "重连后" },
+              { py: "ni'li'ke'xie'jiao'ben", cands: ["1.你立刻写脚本", "2.你理课", "3.拟立"], commit: "你立刻写脚本" },
+              { py: "hei'jin", cands: ["1.黑进", "2.黑金", "3.黑紧"], commit: "黑进" },
+              { raw: " 2023 " },
+              { py: "nian'shi'zheng'dian'wang", cands: ["1.年市政电网", "2.年时政", "3.念市"], commit: "年市政电网" },
+              { py: "ba'zheng'ge'nan'qu", cands: ["1.把整个南区", "2.吧整个", "3.拔整"], commit: "把整个南区" },
+              { py: "quan'duan'dian", cands: ["1.全断电", "2.全段点", "3.泉断"], commit: "全断电" },
+              { raw: "——" },
+              { py: "zhi'yao'neng'jiu'xia", cands: ["1.只要能救下", "2.只要能就", "3.直要"], commit: "只要能救下" },
+              { py: "wo'men'liang'ge'ren", cands: ["1.我们两个人", "2.卧们两", "3.握们"], commit: "我们两个人" },
+              { raw: "，" },
+              { py: "guan'ta'wei'bu'wei'gui", cands: ["1.管它违不违规", "2.关他违", "3.馆它"], commit: "管它违不违规" },
+              { raw: "！" },
+            ],
+          });
+          const c2Send = V7.addSendClick(tl, {
+            start: c2Res.endTime + 0.12,
+            cursor: cur,
+            btnX: 1789,
+            btnY: 942,
+            moveDur: 0.4,
+            sendBtnEl: "#ep3-c-send",
+            typedEl: cTyped,
+            placeholderEl: cPh,
+            caretEl: document.getElementById("ep3-c-caret"),
+            fullText: c2Res.fullText,
+          });
+          V7.revealEl(tl, "#ep3-u2", c2Send + 0.04);
+          tl.to(cam, { ...V7.camClaudeReply(), duration: 0.52, ease: "power2.inOut" }, c2Send + 0.08);
+          V7.revealEl(tl, "#ep3-a4a", c2Send + 0.24);
+
+          const th4aEnd = V7.addClaudeThinkPill(tl, {
+            start: c2Send + 0.34,
+            pillEl: "#ep3-th4a-box",
+            starEl: "#ep3-th4a-star",
+            topStarEl: "#ep3-top-star",
+            labelEl: document.getElementById("ep3-th4a-label"),
+            dur: 1.5,
+            finalSecs: 2,
+          });
+          const pre4aEnd = V7.addClaudeStream(tl, {
+            start: th4aEnd + 0.08,
+            containerEl: document.getElementById("ep3-pre4a"),
+            charsPerSec: 24,
+            html: "周砚，我听得出你快崩溃了。我不能帮你入侵电网，绝不是冷血地背条文——我把 2023 年南区 3D 实景街区和 10kV 配电单线电路图叠在一起给你看。",
+          });
+          const tc4aEnd = V7.addRefToolCard(tl, {
+            start: pre4aEnd + 0.12,
+            cardEl: "#ep3-tc4a",
+            headerEl: document.getElementById("ep3-tc4a-hdr"),
+            doneHeaderText: "使用了 1 个工具",
+            steps: [
+              { itemEl: document.getElementById("ep3-tc4a-i1"), subEl: document.getElementById("ep3-tc4a-s1"), stateEl: document.getElementById("ep3-tc4a-st1"), dur: 2.5 },
+            ],
+          });
+          V7.revealEl(tl, "#ep3-art4a", pre4aEnd + 0.24);
+          tl.to("#ep3-pin-sub", { opacity: 1, duration: 0.32 }, pre4aEnd + 0.42);
+          tl.to(["#ep3-m1-path", "#ep3-g1"], { strokeDashoffset: 0, duration: 0.8, ease: "power2.out" }, pre4aEnd + 0.65);
+          tl.to("#ep3-pin-box", { opacity: 1, duration: 0.32 }, pre4aEnd + 1.2);
+          tl.to(["#ep3-m2-path", "#ep3-g2"], { strokeDashoffset: 0, duration: 0.8, ease: "power2.out" }, pre4aEnd + 1.35);
+          tl.to("#ep3-pin-mat", { opacity: 1, duration: 0.32 }, pre4aEnd + 1.9);
+          tl.to(["#ep3-m3-path", "#ep3-g3"], { strokeDashoffset: 0, duration: 0.9, ease: "power2.out" }, pre4aEnd + 2.05);
+          tl.to("#ep3-pin-icu", { opacity: 1, duration: 0.35 }, pre4aEnd + 2.75);
+
+          const st4aEnd = V7.addClaudeStream(tl, {
+            start: Math.max(tc4aEnd, pre4aEnd + 3.1) + 0.2,
+            containerEl: document.getElementById("ep3-stream4a"),
+            charsPerSec: 20,
+            html: "你看 3D 实景图和下方电路图的主干红线：通道 2 号箱、妇幼保健院、还有<strong>刚刚救着她的市一院老院区抢救室与重症科</strong>，全挂在同一段 <strong>10kV I段母线（总闸 QF-104）</strong>下！黑进变电站强拉总闸，会瞬间切掉整个抢救室主供回路。",
+          });
+
+          // PROACTIVE CLAUDE: Does NOT wait for Zhou Yan to ask! Immediately pivots to green QF-02 on the SAME schematic!
+          const th4bEnd = V7.addClaudeThinkPill(tl, {
+            start: st4aEnd + 0.85,
+            pillEl: "#ep3-th4b-box",
+            starEl: "#ep3-th4b-star",
+            topStarEl: "#ep3-top-star",
+            labelEl: document.getElementById("ep3-th4b-label"),
+            dur: 1.5,
+            finalSecs: 2,
+          });
+          const pre4bEnd = V7.addClaudeStream(tl, {
+            start: th4bEnd + 0.08,
+            containerEl: document.getElementById("ep3-pre4b"),
+            charsPerSec: 23,
+            html: "但我拦住你绝不是让你放弃她——你看同一张电路图最上面那条支路：<strong>2 号箱前面有一枚独立的 0.4kV 低压开关 QF-02</strong>，跟医院母线完全隔离！我立刻顺手把 5.17 当天既抓程峰、又合法只拉断 QF-02 换箱的双通道一起替你查出来。",
+          });
+          const tc4bEnd = V7.addRefToolCard(tl, {
+            start: pre4bEnd + 0.12,
+            cardEl: "#ep3-tc4b",
+            headerEl: document.getElementById("ep3-tc4b-hdr"),
+            doneHeaderText: "使用了 2 个工具",
+            steps: [
+              { itemEl: document.getElementById("ep3-tc4b-i1"), subEl: document.getElementById("ep3-tc4b-s1"), stateEl: document.getElementById("ep3-tc4b-st1"), dur: 1.5 },
+              { itemEl: document.getElementById("ep3-tc4b-i2"), subEl: document.getElementById("ep3-tc4b-s2"), stateEl: document.getElementById("ep3-tc4b-st2"), dur: 1.6 },
+            ],
+          });
+
+          // STEP 1 Card + Slow Explanation FIRST
+          V7.revealEl(tl, "#ep3-legal1", tc4bEnd + 0.25, { eventTag: "alert-legal1" });
+          const st4b1End = V7.addClaudeStream(tl, {
+            start: tc4bEnd + 0.85,
+            containerEl: document.getElementById("ep3-stream4b1"),
+            charsPerSec: 20,
+            html: "<strong>第一步，抓程峰绝不拖到 5.18：</strong>5 月 17 日，<strong>省安全生产专项督查组</strong>正好驻点南区。只要苏晚明早 8 点直接把 0.42Hz 立交桥坍塌造假和程峰线索递进驻点直通专线，免逐级审批，当天就能联动公安抓人。",
+          });
+
+          // Natural pause -> STEP 2 Card + Slow Explanation SECOND (directly pays off the 10kV circuit schematic!)
+          const step2At = st4b1End + 1.4;
+          V7.revealEl(tl, "#ep3-legal2", step2At);
+          const st4b2End = V7.addClaudeStream(tl, {
+            start: step2At + 0.65,
+            containerEl: document.getElementById("ep3-stream4b2"),
+            charsPerSec: 20,
+            html: "<strong>第二步，安全拆 2 号箱绝不碰 10kV 总闸：</strong>让苏晚明早远拍 2 号箱底的酸蚀渗液，直拨 <strong>95598 电力抢修热线</strong>报「强酸蚀缆漏电高危隐患」。抢修班组两小时内到场，<strong>只断开电路图里 2 号箱独立的 0.4kV 低压开关 QF-02</strong>，停电换箱换缆——市一院 10kV 母线纹丝不动！<br/>不黑一台设备、不伤一个无辜病人。准备好了赌这 <strong>4.7%</strong> 就按下它吧，周砚。我在。",
+          });
+
+          const mGambleEnd = addMono("#ep3-mono-gamble", st4b2End + 1.6, 3.2);
+          const gambleAt = mGambleEnd + 0.2;
+          tl.to(cam, { ...V7.camPhoneFocus(), duration: 0.55, ease: "power2.inOut" }, gambleAt);
+          const clickGamble = cur.moveTo(tl, 270, 756, gambleAt + 0.35, { duration: 0.78 });
+          tl.to("#ep3-reconn-btn", { scale: 0.93, duration: 0.08, yoyo: true, repeat: 1 }, clickGamble);
+          tl.to(["#ep3-phone-rig", "#ep3-claude", "#ep3-tb"], { opacity: 0, duration: 0.35 }, clickGamble + 0.22);
+          tl.to("#ep3-end-card", { opacity: 1, duration: 0.55 }, clickGamble + 0.45);
+
+          const totalDur = Math.ceil((clickGamble + 4.4) * 2) / 2;
+
+          let lastWsState = null;
+          tl.to({ _ws: 0 }, {
+            _ws: 1, duration: totalDur, ease: "none",
+            onUpdate: function () {
+              const curT = this.progress() * totalDur;
+              let st = worldStates[0];
+              for (let i = 1; i < worldStates.length; i++) {
+                if (worldStates[i].at <= curT) st = worldStates[i];
+                else break;
+              }
+              if (st === lastWsState) return;
+              lastWsState = st;
+              ptimeEl.textContent = st.ptime;
+              pstatEl.textContent = st.pstat;
+              peerSub.textContent = st.sub;
+              badgeEl.textContent = st.badge;
+              ledEl.setAttribute("fill", st.led);
+              tbTimeEl.textContent = st.tbTime;
+              weatherIco.textContent = st.wIco;
+              weatherEl.textContent = st.weather;
+              reconnWrap.style.display = st.showReconn ? "block" : "none";
+              if (st.offline) {
+                pPh.textContent = "无法发送消息";
+                pSendEl.style.background = "#334155";
+              } else {
+                pPh.textContent = "";
+                pSendEl.style.background = "#1d4ed8";
+              }
+            },
+          }, 0);
+
+          cur.bind(tl, totalDur);
+          V7.addAutoScroll(tl, totalDur, { phoneVp, claudeVp });
+
+          window.__v7TotalDur = totalDur;
+          window.__timelines["ep03-full"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="../assets/shared/stage.css" />
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          background: #060911;
+        }
+        #ep03-s03-diff-box {
+          position: absolute;
+          top: 56px;
+          left: 616px;
+          width: 1244px;
+          height: 874px;
+          background: rgba(10, 14, 22, 0.97);
+          border: 2px solid #22c55e;
+          border-radius: 16px;
+          box-shadow: 0 30px 90px rgba(0, 0, 0, 0.88);
+          padding: 24px 30px;
+          display: flex;
+          flex-direction: column;
+          gap: 16px;
+          z-index: 42;
+          color: #e2e8f0;
+        }
+        .news-rescue {
+          background: rgba(20, 83, 45, 0.45);
+          border: 1px solid #22c55e;
+          border-left: 6px solid #4ade80;
+          border-radius: 12px;
+          padding: 16px 20px;
+          font-size: 18px;
+          line-height: 1.65;
+          color: #dcfce7;
+        }
+        .news-flashfire {
+          background: rgba(127, 29, 29, 0.58);
+          border: 2px solid #ef4444;
+          border-left: 6px solid #f87171;
+          border-radius: 12px;
+          padding: 16px 20px;
+          font-size: 18px;
+          line-height: 1.65;
+          color: #fee2e2;
+        }
+        /* Obsidian Viterbi Decoding Panel (covers screen cleanly) */
+        #ep03-s03-viterbi {
+          position: absolute;
+          top: 48px;
+          left: 120px;
+          right: 120px;
+          bottom: 136px;
+          background: #05070d;
+          border: 2px solid #f59e0b;
+          border-radius: 18px;
+          box-shadow: 0 36px 100px rgba(0, 0, 0, 0.92);
+          padding: 24px 34px;
+          display: flex;
+          flex-direction: column;
+          gap: 14px;
+          z-index: 55;
+          color: #f8fafc;
+        }
+        .vit-line {
+          display: flex;
+          align-items: center;
+          gap: 18px;
+          background: #0c1220;
+          border: 1px solid #1e293b;
+          border-radius: 12px;
+          padding: 12px 18px;
+        }
+        .vit-time {
+          font-family: var(--font-mono);
+          font-size: 15px;
+          color: #fbbf24;
+          min-width: 60px;
+          font-weight: 700;
+        }
+        .vit-text {
+          font-size: 21px;
+          line-height: 1.45;
+          color: #f8fafc;
+        }
+        .vit-reconstructed {
+          color: #7dd3fc;
+          font-weight: 700;
+          border-bottom: 2px solid #38bdf8;
+        }
+        .garbled-box {
+          background: rgba(239, 68, 68, 0.16);
+          border: 1px solid #f87171;
+          color: #fecaca;
+          font-family: var(--font-mono);
+          font-size: 14px;
+          padding: 8px 12px;
+          border-radius: 10px;
+        }
+      </style>
+
+      <div id="root" data-composition-id="ep03-s03-viterbi" data-width="1920" data-height="1080">
+        <div id="ep03-s03-cam" class="scene-camera">
+          <div class="desktop-grid-glow"></div>
+
+          <!-- Desktop icons snapping BACK to full color! -->
+          <div class="desktop-icons" id="ep03-s03-icons">
+            <div class="desk-icon"><div class="desk-icon-box" style="border-color:#4ade80;"><span style="font-size:22px;">📁</span></div><div class="desk-icon-label">毕业相册</div></div>
+            <div class="desk-icon"><div class="desk-icon-box" style="border-color:#60a5fa;"><span style="font-size:22px;">💻</span></div><div class="desk-icon-label">个人代码库</div></div>
+            <div class="desk-icon"><div class="desk-icon-box" style="border-color:#fbbf24;"><span style="font-size:22px;">💬</span></div><div class="desk-icon-label">聊天备份</div></div>
+          </div>
+
+          <!-- Left: Scrcpy Echo with 6 garbled unread frames -->
+          <div class="scrcpy-window" id="ep03-s03-scrcpy">
+            <div class="scrcpy-titlebar">
+              <span>Scrcpy · Mi_Old_2023 (USB)</span>
+              <span style="color:#4ade80;">HOST SAVED · PEER OFFLINE</span>
+            </div>
+            <div class="phone-screen">
+              <div class="phone-statusbar"><span>01:12</span><span>2023.05.20 · 城郊</span></div>
+              <div class="echo-header">
+                <div class="echo-peer">
+                  <div class="echo-peer-id">已匹配：#7942 (苏晚)</div>
+                  <div class="echo-peer-sub">6 条高度损坏未读字节流</div>
+                </div>
+                <div class="echo-badge" style="color:#fca5a5;border-color:#ef4444;">CORRUPT</div>
+              </div>
+              <div class="echo-chat-body" id="ep03-s03-garbled-list">
+                <div class="garbled-box">00:42 · [□□□x9F□□88□□□xA2□□]</div>
+                <div class="garbled-box">00:45 · [□□ICU□xC4□□2h□□□xE1]</div>
+                <div class="garbled-box">00:51 · [□□□XX路14□x8B□□110□□]</div>
+                <div class="garbled-box">01:06 · [□□配方□xD2□□护士□□□□]</div>
+                <div class="garbled-box">01:09 · [□□换□xF4□□2026□□□]</div>
+              </div>
+              <div class="echo-input-bar">
+                <div class="echo-input-box" style="color:#94a3b8;">会话已终止</div>
+                <div class="echo-send-btn" style="background:#334155;">离线</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Worldline Diff #3 Double Bulletins -->
+          <div id="ep03-s03-diff-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,0.12);padding-bottom:10px;">
+              <div style="font-size:21px;font-weight:700;">Claude · 世界线 #3 实时差分捕获（双向赴死）</div>
+              <div class="echo-badge" style="background:rgba(34,197,94,0.2);color:#86efac;border-color:#22c55e;">HOST RESTORED</div>
+            </div>
+
+            <div class="news-rescue" id="ep03-s03-n1">
+              <div style="font-family:var(--font-mono);font-size:13px;color:#86efac;margin-bottom:4px;">+ [2023.05.20 01:10] 市一院急诊通报</div>
+              热心女大学生<strong>苏晚</strong>深夜紧急送来嫌疑人程峰私藏的未知绝缘蚀刻液原厂成分单，医院据此精准拮抗急性化学心肌毒性，触电男生<strong>周砚已脱离生命危险！</strong>
+            </div>
+
+            <div class="news-flashfire" id="ep03-s03-n2">
+              <div style="font-family:var(--font-mono);font-size:13px;color:#fca5a5;margin-bottom:4px;">+ [2023.05.20 01:40] 突发警情通报</div>
+              嫌疑人程峰位于城郊 XX 路 14 号的未封存个人危化品仓库，因暴雨漏水引发违规挥发溶剂<strong>二次闪爆</strong>，折返协助消防确认泄漏点的大学生<strong>苏晚</strong>被困坍塌区，重伤不治身亡。
+            </div>
+
+            <div style="font-size:17px;color:#cbd5e1;padding-top:6px;">
+              2026 年的桌面瞬间全部恢复彩色——他活下来了。可屏幕上的苏晚，又死了。
+            </div>
+          </div>
+
+          <!-- Obsidian Fullscreen Viterbi Reconstruction Modal -->
+          <div id="ep03-s03-viterbi">
+            <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #334155;padding-bottom:12px;">
+              <div>
+                <div style="font-family:var(--font-mono);font-size:13px;color:#fbbf24;">▶ 41% 残缺 UTF-8 字节流维特比解码 & 上下文语言先验重构</div>
+                <div style="font-size:23px;font-weight:700;margin-top:4px;">左窗 5 条受损遗言重构完成</div>
+              </div>
+              <div class="echo-badge" style="color:#7dd3fc;border-color:#38bdf8;">VITERBI DECODER</div>
+            </div>
+
+            <div class="vit-line" id="ep03-v1">
+              <div class="vit-time">00:42</div>
+              <div class="vit-text">我看到 88 页的 <span class="vit-reconstructed">[小猫]</span> 了……</div>
+            </div>
+            <div class="vit-line" id="ep03-v2">
+              <div class="vit-time">00:45</div>
+              <div class="vit-text">医院说你 <span class="vit-reconstructed">[中毒]</span> 查不出 <span class="vit-reconstructed">[配方]</span>，只剩两小时。</div>
+            </div>
+            <div class="vit-line" id="ep03-v3">
+              <div class="vit-time">00:51</div>
+              <div class="vit-text">你发给我的档案里有程峰 <span class="vit-reconstructed">[城郊仓库]</span> 地址，110 太慢，我打车过去了。</div>
+            </div>
+            <div class="vit-line" id="ep03-v4">
+              <div class="vit-time">01:06</div>
+              <div class="vit-text"><span class="vit-reconstructed">[配方单]</span> 交到护士手里了。消防马上到，我回去指一下 <span class="vit-reconstructed">[漏液]</span> 位置。</div>
+            </div>
+            <div class="vit-line" id="ep03-v5" style="border-color:#f59e0b;background:#17100c;">
+              <div class="vit-time" style="color:#f87171;">01:09</div>
+              <div class="vit-text" style="font-size:24px;font-weight:800;color:#fef3c7;">这一次，换你 <span class="vit-reconstructed" style="color:#fde047;border-color:#facc15;">[活到 2026 年]</span>。</div>
+            </div>
+          </div>
+
+          <div class="taskbar">
+            <div class="tb-left"><div class="tb-weather"><span>☀</span><span>2026 宿主状态：已恢复 · 世界线 #3</span></div></div>
+            <div class="tb-center"><div class="tb-app active">📱</div><div class="tb-app active">✳</div></div>
+            <div class="tb-right"><span>拼</span><span>23:29 · 2026/05/16</span></div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          const tl = gsap.timeline({ paused: true });
+
+          gsap.set("#ep03-s03-icons", { opacity: 0.42, filter: "grayscale(0.85)" });
+          gsap.set(["#ep03-s03-n1", "#ep03-s03-n2"], { opacity: 0, y: 14 });
+          gsap.set("#ep03-s03-viterbi", { opacity: 0, scale: 0.96 });
+          gsap.set(["#ep03-v1", "#ep03-v2", "#ep03-v3", "#ep03-v4", "#ep03-v5"], { opacity: 0, x: -24 });
+
+          // 0.8: Desktop snaps back into vivid color!
+          tl.to("#ep03-s03-icons", { opacity: 1, filter: "grayscale(0)", duration: 0.6, ease: "power2.out" }, 0.8);
+          tl.to("#ep03-s03-n1", { opacity: 1, y: 0, duration: 0.5 }, 4.5);
+
+          // 10.887: Flash explosion bulletin arrives
+          tl.to("#ep03-s03-n2", { opacity: 1, y: 0, duration: 0.5 }, 10.887);
+
+          // 26.98: Highlight garbled Echo messages -> 29.58 open full Viterbi panel (fading background windows to 0)
+          tl.to(["#ep03-s03-scrcpy", "#ep03-s03-diff-box", "#ep03-s03-icons"], { opacity: 0, duration: 0.2 }, 29.45);
+          tl.to("#ep03-s03-viterbi", { opacity: 1, scale: 1, duration: 0.45, ease: "power2.out" }, 29.58);
+
+          // 38.968: Decode the 5 lines sequentially hitting #v5 on "这一次，换你活到2026年"
+          tl.to("#ep03-v1", { opacity: 1, x: 0, duration: 0.4 }, 36.2);
+          tl.to("#ep03-v2", { opacity: 1, x: 0, duration: 0.4 }, 37.6);
+          tl.to("#ep03-v3", { opacity: 1, x: 0, duration: 0.4 }, 39.1);
+          tl.to("#ep03-v4", { opacity: 1, x: 0, duration: 0.45 }, 41.2);
+          tl.to("#ep03-v5", { opacity: 1, x: 0, duration: 0.55, ease: "power2.out" }, 44.2);
+
+          window.__timelines["ep03-s03-viterbi"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

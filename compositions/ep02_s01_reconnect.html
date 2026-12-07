@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="../assets/shared/stage.css" />
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          background: #0b0f17;
+        }
+        .echo-offline-banner {
+          margin-top: auto;
+          background: rgba(148, 163, 184, 0.14);
+          border: 1px solid rgba(148, 163, 184, 0.3);
+          border-radius: 10px;
+          padding: 10px 14px;
+          text-align: center;
+          font-family: var(--font-mono);
+          font-size: 13px;
+          color: #cbd5e1;
+        }
+        .rematch-bar {
+          height: 76px;
+          padding: 12px 16px;
+          background: #151923;
+          border-top: 1px solid var(--echo-border);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+        .rematch-btn {
+          width: 100%;
+          height: 46px;
+          border-radius: 12px;
+          background: #334155;
+          border: 1px solid #64748b;
+          color: #f8fafc;
+          font-size: 15px;
+          font-weight: 700;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 10px;
+          letter-spacing: 0.04em;
+        }
+        .spinner-overlay {
+          position: absolute;
+          inset: 72px 0 76px 0;
+          background: rgba(9, 12, 18, 0.94);
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 16px;
+          z-index: 22;
+        }
+        .spinner-ring {
+          width: 56px;
+          height: 56px;
+          border-radius: 999px;
+          border: 4px solid rgba(96, 165, 250, 0.22);
+          border-top-color: #60a5fa;
+        }
+        .corrupt-glyph {
+          display: inline-block;
+          background: rgba(239, 68, 68, 0.24);
+          border: 1px solid #f87171;
+          color: #fecaca;
+          padding: 0 4px;
+          border-radius: 4px;
+          font-family: var(--font-mono);
+          font-weight: 700;
+        }
+        .telemetry-card {
+          background: #111827;
+          border: 1px solid #334155;
+          border-left: 5px solid #f59e0b;
+          border-radius: 12px;
+          padding: 16px 18px;
+          color: #f1f5f9;
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+        }
+        .telemetry-row {
+          display: grid;
+          grid-template-columns: 165px 1fr 90px;
+          align-items: center;
+          gap: 14px;
+          font-family: var(--font-mono);
+          font-size: 14px;
+        }
+        .meter-track {
+          height: 12px;
+          border-radius: 999px;
+          background: #1e293b;
+          overflow: hidden;
+        }
+        .meter-fill {
+          height: 100%;
+          border-radius: 999px;
+          transform-origin: 0 50%;
+        }
+        .telem-stat-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 12px;
+          margin-top: 4px;
+        }
+        .telem-stat {
+          background: rgba(255, 255, 255, 0.05);
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          border-radius: 10px;
+          padding: 10px 12px;
+        }
+        .telem-k {
+          font-size: 12px;
+          color: #94a3b8;
+          font-family: var(--font-mono);
+        }
+        .telem-v {
+          font-size: 22px;
+          font-weight: 700;
+          margin-top: 4px;
+          font-family: var(--font-mono);
+        }
+        .signal-jitter-bar {
+          position: absolute;
+          left: 0;
+          right: 0;
+          height: 6px;
+          background: rgba(96, 165, 250, 0.55);
+          z-index: 25;
+          pointer-events: none;
+        }
+      </style>
+
+      <div id="root" data-composition-id="ep02-s01-reconnect" data-width="1920" data-height="1080">
+        <div id="ep02-s01-cam" class="scene-camera">
+          <div class="desktop-grid-glow"></div>
+
+          <div class="desktop-icons">
+            <div class="desk-icon">
+              <div class="desk-icon-box">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#93c5fd" stroke-width="1.8">
+                  <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                </svg>
+              </div>
+              <div class="desk-icon-label">搬家整理</div>
+            </div>
+            <div class="desk-icon">
+              <div class="desk-icon-box">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="1.8">
+                  <rect x="6" y="2" width="12" height="20" rx="2" />
+                  <line x1="10" y1="18" x2="14" y2="18" />
+                </svg>
+              </div>
+              <div class="desk-icon-label">Scrcpy投屏</div>
+            </div>
+            <div class="desk-icon">
+              <div class="desk-icon-box">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2">
+                  <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" />
+                </svg>
+              </div>
+              <div class="desk-icon-label">Claude</div>
+            </div>
+          </div>
+
+          <!-- Left: Scrcpy Echo Window -->
+          <div class="scrcpy-window" id="ep02-s01-scrcpy">
+            <div class="scrcpy-titlebar">
+              <span>Scrcpy · Mi_Old_2023 (USB)</span>
+              <span id="ep02-s01-conn">OFFLINE</span>
+            </div>
+            <div class="phone-screen">
+              <div class="phone-statusbar">
+                <span id="ep02-s01-ptime">22:42</span>
+                <span>无服务 · Wi-Fi</span>
+              </div>
+              <div class="echo-header">
+                <div class="echo-peer">
+                  <div class="echo-peer-id" id="ep02-s01-peer">已匹配：#7942</div>
+                  <div class="echo-peer-sub" id="ep02-s01-sub">会话已中断 · 最后在线 2023.05.20 14:05</div>
+                </div>
+                <div class="echo-badge" id="ep02-s01-badge" style="background:rgba(148,163,184,0.16);color:#cbd5e1;border-color:#64748b;">OFFLINE</div>
+              </div>
+
+              <!-- Old Offline Conversation -->
+              <div class="echo-chat-body" id="ep02-s01-oldchat" style="filter:grayscale(0.7);">
+                <div class="echo-notice">2023 年 5 月 20 日 · 校外公寓</div>
+                <div class="msg-row them">
+                  <div class="msg-bubble">奇怪，昨晚宿舍突然说电路坏了让我搬来校外住……这房间门怎么从外面卡死了？打不开——</div>
+                  <div class="msg-time">14:05</div>
+                </div>
+                <div class="echo-offline-banner">对方已离线 · 会话终止</div>
+              </div>
+
+              <!-- Reconnected 5.16 Chat -->
+              <div class="echo-chat-body" id="ep02-s01-newchat">
+                <div class="echo-notice" style="color:#93c5fd;background:rgba(59,130,246,0.14);">已重置匹配 · 2023 年 5 月 16 日 22:36</div>
+                <div class="msg-row them" id="ep02-s01-newmsg">
+                  <div class="msg-bubble">外面雷雨突然停电了，宿舍楼下黑得<span class="corrupt-glyph" id="ep02-s01-box">[□]</span>人。刚才群里有人说明天要发暴雨红色预警，真的假的？</div>
+                  <div class="msg-time">22:36 · CRC 校验残缺 1 字节</div>
+                </div>
+              </div>
+
+              <!-- Spinner Overlay during Reconnect -->
+              <div class="spinner-overlay" id="ep02-s01-spinner">
+                <div class="spinner-ring" id="ep02-s01-ring"></div>
+                <div style="font-family:var(--font-mono);font-size:15px;color:#93c5fd;" id="ep02-s01-spintxt">正在尝试重新匹配历史节点…</div>
+                <div style="font-family:var(--font-mono);font-size:12px;color:#94a3b8;" id="ep02-s01-spinsec">0.0s / TIMEOUT 10.0s</div>
+              </div>
+
+              <div class="signal-jitter-bar" id="ep02-s01-jitter" style="top:180px;"></div>
+
+              <div class="rematch-bar">
+                <div class="rematch-btn" id="ep02-s01-rematch-btn">↻ 重新匹配</div>
+              </div>
+
+              <svg class="phone-crack-svg" viewBox="0 0 438 906" fill="none">
+                <path d="M438 140 L312 204 L268 188 L195 256" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" />
+                <path d="M312 204 L344 275 L292 332" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Right: Claude Window with USB Telemetry -->
+          <div class="claude-window" id="ep02-s01-claude">
+            <div class="claude-titlebar">
+              <div class="claude-brand">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.2">
+                  <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" />
+                </svg>
+                <span>Claude</span>
+              </div>
+              <div class="claude-model-pill">USB Telemetry · Active</div>
+            </div>
+
+            <div class="claude-body">
+              <div class="claude-assistant-msg">
+                <div class="claude-thinking-row">世界线 A / B 对照完成 · 控制变量法确认蓄意谋杀</div>
+                <div class="claude-tool-card">
+                  <div class="claude-tool-item">
+                    <span>✓ 已保存只读差分快照 #A / #B</span>
+                    <span class="status-ok">LOCKED</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Telemetry Analysis appears on cue -->
+              <div class="claude-assistant-msg" id="ep02-s01-telem-msg">
+                <div class="claude-thinking-row" style="color:#b45309;font-weight:700;">▶ USB / Scrcpy 信道遥测 · 自动告警</div>
+                <div class="telemetry-card">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <span style="font-size:15px;font-weight:700;color:#fbbf24;">异常重连信道监测（USB_Mi_Old_2023）</span>
+                    <span style="font-family:var(--font-mono);font-size:12px;color:#fca5a5;">NONLINEAR DECAY</span>
+                  </div>
+                  <div class="telemetry-row">
+                    <span>第 1 轮数据完整率</span>
+                    <div class="meter-track"><div class="meter-fill" id="ep02-bar-r1" style="background:#22c55e;"></div></div>
+                    <span style="color:#4ade80;">100.0%</span>
+                  </div>
+                  <div class="telemetry-row">
+                    <span>当前第 2 轮丢包率</span>
+                    <div class="meter-track"><div class="meter-fill" id="ep02-bar-loss" style="background:#ef4444;"></div></div>
+                    <span style="color:#f87171;">34.0%</span>
+                  </div>
+                  <div class="telem-stat-grid">
+                    <div class="telem-stat">
+                      <div class="telem-k">图片重传耗时</div>
+                      <div class="telem-v" style="color:#fbbf24;">× 4.0</div>
+                    </div>
+                    <div class="telem-stat">
+                      <div class="telem-k">当前丢包率</div>
+                      <div class="telem-v" style="color:#f87171;">34.0%</div>
+                    </div>
+                    <div class="telem-stat">
+                      <div class="telem-k">再断开重连概率</div>
+                      <div class="telem-v" style="color:#f87171;">&lt; 30%</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="claude-prose" style="font-size:17px;line-height:1.55;">
+                  <p>我不理解为什么点击“重新匹配”能把连接重置回 5 月 16 日——我不会编造解释。</p>
+                  <p style="font-weight:700;color:#991b1b;">但按衰减斜率看，这条信道正在崩溃。把这一轮，当成最后一次机会来打。</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="claude-input-area">
+              <div class="claude-composer">
+                <div class="claude-composer-text" style="color:#5c564c;">信道状态监控中 · 建议优先确立物理线索</div>
+                <div class="claude-composer-footer">
+                  <span>第二集 · 异常重连 #2</span>
+                  <div class="claude-send-circle">↑</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Taskbar -->
+          <div class="taskbar">
+            <div class="tb-left">
+              <div class="tb-weather">
+                <span>☀</span>
+                <span>本市 晴 26°C · 连续 9 日无降水</span>
+              </div>
+            </div>
+            <div class="tb-center">
+              <div class="tb-app">⊞</div>
+              <div class="tb-app active">📱</div>
+              <div class="tb-app active">✳</div>
+              <div class="tb-app">📁</div>
+            </div>
+            <div class="tb-right">
+              <span>拼</span>
+              <span>22:42 · 2026/05/16</span>
+            </div>
+          </div>
+
+          <svg class="ui-cursor" id="ep02-s01-cursor" viewBox="0 0 28 32">
+            <path d="M3 2 L3 25 L9 19 L14 29 L18 27 L13 17 L22 17 Z" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+          </svg>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          const tl = gsap.timeline({ paused: true });
+          const cam = "#ep02-s01-cam";
+          const cur = "#ep02-s01-cursor";
+          const peerEl = document.getElementById("ep02-s01-peer");
+          const subEl = document.getElementById("ep02-s01-sub");
+          const badgeEl = document.getElementById("ep02-s01-badge");
+          const connEl = document.getElementById("ep02-s01-conn");
+          const spinSecEl = document.getElementById("ep02-s01-spinsec");
+          const btnEl = document.getElementById("ep02-s01-rematch-btn");
+
+          gsap.set(cam, { x: 0, y: 0, scale: 1 });
+          gsap.set(cur, { x: 480, y: 760 });
+          gsap.set("#ep02-s01-spinner", { opacity: 0 });
+          gsap.set("#ep02-s01-newchat", { opacity: 0, display: "none" });
+          gsap.set("#ep02-s01-oldchat", { opacity: 1, display: "flex" });
+          gsap.set("#ep02-s01-newmsg", { opacity: 0, y: 12 });
+          gsap.set("#ep02-s01-jitter", { opacity: 0 });
+          gsap.set("#ep02-s01-telem-msg", { opacity: 0, y: 16 });
+          gsap.set("#ep02-bar-r1", { scaleX: 1 });
+          gsap.set("#ep02-bar-loss", { scaleX: 0 });
+
+          // Cursor moves down to Rematch button (x=365, y=940) and clicks desperately 3 times
+          tl.to(cur, { x: 365, y: 938, duration: 1.4, ease: "power2.inOut" }, 3.8);
+          tl.to(cam, { x: -16, y: -110, scale: 1.32, duration: 1.1, ease: "power2.inOut" }, 5.5);
+
+          // 7.622: Rapid rematch button clicks + spinner start
+          [7.622, 7.97, 8.32].forEach((tClick) => {
+            tl.to("#ep02-s01-rematch-btn", { scale: 0.94, backgroundColor: "#2563eb", duration: 0.08, yoyo: true, repeat: 1 }, tClick);
+          });
+          tl.to("#ep02-s01-spinner", { opacity: 1, duration: 0.25 }, 8.5);
+          tl.to("#ep02-s01-ring", { rotation: 1080, duration: 6.8, ease: "none" }, 8.5);
+          tl.to({ s: 0 }, {
+            s: 6.0,
+            duration: 6.8,
+            ease: "none",
+            onUpdate: function () {
+              spinSecEl.textContent = (this.progress() * 6.0).toFixed(1) + "s / RE-ANCHORING...";
+            }
+          }, 8.5);
+
+          // 15.512: Reconnected to #7942! State toggle driven deterministically via onUpdate
+          tl.to({ r: 0 }, {
+            r: 1,
+            duration: 0.1,
+            onUpdate: function () {
+              const live = this.progress() >= 0.5;
+              const oldC = document.getElementById("ep02-s01-oldchat");
+              const newC = document.getElementById("ep02-s01-newchat");
+              oldC.style.display = live ? "none" : "flex";
+              newC.style.display = live ? "flex" : "none";
+              newC.style.opacity = live ? "1" : "0";
+              subEl.textContent = live ? "匿名随机房间 · 丢包异常" : "会话已中断 · 最后在线 2023.05.20 14:05";
+              badgeEl.textContent = live ? "UNSTABLE" : "OFFLINE";
+              badgeEl.style.color = live ? "#fbbf24" : "#cbd5e1";
+              badgeEl.style.borderColor = live ? "#f59e0b" : "#64748b";
+              connEl.textContent = live ? "RE-SYNC · 34% LOSS" : "OFFLINE";
+              btnEl.textContent = live ? "✓ 已连接 #7942" : "↻ 重新匹配";
+              peerEl.textContent = "已匹配：#7942";
+            }
+          }, 15.48);
+          tl.to("#ep02-s01-spinner", { opacity: 0, duration: 0.2 }, 15.512);
+          tl.to("#ep02-s01-newmsg", { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 15.65);
+
+          // 19.012: Signal jitter glitch on corrupted "[□]" glyph
+          tl.to("#ep02-s01-jitter", { opacity: 1, y: 95, duration: 0.08, yoyo: true, repeat: 5 }, 19.012);
+          tl.to("#ep02-s01-box", { scale: 1.25, duration: 0.25, yoyo: true, repeat: 3 }, 19.1);
+          tl.to(cam, { x: 0, y: 0, scale: 1, duration: 1.0, ease: "power2.inOut" }, 23.8);
+
+          // 25.417: Claude USB Telemetry expands cleanly
+          tl.to("#ep02-s01-telem-msg", { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 25.417);
+          tl.to("#ep02-bar-loss", { scaleX: 0.34, duration: 1.1, ease: "power2.out" }, 26.2);
+
+          window.__timelines["ep02-s01-reconnect"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

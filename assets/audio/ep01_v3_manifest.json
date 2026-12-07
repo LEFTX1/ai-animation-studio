@@ -1,0 +1,25 @@
+{
+  "total_duration": 206.0,
+  "scenes": {
+    "s01": {
+      "id": "ep01v3-s01-discovery",
+      "start": 0.0,
+      "duration": 46.0
+    },
+    "s02": {
+      "id": "ep01v3-s02-forensics",
+      "start": 46.0,
+      "duration": 62.0
+    },
+    "s03": {
+      "id": "ep01v3-s03-book-cat",
+      "start": 108.0,
+      "duration": 44.0
+    },
+    "s04": {
+      "id": "ep01v3-s04-worldline-diff",
+      "start": 152.0,
+      "duration": 54.0
+    }
+  }
+}

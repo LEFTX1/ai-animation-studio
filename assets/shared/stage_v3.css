@@ -1,0 +1,1009 @@
+@font-face {
+  font-family: "NotoSansSC";
+  src: url("../fonts/NotoSansSC-VF.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "NotoSerifSC";
+  src: url("../fonts/NotoSerifSC-VF.ttf") format("truetype");
+  font-weight: 200 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "CascadiaMono";
+  src: url("../fonts/CascadiaMono.ttf") format("truetype");
+  font-weight: 400 700;
+  font-style: normal;
+}
+
+:root {
+  --font-sans: "NotoSansSC", sans-serif;
+  --font-serif: "NotoSerifSC", serif;
+  --font-mono: "CascadiaMono", "NotoSansSC", monospace;
+
+  --claude-bg: #faf9f5;
+  --claude-surface: #f3f0e8;
+  --claude-border: #e3ddd0;
+  --claude-ink: #1e1d1a;
+  --claude-muted: #655f55;
+  --claude-accent: #d97757;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Windows 11 Dark Sapphire Bloom Stage */
+.win11-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1920px;
+  height: 1080px;
+  transform-origin: 0 0;
+  background:
+    radial-gradient(ellipse 68% 58% at 54% 48%, rgba(37, 99, 235, 0.36) 0%, rgba(29, 78, 216, 0.14) 44%, transparent 72%),
+    radial-gradient(ellipse 46% 42% at 62% 54%, rgba(56, 189, 248, 0.22) 0%, transparent 65%),
+    radial-gradient(ellipse 52% 46% at 32% 72%, rgba(30, 64, 175, 0.25) 0%, transparent 68%),
+    linear-gradient(155deg, #060b16 0%, #091326 48%, #050a14 100%);
+  font-family: var(--font-sans);
+  color: #f1f5f9;
+  overflow: hidden;
+}
+
+.win11-bloom-svg {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.5;
+}
+
+/* Centered Frosted Windows 11 Taskbar */
+.win11-taskbar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 48px;
+  background: rgba(16, 22, 34, 0.88);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+  z-index: 40;
+}
+
+.w11-tb-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 280px;
+}
+
+.w11-weather-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 13px;
+  color: #e2e8f0;
+}
+
+.w11-tb-center {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.w11-tb-icon {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.w11-tb-icon.active {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.w11-tb-icon.active::after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  width: 14px;
+  height: 3px;
+  border-radius: 999px;
+  background: #60a5fa;
+}
+
+.w11-search-pill {
+  height: 30px;
+  width: 170px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #cbd5e1;
+}
+
+.w11-tb-right {
+  min-width: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  font-size: 12px;
+  color: #e2e8f0;
+}
+
+.w11-clock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.15;
+  font-size: 12px;
+}
+
+.w11-caption-btns {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: #524d45;
+}
+
+.w11-caption-btns.dark {
+  color: #cbd5e1;
+}
+
+/* ============ Authentic Anthropic Claude Desktop / Claude Code Window ============ */
+.claude-window-v3 {
+  position: absolute;
+  top: 32px;
+  left: 552px;
+  right: 46px;
+  height: 958px;
+  background: var(--claude-bg);
+  color: var(--claude-ink);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.62);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  z-index: 14;
+}
+
+.claude-topbar-v3 {
+  height: 44px;
+  background: #f5f3ec;
+  border-bottom: 1px solid var(--claude-border);
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.claude-top-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: #46423b;
+  font-weight: 600;
+}
+
+.claude-greet {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 600;
+  color: #201e1b;
+  margin-bottom: 4px;
+}
+
+.claude-thread-viewport {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.claude-thread-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 22px 54px 48px;
+}
+
+.claude-user-turn {
+  align-self: flex-end;
+  max-width: 82%;
+  background: #ebe6db;
+  border: 1px solid #dbd3c4;
+  border-radius: 16px;
+  padding: 13px 18px;
+  font-size: 18px;
+  line-height: 1.55;
+  color: #1e1c19;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.claude-file-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #ffffff;
+  border: 1px solid #d9d1c2;
+  border-radius: 10px;
+  padding: 8px 12px;
+  width: fit-content;
+}
+
+.claude-file-thumb {
+  width: 38px;
+  height: 38px;
+  border-radius: 7px;
+  overflow: hidden;
+  border: 1px solid #cbd5e1;
+  flex-shrink: 0;
+}
+
+.claude-file-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.claude-ai-turn {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 96%;
+}
+
+/* Thinking Accordion */
+.claude-think-block {
+  border-left: 2px solid #ded7c9;
+  padding-left: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.claude-think-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #655f55;
+  font-weight: 500;
+}
+
+.claude-think-trace {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #706a60;
+}
+
+/* Inline Claude Code Tool Execution Blocks */
+.cc-tool-block {
+  background: #f3f0e8;
+  border: 1px solid #e1dacb;
+  border-radius: 10px;
+  padding: 10px 15px;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #2c2822;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cc-tool-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: #1f1d19;
+}
+
+.cc-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #d97757;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.cc-dot.done {
+  background: #16a34a;
+}
+
+.cc-stdout {
+  padding-left: 16px;
+  color: #4b463e;
+  font-size: 13px;
+}
+
+.cc-inline-crop {
+  margin: 6px 0 2px 16px;
+  width: 240px;
+  height: 82px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #cbd5e1;
+}
+
+.cc-inline-crop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Inline SnapshotDiff & Markdown Table strictly inside Claude */
+.cc-diff-box {
+  margin-top: 4px;
+  background: #ffffff;
+  border: 1px solid #ded7c9;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.cc-diff-del {
+  background: #fef2f2;
+  color: #991b1b;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.cc-diff-add {
+  background: #f0fdf4;
+  color: #166534;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.cc-diff-crit {
+  background: #fef2f2;
+  color: #991b1b;
+  border-left: 3px solid #dc2626;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+.cc-md-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+  background: #ffffff;
+  border: 1px solid #dcd5c6;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.cc-md-table th,
+.cc-md-table td {
+  padding: 8px 12px;
+  border: 1px solid #e6e0d4;
+  text-align: left;
+  color: #1e1d1a;
+}
+
+.cc-md-table th {
+  background: #f3f0e8;
+  font-weight: 700;
+}
+
+.cc-code-line {
+  background: #23211e;
+  color: #f8f5ee;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  padding: 10px 16px;
+  border-radius: 8px;
+  width: fit-content;
+}
+
+.claude-prose-v3 {
+  font-family: var(--font-sans);
+  font-size: 18.5px;
+  line-height: 1.66;
+  color: #1d1b18;
+}
+
+.stream-caret {
+  display: inline-block;
+  width: 8px;
+  height: 1.05em;
+  background: var(--claude-accent);
+  vertical-align: text-bottom;
+  margin-left: 3px;
+  border-radius: 2px;
+}
+
+/* Authentic Claude Composer Bar matching Reference Video */
+.claude-input-area-v3 {
+  padding: 10px 54px 18px;
+  background: var(--claude-bg);
+  flex-shrink: 0;
+}
+
+.claude-composer-v3 {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid #d5cdc0;
+  border-radius: 18px;
+  padding: 12px 16px 10px;
+  min-height: 102px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+}
+
+.composer-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #f7f5f0;
+  border: 1px solid #ded7c9;
+  border-radius: 10px;
+  padding: 6px 10px;
+  width: fit-content;
+  font-size: 13px;
+  color: #36332d;
+}
+
+.composer-chip img {
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.claude-composer-text {
+  font-size: 18px;
+  color: #1e1c19;
+  min-height: 26px;
+  line-height: 1.5;
+}
+
+.claude-composer-footer-v3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  color: #655f55;
+}
+
+.composer-tools-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 16px;
+  color: #5a544b;
+}
+
+.composer-tools-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13.5px;
+  color: #46423b;
+}
+
+.claude-send-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #b85334;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+/* Physical Cracked-Screen 2023 Android Phone + USB-C Cable */
+.phone-rig {
+  position: absolute;
+  top: 28px;
+  left: 44px;
+  width: 468px;
+  height: 1052px;
+  z-index: 30;
+}
+
+.phone-chassis {
+  position: relative;
+  width: 454px;
+  height: 904px;
+  border-radius: 44px;
+  padding: 13px;
+  background: linear-gradient(148deg, #333a48 0%, #171c26 42%, #10141c 75%, #2a313e 100%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.28),
+    inset 0 -2px 5px rgba(0, 0, 0, 0.8),
+    0 34px 90px rgba(0, 0, 0, 0.78),
+    8px 18px 40px rgba(0, 0, 0, 0.55);
+  display: flex;
+}
+
+.phone-btn-vol {
+  position: absolute;
+  right: -4px;
+  top: 190px;
+  width: 4px;
+  height: 82px;
+  border-radius: 0 4px 4px 0;
+  background: linear-gradient(180deg, #4b5568, #272d38);
+}
+
+.phone-btn-pwr {
+  position: absolute;
+  right: -4px;
+  top: 302px;
+  width: 4px;
+  height: 46px;
+  border-radius: 0 4px 4px 0;
+  background: linear-gradient(180deg, #525d70, #2c3340);
+}
+
+.phone-oled {
+  position: relative;
+  flex: 1;
+  border-radius: 33px;
+  background: #0b0e15;
+  overflow: hidden;
+  border: 1px solid #04060a;
+  display: flex;
+  flex-direction: column;
+}
+
+.phone-notch-row {
+  height: 34px;
+  padding: 6px 22px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #cbd5e1;
+  position: relative;
+  z-index: 12;
+  background: rgba(15, 20, 30, 0.65);
+}
+
+.phone-punch-hole {
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #030407;
+  border: 1.5px solid #262e3d;
+}
+
+.phone-earpiece {
+  position: absolute;
+  left: 50%;
+  top: 2px;
+  transform: translateX(-50%);
+  width: 56px;
+  height: 3px;
+  border-radius: 999px;
+  background: #1f2530;
+}
+
+.phone-shatter-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 28;
+}
+
+.phone-glass-glare {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(122deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 26%, transparent 48%, rgba(147, 197, 253, 0.04) 86%);
+  pointer-events: none;
+  z-index: 27;
+}
+
+.usb-cable-svg {
+  position: absolute;
+  top: 901px;
+  left: 0;
+  width: 660px;
+  height: 180px;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 35;
+}
+
+.echo-header {
+  padding: 11px 16px;
+  background: #141925;
+  border-bottom: 1px solid #263044;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.echo-peer-id {
+  font-size: 18px;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.echo-peer-sub {
+  font-size: 12px;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
+.echo-badge {
+  font-size: 11px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.16);
+  color: #7dd3fc;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+.echo-chat-body {
+  flex: 1;
+  padding: 14px 14px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  overflow: hidden;
+}
+
+.echo-notice {
+  align-self: center;
+  font-size: 12px;
+  color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.07);
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.msg-row {
+  display: flex;
+  flex-direction: column;
+  max-width: 88%;
+}
+
+.msg-row.them {
+  align-self: flex-start;
+}
+
+.msg-row.me {
+  align-self: flex-end;
+}
+
+.msg-bubble {
+  padding: 10px 14px;
+  border-radius: 15px;
+  font-size: 16px;
+  line-height: 1.52;
+  word-break: break-word;
+}
+
+.msg-row.them .msg-bubble {
+  background: #1d2534;
+  color: #f1f5f9;
+  border-top-left-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.msg-row.me .msg-bubble {
+  background: #2563eb;
+  color: #ffffff;
+  border-top-right-radius: 4px;
+}
+
+.msg-time {
+  font-size: 11px;
+  color: #94a3b8;
+  margin-top: 3px;
+  font-family: var(--font-mono);
+}
+
+.msg-row.me .msg-time {
+  text-align: right;
+}
+
+.msg-photo-card {
+  width: 248px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: #070a10;
+}
+
+.msg-photo-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.echo-input-bar {
+  height: 64px;
+  padding: 10px 12px 12px;
+  background: #141925;
+  border-top: 1px solid #263044;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.echo-input-box {
+  flex: 1;
+  height: 40px;
+  background: #0b0e15;
+  border: 1px solid #2d374a;
+  border-radius: 10px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  font-size: 15px;
+  color: #f1f5f9;
+  overflow: hidden;
+}
+
+.echo-send-btn {
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 10px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.android-nav-pill {
+  height: 16px;
+  background: #0d1018;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.android-nav-pill::after {
+  content: "";
+  width: 116px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.34);
+}
+
+/* Sogou IME */
+.sogou-ime {
+  position: absolute;
+  background: #ffffff;
+  border: 1px solid #60a5fa;
+  border-radius: 8px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+  padding: 6px 12px;
+  font-family: var(--font-sans);
+  z-index: 60;
+  min-width: 248px;
+}
+
+.sogou-pinyin {
+  font-size: 14px;
+  color: #2563eb;
+  font-family: var(--font-mono);
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 3px;
+  margin-bottom: 4px;
+}
+
+.sogou-cands {
+  font-size: 15px;
+  color: #1e293b;
+  display: flex;
+  gap: 12px;
+}
+
+.sogou-cands .sel {
+  color: #dc2626;
+  font-weight: 700;
+}
+
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  background: #3b82f6;
+  vertical-align: text-bottom;
+  margin-left: 2px;
+}
+
+.ui-cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 28px;
+  height: 32px;
+  z-index: 95;
+  pointer-events: none;
+}
+
+/* Chrome 2026 Win11 Browser */
+.chrome-window-v2 {
+  position: absolute;
+  top: 32px;
+  left: 552px;
+  right: 46px;
+  height: 958px;
+  background: #ffffff;
+  color: #0f172a;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  z-index: 22;
+}
+
+.chrome-top {
+  background: #edf2f7;
+  border-bottom: 1px solid #cbd5e1;
+  padding: 8px 16px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chrome-tab-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.chrome-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.chrome-omnibox {
+  height: 36px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  color: #334155;
+  font-family: var(--font-mono);
+}
+
+/* ============ Restrained Editorial Inner Monologues (Zero boxed borders!) ============ */
+.mono-cinematic {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 48%, rgba(6, 9, 16, 0.93) 0%, rgba(3, 5, 10, 0.98) 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  z-index: 88;
+  pointer-events: none;
+  padding: 0 180px;
+  text-align: center;
+}
+
+.mono-rule {
+  width: 220px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(226, 232, 240, 0.52) 50%, transparent 100%);
+}
+
+.mono-serif-line {
+  font-family: var(--font-serif);
+  font-size: 46px;
+  font-weight: 500;
+  line-height: 1.55;
+  letter-spacing: 0.14em;
+  color: #f8f5ee;
+  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.9);
+}
+
+.mono-em-blue {
+  color: #93c5fd;
+  font-weight: 700;
+}
+
+.mono-em-red {
+  color: #fca5a5;
+  font-weight: 700;
+}
+
+.mono-whisper-scrim {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 54px;
+  height: 104px;
+  background: linear-gradient(180deg, transparent 0%, rgba(4, 7, 13, 0.78) 46%, rgba(4, 7, 13, 0.92) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 86;
+}
+
+.mono-whisper-text {
+  font-family: var(--font-serif);
+  font-size: 32px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: #f6f2ea;
+  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.95);
+}
+
+.status-ok {
+  color: #15803d;
+  font-weight: 700;
+}

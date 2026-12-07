@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="../assets/shared/stage_v2.css" />
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          background: #060b16;
+        }
+        #v2s3-clock-badge {
+          position: absolute;
+          top: 56px;
+          left: 568px;
+          background: rgba(15, 23, 42, 0.96);
+          border: 1px solid #38bdf8;
+          border-radius: 10px;
+          padding: 10px 20px;
+          font-family: var(--font-mono);
+          font-size: 24px;
+          font-weight: 700;
+          color: #bae6fd;
+          z-index: 44;
+        }
+        #v2s3-flash {
+          position: absolute;
+          inset: 0;
+          background: rgba(224, 242, 254, 0.34);
+          pointer-events: none;
+          z-index: 60;
+        }
+        .voice-transcript-box {
+          background: #1d2534;
+          border: 1px solid rgba(56, 189, 248, 0.55);
+          border-radius: 14px;
+          border-top-left-radius: 4px;
+          padding: 11px 14px;
+          display: flex;
+          flex-direction: column;
+          gap: 7px;
+        }
+        .wave-bars {
+          display: flex;
+          align-items: center;
+          gap: 3px;
+          height: 18px;
+        }
+        .wave-bar {
+          width: 4px;
+          height: 14px;
+          border-radius: 2px;
+          background: #38bdf8;
+        }
+        /* Physical Webcam Overlay for Page 88 */
+        #v2s3-webcam {
+          position: absolute;
+          top: 44px;
+          left: 200px;
+          width: 1520px;
+          height: 856px;
+          background: #0b0f17;
+          border: 1px solid rgba(148, 163, 184, 0.36);
+          border-radius: 14px;
+          box-shadow: 0 34px 96px rgba(0, 0, 0, 0.88);
+          overflow: hidden;
+          display: flex;
+          flex-direction: column;
+          z-index: 54;
+        }
+        .wc-bar {
+          height: 44px;
+          background: #151d2c;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+          padding: 0 20px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          font-family: var(--font-mono);
+          font-size: 14px;
+          color: #cbd5e1;
+        }
+        .wc-stage {
+          position: relative;
+          flex: 1;
+          background: #05070b;
+          overflow: hidden;
+        }
+        .wc-stage img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+        }
+        #v2s3-ink-svg {
+          position: absolute;
+          left: 53%;
+          top: 25%;
+          width: 410px;
+        }
+      </style>
+
+      <div id="root" data-composition-id="ep01v2-s03-book-cat" data-width="1920" data-height="1080">
+        <div id="v2s3-cam" class="win11-stage">
+          <svg class="win11-bloom-svg" viewBox="0 0 1920 1080" fill="none">
+            <path d="M980 540 C1080 310, 1460 280, 1540 520 C1610 740, 1280 910, 1020 760" stroke="rgba(96,165,250,0.22)" stroke-width="48" stroke-linecap="round" />
+          </svg>
+
+          <!-- Right: Win11 Claude -->
+          <div class="claude-window-v2" id="v2s3-claude">
+            <div class="claude-titlebar-v2">
+              <div class="claude-brand">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.2">
+                  <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" />
+                </svg>
+                <span>Claude</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:18px;">
+                <div class="claude-model-pill">Archive & Physical Anchor</div>
+                <div class="w11-caption-btns"><span>—</span><span>□</span><span>×</span></div>
+              </div>
+            </div>
+
+            <div class="claude-body-v2">
+              <div class="claude-user-msg-v2" id="v2s3-u1">查 2023 年 5 月 16 日 23 点左右，南区大学城有什么精确到分钟的公开记录！</div>
+              <div class="claude-assistant-msg" id="v2s3-a1">
+                <div class="claude-thinking-row">已检索：国网 2023 停电抢修公告 · 耗时 0.8s</div>
+                <div class="claude-prose-v2">
+                  <p>2023.5.16 <strong>23:05 整</strong>，南区供电所合闸瞬间电压波动，<strong>宿舍走廊应急灯连闪三下后常亮</strong>；同分钟移动群发致歉短信（末尾带“敬请谅解”）。距离现在：<strong>45 秒</strong>。</p>
+                </div>
+              </div>
+              <div class="claude-assistant-msg" id="v2s3-a2">
+                <div class="claude-thinking-row">已思考 2 秒 › 实体锚点验证：TU99-041《城市管网图志》</div>
+                <div class="claude-tool-card">
+                  <div class="claude-tool-item"><span>✓ 借书账单核对：你于 2023.05.18 下午从老图书馆借走</span><span class="status-ok">MATCH</span></div>
+                </div>
+                <div class="claude-prose-v2">
+                  <p>明天（5 月 17 日），那本书正安静躺在老图书馆三楼书架上。<strong>让她翻开空白的第 88 页留下微改动</strong>——如果时间线相通，你手边这本旧书也会显影。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="v2s3-clock-badge">2023.05.16 · 23:04:55</div>
+
+          <!-- Left: Cracked Phone -->
+          <div class="phone-rig" id="v2s3-phone-rig">
+            <div class="phone-chassis">
+              <div class="phone-btn-vol"></div>
+              <div class="phone-btn-pwr"></div>
+              <div class="phone-oled">
+                <div class="phone-earpiece"></div>
+                <div class="phone-punch-hole"></div>
+                <div class="phone-notch-row"><span id="v2s3-ptime">23:04</span><span>无服务 · Wi-Fi · 41%</span></div>
+                <div class="echo-header">
+                  <div>
+                    <div class="echo-peer-id" id="v2s3-peer">已匹配：#7942</div>
+                    <div class="echo-peer-sub">物理验证进行中</div>
+                  </div>
+                  <div class="echo-badge">LIVE</div>
+                </div>
+                <div class="echo-chat-body">
+                  <div class="msg-row me" id="v2s3-m1">
+                    <div class="msg-bubble">23:05 整你们宿舍走廊灯会连闪三下然后亮起，还会收到移动致歉短信。</div>
+                  </div>
+                  <div class="msg-row them" id="v2s3-voice">
+                    <div class="voice-transcript-box">
+                      <div style="display:flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:13px;color:#7dd3fc;">
+                        <span>🎙 0:03</span>
+                        <div class="wave-bars">
+                          <div class="wave-bar" id="w1"></div>
+                          <div class="wave-bar" id="w2"></div>
+                          <div class="wave-bar" id="w3"></div>
+                          <div class="wave-bar" id="w4"></div>
+                          <div class="wave-bar" id="w5"></div>
+                        </div>
+                        <span>语音转文字</span>
+                      </div>
+                      <div style="font-size:16px;color:#ffffff;font-weight:600;">“真来电了！灯闪了三下！！短信也来了！！”</div>
+                    </div>
+                  </div>
+                  <div class="msg-row them" id="v2s3-m2">
+                    <div class="msg-bubble">我叫苏晚，建筑系大三！书找到了！</div>
+                    <div class="msg-time">次日 5.17 10:15</div>
+                  </div>
+                  <div class="msg-row them" id="v2s3-m3">
+                    <div class="msg-photo-card" style="width:210px;"><img src="assets/images/library_book_hand.png" alt="图书馆借书" /></div>
+                    <div class="msg-time">第 88 页画了一只蓝黑小猫！</div>
+                  </div>
+                </div>
+                <div class="echo-input-bar">
+                  <div class="echo-input-box" style="color:#94a3b8;">正在查看桌面第 88 页…</div>
+                  <div class="echo-send-btn">发送</div>
+                </div>
+                <div class="android-nav-pill"></div>
+                <div class="phone-glass-glare"></div>
+                <svg class="phone-shatter-svg" viewBox="0 0 428 878" fill="none">
+                  <g stroke="rgba(0,0,0,0.55)" stroke-width="2.2" stroke-linecap="round">
+                    <path d="M388 58 L338 82 L292 78 L252 104" />
+                    <path d="M388 58 L412 118 L398 164" />
+                    <path d="M26 758 L76 728 L128 738 L178 708" />
+                  </g>
+                  <g stroke="rgba(225,242,255,0.62)" stroke-width="1.05" stroke-linecap="round">
+                    <path d="M388 58 L338 82 L292 78 L252 104" />
+                    <path d="M388 58 L412 118 L398 164" />
+                    <path d="M26 758 L76 728 L128 738 L178 708" />
+                  </g>
+                </svg>
+              </div>
+            </div>
+            <svg class="usb-cable-svg" viewBox="0 0 660 180" fill="none">
+              <path d="M 227 56 C 227 104, 290 112, 658 112" stroke="rgba(0,0,0,0.65)" stroke-width="15" stroke-linecap="round" />
+              <path d="M 227 54 C 227 102, 290 110, 658 110" stroke="#222938" stroke-width="10.5" stroke-linecap="round" />
+              <path d="M 227 54 C 227 102, 290 110, 658 110" stroke="rgba(148,163,184,0.34)" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round" />
+              <rect x="213" y="-2" width="28" height="8" rx="2" fill="#94a3b8" />
+              <rect x="208" y="4" width="38" height="38" rx="6" fill="#2b3344" stroke="#64748b" stroke-width="1" />
+              <rect x="218" y="42" width="18" height="16" rx="3" fill="#171d29" />
+              <circle cx="227" cy="22" r="3.5" fill="#38bdf8" />
+            </svg>
+          </div>
+
+          <div id="v2s3-flash"></div>
+
+          <!-- Webcam Overlay showing Page 88 Blue-Black Cat materializing -->
+          <div id="v2s3-webcam">
+            <div class="wc-bar">
+              <span>● REC · 桌面实时摄像头 · 《城市管网图志》TU99-041 第 88 页</span>
+              <div class="w11-caption-btns dark"><span>—</span><span>□</span><span>×</span></div>
+            </div>
+            <div class="wc-stage">
+              <img src="assets/images/book_blank_p88.png" alt="第88页空白纸" />
+              <svg id="v2s3-ink-svg" viewBox="0 0 380 280" fill="none">
+                <path id="v2s3-cat-path" d="M125 148 C108 136, 104 98, 128 82 L123 48 L152 67 C165 62, 188 62, 200 67 L228 48 L223 82 C248 98, 244 136, 226 148 C215 168, 136 168, 125 148 Z" stroke="#26406b" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="155" cy="108" r="4.5" fill="#26406b" />
+                <circle cx="196" cy="108" r="4.5" fill="#26406b" />
+                <path d="M168 122 Q175 130 182 122" stroke="#26406b" stroke-width="2.8" stroke-linecap="round" />
+                <text x="64" y="218" fill="#26406b" font-size="24" font-family="NotoSerifSC">2023.5.17 你好，未来</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Whisper Inner Monologue #2 (Zero box border!) -->
+          <div class="mono-whisper-scrim" id="v2s3-whisper">
+            <div class="mono-whisper-text">三年前落下的墨水，刚刚在我眼前干透了。</div>
+          </div>
+
+          <div class="win11-taskbar" id="v2s3-tb">
+            <div class="w11-tb-left"><div class="w11-weather-pill"><span>☀</span><span>26°C 晴 · 连续 9 日无降水</span></div></div>
+            <div class="w11-tb-center">
+              <div class="w11-tb-icon">⊞</div>
+              <div class="w11-search-pill"><span>🔍</span><span>搜索</span></div>
+              <div class="w11-tb-icon">📁</div>
+              <div class="w11-tb-icon active">✳</div>
+            </div>
+            <div class="w11-tb-right">
+              <span>^</span><span>📶</span><span>🔊</span><span>中</span>
+              <div class="w11-clock"><span>23:06</span><span>2026/5/16</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          const tl = gsap.timeline({ paused: true });
+          const clk = document.getElementById("v2s3-clock-badge");
+          const peerEl = document.getElementById("v2s3-peer");
+
+          gsap.set(["#v2s3-u1", "#v2s3-a1", "#v2s3-a2"], { opacity: 0, y: 12 });
+          gsap.set(["#v2s3-m1", "#v2s3-voice", "#v2s3-m2", "#v2s3-m3"], { opacity: 0, y: 12 });
+          gsap.set("#v2s3-clock-badge", { opacity: 0 });
+          gsap.set("#v2s3-flash", { opacity: 0 });
+          gsap.set("#v2s3-webcam", { opacity: 0, scale: 0.96 });
+          gsap.set("#v2s3-ink-svg", { opacity: 0, scale: 0.95 });
+          gsap.set("#v2s3-whisper", { opacity: 0 });
+
+          // 2.0 - 12.4: Query 23:05 archive -> send prediction to #7942
+          tl.to("#v2s3-u1", { opacity: 1, y: 0, duration: 0.45 }, 2.0);
+          tl.to("#v2s3-a1", { opacity: 1, y: 0, duration: 0.5 }, 8.8);
+          tl.to("#v2s3-m1", { opacity: 1, y: 0, duration: 0.4 }, 12.4);
+
+          // 13.5 - 17.0: Clock ticks 23:04:55 -> 23:05:00
+          tl.to("#v2s3-clock-badge", { opacity: 1, duration: 0.3 }, 13.4);
+          tl.to({ s: 0 }, {
+            s: 5, duration: 3.5, ease: "none",
+            onUpdate: function () {
+              const sec = Math.min(5, Math.floor(this.progress() * 5.2));
+              clk.textContent = sec >= 5 ? "2023.05.16 · 23:05:00" : ("2023.05.16 · 23:04:" + String(55 + sec).padStart(2, "0"));
+            }
+          }, 13.5);
+
+          // 17.0: Fluorescent starter flash x3 + voice-to-text confirmation!
+          tl.to("#v2s3-flash", { opacity: 1, duration: 0.1, yoyo: true, repeat: 5 }, 17.0);
+          tl.to("#v2s3-voice", { opacity: 1, y: 0, duration: 0.45 }, 18.2);
+          tl.to([".wave-bar"], { scaleY: 1.7, stagger: 0.08, duration: 0.2, yoyo: true, repeat: 8 }, 18.2);
+          tl.to("#v2s3-clock-badge", { opacity: 0, duration: 0.3 }, 23.0);
+
+          // 24.8: Claude proposes TU99-041 library physical anchor -> next day Suwan sends photo
+          tl.to("#v2s3-a2", { opacity: 1, y: 0, duration: 0.5 }, 24.8);
+          tl.to({ p: 0 }, {
+            p: 1, duration: 0.08,
+            onUpdate: function () { peerEl.textContent = this.progress() >= 0.5 ? "已匹配：#7942 (苏晚)" : "已匹配：#7942"; }
+          }, 29.4);
+          tl.to("#v2s3-m2", { opacity: 1, y: 0, duration: 0.4 }, 29.5);
+          tl.to("#v2s3-m3", { opacity: 1, y: 0, duration: 0.4 }, 31.0);
+
+          // 33.2: Fade background windows cleanly -> Webcam Page 88 -> Ink materializes!
+          tl.to(["#v2s3-phone-rig", "#v2s3-claude"], { opacity: 0, duration: 0.2 }, 33.1);
+          tl.to("#v2s3-webcam", { opacity: 1, scale: 1, duration: 0.45, ease: "power2.out" }, 33.2);
+          tl.to("#v2s3-ink-svg", { opacity: 0.78, scale: 1, duration: 2.2, ease: "power1.inOut" }, 33.8);
+          tl.to("#v2s3-whisper", { opacity: 1, duration: 0.6 }, 36.6);
+
+          window.__timelines["ep01v2-s03-book-cat"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

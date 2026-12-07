@@ -1,0 +1,26 @@
+# Finished rendered videos & exported media (never store in version history)
+out/
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.avi
+*.m4v
+
+# Rebuildable mixed master WAVs & legacy unused TTS dumps
+assets/audio/*_master.wav
+assets/audio/raw_tts/
+
+# Render caches, check artifacts & temporary QA frames
+.turbo_cache/
+.hyperframes/
+.qa_frames/
+*.tmp
+*.log
+
+# Tooling & runtime junk
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

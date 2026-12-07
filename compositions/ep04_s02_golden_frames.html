@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="../assets/shared/stage.css" />
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          background: #080c14;
+        }
+        #ep04-s02-cockpit {
+          position: absolute;
+          top: 42px;
+          left: 612px;
+          right: 54px;
+          height: 944px;
+          background: #0d1320;
+          border: 1px solid #334155;
+          border-radius: 18px;
+          box-shadow: 0 28px 80px rgba(0, 0, 0, 0.75);
+          padding: 20px 26px;
+          display: flex;
+          flex-direction: column;
+          gap: 14px;
+          z-index: 20;
+          color: #f1f5f9;
+        }
+        .cockpit-head {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+          padding-bottom: 12px;
+        }
+        .timer-pill {
+          background: rgba(239, 68, 68, 0.22);
+          border: 2px solid #ef4444;
+          color: #fecaca;
+          font-family: var(--font-mono);
+          font-size: 24px;
+          font-weight: 800;
+          padding: 6px 18px;
+          border-radius: 12px;
+        }
+        .archive-strip {
+          background: #172554;
+          border: 1px solid #60a5fa;
+          border-radius: 12px;
+          padding: 12px 16px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 14px;
+        }
+        .frame-card {
+          background: #131c2e;
+          border: 1px solid #334155;
+          border-radius: 12px;
+          padding: 13px 16px;
+          display: grid;
+          grid-template-columns: 92px 1fr 125px;
+          align-items: center;
+          gap: 14px;
+        }
+        .frame-id {
+          font-family: var(--font-mono);
+          font-size: 16px;
+          font-weight: 800;
+          color: #7dd3fc;
+          background: rgba(56, 189, 248, 0.14);
+          border: 1px solid rgba(56, 189, 248, 0.35);
+          border-radius: 8px;
+          padding: 8px 10px;
+          text-align: center;
+        }
+        .frame-code {
+          font-size: 16px;
+          font-weight: 700;
+          color: #ffffff;
+          line-height: 1.45;
+        }
+        .frame-note {
+          font-size: 13px;
+          color: #94a3b8;
+          margin-top: 3px;
+        }
+        .frame-status {
+          font-family: var(--font-mono);
+          font-size: 13px;
+          font-weight: 700;
+          padding: 6px 10px;
+          border-radius: 999px;
+          text-align: center;
+          background: rgba(148, 163, 184, 0.15);
+          color: #cbd5e1;
+        }
+        .thumb-relay {
+          width: 78px;
+          height: 56px;
+          border-radius: 8px;
+          overflow: hidden;
+          border: 1px solid #fbbf24;
+          flex-shrink: 0;
+        }
+        .thumb-relay img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+        #ep04-s02-flash2305 {
+          position: absolute;
+          inset: 0;
+          background: rgba(224, 242, 254, 0.28);
+          pointer-events: none;
+          z-index: 65;
+        }
+        .offline-lock {
+          margin-top: auto;
+          background: #1f2937;
+          border: 1px solid #64748b;
+          border-radius: 12px;
+          padding: 14px;
+          text-align: center;
+          font-family: var(--font-mono);
+          font-size: 14px;
+          font-weight: 700;
+          color: #e2e8f0;
+        }
+      </style>
+
+      <div id="root" data-composition-id="ep04-s02-golden-frames" data-width="1920" data-height="1080">
+        <div id="ep04-s02-cam" class="scene-camera">
+          <div class="desktop-grid-glow"></div>
+
+          <!-- Left: Scrcpy Echo Window -->
+          <div class="scrcpy-window" id="ep04-s02-scrcpy">
+            <div class="scrcpy-titlebar">
+              <span>Scrcpy · Mi_Old_2023 (USB)</span>
+              <span id="ep04-s02-losslabel" style="color:#f87171;">67% → 89% LOSS</span>
+            </div>
+            <div class="phone-screen" id="ep04-s02-pscreen">
+              <div class="phone-statusbar"><span>22:44</span><span>2023.05.16 · 脉冲发射</span></div>
+              <div class="echo-header">
+                <div class="echo-peer">
+                  <div class="echo-peer-id">已匹配：#7942</div>
+                  <div class="echo-peer-sub" id="ep04-s02-peer-sub">脉冲窗同步发射中…</div>
+                </div>
+                <div class="echo-badge" id="ep04-s02-badge" style="color:#fde68a;border-color:#f59e0b;">BURST TX</div>
+              </div>
+              <div class="echo-chat-body">
+                <div class="msg-row me" id="ep04-c-f1">
+                  <div class="msg-bubble">[1/4] 23:05来电灯闪3下+10086短信。信我，照做下两条救你命。</div>
+                </div>
+                <div class="msg-row them" id="ep04-c-r1">
+                  <div class="msg-bubble">[□]真闪了！！你是谁[□□]快说！！</div>
+                  <div class="msg-time">23:05 · 60 秒立信完成</div>
+                </div>
+                <div class="msg-row them" id="ep04-c-r2">
+                  <div class="msg-bubble">都记[□]下了！[□□]明早8点就[□]办！你叫什么[□□]三年后我怎么[□]找到你？</div>
+                  <div class="msg-time" style="color:#f87171;">丢包率突破 89%</div>
+                </div>
+                <div class="msg-row me" id="ep04-c-f4">
+                  <div class="msg-bubble" style="background:#1d4ed8;border:1px solid #93c5fd;">[4/4] 借《城市管网图志》88页画只猫。2026见。</div>
+                  <div class="msg-time">已送达 · 00:00</div>
+                </div>
+                <div class="offline-lock" id="ep04-s02-lock">连接已永久终止 · 无法访问历史服务器</div>
+              </div>
+              <div class="echo-input-bar">
+                <div class="echo-input-box"><span id="ep04-s02-typed"></span></div>
+                <div class="echo-send-btn" id="ep04-s02-sendbtn">回车</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Claude Pulse Launcher + 2026 Government Archive -->
+          <div id="ep04-s02-cockpit">
+            <div class="cockpit-head">
+              <div>
+                <div style="font-family:var(--font-mono);font-size:13px;color:#7dd3fc;">VISUAL HIGHLIGHT 7 · 信息论纠错短帧发射台</div>
+                <div style="font-size:22px;font-weight:700;margin-top:3px;">制度级完美破局 · 全程零黑客零涉险</div>
+              </div>
+              <div class="timer-pill" id="ep04-s02-timer">05:12</div>
+            </div>
+
+            <div class="archive-strip">
+              <div>
+                <div style="font-family:var(--font-mono);font-size:12px;color:#93c5fd;">2026 公开政务历史文件定位：</div>
+                <div style="font-size:15px;font-weight:700;color:#eff6ff;margin-top:2px;">
+                  《省安全生产专项督查组 2023.5.17–19 驻南区市现场公开受理公告》
+                </div>
+              </div>
+              <div style="font-family:var(--font-mono);font-size:13px;color:#bbf7d0;background:rgba(34,197,94,0.2);padding:6px 12px;border-radius:8px;border:1px solid #22c55e;">
+                专线直通邮箱已核验
+              </div>
+            </div>
+
+            <!-- Frame 1 -->
+            <div class="frame-card" id="ep04-f1">
+              <div class="frame-id">[1/4]</div>
+              <div>
+                <div class="frame-code">23:05来电灯闪3下+10086短信。信我，照做下两条救你命。</div>
+                <div class="frame-note">60 秒物理立信 · 无需废话解释</div>
+              </div>
+              <div class="frame-status" id="ep04-fs1">QUEUED</div>
+            </div>
+
+            <!-- Frame 2 -->
+            <div class="frame-card" id="ep04-f2">
+              <div class="frame-id">[2/4]</div>
+              <div>
+                <div class="frame-code">明早8点将作业0.42Hz波形异常+程峰+城郊XX路14号危化仓库，实名投省安监督查专线。</div>
+                <div class="frame-note">同时踩中工程造假+违规危化品两条最高红线 → 当天封仓抓人</div>
+              </div>
+              <div class="frame-status" id="ep04-fs2">QUEUED</div>
+            </div>
+
+            <!-- Frame 3 with inset thumbnail -->
+            <div class="frame-card" id="ep04-f3">
+              <div class="frame-id">[3/4]</div>
+              <div style="display:flex;align-items:center;gap:12px;">
+                <div class="thumb-relay"><img src="assets/images/relay_box_corner.png" alt="2号配电箱渗液" /></div>
+                <div>
+                  <div class="frame-code">明早远拍北侧地下通道2号箱底渗液，打电力热线报强酸腐蚀漏电要求断电封箱。你绝别靠近。</div>
+                  <div class="frame-note">5.17 当天抢修拉闸换箱 → 彻底拔除 5.15 蚀刻暗线</div>
+                </div>
+              </div>
+              <div class="frame-status" id="ep04-fs3">QUEUED</div>
+            </div>
+
+            <!-- Frame 4 (Zhou Yan manual enter at 18s remaining) -->
+            <div class="frame-card" id="ep04-f4" style="border-color:#f59e0b;">
+              <div class="frame-id" style="color:#fde68a;border-color:#f59e0b;">[4/4]</div>
+              <div>
+                <div class="frame-code">借《城市管网图志》88页画只猫。2026见。</div>
+                <div class="frame-note">不提 ICU、不提火场——最后 18 秒卡点按下回车</div>
+              </div>
+              <div class="frame-status" id="ep04-fs4">READY</div>
+            </div>
+          </div>
+
+          <div id="ep04-s02-flash2305"></div>
+
+          <div class="taskbar">
+            <div class="tb-left"><div class="tb-weather"><span>📡</span><span>突发低丢包脉冲锁 · 98.5% 送达保障</span></div></div>
+            <div class="tb-center"><div class="tb-app active">📱</div><div class="tb-app active">✳</div></div>
+            <div class="tb-right"><span>拼</span><span>23:36 · 2026/05/16</span></div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          const tl = gsap.timeline({ paused: true });
+          const timerEl = document.getElementById("ep04-s02-timer");
+          const typedEl = document.getElementById("ep04-s02-typed");
+          const markSent = (cardId, statId, t, label) => {
+            tl.to(cardId, { borderColor: "#22c55e", duration: 0.25 }, t);
+            tl.to({ v: 0 }, {
+              v: 1, duration: 0.08,
+              onUpdate: function () {
+                const el = document.getElementById(statId);
+                const done = this.progress() >= 0.5;
+                el.textContent = done ? (label || "已送达 ✓") : "QUEUED";
+                el.style.color = done ? "#86efac" : "#cbd5e1";
+                el.style.background = done ? "rgba(34,197,94,0.22)" : "rgba(148,163,184,0.15)";
+              }
+            }, t);
+          };
+
+          gsap.set("#ep04-s02-flash2305", { opacity: 0 });
+          gsap.set(["#ep04-c-f1", "#ep04-c-r1", "#ep04-c-r2", "#ep04-c-f4", "#ep04-s02-lock"], { opacity: 0, y: 12 });
+
+          // Continuous seek-safe countdown from 05:12 (312s) down to 00:00 over 43.8s
+          tl.to({ t: 312 }, {
+            t: 0, duration: 43.8, ease: "none",
+            onUpdate: function () {
+              const sec = Math.max(0, Math.round(312 * (1 - this.progress())));
+              const mm = String(Math.floor(sec / 60)).padStart(2, "0");
+              const ss = String(sec % 60).padStart(2, "0");
+              timerEl.textContent = mm + ":" + ss;
+            }
+          }, 0);
+
+          // 1.2: Frame 1 fires -> 3.8: 23:05 flicker flash + Suwan amazed reply
+          tl.to("#ep04-c-f1", { opacity: 1, y: 0, duration: 0.35 }, 1.2);
+          markSent("#ep04-f1", "ep04-fs1", 1.8);
+          tl.to("#ep04-s02-flash2305", { opacity: 1, duration: 0.08, yoyo: true, repeat: 5 }, 3.8);
+          tl.to("#ep04-c-r1", { opacity: 1, y: 0, duration: 0.4 }, 4.6);
+
+          // 9.475: Frame 2 fires
+          markSent("#ep04-f2", "ep04-fs2", 11.2);
+          // 22.347: Frame 3 fires
+          markSent("#ep04-f3", "ep04-fs3", 23.8);
+
+          // 34.386: 89% loss Suwan asks how to find him -> 40s manual typing & Frame 4 Enter
+          tl.to("#ep04-c-r2", { opacity: 1, y: 0, duration: 0.45 }, 34.386);
+          const f4Text = "[4/4] 借《城市管网图志》88页画只猫。2026见。";
+          tl.to({ p: 0 }, {
+            p: 1, duration: 2.2, ease: "none",
+            onUpdate: function () {
+              const pr = this.progress();
+              typedEl.textContent = pr > 0.96 ? "" : f4Text.slice(0, Math.floor(pr * f4Text.length));
+            }
+          }, 40.4);
+          tl.to("#ep04-c-f4", { opacity: 1, y: 0, duration: 0.3 }, 42.7);
+          markSent("#ep04-f4", "ep04-fs4", 42.817, "SENT ✓");
+
+          // 43.817: Permanent connection termination
+          tl.to("#ep04-s02-lock", { opacity: 1, y: 0, duration: 0.35 }, 43.817);
+          tl.to("#ep04-s02-pscreen", { filter: "grayscale(0.92)", duration: 0.5 }, 43.817);
+          tl.to({ c: 0 }, {
+            c: 1, duration: 0.05,
+            onUpdate: function () {
+              const closed = this.progress() >= 0.5;
+              const b = document.getElementById("ep04-s02-badge");
+              b.textContent = closed ? "CLOSED" : "BURST TX";
+              b.style.color = closed ? "#cbd5e1" : "#fde68a";
+              b.style.borderColor = closed ? "#64748b" : "#f59e0b";
+            }
+          }, 43.817);
+
+          window.__timelines["ep04-s02-golden-frames"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

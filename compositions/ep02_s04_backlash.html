@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="../assets/shared/stage.css" />
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          background: #0b0f17;
+        }
+        #ep02-s04-bg {
+          position: absolute;
+          inset: 0;
+          background: radial-gradient(circle at 22% 24%, rgba(45, 96, 175, 0.22) 0%, transparent 48%),
+            linear-gradient(145deg, #0b101b 0%, #0f1624 52%, #090d15 100%);
+          z-index: 0;
+        }
+        #ep02-s04-diff-panel {
+          position: absolute;
+          top: 56px;
+          left: 616px;
+          width: 1244px;
+          height: 874px;
+          background: rgba(10, 14, 22, 0.97);
+          border: 2px solid #22c55e;
+          border-radius: 16px;
+          box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85);
+          padding: 24px 30px;
+          display: flex;
+          flex-direction: column;
+          gap: 14px;
+          z-index: 42;
+          color: #e2e8f0;
+        }
+        .diff-head {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+          padding-bottom: 10px;
+        }
+        .diff-code {
+          background: #060911;
+          border: 1px solid rgba(255, 255, 255, 0.12);
+          border-radius: 12px;
+          padding: 14px 18px;
+          font-family: var(--font-mono);
+          font-size: 15px;
+          line-height: 1.65;
+          display: flex;
+          flex-direction: column;
+          gap: 6px;
+        }
+        .diff-del {
+          background: rgba(239, 68, 68, 0.14);
+          color: #fca5a5;
+          padding: 4px 10px;
+          border-radius: 6px;
+        }
+        .diff-add {
+          background: rgba(34, 197, 94, 0.15);
+          color: #bbf7d0;
+          padding: 4px 10px;
+          border-radius: 6px;
+        }
+        .icu-alert-box {
+          background: rgba(127, 29, 29, 0.9);
+          border: 2px solid #ef4444;
+          border-radius: 12px;
+          padding: 16px 20px;
+          color: #fee2e2;
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+        }
+        .path-error-toast {
+          position: absolute;
+          top: 320px;
+          left: 160px;
+          width: 390px;
+          background: #1e293b;
+          border: 2px solid #ef4444;
+          border-radius: 12px;
+          padding: 14px 18px;
+          box-shadow: 0 20px 60px rgba(0, 0, 0, 0.85);
+          z-index: 60;
+          color: #f8fafc;
+        }
+        .claude-crit-banner {
+          background: #450a0a;
+          border: 1px solid #f87171;
+          border-radius: 10px;
+          padding: 12px 18px;
+          font-family: var(--font-mono);
+          font-size: 16px;
+          font-weight: 700;
+          color: #fecaca;
+          text-align: center;
+        }
+        #ep02-s04-end-card {
+          position: absolute;
+          inset: 0;
+          background: #04060a;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 18px;
+          z-index: 90;
+        }
+      </style>
+
+      <div id="root" data-composition-id="ep02-s04-backlash" data-width="1920" data-height="1080">
+        <div id="ep02-s04-cam" class="scene-camera">
+          <div id="ep02-s04-bg"></div>
+          <div class="desktop-grid-glow"></div>
+
+          <!-- Desktop Folders that grey out when 2023 Zhou Yan hits ICU -->
+          <div class="desktop-icons" id="ep02-s04-icons">
+            <div class="desk-icon" id="ep02-ic-1">
+              <div class="desk-icon-box"><span style="font-size:22px;">📁</span></div>
+              <div class="desk-icon-label">毕业相册</div>
+            </div>
+            <div class="desk-icon" id="ep02-ic-2">
+              <div class="desk-icon-box"><span style="font-size:22px;">💻</span></div>
+              <div class="desk-icon-label">个人代码库</div>
+            </div>
+            <div class="desk-icon" id="ep02-ic-3">
+              <div class="desk-icon-box"><span style="font-size:22px;">💬</span></div>
+              <div class="desk-icon-label">聊天备份</div>
+            </div>
+          </div>
+
+          <!-- Left: Scrcpy Echo -->
+          <div class="scrcpy-window" id="ep02-s04-scrcpy">
+            <div class="scrcpy-titlebar">
+              <span>Scrcpy · Mi_Old_2023 (USB)</span>
+              <span style="color:#fbbf24;">34% LOSS</span>
+            </div>
+            <div class="phone-screen">
+              <div class="phone-statusbar"><span>11:35</span><span>2023.05.18</span></div>
+              <div class="echo-header">
+                <div class="echo-peer">
+                  <div class="echo-peer-id">已匹配：#7942 (苏晚)</div>
+                  <div class="echo-peer-sub">警方受理实名报案</div>
+                </div>
+                <div class="echo-badge">LIVE</div>
+              </div>
+              <div class="echo-chat-body">
+                <div class="msg-row me" id="ep02-s04-e1">
+                  <div class="msg-bubble">把程峰的检测造假对比、论坛记录、配电箱底层黑盒照片全交经侦和公安！</div>
+                  <div class="msg-time">08:20</div>
+                </div>
+                <div class="msg-row them" id="ep02-s04-e2">
+                  <div class="msg-bubble">交上去了！警察刚才真的在配电箱下面抠出了带指纹和 SIM 卡的黑盒！！</div>
+                  <div class="msg-time">11:32</div>
+                </div>
+                <div class="msg-row me" id="ep02-s04-e3">
+                  <div class="msg-bubble">太好了，你安全了！</div>
+                  <div class="msg-time">11:34</div>
+                </div>
+              </div>
+              <div class="echo-input-bar">
+                <div class="echo-input-box"><span id="ep02-s04-typed"></span></div>
+                <div class="echo-send-btn">发送</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Path Missing Popup -->
+          <div class="path-error-toast" id="ep02-s04-errtoast">
+            <div style="color:#f87171;font-weight:700;font-size:15px;">✕ Windows 系统异常 · 路径不存在</div>
+            <div style="font-family:var(--font-mono);font-size:13px;color:#cbd5e1;margin-top:6px;">D:\毕业相册\2024_合影 无法访问，时间索引正在失效…</div>
+          </div>
+
+          <!-- Right: Worldline Diff #2 -> Fatal ICU Reversal -->
+          <div id="ep02-s04-diff-panel">
+            <div class="diff-head">
+              <div style="font-size:21px;font-weight:700;" id="ep02-s04-dtitle">Claude · 世界线 #2 历史差分回执</div>
+              <div class="echo-badge" id="ep02-s04-dbadge" style="background:rgba(34,197,94,0.18);color:#86efac;border-color:#22c55e;">WORLDLINE DIFF #2</div>
+            </div>
+
+            <div class="diff-code">
+              <div class="diff-del">- [2023.05.19 21:40] 南区地下通道漏电，苏晚身亡（已消除）</div>
+              <div class="diff-del">- [2023.05.20 14:20] 校外公寓反锁事故，苏晚身亡（已消除）</div>
+              <div class="diff-add">+ [2023.05.18 11:30] 警方在地下通道箱底起获非法无线触发器并控制嫌疑人程峰，2022 坍塌案重启侦查！</div>
+              <div class="diff-add">+ [2023.05.19 21:40] 苏晚平安无事。</div>
+            </div>
+
+            <!-- Chilling Green -> Red ICU Bulletin -->
+            <div class="icu-alert-box" id="ep02-s04-icu">
+              <div style="font-family:var(--font-mono);font-size:13px;color:#fecaca;font-weight:700;">
+                + [2023.05.19 21:40] 南区突发警情通报（因果反噬）
+              </div>
+              <div style="font-size:17px;line-height:1.6;color:#ffffff;">
+                警方 5.18 虽拆除了箱外无线触发器，但主缆绝缘层早在 <strong>5 月 15 日</strong> 即被工业强蚀刻液破坏（未肉眼外露）。当晚 21:44 独自路过的计算机系大三学生 <strong>【周砚】</strong> 触电重伤，送市一院 ICU 抢救，同时检出未知强腐蚀剂引发的<strong>急性心肌中毒，濒危</strong>。
+              </div>
+              <div style="font-size:15px;color:#fde68a;border-top:1px solid rgba(255,255,255,0.2);padding-top:8px;">
+                “在最初的世界线里……是早四分钟走进去的苏晚，用自己的死拉响了跳闸与警戒线，把我挡在了通道外。”
+              </div>
+            </div>
+
+            <div class="claude-crit-banner" id="ep02-s04-crit">
+              ⚠ 2023 年宿主生命体征跌破临界值，当前 2026 年时间线正在重构。
+            </div>
+          </div>
+
+          <div class="taskbar" id="ep02-s04-tb">
+            <div class="tb-left"><div class="tb-weather"><span>☀</span><span id="ep02-s04-wtxt">本市 晴 26°C · 因果索引重构中…</span></div></div>
+            <div class="tb-center"><div class="tb-app">⊞</div><div class="tb-app active">📱</div><div class="tb-app active">✳</div></div>
+            <div class="tb-right"><span>拼</span><span>23:24 · 2026/05/16</span></div>
+          </div>
+
+          <!-- Episode 2 End Card -->
+          <div id="ep02-s04-end-card">
+            <div style="font-family:var(--font-serif);font-size:52px;font-weight:700;color:#f8fafc;letter-spacing:0.08em;">第二集 完</div>
+            <div style="font-family:var(--font-mono);font-size:20px;color:#f87171;">2023 年宿主生命体征跌破临界值</div>
+            <div style="font-size:22px;color:#94a3b8;margin-top:12px;">下集预告：《乱码里的最后一句话》</div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          const tl = gsap.timeline({ paused: true });
+          const cam = "#ep02-s04-cam";
+          const typedEl = document.getElementById("ep02-s04-typed");
+          const diffEl = document.getElementById("ep02-s04-diff-panel");
+          const badgeEl = document.getElementById("ep02-s04-dbadge");
+
+          gsap.set(cam, { x: 0, y: 0, scale: 1 });
+          gsap.set(["#ep02-s04-e1", "#ep02-s04-e2", "#ep02-s04-e3"], { opacity: 0, y: 12 });
+          gsap.set("#ep02-s04-diff-panel", { opacity: 0, scale: 0.96 });
+          gsap.set(["#ep02-s04-icu", "#ep02-s04-crit", "#ep02-s04-errtoast"], { opacity: 0, y: 14 });
+          gsap.set("#ep02-s04-end-card", { opacity: 0 });
+
+          // 0.6: Send evidence to 5.18 Suwan
+          tl.to("#ep02-s04-e1", { opacity: 1, y: 0, duration: 0.4 }, 0.6);
+          tl.to("#ep02-s04-e2", { opacity: 1, y: 0, duration: 0.4 }, 4.2);
+
+          // 7.434: Worldline Diff #2 flashes celebratory green
+          tl.to("#ep02-s04-diff-panel", { opacity: 1, scale: 1, duration: 0.45, ease: "power2.out" }, 7.434);
+
+          // Typing joy message just before crash
+          const joy = "太好了，你安全了！";
+          tl.to({ p: 0 }, {
+            p: 1, duration: 0.85, ease: "none",
+            onUpdate: function () { typedEl.textContent = joy.slice(0, Math.floor(this.progress() * joy.length)); }
+          }, 14.5);
+          tl.to("#ep02-s04-e3", { opacity: 1, y: 0, duration: 0.25 }, 15.5);
+
+          // 16.458: Hardware error cascade! Folders grey out + error toast + wallpaper shifts cold
+          tl.to(["#ep02-ic-1", "#ep02-ic-2", "#ep02-ic-3"], { opacity: 0.22, filter: "grayscale(1)", stagger: 0.25, duration: 0.4 }, 16.458);
+          tl.to("#ep02-s04-errtoast", { opacity: 1, y: 0, duration: 0.25 }, 16.7);
+          tl.to({ c: 0 }, {
+            c: 1, duration: 0.08,
+            onUpdate: function () {
+              const bad = this.progress() >= 0.5;
+              diffEl.style.borderColor = bad ? "#ef4444" : "#22c55e";
+              badgeEl.textContent = bad ? "CAUSAL BACKLASH" : "WORLDLINE DIFF #2";
+              badgeEl.style.color = bad ? "#fca5a5" : "#86efac";
+              badgeEl.style.borderColor = bad ? "#ef4444" : "#22c55e";
+              badgeEl.style.background = bad ? "rgba(239,68,68,0.18)" : "rgba(34,197,94,0.18)";
+            }
+          }, 18.2);
+
+          // 20.158: ICU bulletin slides in -> 42.285 red critical alert
+          tl.to("#ep02-s04-icu", { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 20.158);
+          tl.to("#ep02-s04-errtoast", { opacity: 0, duration: 0.3 }, 23.0);
+          tl.to("#ep02-s04-crit", { opacity: 1, y: 0, duration: 0.45 }, 39.5);
+
+          // 43.785: Fade covered layers to 0 -> Hard cut to Episode 2 end card
+          tl.to(["#ep02-s04-diff-panel", "#ep02-s04-scrcpy", "#ep02-s04-icons", "#ep02-s04-tb"], { opacity: 0, duration: 0.2 }, 43.65);
+          tl.to("#ep02-s04-end-card", { opacity: 1, duration: 0.45 }, 43.785);
+
+          window.__timelines["ep02-s04-backlash"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>
