@@ -2,14 +2,26 @@ const fs = require("fs");
 
 const ep = process.argv[2] || "ep02";
 const compFile = `${ep}_full.html`;
-const compId = `${ep}-full`;
+const compId = `${ep.replace(/_/g, "-")}-full`;
 const htmlPath = `e:/temp/echo-1095/compositions/${compFile}`;
 
 global.window = {};
+const dummyGrad = { addColorStop() {} };
+const dummyCtx = new Proxy({}, {
+  get(_, prop) {
+    if (prop === "createLinearGradient" || prop === "createRadialGradient") return () => dummyGrad;
+    if (prop === "measureText") return (s) => ({ width: String(s || "").length * 10 });
+    return () => {};
+  },
+  set() { return true; },
+});
 function makeEl(id = "") {
   return {
     id,
     style: {},
+    dataset: {},
+    width: 1280,
+    height: 376,
     textContent: "",
     innerHTML: "",
     className: "",
@@ -20,6 +32,7 @@ function makeEl(id = "") {
     parentElement: { classList: { contains() { return false; } }, scrollHeight: 0, scrollTop: 0 },
     classList: { add() {}, remove() {}, toggle() {}, contains() { return false; } },
     setAttribute() {},
+    getContext() { return dummyCtx; },
   };
 }
 const elCache = new Map();
@@ -33,6 +46,7 @@ global.document = {
     if (!elCache.has(id)) elCache.set(id, makeEl(id));
     return elCache.get(id);
   },
+  querySelectorAll: () => [],
 };
 
 global.gsap = {
@@ -61,6 +75,10 @@ global.gsap = {
 
 eval(fs.readFileSync("e:/temp/echo-1095/assets/shared/v7_engine.js", "utf8"));
 global.V7 = window.V7;
+if (ep.startsWith("s2_") && fs.existsSync("e:/temp/echo-1095/assets/shared/s2_engine.js")) {
+  eval(fs.readFileSync("e:/temp/echo-1095/assets/shared/s2_engine.js", "utf8"));
+  global.S2 = window.S2;
+}
 
 const html = fs.readFileSync(htmlPath, "utf8");
 const scripts = html.match(/<script>([\s\S]*?)<\/script>/g);
@@ -76,7 +94,9 @@ const events = [];
 
 for (const o of ops) {
   const dur = o.vars.duration || 0;
-  if (o.vars.p === 1 && dur > 0.35 && o.vars.onUpdate) {
+  if (o.vars.p === 1 && dur > 0.35 && o.vars.onUpdate && o.t && o.t._canvas) {
+    events.push({ kind: "CANVAS", start: Number(o.at.toFixed(3)), end: Number((o.at + dur).toFixed(3)), dur: Number(dur.toFixed(3)) });
+  } else if (o.vars.p === 1 && dur > 0.35 && o.vars.onUpdate) {
     events.push({ kind: "TYPING", start: Number(o.at.toFixed(3)), end: Number((o.at + dur).toFixed(3)), dur: Number(dur.toFixed(3)) });
   } else if (o.vars.s === 1 && dur === 0.06 && o.t && o.t._sendClick) {
     events.push({ kind: "SEND", start: Number(o.at.toFixed(3)), tag: o.t._sendClick });

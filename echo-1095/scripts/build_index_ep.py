@@ -11,7 +11,19 @@ titles = {
     "ep02": "1095 天的回声 · 第二集《书脊里的三年物证》",
     "ep03": "1095 天的回声 · 第三集《乱码里的最后一句话》",
     "ep04": "1095 天的回声 · 最终章《6 分钟，60 个字，与 +1095 天》",
+    "s2_ep01": "1095 天的回声 · S2第1集《138-0517-7942》",
+    "s2_ep02": "1095 天的回声 · S2第2集《过拟合的回声》",
+    "s2_ep03": "1095 天的回声 · S2第3集《降维碾压》",
+    "s2_ep04": "1095 天的回声 · S2第4集《离线盲区》",
+    "s2_ep05": "1095 天的回声 · S2第5集《上游的锚点》",
 }
+
+is_s2 = ep.startswith("s2_")
+extra_head = (
+    '\n    <script src="assets/shared/s2_engine.js"></script>\n    <link rel="stylesheet" href="assets/shared/stage_s2.css" />'
+    if is_s2
+    else ""
+)
 
 html = f"""<!doctype html>
 <html lang="zh-CN">
@@ -21,7 +33,7 @@ html = f"""<!doctype html>
     <title>{titles.get(ep, ep)}</title>
     <script src="assets/vendor/gsap.min.js"></script>
     <script src="assets/shared/v7_engine.js"></script>
-    <link rel="stylesheet" href="assets/shared/stage_v7.css" />
+    <link rel="stylesheet" href="assets/shared/stage_v7.css" />{extra_head}
     <style>
       html, body {{
         margin: 0;

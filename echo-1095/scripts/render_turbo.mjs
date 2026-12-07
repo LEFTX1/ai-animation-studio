@@ -104,13 +104,13 @@ function parseArgs(argv) {
 function deriveEpKey(compPath, explicitKey) {
   if (explicitKey) return explicitKey;
   const base = path.basename(compPath, path.extname(compPath)).toLowerCase();
-  const m = base.match(/^(ep\d{2})/);
+  const m = base.match(/^(s2_ep\d{2}|ep\d{2})/);
   return m ? m[1] : base;
 }
 
 function computeGlobalStyleSig() {
   const h = crypto.createHash("sha1");
-  for (const rel of ["assets/shared/stage_v7.css", "assets/shared/stage_v6.css"]) {
+  for (const rel of ["assets/shared/stage_v7.css", "assets/shared/stage_v6.css", "assets/shared/stage_s2.css"]) {
     const abs = path.join(ROOT, rel);
     if (fs.existsSync(abs)) h.update(rel).update(fs.readFileSync(abs));
   }
@@ -215,6 +215,10 @@ function compileRenderPage(compFilePath) {
   const raw = fs.readFileSync(compFilePath, "utf-8");
   const tplMatch = raw.match(/<template>([\s\S]*?)<\/template>/i);
   if (!tplMatch) throw new Error(`No <template> found in ${compFilePath}`);
+  const needsS2 = raw.includes("stage_s2.css") || raw.includes("s2_engine.js") || path.basename(compFilePath).startsWith("s2_");
+  const s2Head = needsS2
+    ? `\n  <script src="/assets/shared/s2_engine.js"></script>\n  <link rel="stylesheet" href="/assets/shared/stage_s2.css" />`
+    : "";
   return `<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -224,7 +228,7 @@ function compileRenderPage(compFilePath) {
   <script>window.__timelines = {};</script>
   <script src="/assets/vendor/gsap.min.js"></script>
   <script src="/assets/shared/v7_engine.js"></script>
-  <link rel="stylesheet" href="/assets/shared/stage_v7.css" />
+  <link rel="stylesheet" href="/assets/shared/stage_v7.css" />${s2Head}
   <style>
     html, body { margin: 0; padding: 0; width: 1920px; height: 1080px; overflow: hidden; background: #03050a; }
     #slot-full { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; }
@@ -506,7 +510,7 @@ async function installTurboHooks(page) {
     const root = document.querySelector("#slot-full #root") || document.body;
     const keys = Object.keys(window.__timelines || {});
     const tl = window.__timelines[keys[0]];
-    window.__turboScrollEls = Array.from(document.querySelectorAll(".echo-chat-body, .claude-thread-viewport"));
+    window.__turboScrollEls = Array.from(document.querySelectorAll(".echo-chat-body, .wx-chat-body, .claude-thread-viewport, .ow-body"));
     window.__turboObs = new MutationObserver(() => {});
     window.__turboObs.observe(root, {
       attributes: true,
@@ -562,6 +566,10 @@ async function main() {
   const tWall0 = performance.now();
   const cssBytes = fs.readFileSync(path.join(ROOT, "assets/shared/stage_v7.css"));
   const jsBytes = fs.readFileSync(path.join(ROOT, "assets/shared/v7_engine.js"));
+  const s2CssPath = path.join(ROOT, "assets/shared/stage_s2.css");
+  const s2JsPath = path.join(ROOT, "assets/shared/s2_engine.js");
+  const s2CssBytes = fs.existsSync(s2CssPath) ? fs.readFileSync(s2CssPath) : Buffer.alloc(0);
+  const s2JsBytes = fs.existsSync(s2JsPath) ? fs.readFileSync(s2JsPath) : Buffer.alloc(0);
   const globalStyleSig = computeGlobalStyleSig();
 
   let rawJobs = [];
@@ -621,6 +629,8 @@ async function main() {
       .update(renderHtml)
       .update(cssBytes)
       .update(jsBytes)
+      .update(s2CssBytes)
+      .update(s2JsBytes)
       .update(encoderSig)
       .digest("hex")
       .slice(0, 12);

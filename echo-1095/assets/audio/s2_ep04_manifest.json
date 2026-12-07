@@ -1,0 +1,12 @@
+{
+  "id": "s2-ep04-full",
+  "file": "s2_ep04_full.html",
+  "audio": "assets/audio/s2_ep04_master.wav",
+  "total_duration": 78.0,
+  "bgm_act1": "ep03_symmetry.mp3",
+  "bgm_act2": "ep02_crypto.mp3",
+  "bgm_act3": "bgm_inochi_no_namae.mp3",
+  "act2_sec": 35.11,
+  "act3_sec": 57.13,
+  "offline_sec": 33.76
+}

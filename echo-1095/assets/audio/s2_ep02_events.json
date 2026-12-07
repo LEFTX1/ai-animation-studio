@@ -1,0 +1,257 @@
+{
+  "total_duration": 94,
+  "id": "s2-ep02-full",
+  "file": "s2_ep02_full.html",
+  "events": [
+    {
+      "kind": "TWEEN",
+      "target": "#s2e2-pro-s1",
+      "start": 0,
+      "dur": 4.35
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e2-pro-s1",
+      "start": 4.4,
+      "dur": 0.5
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e2-pro-s2",
+      "start": 4.95,
+      "dur": 0.65
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e2-pro-s2",
+      "start": 4.95,
+      "dur": 3.85
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e2-pro-s2",
+      "start": 8.85,
+      "dur": 0.5
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e2-prologue",
+      "start": 9.05,
+      "dur": 0.72
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e2-cam",
+      "start": 10.2,
+      "dur": 0.55
+    },
+    {
+      "kind": "REVEAL",
+      "tag": "pop-wx1",
+      "start": 10.5,
+      "dur": 0.28
+    },
+    {
+      "kind": "REVEAL",
+      "tag": "pop-wx2",
+      "start": 13.8,
+      "dur": 0.28
+    },
+    {
+      "kind": "REVEAL",
+      "tag": "pop-wx3",
+      "start": 17.8,
+      "dur": 0.28
+    },
+    {
+      "kind": "REVEAL",
+      "tag": "pop-e1",
+      "start": 22.76,
+      "dur": 0.28
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e2-mono-chills",
+      "start": 26.54,
+      "dur": 0.4
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e2-mono-chills",
+      "start": 30.46,
+      "dur": 0.35
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e2-cam",
+      "start": 31.38,
+      "dur": 0.52
+    },
+    {
+      "kind": "TYPING",
+      "start": 32.14,
+      "end": 36.163,
+      "dur": 4.023
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e2-c-send",
+      "start": 36.603,
+      "dur": 0.07
+    },
+    {
+      "kind": "SEND",
+      "start": 36.633,
+      "tag": "send"
+    },
+    {
+      "kind": "REVEAL",
+      "tag": "send-c1",
+      "start": 36.753,
+      "dur": 0.28
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e2-cam",
+      "start": 36.903,
+      "dur": 0.52
+    },
+    {
+      "kind": "REVEAL",
+      "tag": "#s2e2-a1",
+      "start": 36.953,
+      "dur": 0.28
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e2-top-star",
+      "start": 37.063,
+      "dur": 1.5
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e2-th1-star",
+      "start": 37.063,
+      "dur": 1.5
+    },
+    {
+      "kind": "STREAM",
+      "start": 38.823,
+      "end": 41.223,
+      "dur": 2.4
+    },
+    {
+      "kind": "REVEAL",
+      "tag": "alert-voc",
+      "start": 41.423,
+      "dur": 0.28
+    },
+    {
+      "kind": "CANVAS",
+      "start": 41.543,
+      "end": 45.043,
+      "dur": 3.5
+    },
+    {
+      "kind": "STREAM",
+      "start": 45.293,
+      "end": 53.657,
+      "dur": 8.364
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e2-mono-fake",
+      "start": 57.137,
+      "dur": 0.4
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e2-mono-fake",
+      "start": 61.157,
+      "dur": 0.35
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e2-cam",
+      "start": 62.077,
+      "dur": 0.5
+    },
+    {
+      "kind": "TYPING",
+      "start": 62.837,
+      "end": 66.683,
+      "dur": 3.846
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e2-c-send",
+      "start": 67.123,
+      "dur": 0.07
+    },
+    {
+      "kind": "SEND",
+      "start": 67.153,
+      "tag": "send"
+    },
+    {
+      "kind": "REVEAL",
+      "tag": "send-c2",
+      "start": 67.273,
+      "dur": 0.28
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e2-cam",
+      "start": 67.423,
+      "dur": 0.52
+    },
+    {
+      "kind": "REVEAL",
+      "tag": "#s2e2-a2",
+      "start": 67.473,
+      "dur": 0.28
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e2-top-star",
+      "start": 67.583,
+      "dur": 1.5
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e2-th2-star",
+      "start": 67.583,
+      "dur": 1.5
+    },
+    {
+      "kind": "REVEAL",
+      "tag": "bul-meridian",
+      "start": 71.703,
+      "dur": 0.28
+    },
+    {
+      "kind": "STREAM",
+      "start": 72.953,
+      "end": 81.303,
+      "dur": 8.35
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e2-mono-end",
+      "start": 85.023,
+      "dur": 0.45
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e2-mono-end",
+      "start": 88.903,
+      "dur": 0.36
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e2-end-card",
+      "start": 89.303,
+      "dur": 0.55
+    }
+  ]
+}
