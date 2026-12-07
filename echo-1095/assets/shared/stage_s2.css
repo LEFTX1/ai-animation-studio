@@ -1,8 +1,152 @@
 @import url("./stage_v7.css");
 
-/* ================= SEASON 2: DUAL-PHONE REALITY + OFFLINE FORENSIC WORKBENCH ================= */
+/* ============================================================================
+   SEASON 2 v2.1 PURE-VECTOR STAGE SYSTEM
+   - Zero raster <canvas> text (100% crisp DOM + SVG at any zoom)
+   - Four unmistakable communication modes:
+     1) 2029 Cracked Old Phone (+1095d / MERIDIAN)
+     2) 2026 Intact WeChat Phone (+ minimized top green call pill)
+     3) 2026 Full-Screen VoLTE Phone Call UI (live timer + SVG wave + captions)
+     4) 2026 Full-Bleed Photorealistic Face-to-Face Scene (Su Wan raw voice + Zhou Yan POV bubble)
+   - Strictly single-line bottom monologue (top >= 986px, zero prose occlusion)
+   ============================================================================ */
 
-/* Intact 2026 Modern Smartphone Shell (Zero Cracks, Zero USB Cable -> 2026 Real Su Wan!) */
+/* --- 0. Global Geometry & Zero-Occlusion Monologue Lock --- */
+.claude-thread-inner {
+  padding: 20px 40px 92px !important;
+  gap: 16px !important;
+}
+
+.mono-overlay-v4 {
+  bottom: 18px !important;
+  max-width: 1824px !important;
+  padding: 12px 32px !important;
+  gap: 0 !important;
+  z-index: 520 !important;
+}
+
+.mono-overlay-v4 .mono-overlay-line {
+  font-size: 38px !important;
+  font-weight: 600 !important;
+  line-height: 1.32 !important;
+  letter-spacing: 0.02em !important;
+  white-space: nowrap !important;
+  text-wrap: balance;
+}
+
+/* Smooth Episode Black-Breath Transition Curtain */
+.ep-black-curtain {
+  position: absolute;
+  inset: 0;
+  background: #000000;
+  z-index: 900;
+  pointer-events: none;
+  opacity: 0;
+}
+
+/* WCAG AA+ Contrast Hardening on Editorial Pills & Alerts */
+.cl-think-pill {
+  color: #3f3a36 !important;
+}
+.cl-tool-header {
+  color: #3f3a36 !important;
+}
+.cl-step-sub {
+  color: #44403c !important;
+}
+.cl-live-alert {
+  color: #991b1b !important;
+}
+.cl-live-alert.safe {
+  color: #14532d !important;
+}
+.cl-live-alert.terra {
+  color: #9a3412 !important;
+}
+.ep-stat-k,
+.ep-stat-lbl,
+.ep-card-head {
+  color: #3f3a36 !important;
+}
+
+.echo-badge {
+  align-self: flex-start;
+  width: fit-content;
+  margin-top: 2px;
+}
+
+/* Windows 11 Taskbar Tray & Clock Flex Alignment (Zero Overflow!) */
+.win11-taskbar {
+  height: 48px !important;
+  padding: 0 20px !important;
+  align-items: center !important;
+  overflow: hidden;
+}
+
+.tb-weather {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: #e2e8f0;
+  white-space: nowrap;
+}
+
+.tb-center {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tb-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tb-icon.active {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.tb-search {
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  color: #e2e8f0;
+}
+
+.tb-tray {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: #e2e8f0;
+  white-space: nowrap;
+}
+
+.tb-clock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.18;
+  color: #f8fafc;
+}
+
+/* --- 1. Mode A & B: Left Smartphone Rigs (2029 Cracked vs 2026 Intact) --- */
 .phone-rig-2026 {
   position: absolute;
   top: 64px;
@@ -58,6 +202,35 @@
   flex-shrink: 0;
 }
 
+/* Minimized Top Green Active-Call Pill when sending a photo mid-call */
+.wx-active-call-pill {
+  height: 38px;
+  padding: 0 14px;
+  background: linear-gradient(90deg, #15803d, #16a34a);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13.5px;
+  font-weight: 700;
+  flex-shrink: 0;
+  box-shadow: 0 3px 12px rgba(21, 128, 61, 0.35);
+}
+
+.wx-active-call-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wx-call-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #dcfce7;
+  box-shadow: 0 0 8px #ffffff;
+}
+
 .wx-topbar {
   height: 54px;
   padding: 0 16px;
@@ -83,7 +256,7 @@
 
 .wx-peer-sub {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 12.5px;
   color: #0f5c2d;
   font-weight: 600;
 }
@@ -101,7 +274,7 @@
 
 .wx-chat-body {
   flex: 1;
-  padding: 12px 13px 10px;
+  padding: 12px 13px 12px;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
@@ -110,7 +283,6 @@
   scrollbar-width: none;
   background: #ededed;
 }
-
 .wx-chat-body::-webkit-scrollbar {
   display: none;
 }
@@ -127,7 +299,7 @@
   font-family: var(--font-mono);
   font-size: 12px;
   color: #374151;
-  background: rgba(0, 0, 0, 0.05);
+  background: rgba(0, 0, 0, 0.06);
   padding: 3px 10px;
   border-radius: 999px;
   margin: 2px 0;
@@ -137,13 +309,11 @@
   display: flex;
   flex-direction: column;
   gap: 3px;
-  max-width: 88%;
+  max-width: 89%;
 }
-
 .wx-row.them {
   align-self: flex-start;
 }
-
 .wx-row.me {
   align-self: flex-end;
   align-items: flex-end;
@@ -156,14 +326,12 @@
   line-height: 1.48;
   word-break: break-word;
 }
-
 .wx-row.them .wx-bubble {
   background: #ffffff;
   color: #18181b;
   border: 1px solid #e4e4e7;
   border-top-left-radius: 3px;
 }
-
 .wx-row.me .wx-bubble {
   background: #95ec69;
   color: #111827;
@@ -177,70 +345,61 @@
   color: #374151;
 }
 
-.wx-voice-card {
-  background: #ffffff;
-  border: 1px solid #d4d4d8;
-  border-radius: 10px;
-  border-top-left-radius: 3px;
-  padding: 9px 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.wx-voice-top {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  font-weight: 700;
-  color: #15803d;
-}
-
-.wx-voice-txt {
-  font-size: 15.5px;
-  line-height: 1.48;
-  color: #18181b;
-  padding-top: 5px;
-  border-top: 1px dashed #e4e4e7;
-}
-
 .wx-photo-card {
-  width: 248px;
+  width: 262px;
   border-radius: 10px;
   overflow: hidden;
   border: 1.5px solid #d4d4d8;
   background: #ffffff;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
-
 .wx-photo-card img {
   width: 100%;
-  height: 152px;
+  height: 160px;
   object-fit: cover;
   display: block;
 }
-
 .wx-photo-cap {
   padding: 5px 9px;
   font-family: var(--font-mono);
   font-size: 12px;
-  color: #52525b;
+  color: #3f3f46;
   background: #fafafa;
 }
 
-.wx-call-banner {
-  background: linear-gradient(135deg, #14532d, #166534);
-  color: #f0fdf4;
-  border-radius: 10px;
-  padding: 9px 12px;
+.wx-push-toast {
+  position: absolute;
+  top: 40px;
+  left: 12px;
+  right: 12px;
+  z-index: 48;
+  background: rgba(15, 23, 42, 0.96);
+  border: 1.5px solid rgba(251, 191, 36, 0.7);
+  border-radius: 14px;
+  padding: 10px 13px;
+  color: #f8fafc;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  gap: 3px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.wx-push-hdr {
+  display: flex;
   justify-content: space-between;
-  font-size: 14px;
+  font-family: var(--font-mono);
+  font-size: 12px;
   font-weight: 700;
-  box-shadow: 0 4px 14px rgba(20, 83, 45, 0.25);
+  color: #fde68a;
+}
+
+.wx-push-body {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.42;
+  color: #ffffff;
 }
 
 .wx-input-bar {
@@ -254,7 +413,6 @@
   position: relative;
   flex-shrink: 0;
 }
-
 .wx-input-box {
   flex: 1;
   min-height: 36px;
@@ -271,7 +429,6 @@
   overflow-y: auto;
   scrollbar-width: none;
 }
-
 .wx-send-btn {
   height: 36px;
   padding: 0 14px;
@@ -286,26 +443,187 @@
   flex-shrink: 0;
 }
 
-/* Season 2 WCAG AA+ Contrast Hardening on Editorial Pills & Alerts */
-.cl-think-pill {
-  color: #3f3a36 !important;
-}
-.cl-tool-header {
-  color: #3f3a36 !important;
-}
-.cl-step-sub {
-  color: #44403c !important;
-}
-.cl-live-alert {
-  color: #991b1b !important;
-}
-.ep-stat-k,
-.ep-stat-lbl,
-.ep-card-head {
-  color: #3f3a36 !important;
+/* --- 2. Mode C: Full-Screen Dark Frosted VoLTE Phone Call Screen inside 2026 Phone --- */
+.call-screen-overlay {
+  position: absolute;
+  inset: 32px 0 0 0;
+  z-index: 36;
+  background-color: #090e18;
+  background-image:
+    radial-gradient(circle at 50% 22%, rgba(22, 163, 74, 0.28) 0%, rgba(15, 23, 42, 0.96) 58%, #070b14 100%);
+  color: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 20px 20px;
+  opacity: 0;
+  pointer-events: none;
 }
 
-/* Device Switch Label Pill right above phone */
+.call-top-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.call-avatar-ring {
+  width: 82px;
+  height: 82px;
+  border-radius: 999px;
+  background: linear-gradient(145deg, #d97757, #9a3412);
+  border: 2.5px solid rgba(134, 239, 172, 0.8);
+  box-shadow: 0 0 28px rgba(34, 197, 94, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-size: 36px;
+  font-weight: 700;
+  color: #faf8f3;
+  margin-bottom: 2px;
+}
+
+.call-peer-name {
+  font-size: 27px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.04em;
+}
+
+.call-peer-num {
+  font-family: var(--font-mono);
+  font-size: 14.5px;
+  color: #cbd5e1;
+}
+
+.call-status-timer {
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 17px;
+  font-weight: 700;
+  color: #bbf7d0;
+  background: #052e16;
+  border: 1px solid rgba(134, 239, 172, 0.6);
+  padding: 4px 14px;
+  border-radius: 999px;
+}
+
+.call-wave-wrap {
+  margin: 18px 0 14px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.call-transcript-box {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  padding: 6px 2px;
+}
+
+.call-caption-suwan {
+  background: rgba(15, 23, 42, 0.84);
+  border: 1.5px solid rgba(134, 239, 172, 0.55);
+  border-radius: 14px;
+  padding: 13px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  opacity: 0;
+}
+
+.call-cap-tag {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: #86efac;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.call-cap-text {
+  font-size: 18px;
+  line-height: 1.54;
+  font-weight: 500;
+  color: #f8fafc;
+}
+
+/* Zhou Yan unvoiced speech reply inside phone call screen */
+.call-reply-zy {
+  align-self: flex-end;
+  max-width: 92%;
+  background: rgba(217, 119, 87, 0.22);
+  border: 1.5px solid rgba(242, 164, 132, 0.65);
+  border-radius: 14px;
+  border-bottom-right-radius: 4px;
+  padding: 11px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  opacity: 0;
+}
+
+.call-reply-tag {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #fdba74;
+}
+
+.call-reply-text {
+  font-size: 17px;
+  line-height: 1.5;
+  color: #fff7ed;
+}
+
+.call-controls-bar {
+  margin-top: auto;
+  padding-top: 14px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.call-ctrl-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: #cbd5e1;
+}
+
+.call-ctrl-circle {
+  width: 52px;
+  height: 52px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+.call-ctrl-circle.active {
+  background: rgba(34, 197, 94, 0.26);
+  border-color: #86efac;
+  color: #dcfce7;
+}
+
+.call-ctrl-circle.hangup {
+  background: #dc2626;
+  border-color: #f87171;
+  color: #ffffff;
+}
+
+/* --- 3. 2029 Old Phone Voice Card & MERIDIAN / Real 2029 Bubbles --- */
 .phone-mode-tag {
   position: absolute;
   top: 26px;
@@ -319,28 +637,62 @@
   font-family: var(--font-mono);
   font-size: 14px;
   font-weight: 700;
-  background: rgba(15, 23, 42, 0.88);
-  border: 1px solid rgba(148, 163, 184, 0.36);
+  background: rgba(15, 23, 42, 0.90);
+  border: 1px solid rgba(148, 163, 184, 0.42);
   color: #e2e8f0;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
 }
-
 .phone-mode-tag.real26 {
-  background: rgba(20, 83, 45, 0.92);
-  border-color: rgba(134, 239, 172, 0.55);
+  background: rgba(20, 83, 45, 0.94);
+  border-color: rgba(134, 239, 172, 0.6);
   color: #dcfce7;
 }
-
 .phone-mode-tag.meridian {
-  background: rgba(8, 47, 73, 0.94);
-  border-color: rgba(56, 189, 248, 0.65);
+  background: rgba(8, 47, 73, 0.96);
+  border-color: rgba(56, 189, 248, 0.72);
   color: #bae6fd;
 }
+.phone-mode-tag.danger {
+  background: rgba(127, 29, 29, 0.96);
+  border-color: rgba(248, 113, 113, 0.75);
+  color: #fecaca;
+}
 
-/* MERIDIAN Cold Ice-Cyan Echo Message Bubble */
+.echo-voice-bubble {
+  background: linear-gradient(150deg, #102033, #0b1626) !important;
+  border: 1.5px solid rgba(125, 211, 252, 0.48) !important;
+  color: #f0f9ff !important;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.echo-voice-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #7dd3fc;
+  padding-bottom: 5px;
+  border-bottom: 1px solid rgba(125, 211, 252, 0.22);
+}
+
+.echo-voice-bubble.real29 {
+  background: linear-gradient(150deg, #102a1d, #133524) !important;
+  border-color: rgba(74, 222, 128, 0.68) !important;
+  color: #f0fdf4 !important;
+}
+.echo-voice-bubble.real29 .echo-voice-hdr {
+  color: #86efac;
+  border-bottom-color: rgba(74, 222, 128, 0.28);
+}
+
 .msg-bubble.meridian {
   background: linear-gradient(150deg, #091322, #0d1d33) !important;
-  border: 1.5px solid rgba(56, 189, 248, 0.62) !important;
+  border: 1.5px solid rgba(56, 189, 248, 0.68) !important;
   color: #e0f2fe !important;
   box-shadow: 0 0 18px rgba(56, 189, 248, 0.16) !important;
 }
@@ -350,123 +702,409 @@
   font-size: 12px;
   font-weight: 700;
   color: #38bdf8;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   margin-bottom: 4px;
   padding-bottom: 3px;
-  border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.28);
+}
+
+.msg-bubble.meridian-crit {
+  background: linear-gradient(150deg, #2b0a10, #1f070c) !important;
+  border: 1.5px solid rgba(248, 113, 113, 0.78) !important;
+  color: #fef2f2 !important;
+  box-shadow: 0 0 22px rgba(239, 68, 68, 0.28) !important;
 }
 
 .msg-bubble.suwan29-real {
   background: linear-gradient(150deg, #102a1d, #133524) !important;
-  border: 1.5px solid rgba(74, 222, 128, 0.65) !important;
+  border: 1.5px solid rgba(74, 222, 128, 0.68) !important;
   color: #f0fdf4 !important;
-  box-shadow: 0 0 18px rgba(74, 222, 128, 0.18) !important;
+  box-shadow: 0 0 18px rgba(74, 222, 128, 0.2) !important;
 }
 
-/* Dark Obsidian Retina Canvas Deck inside Claude Editorial Cards */
-.s2-canvas-deck {
-  background: #0b111b !important;
-  border: 1.5px solid #1e293b !important;
-  border-radius: 10px !important;
-  padding: 7px 9px !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-}
-
-.s2-canvas-deck canvas {
-  width: 100%;
-  height: auto;
-  display: block;
-  border-radius: 7px;
-}
-
-/* S2E4 Authentic Zero-Network Offline Local Forensics Workbench */
-.offline-workbench {
+/* --- 4. Mode D: Full-Bleed Photorealistic Face-to-Face Scene Stage --- */
+.real-scene-stage {
   position: absolute;
-  top: 32px;
-  left: 552px;
-  right: 46px;
-  height: 958px;
-  background: #0b111b;
-  color: #e2e8f0;
-  border-radius: 12px;
-  border: 1.5px solid rgba(56, 189, 248, 0.42);
-  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.78);
+  inset: 0;
+  z-index: 160;
+  background: #0a0908;
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  z-index: 22;
   opacity: 0;
   pointer-events: none;
 }
 
-.ow-topbar {
-  height: 46px;
-  background: #0f172a;
-  border-bottom: 1px solid #1e293b;
-  padding: 0 20px;
-  display: flex;
+.real-scene-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: center center;
+}
+
+.real-scene-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 9, 8, 0.45) 0%,
+    rgba(10, 9, 8, 0.08) 28%,
+    rgba(10, 9, 8, 0.14) 54%,
+    rgba(10, 9, 8, 0.88) 88%,
+    rgba(10, 9, 8, 0.96) 100%
+  );
+}
+
+.scene-loc-badge {
+  position: absolute;
+  top: 34px;
+  left: 44px;
+  z-index: 12;
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  font-family: var(--font-mono);
-  font-size: 15px;
-  font-weight: 700;
-  color: #93c5fd;
-  flex-shrink: 0;
-}
-
-.ow-offline-pill {
-  background: rgba(245, 158, 11, 0.16);
-  border: 1px solid rgba(251, 191, 36, 0.55);
-  color: #fde68a;
-  padding: 3px 12px;
+  gap: 10px;
+  padding: 10px 22px;
   border-radius: 999px;
-  font-size: 13.5px;
+  background: rgba(18, 15, 13, 0.84);
+  border: 1.5px solid rgba(242, 164, 132, 0.55);
+  color: #faf8f3;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
 }
 
-.ow-body {
-  flex: 1;
-  padding: 18px 26px 190px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  overflow-y: auto;
-  scrollbar-width: none;
-}
-
-.ow-body::-webkit-scrollbar {
-  display: none;
-}
-
-.ow-card {
-  background: #111a29;
-  border: 1px solid #243248;
-  border-radius: 12px;
-  padding: 14px 16px;
+/* Su Wan Face-to-Face Voiced Dialogue Box (Bottom Safe Zone) */
+.vn-suwan-box {
+  position: absolute;
+  left: 96px;
+  right: 96px;
+  bottom: 44px;
+  z-index: 18;
+  background: rgba(16, 13, 11, 0.92);
+  border: 1.5px solid rgba(242, 164, 132, 0.65);
+  border-radius: 18px;
+  padding: 20px 30px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65);
   display: flex;
   flex-direction: column;
   gap: 10px;
+  opacity: 0;
 }
 
-.ow-card-head {
+.vn-suwan-hdr {
   display: flex;
   align-items: center;
   justify-content: space-between;
+}
+
+.vn-speaker-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   font-family: var(--font-mono);
-  font-size: 16px;
+  font-size: 20px;
   font-weight: 700;
-  color: #cbd5e1;
+  color: #f6b595;
+}
+
+.vn-suwan-text {
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.46;
+  color: #faf8f3;
+  text-wrap: balance;
+}
+
+/* Zhou Yan Face-to-Face Unvoiced 1st-Person POV Speech Bubble */
+.vn-zhouyan-box {
+  position: absolute;
+  right: 96px;
+  bottom: 52px;
+  max-width: 1280px;
+  z-index: 19;
+  background: rgba(250, 248, 243, 0.96);
+  border: 2px solid #d97757;
+  border-radius: 20px;
+  border-bottom-right-radius: 5px;
+  padding: 20px 30px;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.56);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  opacity: 0;
+}
+
+.vn-zhouyan-tag {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  font-weight: 700;
+  color: #b85334;
+}
+
+.vn-zhouyan-text {
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.48;
+  color: #1c1917;
+  text-wrap: balance;
+}
+
+/* Floating Blueprint / Evidence Inspector Card over Real Scene (e.g. S2E4 B3-88 CAD) */
+.scene-inspect-panel {
+  position: absolute;
+  top: 108px;
+  left: 96px;
+  right: 96px;
+  bottom: 236px;
+  z-index: 16;
+  background: rgba(11, 17, 27, 0.95);
+  border: 2px solid rgba(56, 189, 248, 0.55);
+  border-radius: 18px;
+  padding: 20px 26px;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.78);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  opacity: 0;
+}
+
+/* --- 5. Pure-Vector Dark Obsidian Scientific / Telemetry Decks (ZERO <canvas>!) --- */
+.s2-vector-deck {
+  background: #0b111b;
+  border: 1.5px solid #1e293b;
+  border-radius: 12px;
+  padding: 16px 18px;
+  color: #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.s2-deck-hdr {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 16.5px;
+  font-weight: 700;
+  color: #f8fafc;
   padding-bottom: 8px;
   border-bottom: 1px solid #1e293b;
 }
 
-.ow-note-box {
-  background: #0f2419;
-  border: 1.5px solid #22c55e;
-  border-radius: 10px;
-  padding: 14px 18px;
-  font-size: 19px;
-  line-height: 1.62;
-  color: #ecfdf5;
+.s2-deck-badge {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.55);
+  color: #7dd3fc;
+}
+
+.s2-deck-badge.ok {
+  background: rgba(34, 197, 94, 0.18);
+  border-color: rgba(74, 222, 128, 0.6);
+  color: #86efac;
+}
+
+.s2-deck-badge.warn {
+  background: rgba(245, 158, 11, 0.18);
+  border-color: rgba(251, 191, 36, 0.6);
+  color: #fde68a;
+}
+
+.s2-deck-badge.danger {
+  background: rgba(239, 68, 68, 0.2);
+  border-color: rgba(248, 113, 113, 0.72);
+  color: #fecaca;
+}
+
+/* High-contrast dark-ink pill overrides when .s2-deck-badge sits on white .ep-card-head */
+.ep-card-head .s2-deck-badge {
+  background: #e0f2fe;
+  border-color: #38bdf8;
+  color: #0369a1;
+}
+.ep-card-head .s2-deck-badge.ok {
+  background: #dcfce7;
+  border-color: #22c55e;
+  color: #166534;
+}
+.ep-card-head .s2-deck-badge.warn {
+  background: #fef3c7;
+  border-color: #f59e0b;
+  color: #92400e;
+}
+.ep-card-head .s2-deck-badge.danger {
+  background: #fee2e2;
+  border-color: #ef4444;
+  color: #991b1b;
+}
+
+/* Ensure cracked old phone status bar aligns cleanly left/center/right */
+.phone-status-bar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 5px 22px 0 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* Pure-DOM Race Bar Rows (S2E3 -1.42s Prediction Race) */
+.race-row {
+  background: rgba(30, 41, 59, 0.52);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 9px;
+  padding: 11px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.race-row-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 17px;
+  font-weight: 700;
+  color: #f1f5f9;
+}
+
+.race-tracks {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.race-track-line {
+  display: grid;
+  grid-template-columns: 166px 1fr 92px;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 14.5px;
+}
+
+.race-bar-bg {
+  height: 12px;
+  background: rgba(15, 23, 42, 0.85);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.race-bar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+}
+.race-bar-fill.cyan {
+  background: linear-gradient(90deg, #0284c7, #38bdf8);
+}
+.race-bar-fill.amber {
+  background: linear-gradient(90deg, #d97706, #fbbf24);
+}
+
+/* S2E5 Pure-DOM Cascade Control Nodes Grid */
+.cascade-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 7px;
+}
+
+.cascade-node {
+  height: 36px;
+  border-radius: 7px;
+  background: rgba(14, 165, 233, 0.18);
+  border: 1px solid rgba(56, 189, 248, 0.52);
+  color: #7dd3fc;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cascade-node.locked {
+  background: rgba(127, 29, 29, 0.55);
+  border-color: rgba(248, 113, 113, 0.72);
+  color: #fecaca;
+}
+
+.cascade-node.safe-lock {
+  background: rgba(20, 83, 45, 0.58);
+  border-color: rgba(74, 222, 128, 0.78);
+  color: #bbf7d0;
+}
+
+/* S2E5 Loop #8 Rollback History Strip */
+.loop-strip {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 6px;
+}
+
+.loop-chip {
+  padding: 7px 6px;
+  border-radius: 8px;
+  background: rgba(30, 41, 59, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: #cbd5e1;
+}
+
+.loop-chip.wiped {
+  background: rgba(127, 29, 29, 0.42);
+  border-color: rgba(248, 113, 113, 0.55);
+  color: #fca5a5;
+}
+
+.loop-chip.current {
+  background: rgba(20, 83, 45, 0.62);
+  border-color: #4ade80;
+  color: #dcfce7;
+  box-shadow: 0 0 14px rgba(74, 222, 128, 0.35);
+}
+
+/* Official Notice / Legal Clause Card (S2E3 Compliance Freeze & S2E5 Fire-Code Liability) */
+.official-notice-card {
+  background: #fffdf9;
+  border: 2px solid #b91c1c;
+  border-radius: 12px;
+  padding: 15px 18px;
+  color: #1c1917;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  box-shadow: 0 6px 20px rgba(185, 28, 28, 0.12);
+}
+
+.official-notice-hdr {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #dc2626;
+  padding-bottom: 7px;
+  font-size: 18px;
+  font-weight: 800;
+  color: #991b1b;
+}
+
+.official-notice-body {
+  font-size: 17.5px;
+  line-height: 1.6;
+  color: #292524;
 }
 
 /* Taskbar Offline Mode Pill */
@@ -477,20 +1115,6 @@
   padding: 3px 11px !important;
   border-radius: 6px !important;
   font-weight: 700 !important;
-}
-
-/* Season 2 Layout Micro-Polishes */
-.echo-badge {
-  align-self: flex-start;
-  width: fit-content;
-  margin-top: 2px;
-}
-.tb-clock {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  line-height: 1.15;
-  gap: 1px;
 }
 
 /* Season 2 End-Card Unified Styling */
@@ -505,7 +1129,7 @@
   gap: 26px;
   padding: 0 120px;
   text-align: center;
-  z-index: 95;
+  z-index: 420;
   pointer-events: none;
 }
 

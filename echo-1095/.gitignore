@@ -10,11 +10,14 @@ out/
 # Rebuildable mixed master WAVs & legacy unused TTS dumps
 assets/audio/*_master.wav
 assets/audio/raw_tts/
+assets/audio/s2_voice/
 
 # Render caches, check artifacts & temporary QA frames
 .turbo_cache/
 .hyperframes/
 .qa_frames/
+_qa_s2/
+_tts_audition/
 *.tmp
 *.log
 

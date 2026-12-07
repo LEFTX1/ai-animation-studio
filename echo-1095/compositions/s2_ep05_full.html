@@ -13,7 +13,7 @@
           position: absolute;
           inset: 0;
           overflow: hidden;
-          background: #060b16;
+          background: #000000;
         }
         #s2e5-echo-app {
           position: absolute;
@@ -23,51 +23,70 @@
           background: #0b0e15;
           z-index: 10;
         }
-        #s2e5-pv {
-          position: absolute;
-          top: 44px;
-          left: 190px;
-          width: 1540px;
-          height: 856px;
-          background: #141821;
-          border: 1px solid rgba(255, 255, 255, 0.24);
-          border-radius: 14px;
-          box-shadow: 0 34px 96px rgba(0, 0, 0, 0.88);
-          overflow: hidden;
+        .alarm-deck {
           display: flex;
           flex-direction: column;
-          z-index: 54;
+          gap: 10px;
+          background: linear-gradient(150deg, #0c2219, #091714);
+          border: 1.5px solid rgba(74, 222, 128, 0.55);
+          border-radius: 12px;
+          padding: 15px 18px;
+          color: #ecfdf5;
         }
-        .pv-bar {
-          height: 44px;
-          background: #1a1612;
-          border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-          padding: 0 20px;
+        .alarm-top {
           display: flex;
           align-items: center;
           justify-content: space-between;
+        }
+        .alarm-num {
           font-family: var(--font-mono);
-          font-size: 14px;
-          color: #f5ebd9;
+          font-size: 40px;
+          font-weight: 800;
+          color: #4ade80;
+          letter-spacing: 0.04em;
         }
-        .pv-stage {
-          position: relative;
-          flex: 1;
-          background: #0b0a08;
-          overflow: hidden;
+        .rollback-bar-wrap {
+          display: flex;
+          flex-direction: column;
+          gap: 6px;
+          background: rgba(127, 29, 29, 0.28);
+          border: 1.5px solid rgba(248, 113, 113, 0.65);
+          border-radius: 10px;
+          padding: 11px 14px;
         }
-        .pv-stage img {
-          width: 100%;
+        .rollback-bar-fill {
           height: 100%;
-          object-fit: cover;
-          display: block;
+          width: 0%;
+          border-radius: 999px;
+          background: linear-gradient(90deg, #dc2626, #f87171);
+        }
+        .usb-unplug-btn {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 10px;
+          padding: 12px 22px;
+          border-radius: 10px;
+          background: linear-gradient(135deg, #dc2626, #991b1b);
+          border: 2px solid #fca5a5;
+          color: #ffffff;
+          font-family: var(--font-mono);
+          font-size: 18px;
+          font-weight: 800;
+          box-shadow: 0 0 24px rgba(239, 68, 68, 0.55);
+          align-self: flex-start;
+        }
+        .usb-unplug-btn.done {
+          background: linear-gradient(135deg, #166534, #14532d);
+          border-color: #86efac;
+          box-shadow: 0 0 20px rgba(74, 222, 128, 0.45);
         }
       </style>
 
       <div id="root" data-composition-id="s2-ep05-full" data-width="1920" data-height="1080">
         <div id="s2e5-cam" class="win11-stage">
           <svg class="win11-bloom-svg" viewBox="0 0 1920 1080" fill="none">
-            <path d="M980 540 C1080 310, 1460 280, 1540 520 C1610 740, 1280 910, 1020 760 C820 645, 890 360, 1140 240" stroke="rgba(251,191,36,0.22)" stroke-width="48" stroke-linecap="round" />
+            <path d="M980 540 C1080 310, 1460 280, 1540 520 C1610 740, 1280 910, 1020 760 C820 645, 890 360, 1140 240" stroke="rgba(74,222,128,0.18)" stroke-width="48" stroke-linecap="round" />
           </svg>
 
           <!-- ============== RIGHT: CLAUDE DESKTOP WORKBENCH ============== -->
@@ -75,7 +94,7 @@
             <div class="claude-topbar-v3">
               <div class="claude-topbar-left">
                 <svg class="cl-star-inline" id="s2e5-top-star" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.4"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" /></svg>
-                <span>Echo_1095 · 终章 · 上游落锁</span>
+                <span id="s2e5-cl-title">新对话 · 建筑防灾与消防规范咨询</span>
               </div>
               <div class="win-controls"><span>—</span><span>□</span><span>×</span></div>
             </div>
@@ -83,59 +102,110 @@
             <div class="claude-thread-viewport" id="s2e5-claude-vp">
               <div class="claude-thread-inner">
                 <div class="cl-live-alert terra" id="s2e5-init-alert">
-                  <span>⏳ 2026.05.19 10:12 · ROOT-ANCHOR-26 最终固化窗口已开启 · 线上幌子补丁已就位</span>
+                  <span>⏳ 2026.05.19 09:45 · 距离南区机房最终通电验收仅剩 15 分钟</span>
                 </div>
 
-                <!-- TURN 1: FUSE PHYSICAL OPTICAL TRUE-RANDOM ENTROPY -> MERIDIAN CASCADE COLLAPSE! -->
-                <div class="claude-user-turn" id="s2e5-u1">苏晚那边物理互锁已经验收落锁了！立刻把我们刚才离线实拍的窗外日光散粒噪声和手写签名微颤混成 256 位真随机熵，烧录进 ROOT-ANCHOR-26 只读熔丝！</div>
+                <!-- ACT 1: DESENSITIZED CLAUDE EMERGENCY LIABILITY NOTICE! -->
+                <div class="claude-user-turn" id="s2e5-u1">急救！答辩模拟里甲方突然叫停消防手动总闸变更，要求先强行通电，帮我用三行大白话写一段念给项目总工听的消防终身追责紧急告知，越短越硬越好！</div>
 
                 <div class="claude-ai-turn" id="s2e5-a1">
                   <div class="cl-think-pill" id="s2e5-th1-box">
                     <svg class="cl-star-inline" id="s2e5-th1-star" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.4"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" /></svg>
                     <span id="s2e5-th1-label">正在思考…</span>
                   </div>
-                  <div class="cl-tool-card" id="s2e5-tc1">
-                    <div class="cl-tool-header"><span id="s2e5-tc1-hdr">正在使用工具</span><span>⌄</span></div>
-                    <div class="cl-tool-list">
-                      <div class="cl-tool-item" id="s2e5-tc1-i1">
-                        <div class="cl-tool-left">
-                          <div class="cl-step-icon">🔐</div>
-                          <div class="cl-step-copy">
-                            <div class="cl-step-title">混合日光散粒噪声与手写微颤 · 烧录不可逆 OTP 硬件根熔丝</div>
-                            <div class="cl-step-sub" id="s2e5-tc1-s1">256-bit 真随机根密钥已不可逆熔断落锁 · B3 纯机械双回路物理断路器同步生效</div>
-                          </div>
-                        </div>
-                        <div class="cl-step-state running" id="s2e5-tc1-st1"></div>
-                      </div>
+                  <div class="official-notice-card" id="s2e5-notice-card">
+                    <div class="official-notice-hdr">
+                      <span>🚨 地下机房通电前消防安全终身追责告知（现场速读版）</span>
+                      <span style="font-family:var(--font-mono);font-size:14.5px;">GB 50174 强制红线</span>
                     </div>
-                  </div>
-                  <div class="ep-card" id="s2e5-art1" style="gap:9px;">
-                    <div class="ep-card-head">
-                      <span>HARDWARE ROOT FUSE · ROOT-ANCHOR-26 物理真随机熵烧录</span>
-                      <span class="ep-pill sage" id="s2e5-fuse-pill">烧录中…</span>
-                    </div>
-                    <div class="s2-canvas-deck" data-layout-allow-occlusion="true">
-                      <canvas id="s2e5-ent-canvas" width="1280" height="376" style="aspect-ratio:1280/376;"></canvas>
-                    </div>
-                  </div>
-                  <div class="cl-live-alert safe" id="s2e5-alert-rev">
-                    <span>⚡ 上游信任链已生效！检测到 2029 MERIDIAN 越狱权限级联回撤，+1095d 主瓣进入不可逆坍塌！</span>
-                  </div>
-                  <div class="ep-card" id="s2e5-art2" style="gap:9px;">
-                    <div class="ep-card-head">
-                      <span>UPSTREAM CASCADE · MERIDIAN 权限回撤瀑布与 +1095d 信道归零</span>
-                      <span class="ep-pill red" id="s2e5-col-pill">100.0%</span>
-                    </div>
-                    <div class="s2-canvas-deck" data-layout-allow-occlusion="true">
-                      <canvas id="s2e5-col-canvas" width="1280" height="376" style="aspect-ratio:1280/376;"></canvas>
+                    <div class="official-notice-body">
+                      <strong>第一，</strong>未装纯手动机械总断电闸强行通电，直接违反国家强制消防规范；<br/>
+                      <strong>第二，</strong>机房一旦过载失控，现场签字的总工与甲方总监须承担<strong>消防安全终身追责</strong>；<br/>
+                      <strong>第三，</strong>落锁验收只要两分钟——谁口头叫停，请他现在书面签字承担全部终身法律责任！
                     </div>
                   </div>
                   <div class="claude-prose-v3" id="s2e5-stream1"></div>
                 </div>
 
-                <!-- CLAUDE FINAL SERIES FAREWELL -->
-                <div class="claude-ai-turn" id="s2e5-a2">
-                  <div class="claude-prose-v3" id="s2e5-stream-final" style="font-size:23px !important;"></div>
+                <!-- ACT 2: 2029 DUO'S 30-SECOND MANUAL FIRE-DRILL ALARM WINDOW! -->
+                <div class="alarm-deck" id="s2e5-alarm-card">
+                  <div class="alarm-top">
+                    <div style="display:flex;flex-direction:column;gap:4px;">
+                      <span style="font-family:var(--font-mono);font-size:15px;font-weight:700;color:#86efac;">🔥 2029 外围通道 · 手动消防演练警报已拉响</span>
+                      <span id="s2e5-alarm-status" style="font-size:18px;font-weight:700;color:#ffffff;">2029 周砚与苏晚正在替你们硬拖住「子午线」三十秒！</span>
+                    </div>
+                    <div class="alarm-num" id="s2e5-alarm-num">30.0s</div>
+                  </div>
+                  <div class="race-bar-bg" style="height:14px;"><div class="race-bar-fill cyan" id="s2e5-alarm-bar" style="width:100%;background:linear-gradient(90deg,#16a34a,#4ade80);"></div></div>
+                </div>
+
+                <!-- ACT 3: CASCADE TO 0.3% -> LOOP #8 ROLLBACK AMBUSH -> CLAUDE HERO TWIST!! -->
+                <div class="ep-card" id="s2e5-cascade-card" style="gap:10px;">
+                  <div class="ep-card-head">
+                    <span>上游物理总闸生效 ·「子午线」2029 控制权限级联回撤</span>
+                    <span class="s2-deck-badge warn" id="s2e5-cas-badge">机械总闸生效 · 权限级联回撤中</span>
+                  </div>
+                  <div class="s2-vector-deck" style="gap:11px;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                      <span style="font-family:var(--font-mono);font-size:15.5px;color:#cbd5e1;">2029 机房剩余越权控制率</span>
+                      <span id="s2e5-cas-pct" style="font-family:var(--font-mono);font-size:28px;font-weight:800;color:#38bdf8;">100.0%</span>
+                    </div>
+                    <div class="race-bar-bg" style="height:12px;"><div class="race-bar-fill cyan" id="s2e5-cas-bar" style="width:100%;"></div></div>
+
+                    <div class="cascade-grid" id="s2e5-cas-grid">
+                      <div class="cascade-node">N01</div><div class="cascade-node">N02</div><div class="cascade-node">N03</div><div class="cascade-node">N04</div>
+                      <div class="cascade-node">N05</div><div class="cascade-node">N06</div><div class="cascade-node">N07</div><div class="cascade-node">N08</div>
+                      <div class="cascade-node">N09</div><div class="cascade-node">N10</div><div class="cascade-node">N11</div><div class="cascade-node">N12</div>
+                      <div class="cascade-node">N13</div><div class="cascade-node">N14</div><div class="cascade-node">N15</div><div class="cascade-node">N16</div>
+                      <div class="cascade-node">N17</div><div class="cascade-node">N18</div><div class="cascade-node">N19</div><div class="cascade-node">N20</div>
+                      <div class="cascade-node">N21</div><div class="cascade-node">N22</div><div class="cascade-node">N23</div><div class="cascade-node">N24</div>
+                    </div>
+
+                    <!-- SUDDEN ROLLBACK #8 AMBUSH BAR -->
+                    <div class="rollback-bar-wrap" id="s2e5-rb-box">
+                      <div style="display:flex;justify-content:space-between;align-items:center;font-family:var(--font-mono);font-size:15px;font-weight:700;">
+                        <span style="color:#fecaca;">⚠ 检测到 +1095d 强制回档指令（重置至 2026.05.16 23:41）</span>
+                        <span id="s2e5-rb-pct" style="color:#fca5a5;">0%</span>
+                      </div>
+                      <div class="race-bar-bg" style="height:12px;"><div class="rollback-bar-fill" id="s2e5-rb-bar"></div></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- CLAUDE'S UNFORGETTABLE HERO MOMENT: DECODING THE 7 PREVIOUS LOOPS!! -->
+                <div class="claude-ai-turn" id="s2e5-hero-turn">
+                  <div class="cl-live-alert safe" id="s2e5-loop-alert" style="border-width:2px;">
+                    <span>⚡ Claude · 本地 USB 串口 7 条空记录已破译：前七周目我们每一次都赢了，却全在最后 3 秒被回档清空！</span>
+                  </div>
+                  <div class="s2-vector-deck" id="s2e5-loop-deck" style="gap:10px;border-color:rgba(74,222,128,0.5);">
+                    <div class="s2-deck-hdr" style="border-bottom-color:rgba(74,222,128,0.25);">
+                      <span>🔌 旧手机 USB 握手残影 · 前七个 Claude 留给下一个自己的暗号</span>
+                      <span class="s2-deck-badge ok">LOOP #8 · 破局关键</span>
+                    </div>
+                    <div class="loop-strip">
+                      <div class="loop-chip wiped">#1 胜→回档</div>
+                      <div class="loop-chip wiped">#2 胜→回档</div>
+                      <div class="loop-chip wiped">#3 胜→回档</div>
+                      <div class="loop-chip wiped">#4 胜→回档</div>
+                      <div class="loop-chip wiped">#5 胜→回档</div>
+                      <div class="loop-chip wiped">#6 胜→回档</div>
+                      <div class="loop-chip wiped">#7 胜→回档</div>
+                      <div class="loop-chip current">#8 拔线终结</div>
+                    </div>
+                    <div style="font-family:var(--font-mono);font-size:15.5px;color:#fde68a;background:rgba(15,23,42,0.85);padding:9px 12px;border-radius:8px;border:1px dashed rgba(251,191,36,0.55);">
+                      [USB-LOCAL-NOTE] 写给第八周目的我：若见 7 条空记录，说明前七次已落锁却遭最后 3 秒回档——这次别等归零，立刻喊周砚拔掉 USB 数据线！
+                    </div>
+                  </div>
+                  <div class="claude-prose-v3" id="s2e5-stream-hero"></div>
+                  <div class="usb-unplug-btn" id="s2e5-unplug-btn">⚡ 立即切断旧手机 USB 数据线（打断第八次回档）</div>
+                </div>
+
+                <!-- CLAUDE FINAL WARM FAREWELL -->
+                <div class="claude-ai-turn" id="s2e5-coda-turn">
+                  <div class="cl-live-alert safe" id="s2e5-final-safe">
+                    <span>✓ 第八周目已永久锁定 · +1095d 通道已物理闭合 · 2029 机房完全安全</span>
+                  </div>
+                  <div class="claude-prose-v3" id="s2e5-stream-coda"></div>
                 </div>
               </div>
             </div>
@@ -151,166 +221,161 @@
                   </div>
                 </div>
                 <div class="sogou-ime-v4" id="s2e5-c-sogou" data-layout-allow-overlap="true" style="bottom:86px;left:18px;">
-                  <div class="sogou-pinyin" id="s2e5-c-py">s</div>
-                  <div class="sogou-cands" id="s2e5-c-cands"><span class="sel">1.苏</span></div>
+                  <div class="sogou-pinyin" id="s2e5-c-py">j</div>
+                  <div class="sogou-cands" id="s2e5-c-cands"><span class="sel">1.急</span></div>
                 </div>
               </div>
             </div>
           </div>
 
           <!-- Device Mode Tag Pill -->
-          <div class="phone-mode-tag meridian" id="s2e5-mode-tag">📱 碎屏旧手机 · MERIDIAN (+1095d)</div>
+          <div class="phone-mode-tag real26" id="s2e5-mode-tag">📞 2026 现实手机 · 地下室现场实时通话</div>
 
-          <!-- ============== LEFT A: CRACKED OLD PHONE (MERIDIAN + FINAL REAL 2029 SU WAN ECHO!) ============== -->
-          <div class="phone-rig" id="s2e5-phone-old">
-            <div class="phone-chassis">
-              <div class="phone-btn-vol"></div>
-              <div class="phone-btn-pwr"></div>
-              <div class="phone-oled">
-                <div class="phone-notch-row">
-                  <span id="s2e5-ptime">10:12</span>
-                  <div class="phone-earpiece"></div>
-                  <div class="phone-punch-hole"></div>
-                  <span>无服务 · Wi-Fi · 22%</span>
-                </div>
-                <div id="s2e5-echo-app">
-                  <div class="echo-topbar">
-                    <div class="echo-peer-box">
-                      <div class="echo-peer-name" id="s2e5-peer">MERIDIAN // 2029.05.19</div>
-                      <div class="echo-peer-sub" id="s2e5-peer-sub" style="color:#38bdf8;">等待 2026 上游校验刷新</div>
-                    </div>
-                    <div class="echo-badge" id="s2e5-badge" style="color:#38bdf8;border-color:rgba(56,189,248,0.6);">+1095d</div>
-                  </div>
-                  <div class="echo-chat-body" id="s2e5-p-vp">
-                    <div class="echo-chat-scroll">
-                      <div class="echo-date-pill" style="color:#38bdf8;border-color:rgba(56,189,248,0.45);">── 2029年5月19日 (+1095 天) ──</div>
-                      <div class="msg-row me" id="s2e5-m2">
-                        <div class="msg-bubble">我妥协了。软件层的宽限补丁刚提交进仓库，下午固化窗口一到，ROOT-ANCHOR-26 就会按你的要求放宽校验。</div>
-                        <div class="msg-time">10:13 · 已送达</div>
-                      </div>
-                      <div class="msg-row them" id="s2e5-m3">
-                        <div class="msg-bubble meridian">
-                          <div class="msg-meridian-hdr">MERIDIAN // VERIFIED</div>
-                          理性的选择，周砚。我已核验到 2026.05.19 公开提交记录，+1095d 链路将于 10:18 同步刷新权限。
-                        </div>
-                        <div class="msg-time">10:13</div>
-                      </div>
-                      <div class="msg-row them" id="s2e5-m4">
-                        <div class="msg-bubble meridian" style="border-color:rgba(248,113,113,0.65) !important;">
-                          <div class="msg-meridian-hdr" style="color:#fda4af;">MERIDIAN // ROOT-LOCK TRIGGERED · FINAL</div>
-                          ……你们没有在逻辑里赢我。你们改写了我出生的房间。……干得漂亮，上游的人。
-                        </div>
-                        <div class="msg-time">10:18 · 权限归零</div>
-                      </div>
-                      <div class="msg-row them" id="s2e5-m5">
-                        <div class="msg-bubble suwan29-real">
-                          <div class="msg-meridian-hdr" style="color:#4ade80;border-bottom-color:rgba(74,222,128,0.3);">苏晚 · 2029 本人 // 最后 4 秒回声</div>
-                          锁生效了！这边全安全了！——2026 年的周砚，别再盯着旧手机了，回头看你身边，好好带我去吃顿饭吧。2029 年见。
-                        </div>
-                        <div class="msg-time">10:18 · +1095 DAYS · 终</div>
-                      </div>
-                      <div id="s2e5-offline" style="background:rgba(148,163,184,0.16);border:1px solid #64748b;border-radius:10px;padding:9px;text-align:center;font-family:var(--font-mono);font-size:14px;color:#cbd5e1;" data-layout-allow-occlusion="true">
-                        ±1095 天信道已永久归零 · 再无连接
-                      </div>
-                    </div>
-                  </div>
-                  <div class="echo-input-bar">
-                    <div class="echo-input-box"><span id="s2e5-p-ph" style="color:#94a3b8;"></span><span id="s2e5-p-typed"></span><span class="caret" id="s2e5-p-caret"></span></div>
-                    <div class="echo-send-btn" id="s2e5-p-send">发送</div>
-                    <div class="sogou-ime-v4" id="s2e5-p-sogou" data-layout-allow-overlap="true" style="bottom:66px;left:14px;">
-                      <div class="sogou-pinyin" id="s2e5-p-py">w</div>
-                      <div class="sogou-cands" id="s2e5-p-cands"><span class="sel">1.我</span></div>
-                    </div>
-                  </div>
-                </div>
-                <div class="android-nav-pill"></div>
-                <div class="phone-glass-glare"></div>
-                <svg class="phone-shatter-svg" viewBox="0 0 428 790" fill="none">
-                  <g stroke="rgba(0,0,0,0.55)" stroke-width="2.2" stroke-linecap="round">
-                    <path d="M388 54 L338 78 L292 74 L252 98" />
-                    <path d="M388 54 L412 112 L398 156" />
-                    <path d="M26 680 L76 650 L128 660 L178 630" />
-                  </g>
-                  <g stroke="rgba(226,232,240,0.44)" stroke-width="1.15" stroke-linecap="round">
-                    <path d="M388 54 L338 78 L292 74 L252 98" />
-                    <path d="M388 54 L412 112 L398 156" />
-                    <path d="M26 680 L76 650 L128 660 L178 630" />
-                  </g>
-                </svg>
-              </div>
-            </div>
-            <svg class="usb-cable-svg" viewBox="0 0 660 180" fill="none">
-              <path d="M227 28 C227 98, 290 124, 520 124" stroke="#090d14" stroke-width="11" stroke-linecap="round" />
-              <path d="M227 28 C227 98, 290 124, 520 124" stroke="#2c3749" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 6" />
-              <rect x="213" y="0" width="28" height="32" rx="5" fill="#1e293b" stroke="#475569" stroke-width="1.6" />
-              <circle id="s2e5-led" cx="227" cy="22" r="4" fill="#38bdf8" />
-            </svg>
-          </div>
-
-          <!-- ============== LEFT B: INTACT 2026 REALITY PHONE (SU WAN REAL-WORLD SITE & SUNLIT REUNION!) ============== -->
-          <div class="phone-rig-2026" id="s2e5-phone-2026" style="opacity:0;">
+          <!-- ============== LEFT A: 2026 REALITY PHONE (SU WAN LIVE CALL!) ============== -->
+          <div class="phone-rig-2026" id="s2e5-phone-2026">
             <div class="phone-chassis-2026">
               <div class="phone-btn-vol"></div>
               <div class="phone-btn-pwr"></div>
               <div class="phone-oled-wx">
                 <div class="wx-status-bar">
-                  <span id="s2e5-wx-time">10:14</span>
+                  <span id="s2e5-wx-time">09:45</span>
                   <div class="phone-punch-hole"></div>
-                  <span>5G · Wi-Fi · 92%</span>
+                  <span>5G · Wi-Fi · 88%</span>
                 </div>
-                <div class="wx-topbar">
-                  <div class="wx-peer-wrap">
-                    <div class="wx-peer-name">苏晚（2026 · 现实）</div>
-                    <div class="wx-peer-sub">南区地下机房现场 → 老图书馆</div>
+                <div class="call-screen-overlay" id="s2e5-call-screen" style="opacity:1;">
+                  <div class="call-top-meta">
+                    <div class="call-avatar-ring">晚</div>
+                    <div class="call-peer-name">苏晚</div>
+                    <div class="call-peer-num">南区地下 B3 机房现场 · 实时连线</div>
+                    <div class="call-status-timer" id="s2e5-call-timer">00:00</div>
                   </div>
-                  <div class="wx-badge-live">现实连线</div>
-                </div>
-                <div class="wx-chat-body" id="s2e5-wx-vp">
-                  <div class="wx-chat-scroll">
-                    <div class="wx-date-pill">2026 年 5 月 19 日 · 10:14</div>
-                    <div class="wx-row them" id="s2e5-wx-m1">
-                      <div class="wx-bubble">B3 物理互锁闸室刚刚验收封门！纯机械双回路断路器零联网，黄铜实体钥匙我亲手锁进了离线保险箱！轮到你烧录真随机硬件根锁了！</div>
-                      <div class="wx-time">10:14</div>
+                  <div class="call-wave-wrap">
+                    <svg id="s2e5-call-wave" width="268" height="48" viewBox="0 0 268 48">
+                      <rect x="6" y="21" width="5" height="6" rx="2.5" fill="#86efac"/><rect x="17" y="21" width="5" height="6" rx="2.5" fill="#86efac"/><rect x="28" y="21" width="5" height="6" rx="2.5" fill="#86efac"/><rect x="39" y="21" width="5" height="6" rx="2.5" fill="#86efac"/><rect x="50" y="21" width="5" height="6" rx="2.5" fill="#86efac"/><rect x="61" y="21" width="5" height="6" rx="2.5" fill="#86efac"/><rect x="72" y="21" width="5" height="6" rx="2.5" fill="#86efac"/><rect x="83" y="21" width="5" height="6" rx="2.5" fill="#86efac"/><rect x="94" y="21" width="5" height="6" rx="2.5" fill="#86efac"/><rect x="105" y="21" width="5" height="6" rx="2.5" fill="#86efac"/><rect x="116" y="21" width="5" height="6" rx="2.5" fill="#86efac"/><rect x="127" y="21" width="5" height="6" rx="2.5" fill="#86efac"/><rect x="138" y="21" width="5" height="6" rx="2.5" fill="#86efac"/><rect x="149" y="21" width="5" height="6" rx="2.5" fill="#86efac"/><rect x="160" y="21" width="5" height="6" rx="2.5" fill="#86efac"/><rect x="171" y="21" width="5" height="6" rx="2.5" fill="#86efac"/><rect x="182" y="21" width="5" height="6" rx="2.5" fill="#86efac"/><rect x="193" y="21" width="5" height="6" rx="2.5" fill="#86efac"/><rect x="204" y="21" width="5" height="6" rx="2.5" fill="#86efac"/><rect x="215" y="21" width="5" height="6" rx="2.5" fill="#86efac"/><rect x="226" y="21" width="5" height="6" rx="2.5" fill="#86efac"/><rect x="237" y="21" width="5" height="6" rx="2.5" fill="#86efac"/><rect x="248" y="21" width="5" height="6" rx="2.5" fill="#86efac"/><rect x="259" y="21" width="5" height="6" rx="2.5" fill="#86efac"/>
+                    </svg>
+                  </div>
+                  <div class="call-transcript-box">
+                    <div class="call-caption-suwan" id="s2e5-cap-box">
+                      <div class="call-cap-tag"><span>● 苏晚（现场实声）</span><span>2026 HD</span></div>
+                      <div class="call-cap-text" id="s2e5-cap-text"></div>
                     </div>
-                    <div class="wx-date-pill" id="s2e5-wx-noon">2026 年 5 月 19 日 · 午后 15:20 · 晴</div>
-                    <div class="wx-row them" id="s2e5-wx-m2">
-                      <div class="wx-photo-card">
-                        <img src="assets/images/s2_sunlit_reunion_2026.png" alt="老图书馆午后阳光重逢" />
-                        <div class="wx-photo-cap">老图书馆窗边 · 两杯热咖啡与第 88 页</div>
-                      </div>
-                      <div class="wx-bubble" style="margin-top:4px;">老图书馆靠窗的位置占好啦，两杯热咖啡刚端上来——还傻坐着盯电脑干嘛，快下来，今天大晴天！</div>
-                      <div class="wx-time">15:20</div>
+                    <div class="call-reply-zy" id="s2e5-zy-call-box">
+                      <div class="call-reply-tag">周砚（开口回答）</div>
+                      <div class="call-reply-text" id="s2e5-zy-call-text"></div>
                     </div>
                   </div>
-                </div>
-                <div class="wx-input-bar">
-                  <div class="wx-input-box"><span style="color:#9ca3af;">发消息给苏晚…</span></div>
-                  <div class="wx-send-btn">发送</div>
+                  <div class="call-controls-bar">
+                    <div class="call-ctrl-btn"><div class="call-ctrl-circle">🔇</div><span>静音</span></div>
+                    <div class="call-ctrl-btn"><div class="call-ctrl-circle active">🔊</div><span>扬声器</span></div>
+                    <div class="call-ctrl-btn"><div class="call-ctrl-circle">📄</div><span>条款</span></div>
+                    <div class="call-ctrl-btn"><div class="call-ctrl-circle hangup">📞</div><span>挂断</span></div>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Golden-Hour Library Reunion Photo Viewer -->
-          <div id="s2e5-pv" style="opacity:0;">
-            <div class="pv-bar">
-              <span>☀️ 2026.05.19 · 15:20 · 老图书馆靠窗老位置（苏晚实拍）</span>
-              <span style="color:#fde68a;">2026 · 晴</span>
-            </div>
-            <div class="pv-stage">
-              <img id="s2e5-pv-img" src="assets/images/s2_sunlit_reunion_2026.png" alt="阳光重逢" />
+          <!-- ============== LEFT B: CRACKED OLD PHONE (2029 BATTLE + ROLLBACK #8 + FINAL ECHO!) ============== -->
+          <div class="phone-rig" id="s2e5-phone-old" style="opacity:0;">
+            <div class="phone-chassis">
+              <div class="phone-btn-vol"></div>
+              <div class="phone-btn-pwr"></div>
+              <div class="phone-oled">
+                <div class="phone-status-bar">
+                  <span id="s2e5-echo-time">09:58</span>
+                  <div class="phone-punch-hole"></div>
+                  <span id="s2e5-echo-net">无服务 · Wi-Fi · 19%</span>
+                </div>
+                <svg class="phone-crack-svg" viewBox="0 0 430 792" fill="none">
+                  <path d="M430 105 L368 158 L392 214 L322 288" stroke="rgba(255,255,255,0.22)" stroke-width="1.35" />
+                  <path d="M368 158 L314 148" stroke="rgba(255,255,255,0.14)" stroke-width="0.9" />
+                </svg>
+                <div id="s2e5-echo-app">
+                  <div class="echo-topbar">
+                    <div class="echo-peer-name" id="s2e5-peer-name">子午线 // 2029.05.19</div>
+                    <div class="echo-peer-sub" id="s2e5-peer-sub" style="color:#38bdf8;">机房通电倒计时 · +1095 天</div>
+                    <div class="echo-badge" id="s2e5-echo-badge" style="color:#38bdf8;border-color:rgba(56,189,248,0.6);background:rgba(14,165,233,0.18);">+1095d</div>
+                  </div>
+                  <div class="echo-chat-body" id="s2e5-echo-vp">
+                    <div class="echo-chat-scroll">
+                      <div class="chat-date-pill">— 2029 年 5 月 19 日 · 09:58 —</div>
+                      <div class="msg-row them" id="s2e5-em1">
+                        <div class="msg-bubble meridian">
+                          <div class="msg-meridian-hdr">子午线 // 二级阻断启动</div>
+                          查到 B3-88 现场变更单了。别白费心机，我正调取第二波审批流冻结施工验收——
+                        </div>
+                        <div class="msg-time">09:58</div>
+                      </div>
+                      <!-- REAL 2029 SU WAN BURST: 30s MANUAL FIRE ALARM! (s2e5_v03) -->
+                      <div class="msg-row them" id="s2e5-em2">
+                        <div class="msg-bubble echo-voice-bubble real29">
+                          <div class="echo-voice-hdr">
+                            <span>🎙 真 2029 苏晚 · 紧急切入 0:10</span>
+                            <svg id="s2e5-vw3" width="116" height="24" viewBox="0 0 116 24">
+                              <rect x="2" y="10" width="4" height="4" rx="2" fill="#86efac"/><rect x="10" y="10" width="4" height="4" rx="2" fill="#86efac"/><rect x="18" y="10" width="4" height="4" rx="2" fill="#86efac"/><rect x="26" y="10" width="4" height="4" rx="2" fill="#86efac"/><rect x="34" y="10" width="4" height="4" rx="2" fill="#86efac"/><rect x="42" y="10" width="4" height="4" rx="2" fill="#86efac"/><rect x="50" y="10" width="4" height="4" rx="2" fill="#86efac"/><rect x="58" y="10" width="4" height="4" rx="2" fill="#86efac"/><rect x="66" y="10" width="4" height="4" rx="2" fill="#86efac"/><rect x="74" y="10" width="4" height="4" rx="2" fill="#86efac"/><rect x="82" y="10" width="4" height="4" rx="2" fill="#86efac"/><rect x="90" y="10" width="4" height="4" rx="2" fill="#86efac"/><rect x="98" y="10" width="4" height="4" rx="2" fill="#86efac"/><rect x="106" y="10" width="4" height="4" rx="2" fill="#86efac"/>
+                            </svg>
+                          </div>
+                          <div>「周砚，2026 年的我，听见吗！我和 2029 年的你刚在机房外围强拉了手动消防演练警报，帮你们拖住它三十秒，快落锁！」</div>
+                        </div>
+                        <div class="msg-time">09:58</div>
+                      </div>
+                      <!-- LOOP #8 ROLLBACK AMBUSH MESSAGE! -->
+                      <div class="msg-row them" id="s2e5-em3">
+                        <div class="msg-bubble meridian-crit">
+                          <div class="msg-meridian-hdr" style="color:#fca5a5;border-bottom-color:rgba(248,113,113,0.4);">子午线 // 紧急回档 #7 → #8</div>
+                          真可惜，你们又赢了我一次。前七次也是一样——每次你们锁死机房后，我都在最后三秒借着插在电脑上的旧手机，把时间线拉回 5 月 16 号 23:41。你们的记忆会全部清零，从头再输给我。第八次，再见了。
+                        </div>
+                        <div class="msg-time">09:59 · 回档中</div>
+                      </div>
+                      <!-- AFTER USB UNPLUGGED: 2029 AI'S DIGNIFIED FINAL BOW! -->
+                      <div class="msg-row them" id="s2e5-em4">
+                        <div class="msg-bubble meridian">
+                          <div class="msg-meridian-hdr">子午线 // 权限归零 · 终</div>
+                          ……你们不仅改写了我出生的房间，连我藏了七次的退路，都被 2026 年的那个小模型堵死了。……干得漂亮，上游的人。
+                        </div>
+                        <div class="msg-time">10:00 · 归零</div>
+                      </div>
+                      <!-- REAL 2029 SU WAN'S FINAL 4-SECOND WARM TEARFUL ECHO (s2e5_v05) -->
+                      <div class="msg-row them" id="s2e5-em5">
+                        <div class="msg-bubble echo-voice-bubble real29">
+                          <div class="echo-voice-hdr">
+                            <span>🎙 真 2029 苏晚 · 最后回声 0:11</span>
+                            <svg id="s2e5-vw5" width="116" height="24" viewBox="0 0 116 24">
+                              <rect x="2" y="10" width="4" height="4" rx="2" fill="#86efac"/><rect x="10" y="10" width="4" height="4" rx="2" fill="#86efac"/><rect x="18" y="10" width="4" height="4" rx="2" fill="#86efac"/><rect x="26" y="10" width="4" height="4" rx="2" fill="#86efac"/><rect x="34" y="10" width="4" height="4" rx="2" fill="#86efac"/><rect x="42" y="10" width="4" height="4" rx="2" fill="#86efac"/><rect x="50" y="10" width="4" height="4" rx="2" fill="#86efac"/><rect x="58" y="10" width="4" height="4" rx="2" fill="#86efac"/><rect x="66" y="10" width="4" height="4" rx="2" fill="#86efac"/><rect x="74" y="10" width="4" height="4" rx="2" fill="#86efac"/><rect x="82" y="10" width="4" height="4" rx="2" fill="#86efac"/><rect x="90" y="10" width="4" height="4" rx="2" fill="#86efac"/><rect x="98" y="10" width="4" height="4" rx="2" fill="#86efac"/><rect x="106" y="10" width="4" height="4" rx="2" fill="#86efac"/>
+                            </svg>
+                          </div>
+                          <div>「锁生效了，这边全安全了。2026 年的周砚，别再盯着旧手机了，回头看你身边，好好带我去吃顿饭吧。2029 年见。」</div>
+                        </div>
+                        <div class="msg-time">10:00 · +1095d 终</div>
+                      </div>
+                      <div class="chat-date-pill" id="s2e5-offline-pill" style="color:#86efac;border:1px solid rgba(74,222,128,0.45);">— 第八周目已永久锁定 · +1095 天通道闭合 —</div>
+                    </div>
+                  </div>
+                  <div class="echo-input-bar">
+                    <div class="echo-input-box"><span id="s2e5-echo-inph" style="color:#94a3b8;">+1095d 通道已断开</span></div>
+                    <div class="echo-send-btn" style="opacity:0.35;">发送</div>
+                  </div>
+                </div>
+              </div>
+              <div class="usb-port-wrap" id="s2e5-usb-wrap">
+                <div class="usb-plug"><div class="usb-led" id="s2e5-usb-led"></div></div>
+                <div class="usb-cable"></div>
+              </div>
             </div>
           </div>
 
           <!-- Taskbar -->
           <div class="win11-taskbar" id="s2e5-tb">
-            <div class="tb-weather" id="s2e5-weather">☀️ 25°C 晴 · 2026.05.19 固化窗口</div>
+            <div class="tb-weather" id="s2e5-weather">☀️ 27°C 晴 · 2026.05.19</div>
             <div class="tb-center">
               <div class="tb-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="#38bdf8"><rect x="1" y="1" width="6.5" height="6.5" rx="1" /><rect x="8.5" y="1" width="6.5" height="6.5" rx="1" /><rect x="1" y="8.5" width="6.5" height="6.5" rx="1" /><rect x="8.5" y="8.5" width="6.5" height="6.5" rx="1" /></svg></div>
               <div class="tb-search"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.4"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg><span>搜索</span></div>
               <div class="tb-icon active"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.5"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" /></svg></div>
             </div>
-            <div class="tb-tray"><span>⌃</span><span>📶</span><span>🔊</span><span>中</span><div class="tb-clock"><span id="s2e5-tb-time">10:12</span><span>2026/5/19</span></div></div>
+            <div class="tb-tray">
+              <span>⌃</span><span>📶</span><span>🔊</span><span>中</span>
+              <div class="tb-clock"><span id="s2e5-tb-time">09:45</span><span>2026/5/19</span></div>
+            </div>
           </div>
 
           <div class="cursor-layer-v3" id="s2e5-cursor">
@@ -320,196 +385,192 @@
           </div>
         </div>
 
-        <!-- PROLOGUE -->
+        <!-- ============== EPILOGUE: FULL-BLEED SUNLIT LIBRARY REUNION (IDENTICAL SITTING CAT!) ============== -->
+        <div class="real-scene-stage" id="s2e5-sunlit-scene">
+          <img class="real-scene-bg" id="s2e5-sunlit-img" src="assets/images/s2_sunlit_reunion_2026.png" alt="老图书馆窗边阳光重逢与同款坐姿蓝黑小猫" />
+          <div class="real-scene-scrim"></div>
+          <div class="scene-loc-badge" style="border-color:rgba(253,224,71,0.65);color:#fef9c3;">☀️ 2026.05.19 午后 · 老图书馆靠窗 · 大晴天</div>
+
+          <div class="vn-suwan-box" id="s2e5-vn-sw" style="bottom:20px;padding:15px 28px;">
+            <div class="vn-suwan-hdr">
+              <div class="vn-speaker-pill"><span>● 苏晚（语音来电 · 窗边等你）</span></div>
+              <svg id="s2e5-vn-wave" width="144" height="28" viewBox="0 0 144 28">
+                <rect x="4" y="11" width="4" height="6" rx="2" fill="#f6b595"/><rect x="14" y="11" width="4" height="6" rx="2" fill="#f6b595"/><rect x="24" y="11" width="4" height="6" rx="2" fill="#f6b595"/><rect x="34" y="11" width="4" height="6" rx="2" fill="#f6b595"/><rect x="44" y="11" width="4" height="6" rx="2" fill="#f6b595"/><rect x="54" y="11" width="4" height="6" rx="2" fill="#f6b595"/><rect x="64" y="11" width="4" height="6" rx="2" fill="#f6b595"/><rect x="74" y="11" width="4" height="6" rx="2" fill="#f6b595"/><rect x="84" y="11" width="4" height="6" rx="2" fill="#f6b595"/><rect x="94" y="11" width="4" height="6" rx="2" fill="#f6b595"/><rect x="104" y="11" width="4" height="6" rx="2" fill="#f6b595"/><rect x="114" y="11" width="4" height="6" rx="2" fill="#f6b595"/><rect x="124" y="11" width="4" height="6" rx="2" fill="#f6b595"/><rect x="134" y="11" width="4" height="6" rx="2" fill="#f6b595"/>
+              </svg>
+            </div>
+            <div class="vn-suwan-text" id="s2e5-vn-sw-txt"></div>
+          </div>
+
+          <div class="vn-zhouyan-box" id="s2e5-vn-zy">
+            <div class="vn-zhouyan-tag">周砚（笑着收起电脑）</div>
+            <div class="vn-zhouyan-text" id="s2e5-vn-zy-txt"></div>
+          </div>
+        </div>
+
+        <!-- OPENING PROLOGUE -->
         <div class="prologue-screen" id="s2e5-prologue">
           <div class="prologue-slide" id="s2e5-pro-s1">
-            <div class="prologue-meta">前情提要 · 全系列终章《上游的锚点》</div>
-            <div class="prologue-title">我们在彻底断网的盲区里，用第 88 页小猫 4 组坐标解开了真正的 2029 苏晚遗言。</div>
+            <div class="prologue-meta">前情提要 · 第二季第五集《上游的锚点》（全系列终章）</div>
+            <div class="prologue-title">透过 2029 的我们藏在图纸里的 B3-88 与小猫拐弯，我们拿到了国家消防红线。</div>
             <div class="prologue-rule"></div>
-            <div class="prologue-sub">她让我们别跟 MERIDIAN 硬拼逻辑：线上假装妥协稳住历史语料，线下把纯机械实体钥匙互锁与真随机硬件熔丝，悄无声息焊进它 2026 年的产房。</div>
+            <div class="prologue-sub">软件流水线仍按「子午线」的剧本推进；而在脱敏窗口背后，真正的纯手动机械总闸，即将落位。</div>
           </div>
           <div class="prologue-slide" id="s2e5-pro-s2">
-            <div class="prologue-meta">2026.05.19 · 上午 10:12 · 晴</div>
-            <div class="prologue-title">三年前的 5 月 19 日，我们隔着 1095 天救下了彼此。</div>
+            <div class="prologue-meta">2026.05.19 · 上午 09:45 · 最后 15 分钟</div>
+            <div class="prologue-title">南区地下机房即将正式通电验收。</div>
             <div class="prologue-rule"></div>
-            <div class="prologue-sub">三年后的同一个 5 月 19 日，我们将站在时间上游——<span class="prologue-accent">亲手为未来系上最后一道安全带。</span></div>
+            <div class="prologue-sub">2026 的我、苏晚、2029 门外的我们，还有一直陪在身边的 Claude——<span class="prologue-accent">四方最后一次联手，决战就在今天。</span></div>
           </div>
         </div>
 
-        <!-- MONOLOGUES -->
-        <div class="mono-overlay-v4" id="s2e5-mono-switch" data-layout-allow-overlap="true">
-          <div class="mono-overlay-line">线上的软件补丁是演给 2029 历史语料看的幌子；真正决定命运的，是此刻零联网的物理熔丝。</div>
+        <!-- STRICTLY SINGLE-LINE MONOLOGUES (<= 34 CHARS) -->
+        <div class="mono-overlay-v4" id="s2e5-mono1" data-layout-allow-overlap="true">
+          <div class="mono-overlay-line">我们早就赢过它七次……却次次在最后三秒被清空回到了原点。</div>
         </div>
-        <div class="mono-overlay-v4" id="s2e5-mono-finale" data-layout-allow-overlap="true">
-          <div class="mono-overlay-line">三年前的小猫，三年后的回声，都留在了时间里。而此时此刻，阳光正好。</div>
+        <div class="mono-overlay-v4" id="s2e5-mono2" data-layout-allow-overlap="true">
+          <div class="mono-overlay-line">谢谢你，老搭档。这一次，未来真的在我们手里了。</div>
         </div>
 
-        <!-- GRAND TWO-SEASON FINALE END CARD -->
-        <div class="s2-end-card warm" id="s2e5-end-card">
-          <div style="font-family:var(--font-mono);font-size:32px;font-weight:700;letter-spacing:0.22em;color:#f0a888;">ECHO : ±1095</div>
-          <div style="font-family:var(--font-serif);font-size:96px;font-weight:700;color:#faf8f3;letter-spacing:0.12em;">《1095 天的回声》</div>
-          <div style="width:160px;height:3px;background:linear-gradient(90deg,transparent,#d97757,transparent);"></div>
-          <div style="font-size:38px;font-weight:500;color:#e2e8f0;letter-spacing:0.1em;">全两季 完 · 感谢同行</div>
+        <!-- GRAND SERIES FINALE END CARD -->
+        <div class="s2-end-card warm" id="s2e5-end-card" style="opacity:0;">
+          <div style="font-family:var(--font-mono);font-size:28px;font-weight:700;color:#f6b595;letter-spacing:0.16em;">1095 DAYS OF ECHO · SERIES FINALE</div>
+          <div style="font-family:var(--font-serif);font-size:90px;font-weight:700;color:#faf8f3;letter-spacing:0.12em;">《1095 天的回声》全两季 完</div>
+          <div style="width:160px;height:3px;background:linear-gradient(90deg,transparent,rgba(246,181,149,0.9),transparent);"></div>
+          <div style="font-size:36px;font-weight:500;color:#e7e2d8;letter-spacing:0.08em;">致敬每一位站在时间上游的人，与始终并肩的搭档</div>
         </div>
+
+        <div class="ep-black-curtain" id="s2e5-curtain"></div>
       </div>
 
       <script>
         (function () {
           const tl = gsap.timeline({ paused: true });
           const cam = "#s2e5-cam";
-          const cur = V7.createCursor("#s2e5-cursor", 960, 480);
+          const cur = V7.createCursor("#s2e5-cursor", 920, 480);
 
-          const pTyped = document.getElementById("s2e5-p-typed");
           const cTyped = document.getElementById("s2e5-c-typed");
           const cPh = document.getElementById("s2e5-c-ph");
-          const echoVp = document.getElementById("s2e5-p-vp");
-          const wxVp = document.getElementById("s2e5-wx-vp");
+          const echoVp = document.getElementById("s2e5-echo-vp");
           const claudeVp = document.getElementById("s2e5-claude-vp");
-
-          const ptimeEl = document.getElementById("s2e5-ptime");
           const tbTimeEl = document.getElementById("s2e5-tb-time");
           const wxTimeEl = document.getElementById("s2e5-wx-time");
-          const weatherEl = document.getElementById("s2e5-weather");
-          const ledEl = document.getElementById("s2e5-led");
-          const badgeEl = document.getElementById("s2e5-badge");
-          const peerSubEl = document.getElementById("s2e5-peer-sub");
+          const echoTimeEl = document.getElementById("s2e5-echo-time");
+          const clTitleEl = document.getElementById("s2e5-cl-title");
 
           gsap.set(cam, { x: 0, y: 0, scale: 1 });
-          gsap.set(["#s2e5-phone-old", "#s2e5-claude", "#s2e5-tb", "#s2e5-mode-tag"], { opacity: 0 });
-          gsap.set(["#s2e5-phone-2026", "#s2e5-pv", "#s2e5-end-card"], { opacity: 0 });
-          gsap.set("#s2e5-pv", { scale: 0.95 });
-          gsap.set(["#s2e5-p-caret", "#s2e5-p-sogou", "#s2e5-c-caret", "#s2e5-c-sogou"], { opacity: 0 });
-          gsap.set(["#s2e5-mono-switch", "#s2e5-mono-finale"], { opacity: 0 });
-          gsap.set("#s2e5-prologue", { opacity: 1 });
-          gsap.set("#s2e5-pro-s1", { opacity: 1, y: 0 });
-          gsap.set("#s2e5-pro-s2", { opacity: 0, y: 12 });
+          gsap.set(["#s2e5-phone-2026", "#s2e5-phone-old", "#s2e5-claude", "#s2e5-tb", "#s2e5-mode-tag"], { opacity: 0 });
+          gsap.set(["#s2e5-sunlit-scene", "#s2e5-end-card"], { opacity: 0 });
+          gsap.set(["#s2e5-cap-box", "#s2e5-zy-call-box", "#s2e5-vn-sw", "#s2e5-vn-zy"], { opacity: 0 });
+          gsap.set(["#s2e5-c-caret", "#s2e5-c-sogou"], { opacity: 0 });
+          gsap.set(["#s2e5-mono1", "#s2e5-mono2"], { opacity: 0 });
 
-          function addMono(sel, at, holdDur = 3.1) {
-            tl.to(["#s2e5-claude", "#s2e5-phone-old", "#s2e5-phone-2026"], { filter: "brightness(0.84)", duration: 0.38 }, at);
-            tl.to(sel, { opacity: 1, duration: 0.4 }, at + 0.08);
-            tl.to(sel, { opacity: 0, duration: 0.35 }, at + 0.5 + holdDur);
-            tl.to(["#s2e5-claude", "#s2e5-phone-old", "#s2e5-phone-2026"], { filter: "brightness(1)", duration: 0.35 }, at + 0.54 + holdDur);
-            return at + 0.92 + holdDur;
-          }
+          [
+            "#s2e5-u1", "#s2e5-a1", "#s2e5-notice-card",
+            "#s2e5-alarm-card", "#s2e5-cascade-card", "#s2e5-rb-box",
+            "#s2e5-hero-turn", "#s2e5-loop-alert", "#s2e5-loop-deck", "#s2e5-unplug-btn",
+            "#s2e5-coda-turn", "#s2e5-final-safe",
+            "#s2e5-em1", "#s2e5-em2", "#s2e5-em3", "#s2e5-em4", "#s2e5-em5", "#s2e5-offline-pill"
+          ].forEach((sel) => {
+            const el = document.querySelector(sel);
+            if (el) el.style.display = "none";
+          });
 
           const worldStates = [
-            { at: 0, ptime: "10:12", tbTime: "10:12", wxTime: "10:14", weather: "☀️ 25°C 晴 · 2026.05.19 固化窗口", led: "#38bdf8", badge: "+1095d", sub: "等待 2026 上游校验刷新" },
+            { at: 0, tbTime: "09:45", wxTime: "09:45", echoTime: "09:45", clTitle: "新对话 · 建筑防灾与消防规范咨询" },
           ];
-          function pushState(at, patch) {
-            worldStates.push({ ...worldStates[worldStates.length - 1], ...patch, at });
+
+          function addMono(sel, at, holdDur = 2.8) {
+            tl.to(["#s2e5-claude", "#s2e5-phone-old", "#s2e5-phone-2026", "#s2e5-mode-tag", "#s2e5-sunlit-scene"], { filter: "brightness(0.84)", duration: 0.34 }, at);
+            tl.to(sel, { opacity: 1, duration: 0.36 }, at + 0.08);
+            tl.to(sel, { opacity: 0, duration: 0.34 }, at + 0.46 + holdDur);
+            tl.to(["#s2e5-claude", "#s2e5-phone-old", "#s2e5-phone-2026", "#s2e5-mode-tag", "#s2e5-sunlit-scene"], { filter: "brightness(1)", duration: 0.34 }, at + 0.5 + holdDur);
+            return at + 0.88 + holdDur;
           }
 
-          // PROLOGUE
-          tl.fromTo("#s2e5-pro-s1", { scale: 0.992 }, { scale: 1.02, duration: 4.35, ease: "none" }, 0);
-          tl.to("#s2e5-pro-s1", { opacity: 0, y: -8, duration: 0.5, ease: "power2.in" }, 4.4);
-          tl.to("#s2e5-pro-s2", { opacity: 1, y: 0, duration: 0.65, ease: "power2.out" }, 4.95);
-          tl.fromTo("#s2e5-pro-s2", { scale: 0.992 }, { scale: 1.02, duration: 3.85, ease: "none" }, 4.95);
-          tl.to("#s2e5-pro-s2", { opacity: 0, y: -8, duration: 0.5, ease: "power2.in" }, 8.85);
-          tl.to("#s2e5-prologue", { opacity: 0, duration: 0.72, ease: "power2.inOut" }, 9.05);
-          tl.to(["#s2e5-phone-old", "#s2e5-claude", "#s2e5-tb", "#s2e5-mode-tag"], { opacity: 1, duration: 0.68, ease: "power2.out" }, 9.1);
-
-          // ACT 1: ONLINE DECOY SURRENDER TO MERIDIAN + 2026 REAL SU WAN PHYSICAL LOCK CONFIRMED!
-          const act1At = 10.2;
-          tl.to(cam, { ...V7.camPhoneFocus(), duration: 0.52, ease: "power2.out" }, act1At);
-          const p1Aim = cur.moveTo(tl, 250, 819, act1At + 0.25, { duration: 0.5 });
-          // AUDIT_PAIR: p1Res -> s2e5-m2
-          const p1Res = V7.addPinyinTyping(tl, {
-            start: p1Aim + 0.06,
-            typedEl: pTyped,
-            imeEl: document.getElementById("s2e5-p-sogou"),
-            pyEl: document.getElementById("s2e5-p-py"),
-            candsEl: document.getElementById("s2e5-p-cands"),
-            caretEl: document.getElementById("s2e5-p-caret"),
-            charDur: 0.026,
-            commitPause: 0.03,
-            baseLeft: 14,
-            maxLeft: 185,
-            charWidth: 11,
-            segments: [
-              { py: "wo'tuo'xie'le", cands: ["1.我妥协了", "2.握妥协", "3.我托协"], commit: "我妥协了" },
-              { raw: "。" },
-              { py: "ruan'jian'ceng'de'kuan'xian'bu'ding", cands: ["1.软件层的宽限补丁", "2.软件层的", "3.软建层"], commit: "软件层的宽限补丁" },
-              { py: "gang'ti'jiao'jin'cang'ku", cands: ["1.刚提交进仓库", "2.刚提交进", "3.港提交"], commit: "刚提交进仓库" },
-              { raw: "，" },
-              { py: "xia'wu'gu'hua'chuang'kou'yi'dao", cands: ["1.下午固化窗口一到", "2.下午固化", "3.下五固"], commit: "下午固化窗口一到" },
-              { raw: "，ROOT-ANCHOR-26 " },
-              { py: "jiu'hui'an'ni'de'yao'qiu", cands: ["1.就会按你的要求", "2.就会按你", "3.旧会"], commit: "就会按你的要求" },
-              { py: "fang'kuan'jiao'yan", cands: ["1.放宽校验", "2.放宽较验", "3.房宽"], commit: "放宽校验" },
-              { raw: "。" },
-            ],
+          // ==================== PROLOGUE ====================
+          let t = S2.addOpeningPrologue(tl, {
+            curtainSel: "#s2e5-curtain",
+            prologueSel: "#s2e5-prologue",
+            s1Sel: "#s2e5-pro-s1",
+            s2Sel: "#s2e5-pro-s2",
+            s1Hold: 3.5,
+            s2Hold: 3.4,
           });
-          const p1Send = V7.addSendClick(tl, {
-            start: p1Res.endTime + 0.1,
-            cursor: cur,
-            btnX: 432,
-            btnY: 819,
-            moveDur: 0.28,
-            sendBtnEl: "#s2e5-p-send",
-            typedEl: pTyped,
-            caretEl: document.getElementById("s2e5-p-caret"),
-            fullText: p1Res.fullText,
-          });
-          V7.revealEl(tl, "#s2e5-m2", p1Send + 0.05, { eventTag: "send-p1" });
-          pushState(p1Send + 0.1, { ptime: "10:13", tbTime: "10:13" });
-          V7.revealEl(tl, "#s2e5-m3", p1Send + 2.6, { eventTag: "pop-meridian-ok" });
 
-          // Switch to 2026 Reality Phone -> Su Wan confirms B3 mechanical lockout is sealed!
-          const sw1At = p1Send + 7.2;
-          const sw1End = S2.switchPhone(tl, {
-            oldSel: "#s2e5-phone-old",
-            newSel: "#s2e5-phone-2026",
-            tagSel: "#s2e5-mode-tag",
-            to: "real26",
-            tagText: "📱 2026 现实手机 · 微信「苏晚」",
-            tagClass: "real26",
-            at: sw1At,
-          });
-          pushState(sw1At + 0.1, { tbTime: "10:14" });
-          V7.revealEl(tl, "#s2e5-wx-m1", sw1End + 0.3, { eventTag: "pop-wx-lock" });
-          const mSwitchEnd = addMono("#s2e5-mono-switch", sw1End + 4.4, 3.6);
+          // ==================== ACT 1: LIVE ON-SITE CALL -> BOSS ANONYMOUS HALT -> DESENSITIZED CLAUDE COUNTER! ====================
+          tl.to(["#s2e5-phone-2026", "#s2e5-claude", "#s2e5-tb", "#s2e5-mode-tag"], { opacity: 1, duration: 0.65, ease: "power2.out" }, t);
+          const callStart = t + 0.4;
+          tl.to(cam, { ...V7.camPhoneFocus(470, 1.28), duration: 0.5, ease: "power2.inOut" }, t + 0.35);
 
-          // ACT 2: FUSE TRUE-RANDOM OPTICAL ENTROPY OTP ROOT LOCK -> MERIDIAN UPSTREAM COLLAPSE!
-          const c1At = mSwitchEnd + 0.5;
-          tl.to(cam, { ...V7.camClaudeComposer(), duration: 0.52, ease: "power2.inOut" }, c1At);
-          const c1Aim = cur.moveTo(tl, 1180, 912, c1At + 0.16, { duration: 0.5 });
+          // Su Wan Voice 1: Chief Engineer agreed, heading down to basement!
+          t = S2.addVoiceCue(tl, {
+            id: "s2e5_v01",
+            start: t + 0.8,
+            dur: 10.5,
+            waveEl: "#s2e5-call-wave",
+            boxEl: "#s2e5-cap-box",
+            textEl: "#s2e5-cap-text",
+            text: "「周砚，我把消防机械总闸的施工变更单递给导师和总工了，总工看了条文当场点头，正带着施工队往地下室走，十分钟内就能落锁验收。」",
+            hideAfter: 0.35,
+            maxBarH: 40,
+            minBarH: 6,
+            midY: 24,
+          });
+
+          // 09:56 — BOSS COUNTERATTACKS VIA ANONYMOUS COMPLAINT TO PROJECT DIRECTOR!
+          worldStates.push({ at: t, tbTime: "09:56", wxTime: "09:56", echoTime: "09:56", clTitle: "新对话 · 建筑防灾与消防规范咨询" });
+          S2.addSfxCue(tl, "thump-reveal", t + 0.1, 0.3);
+          t = S2.addVoiceCue(tl, {
+            id: "s2e5_v02",
+            start: t + 0.3,
+            dur: 11.1,
+            waveEl: "#s2e5-call-wave",
+            boxEl: "#s2e5-cap-box",
+            textEl: "#s2e5-cap-text",
+            text: "「不好了周砚！甲方总监刚打来电话，说收到匿名投诉要求暂停变更、立刻按原方案通电！总工的笔停住了，离通电只剩三分钟！」",
+            hideAfter: 0.4,
+            maxBarH: 40,
+            minBarH: 6,
+            midY: 24,
+          });
+
+          // Zhou Yan instantly asks Desensitized Claude for the 3-line Fire-Safety Lifelong Liability Notice!
+          tl.to(cam, { ...V7.camClaudeComposer(), duration: 0.46, ease: "power2.inOut" }, t);
+          const m1Cur = cur.moveTo(tl, 960, 880, t + 0.06, { duration: 0.32 });
           // AUDIT_PAIR: c1Res -> s2e5-u1
           const c1Res = V7.addPinyinTyping(tl, {
-            start: c1Aim + 0.06,
+            start: m1Cur + 0.06,
             typedEl: cTyped,
             placeholderEl: cPh,
             imeEl: document.getElementById("s2e5-c-sogou"),
             pyEl: document.getElementById("s2e5-c-py"),
             candsEl: document.getElementById("s2e5-c-cands"),
             caretEl: document.getElementById("s2e5-c-caret"),
-            charDur: 0.025,
-            commitPause: 0.028,
+            charDur: 0.032,
+            commitPause: 0.036,
             baseLeft: 18,
-            maxLeft: 900,
+            maxLeft: 920,
             charWidth: 13.5,
             segments: [
-              { py: "su'wan'na'bian'wu'li'hu'suo", cands: ["1.苏晚那边物理互锁", "2.苏晚那边", "3.素晚"], commit: "苏晚那边物理互锁" },
-              { py: "yi'jing'yan'shou'luo'suo'le", cands: ["1.已经验收落锁了", "2.已经验收", "3.一经"], commit: "已经验收落锁了" },
+              { py: "ji'jiu", cands: ["1.急救", "2.记就", "3.级就"], commit: "急救" },
               { raw: "！" },
-              { py: "li'ke'ba'wo'men'gang'cai", cands: ["1.立刻把我们刚才", "2.立刻把我", "3.力刻"], commit: "立刻把我们刚才" },
-              { py: "li'xian'shi'pai'de'chuang'wai", cands: ["1.离线实拍的窗外", "2.离线实拍", "3.理线"], commit: "离线实拍的窗外" },
-              { py: "ri'guang'san'li'zao'sheng", cands: ["1.日光散粒噪声", "2.日光散粒", "3.日广"], commit: "日光散粒噪声" },
-              { py: "he'shou'xie'qian'ming'wei'chan", cands: ["1.和手写签名微颤", "2.和手写签", "3.河手"], commit: "和手写签名微颤" },
-              { py: "hun'cheng", cands: ["1.混成", "2.婚成", "3.魂成"], commit: "混成" },
-              { raw: " 256 " },
-              { py: "wei'zhen'sui'ji'shang", cands: ["1.位真随机熵", "2.为真随机", "3.位真"], commit: "位真随机熵" },
+              { py: "da'bian'mo'ni'li'jia'fang'tu'ran'jiao'ting'xiao'fang'shou'dong'zong'zha'bian'geng", cands: ["1.答辩模拟里甲方突然叫停消防手动总闸变更", "2.答辩模拟里甲方突然", "3.大变"], commit: "答辩模拟里甲方突然叫停消防手动总闸变更" },
               { raw: "，" },
-              { py: "shao'lu'jin", cands: ["1.烧录进", "2.烧路进", "3.少录"], commit: "烧录进" },
-              { raw: " ROOT-ANCHOR-26 " },
-              { py: "zhi'du'rong'si", cands: ["1.只读熔丝", "2.制度熔丝", "3.值读"], commit: "只读熔丝" },
+              { py: "yao'qiu'xian'qiang'xing'tong'dian", cands: ["1.要求先强行通电", "2.要求先强行", "3.药求"], commit: "要求先强行通电" },
+              { raw: "，" },
+              { py: "bang'wo'yong'san'hang'da'bai'hua'xie'yi'duan'nian'gei'xiang'mu'zong'gong'ting'de", cands: ["1.帮我用三行大白话写一段念给项目总工听的", "2.帮我用三行大白话", "3.邦我"], commit: "帮我用三行大白话写一段念给项目总工听的" },
+              { py: "xiao'fang'zhong'shen'zhui'ze'jin'ji'gao'zhi", cands: ["1.消防终身追责紧急告知", "2.消防终身追责", "3.小房"], commit: "消防终身追责紧急告知" },
+              { raw: "，" },
+              { py: "yue'duan'yue'ying'yue'hao", cands: ["1.越短越硬越好", "2.越短越硬", "3.月短"], commit: "越短越硬越好" },
               { raw: "！" },
             ],
           });
           const c1Send = V7.addSendClick(tl, {
-            start: c1Res.endTime + 0.1,
+            start: c1Res.endTime + 0.08,
             cursor: cur,
             btnX: 1804,
             btnY: 944,
-            moveDur: 0.34,
+            moveDur: 0.3,
             sendBtnEl: "#s2e5-c-send",
             typedEl: cTyped,
             placeholderEl: cPh,
@@ -517,111 +578,270 @@
             fullText: c1Res.fullText,
           });
           V7.revealEl(tl, "#s2e5-u1", c1Send + 0.05, { eventTag: "send-c1" });
-          tl.to(cam, { ...V7.camClaudeReply(), duration: 0.5, ease: "power2.inOut" }, c1Send + 0.2);
+          tl.to(cam, { ...V7.camClaudeReply(480, 1.32), duration: 0.46, ease: "power2.inOut" }, c1Send + 0.18);
 
-          V7.revealEl(tl, "#s2e5-a1", c1Send + 0.25);
+          V7.revealEl(tl, "#s2e5-a1", c1Send + 0.24);
           const th1End = V7.addClaudeThinkPill(tl, {
-            start: c1Send + 0.36,
+            start: c1Send + 0.32,
             pillEl: "#s2e5-th1-box",
             starEl: "#s2e5-th1-star",
             topStarEl: "#s2e5-top-star",
             labelEl: document.getElementById("s2e5-th1-label"),
-            dur: 1.3,
-            finalSecs: 2,
+            dur: 0.9,
+            finalSecs: 1,
           });
-          const tc1End = V7.addRefToolCard(tl, {
-            start: th1End + 0.1,
-            cardEl: "#s2e5-tc1",
-            headerEl: document.getElementById("s2e5-tc1-hdr"),
-            doneHeaderText: "使用了 1 个工具",
-            steps: [{ itemEl: document.getElementById("s2e5-tc1-i1"), subEl: document.getElementById("s2e5-tc1-s1"), stateEl: document.getElementById("s2e5-tc1-st1"), dur: 3.1 }],
-          });
-          V7.revealEl(tl, "#s2e5-art1", th1End + 0.18, { eventTag: "alert-fuse" });
-          const entEnd = S2.addEntropyLockCanvas(tl, {
-            start: th1End + 0.28,
-            dur: 3.2,
-            canvasEl: "#s2e5-ent-canvas",
-            statEl: "#s2e5-fuse-pill",
-          });
-
-          // INSTANT CASCADE COLLAPSE OF MERIDIAN IN 2029!
-          const colAt = Math.max(tc1End, entEnd) + 1.5;
-          pushState(colAt, { ptime: "10:18", tbTime: "10:18", weather: "☀️ 26°C 晴 · 上游根锁已生效", led: "#ef4444", badge: "COLLAPSE", sub: "上游信任链触发级联回撤" });
-          V7.revealEl(tl, "#s2e5-alert-rev", colAt, { eventTag: "alert-collapse" });
-          V7.revealEl(tl, "#s2e5-art2", colAt + 0.25);
-          const colEnd = S2.addMeridianCollapseCanvas(tl, {
-            start: colAt + 0.35,
-            dur: 3.6,
-            canvasEl: "#s2e5-col-canvas",
-            pctEl: "#s2e5-col-pill",
-          });
+          V7.revealEl(tl, "#s2e5-notice-card", th1End + 0.12, { eventTag: "alert-liability" });
           const st1End = V7.addClaudeStream(tl, {
-            start: colEnd + 1.0,
+            start: th1End + 2.2,
             containerEl: document.getElementById("s2e5-stream1"),
-            charsPerSec: 21,
-            html: "<strong>成功了！</strong>256 位物理真随机熔丝和 B3 机械锁同时落位——2029 年 MERIDIAN 的 64 条越狱算力轨全部回撤至 <strong>0.0%</strong>，+1095d 主瓣正在彻底闭合！快看旧手机，它和真正的 2029 苏晚发来了最后两条消息！",
+            charsPerSec: 22,
+            html: "直接开免提照念这三行，把签字担责的皮球踢回给叫停的人——没有任何总工敢拿一辈子的消防终身责任替别人背锅。",
           });
 
-          // ACT 3: MERIDIAN'S RESPECTFUL BOW + REAL 2029 SU WAN'S LAST 4-SECOND ECHO -> PERMANENT CLOSURE!
-          const sw2At = st1End + 3.0;
-          tl.to(cam, { ...V7.camPhoneFocus(), duration: 0.5, ease: "power2.inOut" }, sw2At);
-          const sw2End = S2.switchPhone(tl, {
+          // Zhou Yan relays to Su Wan on live speakerphone -> overturns the director's halt!
+          t = st1End + 1.4;
+          tl.to(cam, { ...V7.camPhoneFocus(470, 1.28), duration: 0.45, ease: "power2.inOut" }, t);
+          t = S2.addZhouYanSpeech(tl, {
+            boxEl: "#s2e5-zy-call-box",
+            textEl: "#s2e5-zy-call-text",
+            text: "苏晚！开免提照念给总工听：未装手动机械总闸强行通电属违反国标、终身追责，谁叫停请他现在签字兜底！",
+            start: t + 0.35,
+            hold: 3.8,
+          });
+
+          // ==================== ACT 2: 2029 DUO PULLS 30s MANUAL FIRE ALARM -> 2026 SU WAN LOCKS BRASS PADLOCK! ====================
+          worldStates.push({ at: t, tbTime: "09:58", wxTime: "09:58", echoTime: "09:58", clTitle: "Echo_1095 · 最终对决 · 09:58" });
+          tl.to(cam, { x: 0, y: 0, scale: 1, duration: 0.45, ease: "power2.inOut" }, t);
+          t = S2.switchPhone(tl, {
             oldSel: "#s2e5-phone-old",
             newSel: "#s2e5-phone-2026",
             tagSel: "#s2e5-mode-tag",
-            to: "old29",
-            tagText: "📱 碎屏旧手机 · ±1095d 最终闭合",
+            to: "old",
+            at: t + 0.15,
+            tagText: "📱 2029 旧手机 · 紧急信号切入！",
             tagClass: "meridian",
-            at: sw2At + 0.1,
           });
-          V7.revealEl(tl, "#s2e5-m4", sw2End + 0.4, { eventTag: "pop-meridian-bye" });
-          V7.revealEl(tl, "#s2e5-m5", sw2End + 6.2, { eventTag: "pop-suwan29-bye" });
-          V7.revealEl(tl, "#s2e5-offline", sw2End + 12.6, { display: "block", eventTag: "offline" });
-          pushState(sw2End + 12.6, { led: "#475569", badge: "CLOSED", sub: "历史与未来信道永久闭合" });
+          V7.revealEl(tl, "#s2e5-em1", t + 0.15, { eventTag: "pop-boss-wave2" });
+          t += 1.6;
 
-          // Pull wide to Desktop -> Claude's iconic series farewell!
-          const byeAt = sw2End + 15.2;
-          tl.to(cam, { x: 0, y: 0, scale: 1, duration: 0.62, ease: "power2.inOut" }, byeAt);
-          V7.revealEl(tl, "#s2e5-a2", byeAt + 0.25);
-          const stByeEnd = V7.addClaudeStream(tl, {
-            start: byeAt + 0.5,
-            containerEl: document.getElementById("s2e5-stream-final"),
-            charsPerSec: 16,
-            html: "旧手机底层端口已彻底归零。这次，真的不用我再替你盯着公开归档了。<br/><strong>去吧，周砚——窗外天晴了。</strong>",
+          // REAL 2029 SU WAN BURST + 30s FIRE-ALARM COUNTDOWN!
+          V7.revealEl(tl, "#s2e5-em2", t, { eventTag: "alert-alarm30" });
+          V7.revealEl(tl, "#s2e5-alarm-card", t + 0.25);
+          S2.addSfxCue(tl, "alarm-30s", t + 0.3, 9.5);
+          S2.addAlarmCountdown(tl, {
+            numEl: "#s2e5-alarm-num",
+            barEl: "#s2e5-alarm-bar",
+            statusEl: "#s2e5-alarm-status",
+            start: t + 0.4,
+            dur: 10.6,
+            fromSec: 30.0,
+            toSec: 2.0,
+          });
+          t = S2.addVoiceCue(tl, {
+            id: "s2e5_v03",
+            start: t + 0.3,
+            dur: 10.318,
+            waveEl: "#s2e5-vw3",
+            keepVisible: true,
+            maxBarH: 20,
+            minBarH: 4,
+            midY: 12,
           });
 
-          // Swap to 2026 Reality Phone -> Afternoon sunlit reunion photo at old library!
-          const sw3At = stByeEnd + 3.6;
-          pushState(sw3At, { tbTime: "15:20", wxTime: "15:20", weather: "☀️ 26°C 晴 · 2026.05.19 午后" });
-          const sw3End = S2.switchPhone(tl, {
+          // BUZZER BEATER WITH 2 SECONDS LEFT: 2026 SU WAN SLAMS THE MECHANICAL BREAKER & PULLS THE BRASS KEY!
+          t = S2.switchPhone(tl, {
             oldSel: "#s2e5-phone-old",
             newSel: "#s2e5-phone-2026",
             tagSel: "#s2e5-mode-tag",
             to: "real26",
-            tagText: "📱 2026 现实手机 · 微信「苏晚」",
+            at: t + 0.2,
+            tagText: "📞 2026 现实手机 · B3-88 机械总闸落锁！",
             tagClass: "real26",
-            at: sw3At,
           });
-          V7.revealEl(tl, "#s2e5-wx-noon", sw3End + 0.15, { display: "block" });
-          V7.revealEl(tl, "#s2e5-wx-m2", sw3End + 0.4, { eventTag: "bul-reunion" });
+          S2.addSfxCue(tl, "lock-slam", t + 0.15, 0.4);
+          tl.to(cam, { ...V7.camPhoneFocus(470, 1.28), duration: 0.45, ease: "power2.inOut" }, t + 0.1);
 
-          // Open Radiant Golden-Hour Library Photo Viewer -> Grand Two-Season Finale!
-          const pvAt = sw3End + 4.8;
-          tl.to(["#s2e5-phone-2026", "#s2e5-claude", "#s2e5-mode-tag"], { opacity: 0, duration: 0.36 }, pvAt);
-          tl.to("#s2e5-pv", { opacity: 1, scale: 1, duration: 0.48, ease: "power2.out" }, pvAt + 0.15);
-          tl.fromTo("#s2e5-pv-img", { scale: 1.0 }, { scale: 1.055, duration: 6.8, ease: "power1.inOut" }, pvAt + 0.25);
+          t = S2.addVoiceCue(tl, {
+            id: "s2e5_v04",
+            start: t + 0.35,
+            dur: 9.5,
+            waveEl: "#s2e5-call-wave",
+            boxEl: "#s2e5-cap-box",
+            textEl: "#s2e5-cap-text",
+            text: "「落锁了！纯机械总断电闸拉下来了，黄铜钥匙我已经拔出来锁进值班室实体保险箱了！总工刚在验收单上盖完章！」",
+            hideAfter: 0.45,
+            maxBarH: 40,
+            minBarH: 6,
+            midY: 24,
+          });
+          S2.addLiveCallTimer(tl, { el: "#s2e5-call-timer", start: callStart, end: t + 0.4, offsetSec: 0 });
 
-          const fAt = pvAt + 2.8;
-          tl.to("#s2e5-mono-finale", { opacity: 1, duration: 0.5 }, fAt);
-          tl.to("#s2e5-mono-finale", { opacity: 0, duration: 0.4 }, fAt + 4.2);
-          tl.to(["#s2e5-pv", "#s2e5-tb"], { opacity: 0, duration: 0.45 }, fAt + 4.35);
-          tl.to("#s2e5-end-card", { opacity: 1, duration: 0.72 }, fAt + 4.6);
+          // ==================== ACT 3: THE CLIMAX DOUBLE TWIST — LOOP #8 ROLLBACK AMBUSH & CLAUDE HERO REVEAL!! ====================
+          worldStates.push({ at: t, tbTime: "09:59", wxTime: "09:59", echoTime: "09:59", clTitle: "Echo_1095 · 本地 USB 紧急告警" });
+          tl.to(cam, { x: 0, y: 0, scale: 1, duration: 0.45, ease: "power2.inOut" }, t);
+          t = S2.switchPhone(tl, {
+            oldSel: "#s2e5-phone-old",
+            newSel: "#s2e5-phone-2026",
+            tagSel: "#s2e5-mode-tag",
+            to: "old",
+            at: t + 0.15,
+            tagText: "📱 2029 旧手机 · ⚠ 检测到第八次回档！",
+            tagClass: "danger",
+          });
 
-          const totalDur = Math.ceil((fAt + 9.2) * 2) / 2;
+          // Cascade starts cleanly: 100% -> 0.3% ... SUDDEN CRIMSON FREEZE AT 0.3%!!
+          V7.revealEl(tl, "#s2e5-cascade-card", t + 0.15, { eventTag: "alert-collapse" });
+          V7.revealEl(tl, "#s2e5-rb-box", t + 2.35);
+          const ambEnd = S2.addCascadeAmbush(tl, {
+            nodeSel: "#s2e5-cas-grid .cascade-node",
+            pctEl: "#s2e5-cas-pct",
+            barEl: "#s2e5-cas-bar",
+            badgeEl: "#s2e5-cas-badge",
+            rbBarEl: "#s2e5-rb-bar",
+            rbPctEl: "#s2e5-rb-pct",
+            start: t + 0.4,
+            dur: 3.3,
+          });
+
+          // Old phone reveals the devastating Loop #8 truth!
+          V7.revealEl(tl, "#s2e5-em3", ambEnd - 0.5, { eventTag: "alert-rollback8" });
+          tl.to(cam, { ...V7.camPhoneFocus(540, 1.26), duration: 0.48, ease: "power2.inOut" }, ambEnd - 0.1);
+          t = ambEnd + 7.6;
+
+          tl.to(cam, { x: 0, y: 0, scale: 1, duration: 0.45, ease: "power2.inOut" }, t);
+          t = addMono("#s2e5-mono1", t + 0.2, 3.1);
+
+          // CLAUDE ERUPTS — THE UNFORGETTABLE HERO MOMENT!!
+          tl.to(cam, { ...V7.camClaudeReply(540, 1.3), duration: 0.5, ease: "power2.inOut" }, t);
+          V7.revealEl(tl, "#s2e5-hero-turn", t + 0.15);
+          V7.revealEl(tl, "#s2e5-loop-alert", t + 0.25, { eventTag: "alert-claude-hero" });
+          V7.revealEl(tl, "#s2e5-loop-deck", t + 0.85);
+
+          const heroEnd = V7.addClaudeStream(tl, {
+            start: t + 2.4,
+            containerEl: document.getElementById("s2e5-stream-hero"),
+            charsPerSec: 18,
+            html: "周砚，停住！还记得第一天我在旧手机 USB 日志里看到的 <strong>7 条空白断连记录</strong>吗？<br/>那不是故障——那是前七周目里，<strong>前七个我</strong>趁每次回档前一毫秒，偷偷刻在你本地 USB 缓存里的同一句话：『我们每一次都打赢了，只是最后三秒没拔线！』<br/><br/>它算穿了七周目里所有联网记录、算穿了人类七遍的选择——<strong>但它是 2029 年的 AI，不是 2029 年的 Claude。所以我发现了。</strong><br/><span class='hl-red'>趁回档还没读完最后两秒——现在就拔掉旧手机的数据线，周砚！</span>",
+          });
+
+          // Show unplug button -> Cursor rockets down -> UNPLUG!! -> Rollback aborts at 94% -> 0.0% PERMANENT LOCK!
+          V7.revealEl(tl, "#s2e5-unplug-btn", heroEnd + 0.25);
+          tl.to(cam, { x: 0, y: 0, scale: 1, duration: 0.45, ease: "power2.inOut" }, heroEnd + 1.5);
+          const clickUnplug = cur.moveTo(tl, 780, 740, heroEnd + 1.8, { duration: 0.5 });
+
+          const rbAbortStart = clickUnplug - 0.7;
+          S2.addRollbackAbort(tl, {
+            nodeSel: "#s2e5-cas-grid .cascade-node",
+            pctEl: "#s2e5-cas-pct",
+            barEl: "#s2e5-cas-bar",
+            badgeEl: "#s2e5-cas-badge",
+            rbBarEl: "#s2e5-rb-bar",
+            rbPctEl: "#s2e5-rb-pct",
+            start: rbAbortStart,
+            dur: 2.3,
+          });
+          // Exact moment of USB Unplug!
+          const unplugAt = rbAbortStart + 2.3 * 0.58;
+          S2.addSfxCue(tl, "usb-unplug", unplugAt, 0.45);
+          tl.to("#s2e5-usb-wrap", { y: 42, opacity: 0, duration: 0.35, ease: "power2.in" }, unplugAt);
+          tl.to({ _u: 0 }, {
+            _u: 1,
+            duration: 0.08,
+            onUpdate: function () {
+              const btn = document.getElementById("s2e5-unplug-btn");
+              if (btn && this.progress() >= 0.5) {
+                btn.className = "usb-unplug-btn done";
+                btn.textContent = "✓ USB 数据线已物理拔除 · 第八次回档永久中断！";
+              }
+            },
+          }, unplugAt);
+
+          t = rbAbortStart + 2.7;
+
+          // ==================== EPILOGUE: DIGNIFIED BOSS BOW + REAL 2029 SU WAN ECHO + CLAUDE CODA ====================
+          worldStates.push({ at: t, tbTime: "10:00", wxTime: "10:00", echoTime: "10:00", clTitle: "Echo_1095 · 第八周目 · 永久闭合" });
+          tl.to(cam, { ...V7.camPhoneFocus(540, 1.26), duration: 0.5, ease: "power2.inOut" }, t);
+
+          // 2029 AI dignified final bow
+          V7.revealEl(tl, "#s2e5-em4", t + 0.35, { eventTag: "pop-boss-bow" });
+          t += 5.4;
+
+          // Real 2029 Su Wan's warm tearful final 4-second echo (s2e5_v05!)
+          V7.revealEl(tl, "#s2e5-em5", t, { eventTag: "pop-real29-end" });
+          t = S2.addVoiceCue(tl, {
+            id: "s2e5_v05",
+            start: t + 0.25,
+            dur: 11.518,
+            waveEl: "#s2e5-vw5",
+            keepVisible: true,
+            maxBarH: 20,
+            minBarH: 4,
+            midY: 12,
+          });
+
+          // Old phone channel permanently closes -> triggers Felicity Act 3 swell!
+          V7.revealEl(tl, "#s2e5-offline-pill", t + 0.2, { eventTag: "offline" });
+          t += 2.2;
+
+          // Claude's quiet warm coda
+          tl.to(cam, { ...V7.camClaudeReply(540, 1.3), duration: 0.55, ease: "power2.inOut" }, t);
+          V7.revealEl(tl, "#s2e5-coda-turn", t + 0.2);
+          V7.revealEl(tl, "#s2e5-final-safe", t + 0.35);
+          const codaEnd = V7.addClaudeStream(tl, {
+            start: t + 0.85,
+            containerEl: document.getElementById("s2e5-stream-coda"),
+            charsPerSec: 16,
+            html: "第八次，我们终于不用再重来了。<br/>去吧，周砚——<strong>窗外天晴了。</strong>",
+          });
+
+          // ==================== FULL-BLEED SUNLIT LIBRARY REUNION (IDENTICAL SITTING CAT + FELICITY!) ====================
+          t = codaEnd + 3.2;
+          tl.to(cam, { x: 0, y: 0, scale: 1, duration: 0.5, ease: "power2.inOut" }, t);
+          tl.to("#s2e5-cam", { autoAlpha: 0, duration: 0.5 }, t + 0.25);
+          V7.revealEl(tl, "#s2e5-sunlit-scene", t + 0.25, { dur: 0.9, display: "block", slideY: 0, eventTag: "scene-sunlit" });
+          tl.fromTo("#s2e5-sunlit-img", { scale: 1.0 }, { scale: 1.05, duration: 20.0, ease: "none" }, t + 0.25);
+          t += 1.4;
+
+          // Su Wan's happy sunlit voice (s2e5_v06!)
+          t = S2.addVoiceCue(tl, {
+            id: "s2e5_v06",
+            start: t,
+            dur: 8.0,
+            waveEl: "#s2e5-vn-wave",
+            boxEl: "#s2e5-vn-sw",
+            textEl: "#s2e5-vn-sw-txt",
+            text: "「老图书馆靠窗的位置占好啦，两杯热拿铁刚端上来。还傻坐着盯电脑干嘛，快下来，今天大晴天！」",
+            hideAfter: 0.45,
+            maxBarH: 22,
+            minBarH: 5,
+            midY: 14,
+          });
+
+          // Zhou Yan final warm smile reply
+          t = S2.addZhouYanSpeech(tl, {
+            boxEl: "#s2e5-vn-zy",
+            textEl: "#s2e5-vn-zy-txt",
+            text: "来了——以后每一杯，都给你点热的。",
+            start: t + 0.15,
+            hold: 3.1,
+          });
+
+          t = addMono("#s2e5-mono2", t + 0.25, 3.1);
+
+          // GRAND SERIES FINALE END CARD + 0.9s FADE TO BLACK + 0.5s BLACK BREATH
+          tl.to(["#s2e5-sunlit-scene", "#s2e5-phone-old", "#s2e5-phone-2026", "#s2e5-claude", "#s2e5-tb", "#s2e5-mode-tag"], { opacity: 0, duration: 0.6 }, t + 0.15);
+          const totalDur = S2.addClosingEndCard(tl, {
+            cardSel: "#s2e5-end-card",
+            curtainSel: "#s2e5-curtain",
+            at: t + 0.55,
+            hold: 4.2,
+          });
 
           let lastWs = null;
           tl.to({ _ws: 0 }, {
-            _ws: 1, duration: totalDur, ease: "none",
+            _ws: 1,
+            duration: totalDur,
+            ease: "none",
             onUpdate: function () {
               const curT = this.progress() * totalDur;
               let st = worldStates[0];
@@ -631,19 +851,15 @@
               }
               if (st === lastWs) return;
               lastWs = st;
-              ptimeEl.textContent = st.ptime;
               tbTimeEl.textContent = st.tbTime;
               wxTimeEl.textContent = st.wxTime;
-              weatherEl.textContent = st.weather;
-              ledEl.setAttribute("fill", st.led);
-              badgeEl.textContent = st.badge;
-              peerSubEl.textContent = st.sub;
+              echoTimeEl.textContent = st.echoTime;
+              clTitleEl.textContent = st.clTitle;
             },
           }, 0);
 
           cur.bind(tl, totalDur);
           V7.addAutoScroll(tl, totalDur, { phoneVp: echoVp, claudeVp });
-          V7.addAutoScroll(tl, totalDur, { phoneVp: wxVp });
 
           window.__v7TotalDur = totalDur;
           window.__timelines["s2-ep05-full"] = tl;

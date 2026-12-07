@@ -1,15 +1,18 @@
+import json
 import re
 import sys
 from pathlib import Path
 
 ROOT = Path(r"e:\temp\echo-1095")
 S2_EPS = ["s2_ep01", "s2_ep02", "s2_ep03", "s2_ep04", "s2_ep05"]
+VOICE_DIR = ROOT / "assets" / "audio" / "s2_voice" / "final"
+VOICE_MANIFEST = ROOT / "assets" / "audio" / "s2_voice" / "voice_manifest_out.json"
 
 
 def get_bubble_text(txt: str, bid: str) -> str:
     idx = txt.find(f'id="{bid}"')
     assert idx != -1, f"Missing DOM id {bid}"
-    snippet = txt[idx : idx + 2000]
+    snippet = txt[idx : idx + 2200]
     depth = 1
     end_idx = len(snippet)
     for tm in re.finditer(r"<div\b|</div>", snippet[4:]):
@@ -21,19 +24,17 @@ def get_bubble_text(txt: str, bid: str) -> str:
                 end_idx = tm.end() + 4
                 break
     block = snippet[:end_idx]
-    if "-m" in bid or "-wx-" in bid:
+    if "-em" in bid or "-wx-m" in bid:
         bm = re.search(r'<div class="(?:msg-bubble|wx-bubble)[^"]*"[^>]*>(.*?)</div>', block, re.S)
         assert bm, f"Missing .msg-bubble/.wx-bubble inside {bid}"
         return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", bm.group(1))).strip()
     inner = re.sub(r"^[^>]*>", "", block)
     inner = re.sub(r"</div>\s*$", "", inner)
     inner = re.sub(r"<[^>]+>", " ", inner)
-    plain = re.sub(r"\s+", " ", inner).strip()
-    plain = re.sub(r"^(?:IMG|SD|FILE|AUD|CAD)_[A-Za-z0-9_.\-]+\s*(?:图片|文件夹|存档|音频|图纸)?\s*·\s*[0-9.]+\s*[MGK]B\s*", "", plain)
-    return plain
+    return re.sub(r"\s+", " ", inner).strip()
 
 
-def audit_one(ep: str) -> None:
+def audit_one(ep: str) -> set[str]:
     html_path = ROOT / "compositions" / f"{ep}_full.html"
     assert html_path.exists(), f"Missing {html_path}"
     txt = html_path.read_text(encoding="utf-8")
@@ -86,43 +87,66 @@ def audit_one(ep: str) -> None:
     pill_think = len(re.findall(r"V7\.addClaudeThinkPill\(", txt))
     assert old_think == 0, f"[{ep}] Found {old_think} legacy addClaudeThinkSteps calls!"
     assert pill_think >= 1, f"[{ep}] Expected >=1 compact addClaudeThinkPill calls, found {pill_think}"
-    print(f"  [PASS] Compact think pills: addClaudeThinkSteps={old_think}, addClaudeThinkPill={pill_think}")
 
-    # 3) Forbidden tokens & aspect-ratio redlines
+    # 3) Zero raster <canvas> & Zero forbidden jargon/tokens!
+    canvases = re.findall(r"<canvas\b[^>]*>", txt)
+    assert len(canvases) == 0, f"[{ep}] Season 2 v2.1 bans raster <canvas> text/charts! Found {len(canvases)}"
+
     forbidden = [
         "Opus", "4.6 ∨", "5.5 ∨", "Sonnet", "Haiku",
         "Bash(", "WebSearch(", "Read(", "SnapshotDiff(", "IF target_alive_at",
         "timer-chip", "00:00 / 60s", "chrome-window", 'preserveAspectRatio="none"',
+        "ROOT-ANCHOR", "共振腔", "副瓣", "主瓣", "dBZ", "转置卷积", "香农熵",
+        "OTP", "220kV", "AES-256", "MERIDIAN", "ep03_symmetry",
     ]
     for tok in forbidden:
-        assert tok not in txt, f"[{ep}] Forbidden token {tok!r} found!"
+        assert tok not in txt, f"[{ep}] Forbidden token/jargon {tok!r} found!"
 
-    # 4) Verify every <canvas> uses 1:1 matching aspect-ratio
-    canvases = re.findall(r"<canvas\b[^>]*>", txt)
-    for ctag in canvases:
-        mw = re.search(r'width="(\d+)"', ctag)
-        mh = re.search(r'height="(\d+)"', ctag)
-        assert mw and mh, f"[{ep}] Canvas missing width/height: {ctag}"
-        w, h = mw.group(1), mh.group(1)
-        assert f"aspect-ratio:{w}/{h}" in ctag.replace(" ", ""), f"[{ep}] Canvas missing 1:1 aspect-ratio:{w}/{h}: {ctag}"
+    # 4) Strict Single-Line Monologue Length Check (<= 34 visible chars!)
+    monos = re.findall(r'<div class="mono-overlay-line">(.*?)</div>', txt, re.S)
+    for mtxt in monos:
+        clean = re.sub(r"<[^>]+>", "", mtxt).strip()
+        vis_len = len(re.sub(r"\s+", "", clean))
+        assert vis_len <= 34, f"[{ep}] Monologue exceeds 34-char single-line limit ({vis_len} chars): {clean}"
 
-    # 5) Verify every referenced local asset image exists
+    # 5) Verify every referenced local asset image & voice clip exists
     imgs = sorted(set(re.findall(r'assets/images/[A-Za-z0-9_.\-]+', txt)))
     for rel in imgs:
         p = ROOT / rel
         assert p.exists(), f"[{ep}] Missing image asset: {p}"
 
-    # 6) Verify timeline registration id matches hyphenated convention
+    voice_ids = set(re.findall(r'id:\s*"(s2e\d_v\d+)"', txt))
+    for vid in sorted(voice_ids):
+        vp = VOICE_DIR / f"{vid}.wav"
+        assert vp.exists(), f"[{ep}] Missing synthesized voice WAV: {vp}"
+
+    # 6) Verify timeline registration, cursor bind & auto-scroll
     comp_id = f"{ep.replace('_', '-')}-full"
     assert f'id="{comp_id}"' in txt and f'__timelines["{comp_id}"]' in txt, f"[{ep}] Timeline ID mismatch for {comp_id}"
-    print(f"  [PASS] 0 forbidden tokens | {len(canvases)} 1:1 canvases | {len(imgs)} verified images | id={comp_id}\n")
+    assert "cur.bind(tl, totalDur)" in txt, f"[{ep}] Missing cur.bind(tl, totalDur)!"
+    assert "V7.addAutoScroll(" in txt, f"[{ep}] Missing V7.addAutoScroll!"
+    assert "window.__v7TotalDur = totalDur;" in txt, f"[{ep}] Missing window.__v7TotalDur!"
+
+    print(
+        f"  [PASS] 0 jargon/canvas | {len(monos)} single-line monos (<=34ch) | "
+        f"{len(voice_ids)} voice clips | {len(imgs)} images | pills={pill_think} | id={comp_id}\n"
+    )
+    return voice_ids
 
 
 def main() -> None:
     targets = sys.argv[1:] if len(sys.argv) > 1 else S2_EPS
+    used_voices: set[str] = set()
     for ep in targets:
-        audit_one(ep)
-    print(f"ALL SEASON 2 AUDITS PASS ({len(targets)}/{len(targets)} episodes)")
+        used_voices |= audit_one(ep)
+
+    if len(targets) == len(S2_EPS) and VOICE_MANIFEST.exists():
+        all_manifest = {row["id"] for row in json.loads(VOICE_MANIFEST.read_text(encoding="utf-8"))}
+        missing = sorted(all_manifest - used_voices)
+        assert not missing, f"Unused synthesized voice clips not placed in Season 2: {missing}"
+        print(f"  [PASS] 100% voice coverage: all {len(all_manifest)}/{len(all_manifest)} Su Wan voice clips placed!")
+
+    print(f"ALL SEASON 2 v2.1 AUDITS PASS ({len(targets)}/{len(targets)} episodes)")
 
 
 if __name__ == "__main__":

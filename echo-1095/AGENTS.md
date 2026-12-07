@@ -31,7 +31,8 @@ description: "《1095 天的回声》（echo-1095）系列级专属制作规范�
 
 ## 三、系列专属配乐、审计与构建命令
 6. **专属温情 BGM 资产（锚定 Scott Buckley `Felicity` 基调）**：
-   - 本地素材：`assets/audio/bgm/` 下 `ep01_felicity.mp3`、`ep01_passage_of_time.mp3`、`ep02_solace.mp3`、`ep02_crypto.mp3`、`ep03_ephemera.mp3`、`ep03_symmetry.mp3`、`bgm_laputa.mp3`、`bgm_inochi_no_namae.mp3`（严禁使用已退役惊悚曲目）。
+   - 本地可用素材：`assets/audio/bgm/` 下 `ep01_felicity.mp3`、`ep01_passage_of_time.mp3`、`ep02_solace.mp3`、`ep02_crypto.mp3`、`ep03_ephemera.mp3`、`bgm_laputa.mp3`、`bgm_inochi_no_namae.mp3`、`ep04_moonlight.mp3`。
+   - **明确禁用阴间/过重惊悚曲目**：`ep01_constance.mp3`、`ep01_disquiet.mp3`、`ep04_echoes_of_time.mp3`、`ep03_symmetry.mp3`（实测过阴间，永久停用）。
    - 每集片头必须带「前情提要」（`.prologue-screen`）。
 7. **常用校验、渲染与同步命令（目录 `e:\temp\echo-1095`）**：
    - 逐字与禁词审计：第一季 `python scripts/audit_ep01_v7_text.py` / `python scripts/audit_ep_text.py [ep02|ep03|ep04]`；第二季 `python scripts/audit_s2_text.py`

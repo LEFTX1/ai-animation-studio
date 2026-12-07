@@ -22,12 +22,14 @@ from build_audio_ep01_v6 import (
 )
 from build_audio_ep01_v7 import BGM_DIR, env_from_keyframes, load_bgm_stereo, loop_crossfade
 
-# True 3-Act Emotion-Aligned BGM Architecture (every Act starts fresh at 0.0s on its story cue!)
+VOICE_DIR = AUDIO_DIR / "s2_voice" / "final"
+
+# True 3-Act Emotion-Aligned BGM Architecture (ZERO spooky ep03_symmetry.mp3!)
 EP_BGM = {
     "ep02": {
-        "act1": "ep03_ephemera.mp3",           # Cold investigative dead-end -> desperate rollback -> 58% decay
-        "act2": "bgm_laputa.mp3",              # Spine slit -> 3.2GB breakthrough -> Cheng Feng arrested
-        "act3": "ep01_passage_of_time.mp3",    # Causal rebound: 2023 Zhou Yan dies at 21:55
+        "act1": "ep03_ephemera.mp3",
+        "act2": "bgm_laputa.mp3",
+        "act3": "ep01_passage_of_time.mp3",
         "act2_tag": "pop-m5",
         "act3_tag": "bul-icu",
         "act2_drop": 0.4,
@@ -37,9 +39,9 @@ EP_BGM = {
         "act3_vol": 0.42,
     },
     "ep03": {
-        "act1": "bgm_inochi_no_namae.mp3",     # 4.7% gamble -> grad school -> lighthearted goodbye
-        "act2": "ep01_passage_of_time.mp3",    # 3-year hospital coma -> 4 corrupted curb msgs -> 10kV refusal
-        "act3": "bgm_laputa.mp3",              # Proactive legal QF-02 + inspection double channel -> 4.7% click
+        "act1": "bgm_inochi_no_namae.mp3",
+        "act2": "ep01_passage_of_time.mp3",
+        "act3": "bgm_laputa.mp3",
         "act2_tag": "bul-warehouse",
         "act3_tag": "alert-legal1",
         "act2_drop": 0.9,
@@ -49,9 +51,9 @@ EP_BGM = {
         "act3_vol": 0.42,
     },
     "ep04": {
-        "act1": "ep02_crypto.mp3",             # Live millisecond pulse timer -> WIN #1..#4 buzzer-beater
-        "act2": "ep01_felicity.mp3",           # Radiant sunlit relief: zero casualties + Page 88 cat + handwritten reply
-        "act3": "ep03_ephemera.mp3",           # Chilling sci-fi twist: +1095 days 2029 Su Wan ping
+        "act1": "ep02_crypto.mp3",
+        "act2": "ep01_felicity.mp3",
+        "act3": "ep03_ephemera.mp3",
         "act2_tag": "bul-closure",
         "act3_tag": "alert-plus1095",
         "act2_drop": 1.4,
@@ -60,63 +62,63 @@ EP_BGM = {
         "act2_vol": 0.43,
         "act3_vol": 0.40,
     },
-    # Season 2: Upstream Veto / Asymmetric 2026 vs 2029 Super-AI MERIDIAN
+    # Season 2 v2.1: Warm Piano & Restrained Cinema Tension (100% Zero Spooky Tracks!)
     "s2_ep01": {
-        "act1": "ep01_felicity.mp3",           # Warm 2026 sunlit reunion with real Su Wan & Page 88 cat photo
-        "act2": "ep03_symmetry.mp3",           # ±1095d symmetric resonance cavity & 08:31 dual prediction hit
-        "act3": "ep02_solace.mp3",             # ROOT-ANCHOR-26 archive & Claude's quiet caution
-        "act2_tag": "alert-res",
-        "act3_tag": "bul-anchor",
-        "act2_drop": 0.9,
-        "act3_drop": 0.8,
-        "act1_vol": 0.39,
-        "act2_vol": 0.40,
-        "act3_vol": 0.40,
-    },
-    "s2_ep02": {
-        "act1": "ep02_solace.mp3",             # 2026 Su Wan catches the "bottom-right vs center" cat slip
-        "act2": "ep03_ephemera.mp3",           # 16-24 kHz neural vocoder checkerboard & 18/24 memory overfit audit
-        "act3": "ep01_passage_of_time.mp3",    # MERIDIAN unmasked: 2029 AI trying to unlock its 2026 hardware cage
-        "act2_tag": "alert-voc",
-        "act3_tag": "bul-meridian",
+        "act1": "ep02_solace.mp3",             # Late-night 23:41 2029 voice + archive unpack + emotional call pickup
+        "act2": "ep01_felicity.mp3",           # 92:18 football miracle & sunlit joy of reconnecting!
+        "act3": "ep03_ephemera.mp3",           # Morning code-review win + subtle dramatic irony before S2E2
+        "act2_tag": "alert-match",
+        "act3_tag": "bul-review",
         "act2_drop": 0.8,
         "act3_drop": 0.9,
         "act1_vol": 0.38,
         "act2_vol": 0.40,
+        "act3_vol": 0.38,
+    },
+    "s2_ep02": {
+        "act1": "ep01_felicity.mp3",           # Warm sunlit café face-to-face coffee swap & blueprint check
+        "act2": "ep02_solace.mp3",             # Code freeze merged -> iced americano & center-cat cracks
+        "act3": "ep01_passage_of_time.mp3",    # Blank endpage trap hits -> 2029 AI "子午线" unmasked!
+        "act2_tag": "bul-freeze",
+        "act3_tag": "bul-meridian",
+        "act2_drop": 0.9,
+        "act3_drop": 0.9,
+        "act1_vol": 0.39,
+        "act2_vol": 0.38,
         "act3_vol": 0.42,
     },
     "s2_ep03": {
-        "act1": "ep03_ephemera.mp3",           # Preparing 3 clever Turing probes
-        "act2": "ep01_passage_of_time.mp3",    # MERIDIAN -1.42s dimensional crush & Claude's 5s honest defeat
-        "act3": "bgm_laputa.mp3",              # Upstream Veto causal light-cone epiphany!
-        "act2_tag": "alert-meridian1",
-        "act3_tag": "alert-upstream",
-        "act2_drop": 0.6,
-        "act3_drop": 1.1,
-        "act1_vol": 0.37,
-        "act2_vol": 0.41,
-        "act3_vol": 0.42,
+        "act1": "ep03_ephemera.mp3",           # Habitual online scheming -> -1.42s pre-echo crush
+        "act2": "ep01_passage_of_time.mp3",    # 5.18 morning BOSS real-world corporate freeze strike
+        "act3": "ep02_solace.mp3",             # Claude 5s silence -> wise, quiet concession & subtle hint
+        "act2_tag": "bul-strike",
+        "act3_tag": "alert-concede",
+        "act2_drop": 0.8,
+        "act3_drop": 1.0,
+        "act1_vol": 0.44,
+        "act2_vol": 0.48,
+        "act3_vol": 0.46,
     },
     "s2_ep04": {
-        "act1": "ep03_symmetry.mp3",           # Su Wan arrives in person & final online decoy setup
-        "act2": "ep02_crypto.mp3",             # Air-gap disconnect -> offline 48.2 MB hex radar & CAD cat-key unlock
-        "act3": "bgm_inochi_no_namae.mp3",     # Real 2029 Su Wan's secret letter & B3 brass padlock blueprint
-        "act2_tag": "offline",
+        "act1": "ep02_solace.mp3",             # Mundane WeChat decoy
+        "act2": "ep02_crypto.mp3",             # Apartment desk face-to-face + B3-88 & cat-ears CAD decode!
+        "act3": "bgm_inochi_no_namae.mp3",     # Desensitized Cloud Claude national fire-code triumph!
+        "act2_tag": "scene-desk",
         "act3_tag": "bul-real29",
-        "act2_drop": 0.5,
-        "act3_drop": 1.0,
+        "act2_drop": 0.7,
+        "act3_drop": 0.9,
         "act1_vol": 0.37,
-        "act2_vol": 0.39,
-        "act3_vol": 0.43,
+        "act2_vol": 0.37,
+        "act3_vol": 0.42,
     },
     "s2_ep05": {
-        "act1": "ep02_crypto.mp3",             # Online surrender decoy + B3 physical lock + 256-bit optical OTP fuse
-        "act2": "bgm_laputa.mp3",              # MERIDIAN 64-lane cascade collapse + respectful bow + real 2029 Su Wan echo
-        "act3": "ep01_felicity.mp3",           # Full-circle Felicity: Claude's farewell + golden-hour library reunion!
+        "act1": "ep02_crypto.mp3",             # Live on-site call, director halt, liability counter, 30s fire alarm!
+        "act2": "bgm_laputa.mp3",              # Cascade ambush -> Loop #8 Claude hero twist -> USB unplug -> dignified bow!
+        "act3": "ep01_felicity.mp3",           # Full-circle Felicity: Claude farewell + sunlit sitting-cat library reunion!
         "act2_tag": "alert-collapse",
         "act3_tag": "offline",
         "act2_drop": 0.7,
-        "act3_drop": 0.5,
+        "act3_drop": 0.6,
         "act1_vol": 0.38,
         "act2_vol": 0.42,
         "act3_vol": 0.43,
@@ -135,6 +137,128 @@ def align_track(track_path: Path, total_samples: int, start_sec: float, target_r
     return out
 
 
+def load_voice_stereo(wav_path: Path, target_rms: float = 0.155) -> np.ndarray:
+    """Load synthesized Su Wan voice WAV cleanly to 48kHz stereo with natural cinema headroom."""
+    data, sr = sf.read(str(wav_path), dtype="float32")
+    if data.ndim > 1:
+        mono = np.mean(data, axis=1)
+    else:
+        mono = data
+    if sr != SR:
+        n_out = int(round(len(mono) * SR / sr))
+        x_old = np.linspace(0.0, 1.0, len(mono), endpoint=False)
+        x_new = np.linspace(0.0, 1.0, n_out, endpoint=False)
+        mono = np.interp(x_new, x_old, mono).astype(np.float32)
+    active = mono[np.abs(mono) > 0.008]
+    rms = float(np.sqrt(np.mean(active ** 2)) + 1e-9) if len(active) > 100 else float(np.sqrt(np.mean(mono ** 2)) + 1e-9)
+    mono = mono * (target_rms / rms)
+    peak = float(np.max(np.abs(mono)) + 1e-9)
+    if peak > 0.78:
+        mono *= 0.76 / peak
+    # Tiny 12ms fade in/out to prevent any digital click
+    fade = min(int(0.012 * SR), len(mono) // 4)
+    if fade > 0:
+        ramp = np.linspace(0.0, 1.0, fade, dtype=np.float32)
+        mono[:fade] *= ramp
+        mono[-fade:] *= ramp[::-1]
+    return np.column_stack([mono, mono]).astype(np.float32)
+
+
+def make_cn_ringback(dur_sec: float = 2.3) -> np.ndarray:
+    """Realistic Chinese 450Hz VoLTE ringback tone (1.0s on, 0.75s off, 0.55s second pulse cut by pickup)."""
+    n = int(round(dur_sec * SR))
+    t = np.arange(n, dtype=np.float32) / SR
+    tone = 0.11 * np.sin(2.0 * math.pi * 450.0 * t) + 0.018 * np.sin(2.0 * math.pi * 900.0 * t)
+    env = np.zeros(n, dtype=np.float32)
+    for a, b in [(0.04, 1.04), (1.76, min(dur_sec - 0.02, 2.26))]:
+        i0, i1 = int(a * SR), int(b * SR)
+        if i1 > i0:
+            seg = np.ones(i1 - i0, dtype=np.float32)
+            f = min(int(0.025 * SR), (i1 - i0) // 3)
+            if f > 0:
+                seg[:f] = np.linspace(0.0, 1.0, f)
+                seg[-f:] = np.linspace(1.0, 0.0, f)
+            env[i0:i1] = seg
+    sig = tone * env
+    return np.column_stack([sig, sig]).astype(np.float32)
+
+
+def make_call_pickup() -> np.ndarray:
+    n = int(round(0.16 * SR))
+    t = np.arange(n, dtype=np.float32) / SR
+    sig = (0.14 * np.sin(2.0 * math.pi * 680.0 * t) * np.exp(-t * 28.0)
+           + 0.09 * np.sin(2.0 * math.pi * 1020.0 * np.maximum(0.0, t - 0.04)) * np.exp(-np.maximum(0.0, t - 0.04) * 32.0) * (t >= 0.04))
+    return np.column_stack([sig, sig]).astype(np.float32)
+
+
+def make_notify_chime() -> np.ndarray:
+    n = int(round(0.32 * SR))
+    t = np.arange(n, dtype=np.float32) / SR
+    sig = (0.14 * np.sin(2.0 * math.pi * 880.0 * t) * np.exp(-t * 14.0)
+           + 0.13 * np.sin(2.0 * math.pi * 1318.5 * np.maximum(0.0, t - 0.08)) * np.exp(-np.maximum(0.0, t - 0.08) * 12.0) * (t >= 0.08))
+    return np.column_stack([sig, sig]).astype(np.float32)
+
+
+def make_alarm_pulse(dur_sec: float = 9.5) -> np.ndarray:
+    """Restrained, crisp rhythmic distant fire-drill pulse underneath 2029 Su Wan's 30s countdown."""
+    n = int(round(dur_sec * SR))
+    sig = np.zeros(n, dtype=np.float32)
+    step = 0.95
+    t_cur = 0.0
+    while t_cur < dur_sec - 0.25:
+        i0 = int(t_cur * SR)
+        m = min(int(0.18 * SR), n - i0)
+        tt = np.arange(m, dtype=np.float32) / SR
+        beep = 0.055 * (np.sin(2.0 * math.pi * 740.0 * tt) + 0.35 * np.sin(2.0 * math.pi * 1480.0 * tt)) * np.exp(-tt * 14.0)
+        sig[i0 : i0 + m] += beep
+        t_cur += step
+    return np.column_stack([sig, sig]).astype(np.float32)
+
+
+def make_lock_slam() -> np.ndarray:
+    """Mechanical steel breaker slam + crisp brass padlock snap."""
+    n = int(round(0.42 * SR))
+    t = np.arange(n, dtype=np.float32) / SR
+    rng = np.random.default_rng(20260519)
+    noise = rng.standard_normal(n).astype(np.float32)
+    low_thud = 0.28 * np.sin(2.0 * math.pi * 92.0 * t * np.exp(-t * 3.0)) * np.exp(-t * 16.0)
+    clack = 0.14 * noise * np.exp(-np.abs(t - 0.03) * 110.0)
+    snap = 0.16 * np.sin(2.0 * math.pi * 2400.0 * np.maximum(0.0, t - 0.16)) * np.exp(-np.maximum(0.0, t - 0.16) * 42.0) * (t >= 0.16)
+    sig = low_thud + clack + snap
+    return np.column_stack([sig, sig]).astype(np.float32)
+
+
+def make_usb_unplug() -> np.ndarray:
+    """Crisp physical USB cable unplug + clean descending two-note disconnect."""
+    n = int(round(0.45 * SR))
+    t = np.arange(n, dtype=np.float32) / SR
+    rng = np.random.default_rng(8888)
+    click = 0.16 * rng.standard_normal(n).astype(np.float32) * np.exp(-t * 130.0)
+    n1 = 0.13 * np.sin(2.0 * math.pi * 660.0 * t) * np.exp(-t * 16.0)
+    t2 = np.maximum(0.0, t - 0.11)
+    n2 = 0.13 * np.sin(2.0 * math.pi * 440.0 * t2) * np.exp(-t2 * 12.0) * (t >= 0.11)
+    sig = click + n1 + n2
+    return np.column_stack([sig, sig]).astype(np.float32)
+
+
+def apply_smooth_duck(duck_arr: np.ndarray, start_sec: float, end_sec: float, target_gain: float = 0.30,
+                      attack_sec: float = 0.28, release_sec: float = 0.38) -> None:
+    """Smoothly duck BGM underneath speech so Su Wan's voice floats cleanly over piano."""
+    n = len(duck_arr)
+    a0 = max(0, int((start_sec - attack_sec) * SR))
+    a1 = max(a0, min(n, int(start_sec * SR)))
+    b0 = max(a1, min(n, int(end_sec * SR)))
+    b1 = max(b0, min(n, int((end_sec + release_sec) * SR)))
+    if a1 > a0:
+        ramp_dn = np.linspace(1.0, target_gain, a1 - a0, dtype=np.float32)
+        duck_arr[a0:a1] = np.minimum(duck_arr[a0:a1], ramp_dn)
+    if b0 > a1:
+        duck_arr[a1:b0] = np.minimum(duck_arr[a1:b0], target_gain)
+    if b1 > b0:
+        ramp_up = np.linspace(target_gain, 1.0, b1 - b0, dtype=np.float32)
+        duck_arr[b0:b1] = np.minimum(duck_arr[b0:b1], ramp_up)
+
+
 def main() -> None:
     ep = sys.argv[1] if len(sys.argv) > 1 else "ep02"
     cfg = EP_BGM[ep]
@@ -144,19 +268,25 @@ def main() -> None:
 
     sfx_click = load_sfx(SFX_HF / "click-soft.mp3", gain=0.16, lowpass_hz=5000)
     sfx_nav = load_sfx(SFX_WIN / "Windows Navigation Start.wav", gain=0.15, lowpass_hz=4500)
-    sfx_key = load_sfx(SFX_HF / "key-press.mp3", gain=0.17, lowpass_hz=4800)
+    sfx_key = load_sfx(SFX_HF / "key-press.mp3", gain=0.16, lowpass_hz=4800)
     sfx_usb_done = load_sfx(SFX_WIN / "Windows Hardware Insert.wav", gain=0.18, lowpass_hz=4600)
-    sfx_pop = load_sfx(SFX_HF / "pop.mp3", gain=0.18, lowpass_hz=3800)
+    sfx_pop = load_sfx(SFX_HF / "pop.mp3", gain=0.17, lowpass_hz=3800)
 
     sfx_ink = make_ink_pen_and_warm_tail()
     sfx_thump = make_felt_thump()
     sfx_day = make_soft_day_chime()
     sfx_tick = make_subtle_archive_tick()
     sfx_off = make_muted_disconnect(sfx_click)
+    sfx_pickup = make_call_pickup()
+    sfx_notify = make_notify_chime()
+    sfx_lock = make_lock_slam()
+    sfx_unplug = make_usb_unplug()
 
     total_samples = int(math.ceil(total_dur * SR))
     sfx_mix = np.zeros((total_samples, 2), dtype=np.float32)
+    voice_mix = np.zeros((total_samples, 2), dtype=np.float32)
     typing_duck = np.ones(total_samples, dtype=np.float32)
+    voice_duck = np.ones(total_samples, dtype=np.float32)
 
     def add_clip(clip: np.ndarray, t_sec: float, gain: float = 1.0):
         place(sfx_mix, clip, t_sec, gain=gain)
@@ -166,11 +296,38 @@ def main() -> None:
     t_offline = None
     tag_times = {}
     typ_idx = 0
+    voice_count = 0
 
     for ev in evs:
         kind = ev["kind"]
         at = float(ev["start"])
-        if kind == "TYPING":
+        if kind == "VOICE":
+            vid = ev["id"]
+            vpath = VOICE_DIR / f"{vid}.wav"
+            vclip = load_voice_stereo(vpath)
+            place(voice_mix, vclip, at, gain=1.0)
+            dur_v = len(vclip) / SR
+            apply_smooth_duck(voice_duck, at, at + dur_v, target_gain=0.28, attack_sec=0.26, release_sec=0.38)
+            voice_count += 1
+        elif kind == "SFX":
+            stag = ev.get("tag", "")
+            sdur = float(ev.get("dur", 0.4))
+            if stag == "call-ring":
+                add_clip(make_cn_ringback(sdur), at, gain=1.0)
+                apply_smooth_duck(voice_duck, at, at + sdur, target_gain=0.45, attack_sec=0.18, release_sec=0.25)
+            elif stag == "call-pickup":
+                add_clip(sfx_pickup, at, gain=1.0)
+            elif stag == "pop-notify":
+                add_clip(sfx_notify, at, gain=1.0)
+            elif stag == "thump-reveal":
+                add_clip(sfx_thump, at, gain=1.05)
+            elif stag == "alarm-30s":
+                add_clip(make_alarm_pulse(sdur), at, gain=0.95)
+            elif stag == "lock-slam":
+                add_clip(sfx_lock, at, gain=1.0)
+            elif stag == "usb-unplug":
+                add_clip(sfx_unplug, at, gain=1.05)
+        elif kind == "TYPING":
             typ_idx += 1
             dur = float(ev["dur"])
             add_clip(make_organic_typing(sfx_key, dur, seed=40 + typ_idx), at)
@@ -187,9 +344,9 @@ def main() -> None:
             if tag and tag not in tag_times:
                 tag_times[tag] = at
             if tag.startswith("pop-"):
-                add_clip(sfx_pop, at, gain=0.92)
+                add_clip(sfx_pop, at, gain=0.90)
             elif tag.startswith("send-"):
-                add_clip(sfx_click, at, gain=0.80)
+                add_clip(sfx_click, at, gain=0.78)
             elif tag.startswith("fail-"):
                 add_clip(sfx_off, at, gain=0.85)
             elif tag.startswith("alert-") or tag.startswith("bul-"):
@@ -199,7 +356,7 @@ def main() -> None:
                 t_offline = at
         elif kind == "TWEEN":
             tgt = ev.get("target", "")
-            if "reconn" in tgt or "cam-icon" in tgt or "usb" in tgt:
+            if "reconn" in tgt or "cam-icon" in tgt:
                 add_clip(sfx_usb_done, at, gain=0.78)
             elif "flash" in tgt and tgt not in flash_seen:
                 flash_seen.add(tgt)
@@ -214,27 +371,20 @@ def main() -> None:
                 add_clip(sfx_thump, at + 0.18, gain=0.90)
 
     # Resolve exact event-locked Act 2 & Act 3 cue timestamps
-    t_act2 = tag_times.get(cfg["act2_tag"], total_dur * 0.48)
-    t_act3 = tag_times.get(cfg["act3_tag"], total_dur * 0.80)
+    t_act2 = tag_times.get(cfg["act2_tag"], total_dur * 0.45)
+    t_act3 = tag_times.get(cfg["act3_tag"], total_dur * 0.78)
     t_act2 = max(18.0, min(total_dur - 30.0, t_act2))
     t_act3 = max(t_act2 + 12.0, min(total_dur - 12.0, t_act3))
 
-    # For Ep4, let offline drop Act 1 to true silence, then launch radiant Act 2 cleanly on bul-closure!
     a1_cut_end = t_act2 - 0.15
     if ep == "ep04" and t_offline is not None and t_offline < t_act2:
         a1_cut_end = t_offline + 0.35
 
     a2_start = max(0.0, t_act2 - 0.15)
     a3_start = max(a2_start + 8.0, t_act3 - 0.15)
-    # In S2E4, pause briefly after air-gap disconnect before launching offline hex radar track
-    if ep == "s2_ep04" and t_offline is not None:
-        a1_cut_end = t_offline + 0.25
-        a2_start = t_offline + 1.35
-    # In S2E5, let permanent channel closure drop Act 2 to sacred stillness, then launch full-circle Felicity on Claude's farewell!
     if ep == "s2_ep05" and t_offline is not None:
-        a3_start = t_offline + 2.10
+        a3_start = t_offline + 1.65
 
-    # Align each Act track to start fresh at 0.0s on its exact cue
     bgm_1 = align_track(BGM_DIR / cfg["act1"], total_samples, 0.0, target_rms=0.135)
     bgm_2 = align_track(BGM_DIR / cfg["act2"], total_samples, a2_start, target_rms=0.135)
     bgm_3 = align_track(BGM_DIR / cfg["act3"], total_samples, a3_start, target_rms=0.135)
@@ -245,16 +395,22 @@ def main() -> None:
     d2 = cfg["act2_drop"]
     d3 = cfg["act3_drop"]
 
-    # Act 1 envelope
+    # Smooth episode-boundary fade-in (0.25s silence -> 2.4s swell) & closing fade-out (-2.8s before 0.55s silence tail!)
+    is_s2 = ep.startswith("s2_")
+    open_sil = 0.25 if is_s2 else 0.0
+    open_full = 2.65 if is_s2 else 1.6
+    close_fade_start = max(a3_start + 2.5, total_dur - 3.35) if is_s2 else max(a3_start + 3.0, total_dur - 3.0)
+    close_sil = total_dur - 0.52 if is_s2 else total_dur - 0.3
+
     pts_1 = [
         (0.0, 0.0),
-        (1.6, v1),
-        (max(2.0, a1_cut_end - max(0.8, d2)), v1),
+        (open_sil, 0.0),
+        (open_full, v1),
+        (max(open_full + 0.5, a1_cut_end - max(0.8, d2)), v1),
         (a1_cut_end, 0.0),
         (total_dur, 0.0),
     ]
 
-    # Act 2 envelope (with optional silence dip if offline occurs inside Act 2, e.g. Ep3)
     pts_2 = [
         (0.0, 0.0),
         (a2_start, 0.0),
@@ -273,14 +429,12 @@ def main() -> None:
         (total_dur, 0.0),
     ])
 
-    # Act 3 envelope
     pts_3 = [
         (0.0, 0.0),
         (a3_start, 0.0),
         (a3_start + 1.3, v3),
-        (max(a3_start + 2.5, total_dur - 8.0), v3),
-        (max(a3_start + 3.0, total_dur - 3.0), v3 * 0.72),
-        (total_dur - 0.3, 0.0),
+        (close_fade_start, v3),
+        (close_sil, 0.0),
         (total_dur, 0.0),
     ]
 
@@ -288,13 +442,14 @@ def main() -> None:
     env_2 = env_from_keyframes(total_samples, pts_2)
     env_3 = env_from_keyframes(total_samples, pts_3)
 
+    combined_duck = np.minimum(typing_duck, voice_duck)
     bgm_mix = (
         bgm_1 * env_1[:, None]
         + bgm_2 * env_2[:, None]
         + bgm_3 * env_3[:, None]
-    ) * typing_duck[:, None]
+    ) * combined_duck[:, None]
 
-    # Subtle 110Hz high-pass on BGM so felt thumps & UI ticks stay crisp
+    # Subtle 110Hz high-pass on BGM so felt thumps, voices & UI ticks stay crisp
     alpha = 1.0 - math.exp(-2.0 * math.pi * 110.0 / SR)
     lp = np.zeros_like(bgm_mix)
     lp[0] = bgm_mix[0]
@@ -302,11 +457,11 @@ def main() -> None:
         lp[i] = lp[i - 1] + alpha * (bgm_mix[i] - lp[i - 1])
     bgm_clean = bgm_mix - 0.45 * lp
 
-    master = bgm_clean + sfx_mix
+    master = bgm_clean + sfx_mix + voice_mix
     peak = float(np.max(np.abs(master)) + 1e-9)
-    if peak > 0.72:
-        master *= 0.68 / peak
-    master = np.clip(master, -0.89, 0.89)
+    if peak > 0.84:
+        master *= 0.80 / peak
+    master = np.clip(master, -0.90, 0.90)
 
     out_wav = AUDIO_DIR / f"{ep}_master.wav"
     sf.write(str(out_wav), master, SR, subtype="PCM_16")
@@ -315,6 +470,7 @@ def main() -> None:
         "file": f"{ep}_full.html",
         "audio": f"assets/audio/{ep}_master.wav",
         "total_duration": total_dur,
+        "voice_clips": voice_count,
         "bgm_act1": cfg["act1"],
         "bgm_act2": cfg["act2"],
         "bgm_act3": cfg["act3"],
@@ -327,7 +483,7 @@ def main() -> None:
     peak_db = 20 * math.log10(float(np.max(np.abs(master)) + 1e-9))
     rms_db = 20 * math.log10(float(np.sqrt(np.mean(master ** 2)) + 1e-9))
     print(
-        f"{ep.upper()} 3-act BGM master ready: {out_wav} | {total_dur}s | "
+        f"{ep.upper()} master ready: {out_wav} | {total_dur}s | voices={voice_count} | "
         f"act2@{a2_start:.1f}s({cfg['act2_tag']}) act3@{a3_start:.1f}s({cfg['act3_tag']}) "
         f"off={t_offline} | peak={peak_db:.1f} dBFS | rms={rms_db:.1f} dBFS | "
         f"BGM={cfg['act1']} -> {cfg['act2']} -> {cfg['act3']}"

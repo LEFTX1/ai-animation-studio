@@ -32,6 +32,7 @@ function makeEl(id = "") {
     parentElement: { classList: { contains() { return false; } }, scrollHeight: 0, scrollTop: 0 },
     classList: { add() {}, remove() {}, toggle() {}, contains() { return false; } },
     setAttribute() {},
+    querySelectorAll() { return []; },
     getContext() { return dummyCtx; },
   };
 }
@@ -94,7 +95,22 @@ const events = [];
 
 for (const o of ops) {
   const dur = o.vars.duration || 0;
-  if (o.vars.p === 1 && dur > 0.35 && o.vars.onUpdate && o.t && o.t._canvas) {
+  if (o.t && o.t._voiceCue) {
+    events.push({
+      kind: "VOICE",
+      id: o.t._voiceCue.id,
+      start: Number(o.at.toFixed(3)),
+      end: Number((o.at + dur).toFixed(3)),
+      dur: Number(dur.toFixed(3)),
+    });
+  } else if (o.t && o.t._sfxTag) {
+    events.push({
+      kind: "SFX",
+      tag: o.t._sfxTag,
+      start: Number(o.at.toFixed(3)),
+      dur: Number(dur.toFixed(3)),
+    });
+  } else if (o.vars.p === 1 && dur > 0.35 && o.vars.onUpdate && o.t && o.t._canvas) {
     events.push({ kind: "CANVAS", start: Number(o.at.toFixed(3)), end: Number((o.at + dur).toFixed(3)), dur: Number(dur.toFixed(3)) });
   } else if (o.vars.p === 1 && dur > 0.35 && o.vars.onUpdate) {
     events.push({ kind: "TYPING", start: Number(o.at.toFixed(3)), end: Number((o.at + dur).toFixed(3)), dur: Number(dur.toFixed(3)) });
@@ -114,9 +130,17 @@ for (const o of ops) {
 const out = { total_duration: totalDur, id: compId, file: compFile, events };
 const outPath = `e:/temp/echo-1095/assets/audio/${ep}_events.json`;
 fs.writeFileSync(outPath, JSON.stringify(out, null, 2), "utf8");
-console.log(`${compId} | total_duration=${totalDur}s | events=${events.length} -> ${outPath}`);
+const vCount = events.filter((e) => e.kind === "VOICE").length;
+const sfxCount = events.filter((e) => e.kind === "SFX").length;
+console.log(`${compId} | total_duration=${totalDur}s | events=${events.length} (voice=${vCount}, sfx=${sfxCount}) -> ${outPath}`);
 for (const ev of events) {
-  if (ev.kind === "TYPING" || ev.kind === "ZOOM" || (ev.kind === "REVEAL" && /^(pop-|send-|bul-|offline|fail-|alert-|diff-)/.test(ev.tag)) || (ev.kind === "TWEEN" && /flash|day|cam|ink|shim|end-card|reconn|desat/.test(ev.target))) {
-    console.log(`  ${ev.kind.padEnd(7)} ${(ev.tag || ev.target || "").padEnd(20)} @${ev.start.toFixed(2)}s (dur=${(ev.dur || 0).toFixed(2)})`);
+  if (
+    ev.kind === "VOICE" ||
+    ev.kind === "SFX" ||
+    ev.kind === "TYPING" ||
+    (ev.kind === "REVEAL" && /^(pop-|send-|bul-|offline|fail-|alert-|scene-)/.test(ev.tag)) ||
+    (ev.kind === "TWEEN" && /day|end-card|curtain/.test(ev.target))
+  ) {
+    console.log(`  ${ev.kind.padEnd(7)} ${(ev.id || ev.tag || ev.target || "").padEnd(22)} @${ev.start.toFixed(2)}s (dur=${(ev.dur || 0).toFixed(2)})`);
   }
 }
