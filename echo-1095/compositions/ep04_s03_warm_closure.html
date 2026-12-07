@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="../assets/shared/stage.css" />
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          background: #0c1018;
+        }
+        #ep04-s03-warm-bg {
+          position: absolute;
+          inset: 0;
+          background: radial-gradient(circle at 70% 35%, rgba(251, 191, 36, 0.14) 0%, transparent 55%),
+            linear-gradient(145deg, #0d1320 0%, #111827 60%, #090d16 100%);
+          z-index: 0;
+        }
+        .diff-final-card {
+          background: #09111b;
+          border: 1px solid #22c55e;
+          border-radius: 14px;
+          padding: 16px 20px;
+          font-family: var(--font-mono);
+          font-size: 14px;
+          line-height: 1.65;
+          display: flex;
+          flex-direction: column;
+          gap: 6px;
+          color: #e2e8f0;
+        }
+        .df-del {
+          color: #94a3b8;
+          text-decoration: line-through;
+          padding: 2px 8px;
+          background: rgba(255, 255, 255, 0.03);
+          border-radius: 6px;
+        }
+        .df-add {
+          color: #bbf7d0;
+          background: rgba(34, 197, 94, 0.14);
+          padding: 4px 10px;
+          border-radius: 6px;
+          border-left: 4px solid #22c55e;
+        }
+        .privacy-note {
+          background: #fffbeb;
+          border: 1px solid #fcd34d;
+          border-left: 5px solid #d97757;
+          border-radius: 12px;
+          padding: 14px 18px;
+          color: #451a03;
+          font-size: 17px;
+          line-height: 1.6;
+        }
+        /* Warm Desk Lamp Book Modal */
+        #ep04-s03-book-modal {
+          position: absolute;
+          top: 54px;
+          left: 240px;
+          width: 1440px;
+          height: 858px;
+          background: #120d09;
+          border: 1px solid rgba(251, 191, 36, 0.45);
+          border-radius: 18px;
+          box-shadow: 0 36px 100px rgba(0, 0, 0, 0.9);
+          overflow: hidden;
+          display: flex;
+          flex-direction: column;
+          z-index: 48;
+        }
+        .book-modal-head {
+          height: 46px;
+          background: #1c1510;
+          border-bottom: 1px solid rgba(251, 191, 36, 0.2);
+          padding: 0 22px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          font-family: var(--font-mono);
+          font-size: 14px;
+          color: #fde68a;
+        }
+        .book-stage {
+          position: relative;
+          flex: 1;
+          overflow: hidden;
+        }
+        #ep04-s03-p88-wrap {
+          position: absolute;
+          inset: 0;
+        }
+        #ep04-s03-p88-wrap img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          filter: sepia(0.22) brightness(0.95) saturate(1.1);
+        }
+        .p88-cat-svg {
+          position: absolute;
+          left: 55%;
+          top: 14%;
+          width: 320px;
+          opacity: 0.72;
+        }
+        .p88-note-box {
+          position: absolute;
+          right: 290px;
+          bottom: 165px;
+          width: 370px;
+          font-family: var(--font-serif);
+          font-size: 18px;
+          line-height: 1.68;
+          color: #1e3a5f;
+          opacity: 0.88;
+        }
+        #ep04-s03-endpage-wrap {
+          position: absolute;
+          inset: 0;
+          background: #120d09;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+        #ep04-s03-endpage-wrap img {
+          height: 100%;
+          width: auto;
+          object-fit: contain;
+        }
+        .phone-handwriting {
+          position: absolute;
+          top: 38%;
+          left: 50%;
+          transform: translate(-44%, -50%);
+          font-family: var(--font-serif);
+          color: #1e3a5f;
+          text-align: center;
+        }
+      </style>
+
+      <div id="root" data-composition-id="ep04-s03-warm-closure" data-width="1920" data-height="1080">
+        <div id="ep04-s03-cam" class="scene-camera">
+          <div id="ep04-s03-warm-bg"></div>
+
+          <!-- Left: Permanent Dark Grey Echo -->
+          <div class="scrcpy-window" id="ep04-s03-scrcpy" style="filter:grayscale(1) brightness(0.85);">
+            <div class="scrcpy-titlebar">
+              <span>Scrcpy · Mi_Old_2023 (USB)</span>
+              <span>DISCONNECTED</span>
+            </div>
+            <div class="phone-screen" style="align-items:center;justify-content:center;padding:24px;text-align:center;">
+              <div style="font-size:20px;font-weight:700;color:#94a3b8;">连接已永久终止</div>
+              <div style="font-size:13px;color:#64748b;margin-top:8px;font-family:var(--font-mono);">历史服务器已下线 · 等待拔线</div>
+            </div>
+          </div>
+
+          <!-- Right: Gentle Luminous Worldline Diff + Privacy Restraint -->
+          <div class="claude-window" id="ep04-s03-claude">
+            <div class="claude-titlebar">
+              <div class="claude-brand">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.2">
+                  <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" />
+                </svg>
+                <span>Claude</span>
+              </div>
+              <div class="claude-model-pill" style="background:#dcfce7;color:#166534;">ZERO CASUALTIES · CLOSED</div>
+            </div>
+
+            <div class="claude-body" style="padding:20px 44px 12px;gap:14px;">
+              <div class="diff-final-card" id="ep04-s03-diff">
+                <div style="color:#4ade80;font-weight:700;margin-bottom:4px;">✓ 最终世界线归档清单（全部风险节点已闭合）</div>
+                <div class="df-del">- [2023.05.19 21:40] 地下通道漏电，苏晚身亡（已抹除）</div>
+                <div class="df-del">- [2023.05.19 21:40] 地下通道漏电，周砚重伤进 ICU（已抹除）</div>
+                <div class="df-del">- [2023.05.20 01:40] 城郊仓库闪爆，苏晚身亡（已抹除）</div>
+                <div class="df-add">+ [2023.05.17 14:20] 市政电力断电封修 2 号箱，查出恶意蚀刻暗线与触发器</div>
+                <div class="df-add">+ [2023.05.17 19:00] 省督查组联合公安查封城郊仓库，程峰当场落网</div>
+                <div class="df-add">+ [2023.05.19 21:40] 南区暴雨，北侧地下通道正常通行，零事故</div>
+              </div>
+
+              <div class="privacy-note" id="ep04-s03-privacy">
+                <div>全部风险节点已闭合，零伤亡，全程合规。</div>
+                <div style="margin-top:6px;">
+                  顺便一提——根据桌面光感变化，你显示器底下那本《城市管网图志》第 88 页的墨迹刚刚更新了。
+                  <strong>后面的内容属于你的私人通信，我就不调取摄像头看了。自己翻吧，周砚。</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Warm Desk-Lamp Physical Book Page 88 -> Endpage Flip -->
+          <div id="ep04-s03-book-modal">
+            <div class="book-modal-head">
+              <span>《城市管网图志》· 显示器底下 · 物理时间线闭合</span>
+              <span id="ep04-s03-pagetag">PAGE 88 · 蓝黑墨迹</span>
+            </div>
+            <div class="book-stage">
+              <div id="ep04-s03-p88-wrap">
+                <img src="assets/images/book_blank_p88.png" alt="第88页蓝黑小猫与留言" />
+                <svg class="p88-cat-svg" viewBox="0 0 260 220" fill="none">
+                  <path d="M90 120 C75 110, 72 80, 92 66 L88 38 L112 54 C122 50, 140 50, 150 54 L172 38 L168 66 C188 80, 185 110, 170 120 C162 135, 98 135, 90 120 Z" stroke="#2b456d" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle cx="114" cy="88" r="4" fill="#2b456d" />
+                  <circle cx="146" cy="88" r="4" fill="#2b456d" />
+                  <path d="M124 100 Q130 106 136 100" stroke="#2b456d" stroke-width="2.5" stroke-linecap="round" />
+                </svg>
+                <div class="p88-note-box">
+                  <div style="font-size:16px;color:#475569;">2023.05.18 · 钢笔手写</div>
+                  <div>事办完了，一切平安。我猜今天下午来图书馆借走这本书的人就是你。</div>
+                  <div style="font-weight:700;margin-top:4px;">如果三年后的你真的看到这行字——我的手机号写在书的最后一页。</div>
+                </div>
+              </div>
+
+              <div id="ep04-s03-endpage-wrap">
+                <img src="assets/images/book_endpage_phone.png" alt="最后一页手机号" />
+                <div class="phone-handwriting">
+                  <div style="font-size:18px;color:#475569;margin-bottom:8px;">2023.05.18 · 留给三年后的你：</div>
+                  <div style="font-size:38px;font-weight:700;letter-spacing:0.08em;color:#1e3a5f;">138 - 0517 - 7942</div>
+                  <div style="font-size:18px;color:#475569;margin-top:10px;">—— 苏晚</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="taskbar">
+            <div class="tb-left"><div class="tb-weather"><span>☀</span><span>2026 时间线已完全闭合 · 零伤亡</span></div></div>
+            <div class="tb-center"><div class="tb-app">📱</div><div class="tb-app active">✳</div></div>
+            <div class="tb-right"><span>拼</span><span>23:39 · 2026/05/16</span></div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          const tl = gsap.timeline({ paused: true });
+          const pageEl = document.getElementById("ep04-s03-pagetag");
+
+          gsap.set("#ep04-s03-diff", { opacity: 0, y: 12 });
+          gsap.set("#ep04-s03-privacy", { opacity: 0, y: 14 });
+          gsap.set("#ep04-s03-book-modal", { opacity: 0, scale: 0.96 });
+          gsap.set("#ep04-s03-p88-wrap", { opacity: 1 });
+          gsap.set("#ep04-s03-endpage-wrap", { opacity: 0 });
+
+          tl.to("#ep04-s03-diff", { opacity: 1, y: 0, duration: 0.5 }, 0.5);
+          tl.to("#ep04-s03-privacy", { opacity: 1, y: 0, duration: 0.55 }, 13.898);
+
+          // 24.031: Fade underlying windows cleanly -> show Book Page 88 warm close-up
+          tl.to(["#ep04-s03-scrcpy", "#ep04-s03-claude"], { opacity: 0, duration: 0.2 }, 23.9);
+          tl.to("#ep04-s03-book-modal", { opacity: 1, scale: 1, duration: 0.55, ease: "power2.out" }, 24.031);
+
+          // 33.007: Smooth page turn from page 88 to endpage phone number
+          tl.to("#ep04-s03-p88-wrap", { opacity: 0, duration: 0.45 }, 33.007);
+          tl.to("#ep04-s03-endpage-wrap", { opacity: 1, duration: 0.55 }, 33.2);
+          tl.to({ p: 0 }, {
+            p: 1, duration: 0.1,
+            onUpdate: function () { pageEl.textContent = this.progress() >= 0.5 ? "ENDPAGE · 扉页末" : "PAGE 88 · 蓝黑墨迹"; }
+          }, 33.15);
+
+          window.__timelines["ep04-s03-warm-closure"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

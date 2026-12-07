@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="../assets/shared/stage_v2.css" />
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          background: #060b16;
+        }
+        #v2s2-drag-ghost {
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 148px;
+          border-radius: 10px;
+          overflow: hidden;
+          border: 2px solid #38bdf8;
+          z-index: 80;
+          pointer-events: none;
+        }
+        #v2s2-drag-ghost img {
+          width: 100%;
+          display: block;
+        }
+        /* Forensic Dark Win11 Modal */
+        #v2s2-forensic {
+          position: absolute;
+          top: 44px;
+          left: 110px;
+          width: 1700px;
+          height: 924px;
+          background: rgba(11, 16, 26, 0.97);
+          border: 1px solid rgba(96, 165, 250, 0.42);
+          border-radius: 14px;
+          box-shadow: 0 34px 96px rgba(0, 0, 0, 0.88);
+          padding: 24px 32px;
+          display: flex;
+          flex-direction: column;
+          gap: 18px;
+          z-index: 54;
+          color: #f1f5f9;
+        }
+        .f-grid {
+          flex: 1;
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 24px;
+        }
+        .f-card {
+          background: rgba(18, 25, 39, 0.94);
+          border: 1px solid rgba(148, 163, 184, 0.25);
+          border-radius: 14px;
+          padding: 18px 22px;
+          display: flex;
+          flex-direction: column;
+          gap: 14px;
+        }
+        .f-zoom-box {
+          position: relative;
+          height: 360px;
+          border-radius: 10px;
+          overflow: hidden;
+          border: 1px solid #ef4444;
+          background: #04070d;
+        }
+        .f-zoom-box img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+        .f-checks {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 14px;
+        }
+        .f-chk {
+          background: rgba(20, 83, 45, 0.35);
+          border: 1px solid #22c55e;
+          border-radius: 10px;
+          padding: 10px 14px;
+          font-family: var(--font-mono);
+          font-size: 14px;
+          color: #bbf7d0;
+          display: flex;
+          justify-content: space-between;
+        }
+        /* Full-screen Glass 7391 dramatic reveal */
+        #v2s2-glass-modal {
+          position: absolute;
+          inset: 0;
+          background: #03050a;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          z-index: 75;
+        }
+        #v2s2-glass-modal img {
+          width: 1460px;
+          height: 920px;
+          object-fit: cover;
+          border-radius: 12px;
+          border: 1px solid rgba(255, 255, 255, 0.18);
+          transform-origin: 50% 45%;
+        }
+        .timer-chip {
+          align-self: center;
+          background: rgba(59, 130, 246, 0.16);
+          border: 1px solid #60a5fa;
+          color: #bae6fd;
+          font-family: var(--font-mono);
+          font-size: 14px;
+          font-weight: 700;
+          padding: 4px 12px;
+          border-radius: 999px;
+        }
+      </style>
+
+      <div id="root" data-composition-id="ep01v2-s02-forensics" data-width="1920" data-height="1080">
+        <div id="v2s2-cam" class="win11-stage">
+          <svg class="win11-bloom-svg" viewBox="0 0 1920 1080" fill="none">
+            <path d="M980 540 C1080 310, 1460 280, 1540 520 C1610 740, 1280 910, 1020 760 C820 645, 890 360, 1140 240" stroke="rgba(96,165,250,0.22)" stroke-width="48" stroke-linecap="round" />
+          </svg>
+
+          <!-- Right: Win11 Claude Window -->
+          <div class="claude-window-v2" id="v2s2-claude">
+            <div class="claude-titlebar-v2">
+              <div class="claude-brand">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.2">
+                  <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" />
+                </svg>
+                <span>Claude</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:18px;">
+                <div class="claude-model-pill">Multi-Modal Forensics</div>
+                <div class="w11-caption-btns"><span>—</span><span>□</span><span>×</span></div>
+              </div>
+            </div>
+
+            <div class="claude-body-v2">
+              <div class="claude-user-msg-v2" id="v2s2-u1">
+                <div class="claude-attach-chip">📎 IMG_20230516_2240.jpg · 1200×896</div>
+                <div>帮我查下这张网图哪年的，有人拿老图逗我……等等，南区广场这块大屏 2024 年不是拆了吗？</div>
+              </div>
+
+              <div class="claude-assistant-msg" id="v2s2-a1">
+                <div class="claude-thinking-row">已思考 2 秒 › 图像反卷积 + 光照频闪 + 气象历史对齐</div>
+                <div class="claude-prose-v2">
+                  <p>拍于 <strong>2023 年 5 月 16 日 22:35 前后</strong>，原始直出无搬运。建议做一次不可伪造的<strong>实时双向验证</strong>：</p>
+                  <p style="color:#b45309;font-weight:700;">报一个随机四位数，让她写在起雾玻璃上，连同大屏 60 秒内重拍发回。</p>
+                </div>
+              </div>
+
+              <div class="claude-assistant-msg" id="v2s2-a2">
+                <div class="claude-thinking-row">已思考 4 秒 › 7391 折射光路校验 · 全部绿色通过</div>
+                <div class="claude-tool-card">
+                  <div class="claude-tool-item"><span>▶ 玻璃水珠折射光路校验</span><span class="status-ok">PASS</span></div>
+                  <div class="claude-tool-item"><span>▶ 指纹边缘散射验证（38s 不可伪造）</span><span class="status-ok">PASS</span></div>
+                </div>
+                <div class="claude-prose-v2">
+                  <p>38 秒内无法渲染出这种水膜折射与物理精度。</p>
+                  <p style="font-size:22px;font-weight:800;color:#b91c1c;">你这台旧手机上的连接，延迟了整整 1095 天。屏幕对面，是 2023 年 5 月 16 日。</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="claude-input-area-v2">
+              <div class="claude-composer-v2">
+                <div class="claude-composer-text"><span id="v2s2-c-typed" style="color:#1f1e1b;"></span><span class="caret" id="v2s2-c-caret"></span></div>
+                <div class="claude-composer-footer">
+                  <span>多模态物理取证就绪</span>
+                  <div class="claude-send-circle">↑</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Left: Cracked Phone -->
+          <div class="phone-rig" id="v2s2-phone-rig">
+            <div class="phone-chassis">
+              <div class="phone-btn-vol"></div>
+              <div class="phone-btn-pwr"></div>
+              <div class="phone-oled">
+                <div class="phone-earpiece"></div>
+                <div class="phone-punch-hole"></div>
+                <div class="phone-notch-row"><span>22:41</span><span>无服务 · Wi-Fi · 42%</span></div>
+                <div class="echo-header">
+                  <div>
+                    <div class="echo-peer-id">已匹配：#7942</div>
+                    <div class="echo-peer-sub">等待实时验证</div>
+                  </div>
+                  <div class="echo-badge">LIVE</div>
+                </div>
+                <div class="echo-chat-body">
+                  <div class="msg-row them">
+                    <div class="msg-photo-card" style="width:220px;"><img src="assets/images/rainy_mall_2023.png" alt="商场雨夜" /></div>
+                    <div class="msg-time">22:40</div>
+                  </div>
+                  <div class="msg-row me" id="v2s2-p-m1">
+                    <div class="msg-bubble">在玻璃雾气上写下「7391」，对着大屏重拍一张，一分钟内发我。</div>
+                    <div class="msg-time">22:42</div>
+                  </div>
+                  <div class="msg-row them" id="v2s2-p-m2">
+                    <div class="msg-bubble">你这人好怪……等等。</div>
+                    <div class="msg-time">22:42</div>
+                  </div>
+                  <div class="timer-chip" id="v2s2-timer">00:00 / 60s</div>
+                  <div class="msg-row them" id="v2s2-p-m3">
+                    <div class="msg-photo-card" style="width:236px;"><img src="assets/images/glass_7391.png" alt="7391玻璃" /></div>
+                    <div class="msg-time">22:43 · 耗时 38 秒</div>
+                  </div>
+                </div>
+                <div class="echo-input-bar">
+                  <div class="echo-input-box"><span id="v2s2-p-typed"></span></div>
+                  <div class="echo-send-btn">发送</div>
+                </div>
+                <div class="android-nav-pill"></div>
+                <div class="phone-glass-glare"></div>
+                <svg class="phone-shatter-svg" viewBox="0 0 428 878" fill="none">
+                  <g stroke="rgba(0,0,0,0.55)" stroke-width="2.2" stroke-linecap="round">
+                    <path d="M388 58 L338 82 L292 78 L252 104" />
+                    <path d="M388 58 L412 118 L398 164" />
+                    <path d="M26 758 L76 728 L128 738 L178 708" />
+                  </g>
+                  <g stroke="rgba(225,242,255,0.62)" stroke-width="1.05" stroke-linecap="round">
+                    <path d="M388 58 L338 82 L292 78 L252 104" />
+                    <path d="M388 58 L412 118 L398 164" />
+                    <path d="M26 758 L76 728 L128 738 L178 708" />
+                  </g>
+                </svg>
+              </div>
+            </div>
+            <svg class="usb-cable-svg" viewBox="0 0 660 180" fill="none">
+              <path d="M 227 56 C 227 104, 290 112, 658 112" stroke="rgba(0,0,0,0.65)" stroke-width="15" stroke-linecap="round" />
+              <path d="M 227 54 C 227 102, 290 110, 658 110" stroke="#222938" stroke-width="10.5" stroke-linecap="round" />
+              <path d="M 227 54 C 227 102, 290 110, 658 110" stroke="rgba(148,163,184,0.34)" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round" />
+              <rect x="213" y="-2" width="28" height="8" rx="2" fill="#94a3b8" />
+              <rect x="208" y="4" width="38" height="38" rx="6" fill="#2b3344" stroke="#64748b" stroke-width="1" />
+              <rect x="218" y="42" width="18" height="16" rx="3" fill="#171d29" />
+              <circle cx="227" cy="22" r="3.5" fill="#38bdf8" />
+            </svg>
+          </div>
+
+          <div id="v2s2-drag-ghost"><img src="assets/images/rainy_mall_2023.png" alt="拖拽" /></div>
+
+          <!-- Forensic Panel -->
+          <div id="v2s2-forensic">
+            <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,0.12);padding-bottom:12px;">
+              <div style="font-size:22px;font-weight:700;">Claude · 多维物理与历史归档核验</div>
+              <div class="w11-caption-btns dark"><span>—</span><span>□</span><span>×</span></div>
+            </div>
+            <div class="f-grid">
+              <div class="f-card">
+                <div style="font-family:var(--font-mono);font-size:13px;color:#7dd3fc;">▶ 图像反卷积增强 · 楼顶 LED</div>
+                <div class="f-zoom-box">
+                  <img src="assets/images/rainy_mall_2023.png" style="transform:scale(2.05) translate(-8%, 12%);" alt="增强" />
+                </div>
+                <div style="background:rgba(245,158,11,0.14);border:1px solid #f59e0b;border-radius:10px;padding:10px 14px;color:#fef3c7;font-size:15px;">
+                  残缺字还原：<strong>「明日 5.17 全国公映 · 文艺片首映倒计时」</strong>
+                </div>
+              </div>
+              <div class="f-card">
+                <div style="font-family:var(--font-mono);font-size:13px;color:#7dd3fc;">▶ 公开气象与市政供电归档比对</div>
+                <div style="background:#172554;border:1px solid #60a5fa;border-radius:12px;padding:18px;font-size:16px;line-height:1.65;">
+                  <div style="color:#93c5fd;font-family:var(--font-mono);font-size:13px;">MATCH CONFIRMED · 唯一命中</div>
+                  <div style="font-size:20px;font-weight:700;margin:6px 0;">2023 年 5 月 16 日 22:32 – 23:10</div>
+                  <div>南区大学城局地强雷暴，引发 10kV 支线短暂跳闸。</div>
+                </div>
+                <div style="font-size:15px;color:#cbd5e1;line-height:1.6;">
+                  对照近三年同期 5.16 气象记录（2024 晴 · 2025 多云 · 2026 晴 26°C），仅 2023 年吻合雷暴停电实况。
+                </div>
+              </div>
+            </div>
+            <div class="f-checks">
+              <div class="f-chk"><span>50Hz 交流频闪暗纹</span><span>PASS</span></div>
+              <div class="f-chk"><span>雨滴拖尾倾角一致</span><span>PASS</span></div>
+              <div class="f-chk"><span>100% 原始实拍无合成</span><span>PASS</span></div>
+            </div>
+          </div>
+
+          <!-- Glass 7391 Full Reveal + Whisper Monologue -->
+          <div id="v2s2-glass-modal">
+            <img id="v2s2-glass-img" src="assets/images/glass_7391.png" alt="7391起雾玻璃" />
+          </div>
+          <div class="mono-whisper-scrim" id="v2s2-whisper">
+            <div class="mono-whisper-text">三十八秒。雾气、水珠，和一块早就拆掉的霓虹屏。</div>
+          </div>
+
+          <div class="win11-taskbar" id="v2s2-tb">
+            <div class="w11-tb-left"><div class="w11-weather-pill"><span>☀</span><span>26°C 晴 · 连续 9 日无降水</span></div></div>
+            <div class="w11-tb-center">
+              <div class="w11-tb-icon">⊞</div>
+              <div class="w11-search-pill"><span>🔍</span><span>搜索</span></div>
+              <div class="w11-tb-icon">📁</div>
+              <div class="w11-tb-icon active">✳</div>
+            </div>
+            <div class="w11-tb-right">
+              <span>^</span><span>📶</span><span>🔊</span><span>中</span>
+              <div class="w11-clock"><span>22:43</span><span>2026/5/16</span></div>
+            </div>
+          </div>
+
+          <svg class="ui-cursor" id="v2s2-cursor" viewBox="0 0 28 32">
+            <path d="M3 2 L3 25 L9 19 L14 29 L18 27 L13 17 L22 17 Z" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+          </svg>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          const tl = gsap.timeline({ paused: true });
+          const cur = "#v2s2-cursor";
+          const cTyped = document.getElementById("v2s2-c-typed");
+          const pTyped = document.getElementById("v2s2-p-typed");
+          const timerEl = document.getElementById("v2s2-timer");
+
+          gsap.set(cur, { x: 240, y: 310 });
+          gsap.set("#v2s2-drag-ghost", { opacity: 0, x: 180, y: 270 });
+          gsap.set(["#v2s2-u1", "#v2s2-a1", "#v2s2-a2"], { opacity: 0, y: 14 });
+          gsap.set(["#v2s2-forensic", "#v2s2-glass-modal", "#v2s2-whisper"], { opacity: 0 });
+          gsap.set(["#v2s2-p-m1", "#v2s2-p-m2", "#v2s2-p-m3", "#v2s2-timer"], { opacity: 0, y: 12 });
+          gsap.set("#v2s2-c-caret", { opacity: 0 });
+          gsap.set("#v2s2-glass-img", { scale: 1 });
+
+          // 0.6 - 2.6: Drag photo from phone into Win11 Claude
+          tl.to("#v2s2-drag-ghost", { opacity: 0.92, duration: 0.15 }, 0.6);
+          tl.to(cur, { x: 920, y: 890, duration: 1.5, ease: "power2.inOut" }, 0.7);
+          tl.to("#v2s2-drag-ghost", { x: 860, y: 820, scale: 0.65, duration: 1.5, ease: "power2.inOut" }, 0.7);
+          tl.to("#v2s2-drag-ghost", { opacity: 0, duration: 0.2 }, 2.25);
+
+          // 2.8 - 8.4: Hesitation & realistic Backspace deletion inside Claude input!
+          const partA = "帮我查下这张网图哪年的，有人逗我玩";
+          const partB = "帮我查下这张网图哪年的，有人拿老图逗我……等等，南区广场这块大屏 2024 年不是拆了吗？";
+          tl.to("#v2s2-c-caret", { opacity: 1, duration: 0.1 }, 2.7);
+          tl.to({ p: 0 }, {
+            p: 1, duration: 1.9, ease: "none",
+            onUpdate: function () { cTyped.textContent = partA.slice(0, Math.floor(this.progress() * partA.length)); }
+          }, 2.9);
+          // 4.8: Backspace last 4 chars cleanly
+          tl.to({ b: 0 }, {
+            b: 1, duration: 0.7, ease: "none",
+            onUpdate: function () {
+              const del = Math.floor(this.progress() * 5);
+              cTyped.textContent = partA.slice(0, partA.length - del);
+            }
+          }, 4.8);
+          // 5.8: Retype full honest realization
+          tl.to({ p: 0 }, {
+            p: 1, duration: 2.3, ease: "none",
+            onUpdate: function () {
+              const pr = this.progress();
+              const base = partA.slice(0, partA.length - 5);
+              const tail = partB.slice(partA.length - 5);
+              cTyped.textContent = pr > 0.97 ? "" : (base + tail.slice(0, Math.floor(pr * tail.length)));
+            }
+          }, 5.8);
+          tl.to("#v2s2-c-caret", { opacity: 0, duration: 0.1 }, 8.2);
+          tl.to("#v2s2-u1", { opacity: 1, y: 0, duration: 0.4 }, 8.3);
+
+          // 10.2 - 22.0: Multi-modal Forensic Panel (fade underlying windows to 0 cleanly!)
+          tl.to(["#v2s2-phone-rig", "#v2s2-claude"], { opacity: 0, duration: 0.2 }, 10.1);
+          tl.to("#v2s2-forensic", { opacity: 1, duration: 0.45, ease: "power2.out" }, 10.2);
+
+          // 22.2: Return cleanly -> Claude recommendation
+          tl.to("#v2s2-forensic", { opacity: 0, duration: 0.25 }, 22.1);
+          tl.to(["#v2s2-phone-rig", "#v2s2-claude"], { opacity: 1, duration: 0.3 }, 22.2);
+          tl.to("#v2s2-a1", { opacity: 1, y: 0, duration: 0.45 }, 22.6);
+
+          // 30.0 - 36.2: Send "7391" challenge -> 38s counter -> glass_7391 arrives
+          const ch = "写下「7391」，对着大屏重拍一张！";
+          tl.to({ p: 0 }, {
+            p: 1, duration: 1.8, ease: "none",
+            onUpdate: function () {
+              const pr = this.progress();
+              pTyped.textContent = pr > 0.96 ? "" : ch.slice(0, Math.floor(pr * ch.length));
+            }
+          }, 30.0);
+          tl.to("#v2s2-p-m1", { opacity: 1, y: 0, duration: 0.35 }, 32.0);
+          tl.to("#v2s2-p-m2", { opacity: 1, y: 0, duration: 0.35 }, 33.8);
+          tl.to("#v2s2-timer", { opacity: 1, y: 0, duration: 0.25 }, 34.4);
+          tl.to({ t: 0 }, {
+            t: 38, duration: 2.2, ease: "none",
+            onUpdate: function () { timerEl.textContent = "00:" + String(Math.round(38 * this.progress())).padStart(2, "0") + " / 60s"; }
+          }, 34.5);
+          tl.to("#v2s2-p-m3", { opacity: 1, y: 0, duration: 0.35 }, 36.7);
+
+          // 37.0 - 42.2: Fullscreen Glass 7391 shock + Whisper Monologue
+          tl.to(["#v2s2-phone-rig", "#v2s2-claude", "#v2s2-tb"], { opacity: 0, duration: 0.2 }, 36.9);
+          tl.to("#v2s2-glass-modal", { opacity: 1, duration: 0.45 }, 37.0);
+          tl.to("#v2s2-glass-img", { scale: 1.16, duration: 4.5, ease: "power1.inOut" }, 37.1);
+          tl.to("#v2s2-whisper", { opacity: 1, duration: 0.5 }, 37.6);
+          tl.to("#v2s2-whisper", { opacity: 0, duration: 0.35 }, 41.8);
+          tl.to("#v2s2-glass-modal", { opacity: 0, duration: 0.3 }, 42.0);
+
+          // 42.2 - 48.0: Restore Win11 split view -> Bold 1095 Days verdict!
+          tl.to(["#v2s2-phone-rig", "#v2s2-claude", "#v2s2-tb"], { opacity: 1, duration: 0.3 }, 42.2);
+          tl.to("#v2s2-a2", { opacity: 1, y: 0, duration: 0.5 }, 42.8);
+
+          window.__timelines["ep01v2-s02-forensics"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="../assets/shared/stage.css" />
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          background: #0b0f17;
+        }
+        .claude-body {
+          padding: 20px 44px 12px;
+          gap: 12px;
+        }
+        .claude-prose {
+          font-size: 17px;
+          line-height: 1.55;
+          gap: 6px;
+        }
+        #s02-drag-ghost {
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 150px;
+          border-radius: 10px;
+          overflow: hidden;
+          border: 2px solid #60a5fa;
+          box-shadow: 0 14px 36px rgba(0, 0, 0, 0.7);
+          z-index: 80;
+          pointer-events: none;
+        }
+        #s02-drag-ghost img {
+          display: block;
+          width: 100%;
+        }
+        .forensic-head {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+          padding-bottom: 14px;
+        }
+        .forensic-title {
+          font-size: 22px;
+          font-weight: 700;
+          color: #f8fafc;
+          display: flex;
+          align-items: center;
+          gap: 12px;
+        }
+        .forensic-grid {
+          flex: 1;
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 24px;
+        }
+        .forensic-card {
+          background: rgba(20, 27, 42, 0.9);
+          border: 1px solid rgba(148, 163, 184, 0.22);
+          border-radius: 14px;
+          padding: 18px 20px;
+          display: flex;
+          flex-direction: column;
+          gap: 14px;
+          overflow: hidden;
+        }
+        .forensic-card-label {
+          font-family: var(--font-mono);
+          font-size: 13px;
+          color: #60a5fa;
+          letter-spacing: 0.04em;
+        }
+        .zoom-billboard-box {
+          position: relative;
+          height: 360px;
+          border-radius: 10px;
+          overflow: hidden;
+          border: 1px solid rgba(239, 68, 68, 0.45);
+          background: #06090f;
+        }
+        .zoom-billboard-box img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+        .billboard-callout {
+          position: absolute;
+          bottom: 14px;
+          left: 14px;
+          right: 14px;
+          background: rgba(11, 16, 26, 0.9);
+          border: 1px solid #f59e0b;
+          border-radius: 8px;
+          padding: 10px 14px;
+          font-size: 15px;
+          color: #fef3c7;
+        }
+        .weather-row {
+          background: rgba(255, 255, 255, 0.04);
+          border: 1px solid rgba(255, 255, 255, 0.08);
+          border-radius: 10px;
+          padding: 12px 14px;
+          display: flex;
+          justify-content: space-between;
+          font-size: 15px;
+        }
+        .weather-row.hit {
+          border-color: #3b82f6;
+          background: rgba(59, 130, 246, 0.14);
+        }
+        .forensic-checks {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 16px;
+        }
+        .check-pill {
+          background: rgba(22, 163, 74, 0.14);
+          border: 1px solid rgba(34, 197, 94, 0.45);
+          border-radius: 10px;
+          padding: 12px 16px;
+          font-family: var(--font-mono);
+          font-size: 14px;
+          color: #bbf7d0;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+        }
+        #s02-countdown-pill {
+          position: absolute;
+          top: 90px;
+          left: 615px;
+          background: rgba(15, 23, 42, 0.94);
+          border: 1px solid #f59e0b;
+          border-radius: 12px;
+          padding: 12px 20px;
+          font-family: var(--font-mono);
+          font-size: 20px;
+          color: #fde68a;
+          box-shadow: 0 12px 36px rgba(0, 0, 0, 0.7);
+          z-index: 50;
+        }
+        #s02-glass-lightbox {
+          position: absolute;
+          inset: 0;
+          background: rgba(6, 9, 14, 0.92);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          z-index: 55;
+        }
+        .glass-card {
+          width: 960px;
+          border-radius: 14px;
+          overflow: hidden;
+          border: 1px solid rgba(96, 165, 250, 0.45);
+          background: #090d14;
+        }
+        .glass-card img {
+          display: block;
+          width: 100%;
+        }
+        .glass-hud {
+          padding: 12px 18px;
+          display: flex;
+          justify-content: space-between;
+          font-family: var(--font-mono);
+          font-size: 14px;
+          color: #86efac;
+        }
+      </style>
+
+      <div id="root" data-composition-id="s02-forensics" data-width="1920" data-height="1080">
+        <div id="s02-camera" class="scene-camera">
+          <div class="desktop-grid-glow"></div>
+
+          <!-- Left: Scrcpy Echo -->
+          <div class="scrcpy-window" id="s02-scrcpy">
+            <div class="scrcpy-titlebar">
+              <span>Scrcpy · Mi_Old_2023 (USB)</span>
+              <span>1080×2400</span>
+            </div>
+            <div class="phone-screen">
+              <div class="phone-statusbar">
+                <span>22:40</span>
+                <span>Wi-Fi</span>
+              </div>
+              <div class="echo-header">
+                <div class="echo-peer">
+                  <div class="echo-peer-id">已匹配：#7942</div>
+                  <div class="echo-peer-sub">匿名随机房间</div>
+                </div>
+                <div class="echo-badge">LIVE</div>
+              </div>
+              <div class="echo-chat-body">
+                <div class="msg-row them">
+                  <div class="msg-photo-card" style="width:210px;">
+                    <img src="assets/images/rainy_mall_2023.png" alt="雨夜" />
+                  </div>
+                  <div class="msg-time">22:40</div>
+                </div>
+
+                <div class="msg-row me" id="s02-echo-ask">
+                  <div class="msg-bubble">如果你不是拿旧图逗我，现在在玻璃雾气上写下「7391」，对着那块大屏重拍一张，一分钟内发我。</div>
+                  <div class="msg-time">22:41</div>
+                </div>
+
+                <div class="msg-row them" id="s02-echo-wait">
+                  <div class="msg-bubble">你这人好怪……等等。</div>
+                  <div class="msg-time">22:41</div>
+                </div>
+
+                <div class="msg-row them" id="s02-echo-7391">
+                  <div class="msg-photo-card" style="width:240px;">
+                    <img src="assets/images/glass_7391.png" alt="7391玻璃" />
+                  </div>
+                  <div class="msg-time">22:42</div>
+                </div>
+              </div>
+              <div class="echo-input-bar">
+                <div class="echo-input-box">
+                  <span id="s02-echo-typed"></span>
+                </div>
+                <div class="echo-send-btn">发送</div>
+              </div>
+              <svg class="phone-crack-svg" viewBox="0 0 438 906" fill="none">
+                <path d="M438 140 L312 204 L268 188 L195 256" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" />
+                <path d="M0 720 L92 675 L146 690" stroke="rgba(255,255,255,0.32)" stroke-width="1.0" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Right: Claude Window -->
+          <div class="claude-window" id="s02-claude-win">
+            <div class="claude-titlebar">
+              <div class="claude-brand">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.2">
+                  <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" />
+                </svg>
+                <span>Claude</span>
+              </div>
+              <div class="claude-model-pill">Local Sandbox · Multi-Modal Forensics</div>
+            </div>
+
+            <div class="claude-body">
+              <div class="claude-user-msg" id="s02-c-u1">
+                <div class="claude-attach-chip">🖼 IMG_RAW_01.jpg · 1200×896</div>
+                <div>帮我搜一下这张网图是哪年拍的，看看是不是拿老图逗我。</div>
+              </div>
+
+              <div class="claude-assistant-msg" id="s02-c-a1">
+                <div class="claude-thinking-row">已思考 2 秒 ›</div>
+                <div class="claude-tool-card">
+                  <div class="claude-tool-item"><span>▶ 图像盲反卷积增强 &amp; 光照频闪物理校验</span><span class="status-ok">DONE</span></div>
+                  <div class="claude-tool-item"><span>▶ 公开气象与市政归档交叉比对</span><span class="status-ok">MATCH</span></div>
+                </div>
+                <div class="claude-prose">
+                  <p>拍于 2023 年 5 月 16 日 22:35，南区大学城，原始手机直出。</p>
+                  <p>建议做一次不可伪造的实时双向验证：报一个四位数，让她写在起雾玻璃上对着大屏重拍，60 秒内发回。</p>
+                </div>
+              </div>
+
+              <div class="claude-assistant-msg" id="s02-c-a2">
+                <div class="claude-thinking-row">已思考 4 秒 ›</div>
+                <div class="claude-tool-card">
+                  <div class="claude-tool-item"><span>✓ 玻璃水珠折射光路校验 · 水膜张力散射吻合</span><span class="status-ok">PASS</span></div>
+                  <div class="claude-tool-item"><span>✓ 38 秒时窗内零渲染/合成伪影</span><span class="status-ok">PASS</span></div>
+                </div>
+                <div class="claude-prose">
+                  <p>我无法解释其背后的物理学成因。但基于客观可观测证据，我可以确认一件事：</p>
+                  <p style="font-weight:700;color:#b91c1c;font-size:22px;">你这台旧手机上的连接，延迟了整整 1095 天。屏幕对面，是 2023 年 5 月 16 日。</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="claude-input-area">
+              <div class="claude-composer">
+                <div class="claude-composer-text" id="s02-claude-typed" style="color:#554f45;"></div>
+                <div class="claude-composer-footer">
+                  <span>只读沙盒校验已开启</span>
+                  <div class="claude-send-circle">↑</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Visual Set Piece #1: Forensic Modal -->
+          <div class="forensic-panel" id="s02-forensic-modal">
+            <div class="forensic-head">
+              <div class="forensic-title">
+                <span style="color:#60a5fa;">[CLAUDE FORENSICS]</span>
+                <span>IMG_RAW_01.jpg 多维物理与历史归档核验</span>
+              </div>
+              <div class="echo-badge">CONFIDENCE 99.8%</div>
+            </div>
+            <div class="forensic-grid">
+              <div class="forensic-card">
+                <div class="forensic-card-label">01 / 盲反卷积局部增强 · 广场楼顶霓虹</div>
+                <div class="zoom-billboard-box">
+                  <img id="s02-billboard-img" src="assets/images/rainy_mall_2023.png" alt="局部反卷积" />
+                  <div class="billboard-callout">还原残缺像素：『明日 5.17 全国公映』文艺片首映倒计时（该大屏已于 2024 年拆除）</div>
+                </div>
+              </div>
+              <div class="forensic-card">
+                <div class="forensic-card-label">02 / 历史气象与国网公开抢修归档匹配</div>
+                <div class="weather-row"><span>2026-05-16 南区大学城</span><span class="status-ok">晴 26°C · 无降水</span></div>
+                <div class="weather-row"><span>2025-05-16 南区大学城</span><span>多云 24°C</span></div>
+                <div class="weather-row"><span>2024-05-16 南区大学城</span><span>阴 21°C（大屏已拆）</span></div>
+                <div class="weather-row hit">
+                  <span>2023-05-16 22:32–23:10 南区大学城</span>
+                  <span style="color:#93c5fd;font-weight:700;">局地强雷暴 · 10kV 跳闸</span>
+                </div>
+              </div>
+            </div>
+            <div class="forensic-checks">
+              <div class="check-pill"><span>50Hz 交流频闪暗纹</span><span>完整 PASS</span></div>
+              <div class="check-pill"><span>雨滴拖尾重力倾角</span><span>一致 PASS</span></div>
+              <div class="check-pill"><span>画质压缩与噪点链</span><span>原始直出 PASS</span></div>
+            </div>
+          </div>
+
+          <!-- Countdown pill -->
+          <div id="s02-countdown-pill">等待重拍回传 · <span id="s02-cd-val">00:38</span></div>
+
+          <!-- 7391 Glass Lightbox -->
+          <div id="s02-glass-lightbox">
+            <div class="glass-card">
+              <img src="assets/images/glass_7391.png" alt="7391验证图" />
+              <div class="glass-hud">
+                <span>✓ 水珠光路折射自洽 · 38s 内不可伪造</span>
+                <span>背景大屏实时闪烁：2023.05.16 暴雨现场</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Drag Ghost -->
+          <div id="s02-drag-ghost">
+            <img src="assets/images/rainy_mall_2023.png" alt="drag" />
+          </div>
+
+          <div class="taskbar">
+            <div class="tb-left"><div class="tb-weather"><span>☀</span><span>本市 晴 26°C</span></div></div>
+            <div class="tb-center"><div class="tb-app">⊞</div><div class="tb-app active">📱</div><div class="tb-app active">✳</div></div>
+            <div class="tb-right"><span>拼</span><span>22:42 · 2026/05/16</span></div>
+          </div>
+
+          <svg class="ui-cursor" id="s02-cursor" viewBox="0 0 28 32">
+            <path d="M3 2 L3 25 L9 19 L14 29 L18 27 L13 17 L22 17 Z" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+          </svg>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          const tl = gsap.timeline({ paused: true });
+          const cam = "#s02-camera";
+          const cur = "#s02-cursor";
+
+          gsap.set(cam, { x: 0, y: 0, scale: 1 });
+          gsap.set(cur, { x: 300, y: 300 });
+          gsap.set("#s02-drag-ghost", { opacity: 0, x: 240, y: 240 });
+          gsap.set(["#s02-c-u1", "#s02-c-a1", "#s02-c-a2"], { opacity: 0, y: 18 });
+          gsap.set("#s02-forensic-modal", { opacity: 0, scale: 0.96 });
+          gsap.set(["#s02-echo-ask", "#s02-echo-wait", "#s02-echo-7391"], { opacity: 0, y: 16 });
+          gsap.set("#s02-countdown-pill", { opacity: 0 });
+          gsap.set("#s02-glass-lightbox", { opacity: 0, scale: 0.95 });
+          gsap.set("#s02-billboard-img", { scale: 1.45, x: -40, y: 25 });
+
+          // 0.6: Drag photo into Claude
+          tl.to("#s02-drag-ghost", { opacity: 0.9, duration: 0.15 }, 0.55);
+          tl.to(cur, { x: 1120, y: 860, duration: 1.1, ease: "power2.inOut" }, 0.6);
+          tl.to("#s02-drag-ghost", { x: 1050, y: 800, duration: 1.1, ease: "power2.inOut" }, 0.6);
+          tl.to("#s02-drag-ghost", { opacity: 0, duration: 0.15 }, 1.7);
+
+          const cPrompt = "帮我搜一下这张网图是哪年拍的，看看是不是拿老图逗我。";
+          const cEl = document.getElementById("s02-claude-typed");
+          tl.to({ p: 0 }, {
+            p: 1, duration: 1.3, ease: "none",
+            onUpdate: function () { cEl.textContent = cPrompt.slice(0, Math.floor(this.progress() * cPrompt.length)); }
+          }, 1.8);
+          tl.to({ v: 0 }, { v: 1, duration: 0.05, onComplete: function () { cEl.textContent = ""; } }, 3.2);
+          tl.to("#s02-c-u1", { opacity: 1, y: 0, duration: 0.3 }, 3.25);
+          tl.to("#s02-c-a1", { opacity: 1, y: 0, duration: 0.35 }, 4.2);
+
+          // 6.6: Open Forensic Modal (Visual Set Piece #1)
+          tl.to(["#s02-scrcpy", "#s02-claude-win"], { opacity: 0, duration: 0.25 }, 6.55);
+          tl.to("#s02-forensic-modal", { opacity: 1, scale: 1, duration: 0.4, ease: "power2.out" }, 6.6);
+          tl.to("#s02-forensic-modal", { opacity: 0, scale: 0.97, duration: 0.35 }, 12.1);
+          tl.to(["#s02-scrcpy", "#s02-claude-win"], { opacity: 1, duration: 0.25 }, 12.15);
+
+          // 12.4: Send 7391 prompt in Echo
+          const ePrompt = "在玻璃雾气上写下「7391」，对着大屏重拍一张发我。";
+          const eEl = document.getElementById("s02-echo-typed");
+          tl.to(cur, { x: 300, y: 940, duration: 0.5 }, 12.2);
+          tl.to({ p: 0 }, {
+            p: 1, duration: 1.1, ease: "none",
+            onUpdate: function () { eEl.textContent = ePrompt.slice(0, Math.floor(this.progress() * ePrompt.length)); }
+          }, 12.4);
+          tl.to({ v: 0 }, { v: 1, duration: 0.05, onComplete: function () { eEl.textContent = ""; } }, 13.6);
+          tl.to("#s02-echo-ask", { opacity: 1, y: 0, duration: 0.3 }, 13.65);
+          tl.to("#s02-echo-wait", { opacity: 1, y: 0, duration: 0.3 }, 14.3);
+
+          // 14.6: 38s countdown condensed into 3.0s
+          tl.to("#s02-countdown-pill", { opacity: 1, duration: 0.2 }, 14.6);
+          const cdEl = document.getElementById("s02-cd-val");
+          tl.to({ p: 0 }, {
+            p: 1, duration: 2.8, ease: "none",
+            onUpdate: function () {
+              const sec = Math.max(0, Math.round(38 * (1 - this.progress())));
+              cdEl.textContent = "00:" + String(sec).padStart(2, "0");
+            }
+          }, 14.7);
+          tl.to("#s02-countdown-pill", { opacity: 0, duration: 0.2 }, 17.55);
+
+          // 17.6: 7391 photo arrives & punches in dramatically!
+          tl.to("#s02-echo-7391", { opacity: 1, y: 0, duration: 0.3 }, 17.6);
+          tl.to(["#s02-scrcpy", "#s02-claude-win"], { opacity: 0, duration: 0.3 }, 18.15);
+          tl.to("#s02-glass-lightbox", { opacity: 1, scale: 1, duration: 0.4, ease: "power2.out" }, 18.2);
+          tl.to(cam, { x: -420, y: -230, scale: 1.48, duration: 2.8, ease: "power2.inOut" }, 19.2);
+          tl.to(cam, { x: 0, y: 0, scale: 1, duration: 0.9, ease: "power2.inOut" }, 28.5);
+          tl.to("#s02-glass-lightbox", { opacity: 0, duration: 0.35 }, 28.8);
+          tl.to(["#s02-scrcpy", "#s02-claude-win"], { opacity: 1, duration: 0.35 }, 28.9);
+
+          // 31.2: Claude final 1095-day verdict
+          tl.to("#s02-c-a2", { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 31.2);
+          tl.to(cam, { x: -640, y: -320, scale: 1.45, duration: 1.4, ease: "power2.inOut" }, 32.0);
+
+          window.__timelines["s02-forensics"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

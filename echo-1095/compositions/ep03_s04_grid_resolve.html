@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="../assets/shared/stage.css" />
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          background: #0b0f17;
+        }
+        .topo-panel {
+          background: #0e1525;
+          border: 1px solid #334155;
+          border-left: 5px solid #f59e0b;
+          border-radius: 14px;
+          padding: 14px 18px;
+          color: #e2e8f0;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+        .legal-card {
+          background: #ecfdf5;
+          border: 2px solid #10b981;
+          border-radius: 12px;
+          padding: 14px 18px;
+          color: #064e3b;
+        }
+        .rematch-bar {
+          height: 76px;
+          padding: 12px 16px;
+          background: #151923;
+          border-top: 1px solid var(--echo-border);
+          display: flex;
+          align-items: center;
+        }
+        .rematch-btn {
+          width: 100%;
+          height: 46px;
+          border-radius: 12px;
+          background: #1e293b;
+          border: 2px solid #f59e0b;
+          color: #fef3c7;
+          font-size: 16px;
+          font-weight: 800;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+        #ep03-s04-static-flash {
+          position: absolute;
+          inset: 0;
+          background: rgba(255, 255, 255, 0.25);
+          pointer-events: none;
+          z-index: 80;
+        }
+        #ep03-s04-end-card {
+          position: absolute;
+          inset: 0;
+          background: #04060a;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 16px;
+          z-index: 95;
+        }
+      </style>
+
+      <div id="root" data-composition-id="ep03-s04-grid-resolve" data-width="1920" data-height="1080">
+        <div id="ep03-s04-cam" class="scene-camera">
+          <div class="desktop-grid-glow"></div>
+
+          <!-- Left: Scrcpy Echo Ready for Decisive Final Click -->
+          <div class="scrcpy-window" id="ep03-s04-scrcpy">
+            <div class="scrcpy-titlebar">
+              <span>Scrcpy · Mi_Old_2023 (USB)</span>
+              <span style="color:#f87171;">PEER DECEASED · 31.4% RETRY</span>
+            </div>
+            <div class="phone-screen">
+              <div class="phone-statusbar"><span>01:45</span><span>2023.05.20</span></div>
+              <div class="echo-header">
+                <div class="echo-peer">
+                  <div class="echo-peer-id">已匹配：#7942 (苏晚)</div>
+                  <div class="echo-peer-sub">第 3 次（也是最后一次）重连赌注</div>
+                </div>
+                <div class="echo-badge" style="color:#fca5a5;border-color:#ef4444;">OFFLINE</div>
+              </div>
+              <div class="echo-chat-body" style="justify-content:center;align-items:center;text-align:center;gap:14px;">
+                <div style="font-size:15px;color:#cbd5e1;padding:0 18px;line-height:1.6;">
+                  “这一次，换你活到 2026 年。”
+                </div>
+                <div style="font-family:var(--font-mono);font-size:13px;color:#fbbf24;background:rgba(245,158,11,0.12);padding:6px 14px;border-radius:999px;border:1px solid rgba(245,158,11,0.35);">
+                  预计接通概率：31.4%
+                </div>
+              </div>
+              <div class="rematch-bar">
+                <div class="rematch-btn" id="ep03-s04-rematch">↻ 重新匹配（赌这 30%）</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Claude Power Grid Refusal + Hospital Principle -->
+          <div class="claude-window" id="ep03-s04-claude">
+            <div class="claude-titlebar">
+              <div class="claude-brand">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.2">
+                  <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" />
+                </svg>
+                <span>Claude</span>
+              </div>
+              <div class="claude-model-pill">Safety & Civil Topology</div>
+            </div>
+            <div class="claude-body" style="padding:22px 44px 12px;gap:14px;">
+              <div class="claude-user-msg" id="ep03-s04-u1" style="font-size:16px;">
+                不管剩 30% 还是 1%，我要按重新匹配！重连后你立刻写脚本黑进 2023 年市政电网把整个南区全断电——只要能救下我们两个人，管它违不违规！
+              </div>
+
+              <div class="claude-assistant-msg" id="ep03-s04-refuse">
+                <div class="claude-thinking-row" style="color:#b45309;font-weight:700;">已思考 2 秒 › 拒绝入侵公共电网指令</div>
+                <div class="topo-panel">
+                  <div style="font-family:var(--font-mono);font-size:13px;color:#fbbf24;">▶ 2023 年南区 10kV 支线供电拓扑图</div>
+                  <svg viewBox="0 0 820 140" width="100%" height="135" style="background:#050810;border-radius:10px;border:1px solid #1e293b;">
+                    <rect x="24" y="46" width="150" height="48" rx="8" fill="#1e293b" stroke="#60a5fa" stroke-width="2" />
+                    <text x="42" y="75" fill="#e2e8f0" font-size="14" font-family="NotoSansSC">南区 10kV 变电站</text>
+                    <line x1="174" y1="70" x2="310" y2="70" stroke="#f59e0b" stroke-width="3" />
+                    <rect x="310" y="20" width="170" height="42" rx="8" fill="#172554" stroke="#38bdf8" stroke-width="2" />
+                    <text x="334" y="46" fill="#bae6fd" font-size="14" font-family="NotoSansSC">地下通道 2 号箱</text>
+                    <path d="M240 70 L240 106 L530 106" fill="none" stroke="#ef4444" stroke-width="3" />
+                    <rect x="530" y="18" width="260" height="44" rx="8" fill="#450a0a" stroke="#ef4444" stroke-width="2" />
+                    <text x="550" y="45" fill="#fecaca" font-size="14" font-family="NotoSansSC">妇幼保健院（备用切换）</text>
+                    <rect x="530" y="82" width="260" height="44" rx="8" fill="#450a0a" stroke="#ef4444" stroke-width="2" />
+                    <text x="550" y="109" fill="#fecaca" font-size="14" font-family="NotoSansSC">市一院老院区 · 抢救室电源</text>
+                  </svg>
+                  <div style="font-size:15px;line-height:1.5;color:#e2e8f0;">
+                    我拒绝不是在背诵冰冷条款。盲目拉闸断电，你救了通道里的人，<strong>可能瞬间停掉抢救室的备用切换电源。</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="claude-assistant-msg" id="ep03-s04-legal">
+                <div class="legal-card">
+                  <div style="font-weight:800;font-size:16px;">✓ 2023.05.17 100% 合法、零伤亡完整替代方案已就绪</div>
+                  <div style="font-size:15px;margin-top:4px;">已定位公开政务归档：可在一天内同时合法拆弹、封仓并抓获程峰。如果你准备好了赌这 30%——<strong>按下它吧。我在。</strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="ep03-s04-static-flash"></div>
+
+          <div class="taskbar" id="ep03-s04-tb">
+            <div class="tb-left"><div class="tb-weather"><span>✳</span><span>合法替代方案已编译就绪</span></div></div>
+            <div class="tb-center"><div class="tb-app active">📱</div><div class="tb-app active">✳</div></div>
+            <div class="tb-right"><span>拼</span><span>23:31 · 2026/05/16</span></div>
+          </div>
+
+          <svg class="ui-cursor" id="ep03-s04-cursor" viewBox="0 0 28 32">
+            <path d="M3 2 L3 25 L9 19 L14 29 L18 27 L13 17 L22 17 Z" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+          </svg>
+
+          <!-- Episode 3 End Card -->
+          <div id="ep03-s04-end-card">
+            <div style="font-family:var(--font-serif);font-size:52px;font-weight:700;color:#f8fafc;letter-spacing:0.08em;">第三集 完</div>
+            <div style="font-family:var(--font-mono);font-size:20px;color:#fbbf24;">RE-ANCHORING · 31.4% GAMBLE</div>
+            <div style="font-size:22px;color:#94a3b8;margin-top:12px;">最终章：《6 分钟，60 个字，与 +1095 天》</div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          const tl = gsap.timeline({ paused: true });
+          const cam = "#ep03-s04-cam";
+          const cur = "#ep03-s04-cursor";
+
+          gsap.set(cam, { x: 0, y: 0, scale: 1 });
+          gsap.set(cur, { x: 880, y: 600 });
+          gsap.set("#ep03-s04-u1", { opacity: 0, y: 12 });
+          gsap.set("#ep03-s04-refuse", { opacity: 0, y: 14 });
+          gsap.set("#ep03-s04-legal", { opacity: 0, y: 14 });
+          gsap.set("#ep03-s04-static-flash", { opacity: 0 });
+          gsap.set("#ep03-s04-end-card", { opacity: 0 });
+
+          tl.to("#ep03-s04-u1", { opacity: 1, y: 0, duration: 0.45 }, 0.6);
+          tl.to("#ep03-s04-refuse", { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 11.153);
+          tl.to("#ep03-s04-legal", { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 23.279);
+
+          // Cursor moves resolutely onto Rematch button & clicks
+          tl.to(cur, { x: 365, y: 928, duration: 1.5, ease: "power2.inOut" }, 32.5);
+          tl.to("#ep03-s04-rematch", { scale: 0.94, backgroundColor: "#d97706", duration: 0.12, yoyo: true, repeat: 1 }, 35.059);
+          tl.to("#ep03-s04-static-flash", { opacity: 1, duration: 0.08, yoyo: true, repeat: 5 }, 35.3);
+
+          // 36.159: Fade underlying UI cleanly -> End card
+          tl.to(["#ep03-s04-scrcpy", "#ep03-s04-claude", "#ep03-s04-tb", "#ep03-s04-cursor"], { opacity: 0, duration: 0.2 }, 36.05);
+          tl.to("#ep03-s04-end-card", { opacity: 1, duration: 0.45 }, 36.159);
+
+          window.__timelines["ep03-s04-grid-resolve"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

@@ -1,0 +1,1254 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="../assets/shared/stage_v7.css" />
+    <script src="../assets/shared/v7_engine.js"></script>
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          background: #060b16;
+        }
+        #ep4-flash {
+          position: absolute;
+          inset: 0;
+          background: rgba(224, 242, 254, 0.28);
+          pointer-events: none;
+          z-index: 60;
+        }
+        #ep4-echo-app {
+          position: absolute;
+          inset: 32px 0 16px 0;
+          display: flex;
+          flex-direction: column;
+          background: #0b0e15;
+          z-index: 10;
+        }
+        #ep4-webcam {
+          position: absolute;
+          top: 44px;
+          left: 200px;
+          width: 1520px;
+          height: 856px;
+          background: #0b0f17;
+          border: 1px solid rgba(148, 163, 184, 0.36);
+          border-radius: 14px;
+          box-shadow: 0 34px 96px rgba(0, 0, 0, 0.88);
+          overflow: hidden;
+          display: flex;
+          flex-direction: column;
+          z-index: 54;
+        }
+        .wc-bar {
+          height: 44px;
+          background: #151d2c;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+          padding: 0 20px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          font-family: var(--font-mono);
+          font-size: 14px;
+          color: #cbd5e1;
+        }
+        .wc-stage {
+          position: relative;
+          flex: 1;
+          background: #05070b;
+          overflow: hidden;
+        }
+        .wc-stage img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+        }
+        #ep4-ink-svg {
+          position: absolute;
+          left: 28%;
+          top: 13%;
+          width: 56%;
+          height: 76%;
+        }
+        #ep4-end-card {
+          position: absolute;
+          inset: 0;
+          background: radial-gradient(circle at 50% 42%, #1a1816 0%, #050507 80%);
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 18px;
+          z-index: 95;
+          pointer-events: none;
+        }
+        .ep4-file-bubble {
+          background: #172336;
+          border: 1px solid rgba(217, 119, 87, 0.65);
+          border-radius: 12px;
+          padding: 10px 12px;
+          display: flex;
+          flex-direction: column;
+          gap: 4px;
+        }
+        .ep4-live-timer {
+          font-family: var(--font-mono);
+          font-size: 16.5px;
+          font-weight: 800;
+          padding: 4px 13px;
+          border-radius: 999px;
+          letter-spacing: 0.02em;
+        }
+        .ep4-live-timer.wait {
+          background: #fef3c7;
+          color: #92400e;
+          border: 1px solid #fcd34d;
+        }
+        .ep4-live-timer.soon {
+          background: #ffedd5;
+          color: #9a3412;
+          border: 1px solid #fb923c;
+        }
+        .ep4-live-timer.open {
+          background: #dcfce7;
+          color: #166534;
+          border: 1.5px solid #16a34a;
+          box-shadow: 0 0 12px rgba(22, 163, 74, 0.35);
+        }
+        .ep4-live-timer.crit {
+          background: #fee2e2;
+          color: #b91c1c;
+          border: 1.5px solid #dc2626;
+          box-shadow: 0 0 14px rgba(220, 38, 38, 0.42);
+        }
+        .ep4-live-timer.dead {
+          background: #f1f5f9;
+          color: #475569;
+          border: 1px solid #cbd5e1;
+        }
+      </style>
+
+      <div id="root" data-composition-id="ep04-full" data-width="1920" data-height="1080">
+        <div id="ep4-cam" class="win11-stage">
+          <svg class="win11-bloom-svg" viewBox="0 0 1920 1080" fill="none">
+            <path d="M980 540 C1080 310, 1460 280, 1540 520 C1610 740, 1280 910, 1020 760 C820 645, 890 360, 1140 240" stroke="rgba(96,165,250,0.22)" stroke-width="48" stroke-linecap="round" />
+          </svg>
+
+          <!-- ============== ONE UNBROKEN CLAUDE DESKTOP WINDOW ============== -->
+          <div class="claude-window-v3" id="ep4-claude">
+            <div class="claude-topbar-v3" data-layout-allow-occlusion="true">
+              <div class="claude-top-left">
+                <svg id="ep4-top-star" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.4">
+                  <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" />
+                </svg>
+                <span>Echo_1095 · 第 3 轮最终脉冲通道</span>
+              </div>
+              <div class="w11-caption-btns"><span>—</span><span>□</span><span>×</span></div>
+            </div>
+
+            <div class="claude-thread-viewport" id="ep4-claude-vp" data-layout-allow-overflow="true">
+              <div class="claude-thread-inner" id="ep4-claude-thread" data-layout-allow-occlusion="true">
+                <!-- Continuity card -->
+                <div class="claude-ai-turn">
+                  <div class="cl-live-alert terra">
+                    <span>⚡</span>
+                    <span>第 3 轮重连已接通（2023.05.16 22:40）· 当前丢包 67% · 图片通道瘫痪 · 剩余窗口 06:00</span>
+                  </div>
+                </div>
+
+                <!-- TURN 1: TWO-STAGE CHANNEL CRISIS (1A 67% Word-by-Word + 4-Burst Fuse Wall -> 1B Pulse-Window Eureka!) -->
+                <div class="claude-user-turn" id="ep4-u1">长消息直接发不出去！我拆成一个词一个词发也不行吗？只剩六分钟了，怎么把整套方案全传过去？</div>
+
+                <!-- STAGE 1A: Sampling 67% Loss + 4-Packet Thermal Fuse Wall -->
+                <div class="claude-ai-turn" id="ep4-a1a">
+                  <div class="cl-think-pill" id="ep4-th1a-box">
+                    <svg class="cl-star-inline" id="ep4-th1a-star" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.4"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" /></svg>
+                    <span id="ep4-th1a-label">正在思考…</span>
+                  </div>
+                  <div class="claude-pre-prose" id="ep4-pre1a"></div>
+                  <div class="cl-tool-card" id="ep4-tc1a">
+                    <div class="cl-tool-header"><span id="ep4-tc1a-hdr">正在使用工具</span><span>⌄</span></div>
+                    <div class="cl-tool-list">
+                      <div class="cl-tool-item" id="ep4-tc1a-i1">
+                        <div class="cl-tool-left">
+                          <div class="cl-step-icon">📉</div>
+                          <div class="cl-step-copy">
+                            <div class="cl-step-title">采样 67% 丢包信道误码率与旧回环剩余发包熔断上限</div>
+                            <div class="cl-step-sub" id="ep4-tc1a-s1">常态发短词照样碎乱码（完整率 33%）· 每发 1 包加剧热崩，6 分钟上限仅 4 次发射</div>
+                          </div>
+                        </div>
+                        <div class="cl-step-state running" id="ep4-tc1a-st1"></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="ep-card" id="ep4-art1a" style="gap:7px;padding:10px 14px;">
+                    <div class="ep-card-head">
+                      <span>CHANNEL DIAGNOSTIC · 为什么不能“一个词一个词慢慢发”</span>
+                      <span class="ep-pill red">双瓶颈 · 限发 4 次</span>
+                    </div>
+                    <div class="ep-grid-3">
+                      <div class="ep-stat-tile danger">
+                        <span class="ep-stat-lbl">常态短词完整率</span>
+                        <span class="ep-stat-val" id="ep4-mtu-rate">仅 33%</span>
+                      </div>
+                      <div class="ep-stat-tile warn">
+                        <span class="ep-stat-lbl">6 分钟熔断上限</span>
+                        <span class="ep-stat-val">仅 4 次</span>
+                      </div>
+                      <div class="ep-stat-tile">
+                        <span class="ep-stat-lbl">单帧承载上限</span>
+                        <span class="ep-stat-val" style="font-size:19px;color:#991b1b;">≤ 34 汉字</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="claude-prose-v3" id="ep4-stream1a"></div>
+                </div>
+
+                <!-- STAGE 1B: "……等等！" Burst-Fading Periodicity Discovery + 3 Rescue Frames + 1 Open User Slot! -->
+                <div class="claude-ai-turn" id="ep4-a1b">
+                  <div class="cl-think-pill" id="ep4-th1b-box">
+                    <svg class="cl-star-inline" id="ep4-th1b-star" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.4"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" /></svg>
+                    <span id="ep4-th1b-label">正在思考…</span>
+                  </div>
+                  <div class="claude-pre-prose" id="ep4-pre1b"></div>
+                  <div class="cl-tool-card" id="ep4-tc1b">
+                    <div class="cl-tool-header"><span id="ep4-tc1b-hdr">正在使用工具</span><span>⌄</span></div>
+                    <div class="cl-tool-list">
+                      <div class="cl-tool-item" id="ep4-tc1b-i1">
+                        <div class="cl-tool-left">
+                          <div class="cl-step-icon">📡</div>
+                          <div class="cl-step-copy">
+                            <div class="cl-step-title">信道信噪比突发衰落周期探测与脉冲窗锁相</div>
+                            <div class="cl-step-sub" id="ep4-tc1b-s1">检出每 ~80 秒存在 1.8 秒清澈脉冲窗（共 4 窗）· 窗内 ≤34 字送达率跃升至 98.5%</div>
+                          </div>
+                        </div>
+                        <div class="cl-step-state running" id="ep4-tc1b-st1"></div>
+                      </div>
+                      <div class="cl-tool-item" id="ep4-tc1b-i2">
+                        <div class="cl-tool-left">
+                          <div class="cl-step-icon">🏛</div>
+                          <div class="cl-step-copy">
+                            <div class="cl-step-title">信息论极限短帧编码：立信 + 督查抓人 + 95598 封箱（3 帧完结）</div>
+                            <div class="cl-step-sub" id="ep4-tc1b-s2">3 条应急黄金短帧编码完成 · 第 4 次脉冲窗留空给你自己</div>
+                          </div>
+                        </div>
+                        <div class="cl-step-state running" id="ep4-tc1b-st2"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="ep-card" id="ep4-art1b" style="gap:7px;padding:10px 14px;">
+                    <div class="ep-card-head">
+                      <span>INFORMATION THEORY · 4 次低丢包脉冲窗发射台（第 5 次即熔断）</span>
+                      <span class="ep-pill sage" id="ep4-win-pill">脉冲窗送达率 98.5%</span>
+                    </div>
+                    <div class="ep-plot-box" data-layout-allow-occlusion="true" style="padding:6px 10px 4px;">
+                      <div class="ep-plot-top" data-layout-allow-occlusion="true">
+                        <span data-layout-allow-occlusion="true">6 分钟内仅余 4 道清澈脉冲窗（每窗 1.8s · 提前填好卡点发射）</span>
+                        <span class="ep4-live-timer wait" id="ep4-live-timer">等待脉冲窗同步…</span>
+                      </div>
+                      <svg viewBox="0 0 640 72" style="width:100%;height:118px;display:block;">
+                        <rect x="61" y="6" width="58" height="60" rx="5" fill="rgba(22,101,52,0.14)" stroke="#166534" stroke-width="1.4" stroke-dasharray="3 2" />
+                        <text x="90" y="43" text-anchor="middle" fill="#166534" font-size="13" font-family="CascadiaMono, monospace" font-weight="700">WIN #1</text>
+                        <rect x="211" y="6" width="58" height="60" rx="5" fill="rgba(22,101,52,0.14)" stroke="#166534" stroke-width="1.4" stroke-dasharray="3 2" />
+                        <text x="240" y="43" text-anchor="middle" fill="#166534" font-size="13" font-family="CascadiaMono, monospace" font-weight="700">WIN #2</text>
+                        <rect x="361" y="6" width="58" height="60" rx="5" fill="rgba(22,101,52,0.14)" stroke="#166534" stroke-width="1.4" stroke-dasharray="3 2" />
+                        <text x="390" y="43" text-anchor="middle" fill="#166534" font-size="13" font-family="CascadiaMono, monospace" font-weight="700">WIN #3</text>
+                        <rect x="511" y="6" width="58" height="60" rx="5" fill="rgba(217,119,87,0.16)" stroke="#d97757" stroke-width="1.6" stroke-dasharray="3 2" />
+                        <text x="540" y="43" text-anchor="middle" fill="#9f4124" font-size="13" font-family="CascadiaMono, monospace" font-weight="700">WIN #4</text>
+                        <path id="ep4-snr-path" d="M 10 58 L 52 56 L 68 16 L 112 18 L 128 59 L 198 57 L 218 15 L 262 17 L 278 60 L 348 58 L 368 16 L 412 18 L 428 60 L 498 58 L 518 17 L 562 19 L 580 60 L 630 59" fill="none" stroke="#d97757" stroke-width="2.6" stroke-dasharray="960" stroke-dashoffset="960" />
+                        <line id="ep4-scan-line" x1="22" y1="4" x2="22" y2="68" stroke="#16a34a" stroke-width="2.4" opacity="0" />
+                        <circle id="ep4-scan-dot" cx="22" cy="58" r="5" fill="#16a34a" stroke="#ffffff" stroke-width="1.8" opacity="0" />
+                      </svg>
+                    </div>
+
+                    <!-- 3 Claude Rescue Frames + 1 Open Personal Slot! -->
+                    <div class="burst-list">
+                      <div class="burst-row" id="ep4-bf1">
+                        <div class="burst-idx">[1/4]</div>
+                        <div>
+                          <div class="burst-msg"><span id="ep4-win1-quote" class="copy-quote-hl">我从三年后2026来！23:05来电灯闪3下+10086短信，信我照做救命。</span></div>
+                          <div class="burst-sub">32 字 · 交代「三年后」身份 + 60 秒物理立信</div>
+                        </div>
+                        <div class="burst-state" id="ep4-bs1">QUEUED</div>
+                      </div>
+                      <div class="burst-row" id="ep4-bf2">
+                        <div class="burst-idx">[2/4]</div>
+                        <div>
+                          <div class="burst-msg"><span id="ep4-win2-quote" class="copy-quote-hl">明早8点把0.42Hz立交桥造假作业+程峰投省安全生产督查专线。</span></div>
+                          <div class="burst-sub">31 字 · 5.17 驻点直通受理 → 当日联合公安抓人</div>
+                        </div>
+                        <div class="burst-state" id="ep4-bs2">QUEUED</div>
+                      </div>
+                      <div class="burst-row" id="ep4-bf3">
+                        <div class="burst-idx">[3/4]</div>
+                        <div>
+                          <div class="burst-msg"><span id="ep4-win3-quote" class="copy-quote-hl">明早远拍北侧通道2号箱底渗液拨95598报酸蚀漏电封箱，绝别靠近。</span></div>
+                          <div class="burst-sub">33 字 · 仅断 0.4kV 开关 QF-02 换箱，不影响医院母线</div>
+                        </div>
+                        <div class="burst-state" id="ep4-bs3">QUEUED</div>
+                      </div>
+                      <div class="burst-row" id="ep4-bf4">
+                        <div class="burst-idx">[4/4]</div>
+                        <div>
+                          <div class="burst-msg" id="ep4-bm4" style="color:#6b645a;font-weight:500;">[ 留空 · 最终窗自由短帧（≤ 34 字 · 发后永断）]</div>
+                          <div class="burst-sub" id="ep4-bsub4">不属应急指令 · 最后一道脉冲窗，留给你自己写给她</div>
+                        </div>
+                        <div class="burst-state" id="ep4-bs4">OPEN</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="claude-prose-v3" id="ep4-stream1b"></div>
+                </div>
+
+                <!-- ACT 3: ZERO CASUALTIES TIMELINE CLOSURE -->
+                <div class="claude-ai-turn" id="ep4-a2">
+                  <div class="cl-live-alert safe">
+                    <span>✓</span>
+                    <span>最终世界线归档清单 · 全部风险节点已闭合 · 零伤亡 · 全程合规</span>
+                  </div>
+                  <div class="cl-artifact-card" id="ep4-art-closure">
+                    <div class="cl-art-title"><span>世界线最终收束对照（2023.05.17–19）</span><span style="color:#166534;">ZERO CASUALTIES</span></div>
+                    <div class="cc-diff-box">
+                      <div class="cc-diff-del" id="ep4-cl1">－ 5.19 21:40  地下通道漏电，苏晚身亡（已抹除）</div>
+                      <div class="cc-diff-del" id="ep4-cl2">－ 5.19 21:55  地下通道漏电，周砚身亡（已抹除）</div>
+                      <div class="cc-diff-del" id="ep4-cl3">－ 5.19 21:54  北侧通道挑闸遭电弧击伤，苏晚昏迷三年（已抹除）</div>
+                      <div class="cc-diff-add" id="ep4-cl4">＋ 5.17 11:20  电力 95598 仅断 0.4kV 开关 QF-02 换箱，拔除 5.15 暗线与黑盒</div>
+                      <div class="cc-diff-add" id="ep4-cl5">＋ 5.17 17:30  省安全生产专项督查组联合公安刑拘程峰</div>
+                      <div class="cc-diff-add" id="ep4-cl6">＋ 5.19 21:40  南区暴雨，北侧地下通道正常通行，零事故</div>
+                    </div>
+                  </div>
+                  <div class="claude-prose-v3" id="ep4-stream2"></div>
+                </div>
+
+                <!-- ACT 4: POST-CREDIT TWIST -> STEP-BY-STEP +1095 DAYS VERIFICATION! -->
+                <div class="claude-ai-turn" id="ep4-a3">
+                  <div class="cl-live-alert terra" id="ep4-plus-alert">
+                    <span>🔮</span>
+                    <span id="ep4-plus-txt">底层端口异常：旧机 USB 捕获到全新逆向握手包 · 正在校验时间戳偏移…</span>
+                  </div>
+                  <div class="cl-think-pill" id="ep4-th2-box">
+                    <svg class="cl-star-inline" id="ep4-th2-star" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.4"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" /></svg>
+                    <span id="ep4-th2-label">正在思考…</span>
+                  </div>
+                  <div class="claude-pre-prose" id="ep4-pre3"></div>
+                  <div class="cl-tool-card" id="ep4-tc2">
+                    <div class="cl-tool-header"><span id="ep4-tc2-hdr">正在使用工具</span><span>⌄</span></div>
+                    <div class="cl-tool-list">
+                      <div class="cl-tool-item" id="ep4-tc2-i1">
+                        <div class="cl-tool-left">
+                          <div class="cl-step-icon">⏳</div>
+                          <div class="cl-step-copy">
+                            <div class="cl-step-title">解析新建回环隧道 TCP/NTP 绝对时间戳偏移量</div>
+                            <div class="cl-step-sub" id="ep4-tc2-s1">偏移符号反转：Δt = +94,608,000 s（+1095.0 天）· 接入源 2029.05.16</div>
+                          </div>
+                        </div>
+                        <div class="cl-step-state running" id="ep4-tc2-st1"></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="ep-card" id="ep4-art3">
+                    <div class="ep-card-head">
+                      <span>KERNEL HANDSHAKE · 新建回环隧道时差校对</span>
+                      <span class="ep-pill terra" id="ep4-delta-pill">校对偏移符号…</span>
+                    </div>
+                    <div class="ep-grid-3">
+                      <div class="ep-stat-tile">
+                        <span class="ep-stat-lbl">2023 旧信道 (-1095d)</span>
+                        <span class="ep-stat-val" style="font-size:18.5px;color:#57524a;">已永久闭合</span>
+                      </div>
+                      <div class="ep-stat-tile warn">
+                        <span class="ep-stat-lbl">新隧道时差校对</span>
+                        <span class="ep-stat-val" id="ep4-delta-val">-1095 天</span>
+                      </div>
+                      <div class="ep-stat-tile ok">
+                        <span class="ep-stat-lbl">当前链路完整率</span>
+                        <span class="ep-stat-val">100.0%</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="claude-prose-v3" id="ep4-stream3a"></div>
+                  <div class="claude-prose-v3" id="ep4-stream3b" style="margin-top:4px;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="claude-input-area-v3">
+              <div class="claude-composer-v3">
+                <div class="claude-composer-text">
+                  <span id="ep4-c-ph" style="color:#332f2a;">回复 Claude…</span><span id="ep4-c-typed"></span><span class="caret" id="ep4-c-caret"></span>
+                </div>
+                <div class="claude-composer-footer-v3">
+                  <div class="composer-tools-left"><span>+</span><span>☷</span><span>◷</span></div>
+                  <div class="composer-tools-right">
+                    <span>Claude</span>
+                    <div class="claude-send-btn" id="ep4-c-send">↑</div>
+                  </div>
+                </div>
+                <div class="sogou-ime-v4" id="ep4-c-sogou" data-layout-allow-overlap="true" style="bottom:112px;left:16px;">
+                  <div class="sogou-pinyin" id="ep4-c-py">c</div>
+                  <div class="sogou-cands" id="ep4-c-cands"><span class="sel">1.长</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ============== ONE UNBROKEN CRACKED PHONE ============== -->
+          <div class="phone-rig" id="ep4-phone-rig">
+            <div class="phone-chassis">
+              <div class="phone-btn-vol"></div>
+              <div class="phone-btn-pwr"></div>
+              <div class="phone-oled">
+                <div class="phone-earpiece"></div>
+                <div class="phone-punch-hole"></div>
+                <div class="phone-notch-row">
+                  <span id="ep4-ptime">22:40</span>
+                  <span id="ep4-pstat">无服务 · Wi-Fi · 28%</span>
+                </div>
+
+                <div id="ep4-echo-app">
+                  <div class="echo-header" data-layout-allow-occlusion="true">
+                    <div>
+                      <div class="echo-peer-id" id="ep4-peer">已匹配：#7942</div>
+                      <div class="echo-peer-sub" id="ep4-peer-sub">第 3 轮 · 仅限超短纯文本 · 06:00</div>
+                    </div>
+                    <div class="echo-badge" id="ep4-badge">67% LOSS</div>
+                  </div>
+                  <div class="echo-chat-body" id="ep4-p-vp" data-layout-allow-overflow="true">
+                    <div class="echo-chat-scroll" id="ep4-p-scroll" data-layout-allow-occlusion="true">
+                      <div class="echo-date-pill" data-layout-allow-occlusion="true">── 第 3 轮重连 · 2023年5月16日 ──</div>
+                      <div class="msg-row them" id="ep4-m1" data-layout-allow-occlusion="true">
+                        <div class="msg-bubble" data-layout-allow-occlusion="true">外面雷<span class="msg-corrupt-byte">[□□]</span>停电了，<span class="msg-corrupt-byte">[□□□]</span>下好黑……刚才群里说有暴雨<span class="msg-corrupt-byte">[□]</span>警？<div class="msg-err-tag">CRC 受损 67% · 图片通道已瘫痪</div></div>
+                        <div class="msg-time">22:40</div>
+                      </div>
+                      <div class="msg-row me" id="ep4-m2" data-layout-allow-occlusion="true">
+                        <div class="msg-bubble" style="background:#334155;color:#cbd5e1;" data-layout-allow-occlusion="true">我是三年后的周砚，程峰在5月15日用强酸蚀破了北侧通道2号箱主缆，而且他伪造了2022年立交桥数据…</div>
+                        <div class="msg-err-tag" style="text-align:right;" data-layout-allow-occlusion="true">✕ 发送失败 · 长包校验超限 (MTU 截断)</div>
+                      </div>
+
+                      <!-- 3 Rescue Frames + 1 Personal Frame! -->
+                      <div class="msg-row me" id="ep4-m3" data-layout-allow-occlusion="true">
+                        <div class="msg-bubble" data-layout-allow-occlusion="true">我从三年后2026来！23:05来电灯闪3下+10086短信，信我照做救命。</div>
+                        <div class="msg-time" data-layout-allow-occlusion="true">23:04 · WIN #1 送达 ✓</div>
+                      </div>
+                      <div class="msg-row them" id="ep4-m4" data-layout-allow-occlusion="true">
+                        <div class="msg-bubble" data-layout-allow-occlusion="true"><span class="msg-corrupt-byte">[□]</span>真闪了！！你是三年后<span class="msg-corrupt-byte">[□□]</span>快说！！</div>
+                        <div class="msg-time" data-layout-allow-occlusion="true">23:05</div>
+                      </div>
+                      <div class="msg-row me" id="ep4-m5" data-layout-allow-occlusion="true">
+                        <div class="msg-bubble" data-layout-allow-occlusion="true">明早8点把0.42Hz立交桥造假作业+程峰投省安全生产督查专线。</div>
+                        <div class="msg-time" data-layout-allow-occlusion="true">23:05 · WIN #2 送达 ✓</div>
+                      </div>
+                      <div class="msg-row me" id="ep4-m6" data-layout-allow-occlusion="true">
+                        <div class="msg-bubble" data-layout-allow-occlusion="true">明早远拍北侧通道2号箱底渗液拨95598报酸蚀漏电封箱，绝别靠近。</div>
+                        <div class="msg-time" data-layout-allow-occlusion="true">23:05 · WIN #3 送达 ✓</div>
+                      </div>
+                      <div class="msg-row them" id="ep4-m7" data-layout-allow-occlusion="true">
+                        <div class="msg-bubble" data-layout-allow-occlusion="true">都记<span class="msg-corrupt-byte">[□]</span>下了！<span class="msg-corrupt-byte">[□□]</span>明早8点就<span class="msg-corrupt-byte">[□]</span>办！你叫什么<span class="msg-corrupt-byte">[□□]</span>三年后我怎么<span class="msg-corrupt-byte">[□]</span>找到你？</div>
+                        <div class="msg-time" data-layout-allow-occlusion="true">23:06 · 丢包 89%</div>
+                      </div>
+                      <div class="msg-row me" id="ep4-m8" data-layout-allow-occlusion="true">
+                        <div class="msg-bubble" style="background:#d97757;" data-layout-allow-occlusion="true">我叫周砚！发完就断联，借《城市管网图志》88页画猫留联系，2026见。</div>
+                        <div class="msg-time" data-layout-allow-occlusion="true">23:06 · WIN #4 压哨送达 ✓</div>
+                      </div>
+                      <div id="ep4-offline" style="background:rgba(148,163,184,0.16);border:1px solid #64748b;border-radius:10px;padding:8px;text-align:center;font-family:var(--font-mono);font-size:14px;color:#cbd5e1;" data-layout-allow-occlusion="true">
+                        连接已永久终止 · 历史信道彻底闭合
+                      </div>
+
+                      <!-- POST-CREDIT +1095 DAYS (2029!) -->
+                      <div class="echo-date-pill" id="ep4-p29-pill" style="color:#f59e0b;border-color:rgba(245,158,11,0.4);">── 新接入：2029年5月16日 (+1095 天) ──</div>
+                      <div class="msg-row them" id="ep4-m9">
+                        <div class="msg-bubble">周砚，是我，苏晚。准确地说，是三年后——<strong>2029 年的我</strong>。</div>
+                        <div class="msg-time">22:41 · +1095 DAYS</div>
+                      </div>
+                      <div class="msg-row them" id="ep4-m10">
+                        <div class="msg-bubble">2026 年的你，刚在旧手机上救完 2023 年的我，对吧？别挂断——立刻把我传过去的加密压缩包在电脑上解开。</div>
+                        <div class="msg-time">22:41</div>
+                      </div>
+                      <div class="msg-row them" id="ep4-m11">
+                        <div class="msg-bubble">2029 年出大事了。这一次，换我从三年后向你求救——只有 2026 年能拦住它。</div>
+                        <div class="msg-time">22:42</div>
+                      </div>
+                      <div class="msg-row them" id="ep4-m12">
+                        <div class="ep4-file-bubble">
+                          <div style="font-family:var(--font-mono);font-size:15px;font-weight:700;color:#fed7aa;">📦 ARCHIVE_2029_URGENT.7z</div>
+                          <div style="font-family:var(--font-mono);font-size:13.5px;color:#94a3b8;">48.2 MB · 传输完整率 100% · 来信 #9014</div>
+                        </div>
+                        <div class="msg-time">22:42</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="echo-input-bar">
+                    <div class="echo-input-box"><span id="ep4-p-ph" style="color:#94a3b8;"></span><span id="ep4-p-typed"></span><span class="caret" id="ep4-p-caret"></span></div>
+                    <div class="echo-send-btn" id="ep4-p-send">发送</div>
+                    <div class="sogou-ime-v4" id="ep4-p-sogou" data-layout-allow-overlap="true" style="bottom:66px;left:14px;">
+                      <div class="sogou-pinyin" id="ep4-p-py">w</div>
+                      <div class="sogou-cands" id="ep4-p-cands"><span class="sel">1.我</span></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="android-nav-pill"></div>
+                <div class="phone-glass-glare"></div>
+                <svg class="phone-shatter-svg" viewBox="0 0 428 790" fill="none">
+                  <g stroke="rgba(0,0,0,0.55)" stroke-width="2.2" stroke-linecap="round">
+                    <path d="M388 54 L338 78 L292 74 L252 98" />
+                    <path d="M388 54 L412 112 L398 156" />
+                    <path d="M26 680 L76 650 L128 660 L178 630" />
+                  </g>
+                  <g stroke="rgba(225,242,255,0.62)" stroke-width="1.05" stroke-linecap="round">
+                    <path d="M388 54 L338 78 L292 74 L252 98" />
+                    <path d="M388 54 L412 112 L398 156" />
+                    <path d="M26 680 L76 650 L128 660 L178 630" />
+                  </g>
+                </svg>
+              </div>
+            </div>
+            <svg class="usb-cable-svg" viewBox="0 0 660 180" fill="none">
+              <path d="M 227 56 C 227 104, 290 112, 658 112" stroke="rgba(0,0,0,0.65)" stroke-width="15" stroke-linecap="round" />
+              <path d="M 227 54 C 227 102, 290 110, 658 110" stroke="#222938" stroke-width="10.5" stroke-linecap="round" />
+              <path d="M 227 54 C 227 102, 290 110, 658 110" stroke="rgba(148,163,184,0.34)" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round" />
+              <rect x="213" y="-2" width="28" height="8" rx="2" fill="#94a3b8" />
+              <rect x="208" y="4" width="38" height="38" rx="6" fill="#2b3344" stroke="#64748b" stroke-width="1" />
+              <rect x="218" y="42" width="18" height="16" rx="3" fill="#171d29" />
+              <circle id="ep4-led" cx="227" cy="22" r="3.5" fill="#f59e0b" />
+            </svg>
+          </div>
+
+          <!-- Desktop Camera App: Book Endpage Blue-Black Ink Miracle -->
+          <div id="ep4-webcam">
+            <div class="wc-bar">
+              <span>📷 《城市管网图志》TU99-041 · 末页扉页 · 2023.05.18 蓝黑钢笔手写</span>
+              <div class="w11-caption-btns dark" id="ep4-wc-close"><span>—</span><span>□</span><span>×</span></div>
+            </div>
+            <div class="wc-stage">
+              <img id="ep4-endpage-img" src="assets/images/book_endpage_phone.png" alt="末页手写" style="filter: brightness(1.68) contrast(1.06) saturate(1.08);" />
+              <svg id="ep4-ink-svg" viewBox="0 0 640 520" fill="none">
+                <text x="36" y="88" fill="#132e5e" font-size="22" font-family="NotoSerifSC, serif" font-weight="600">2023.05.18 · 钢笔手写</text>
+                <text x="36" y="148" fill="#102954" font-size="28" font-family="NotoSerifSC, serif" font-weight="700">周砚，事办完了，一切平安。</text>
+                <text x="36" y="204" fill="#132e5e" font-size="22.5" font-family="NotoSerifSC, serif" font-weight="600">那天发完最后一条你就断联了，所以写进书里回你。</text>
+                <text x="36" y="254" fill="#132e5e" font-size="22.5" font-family="NotoSerifSC, serif" font-weight="600">小猫画在第 88 页了，如果三年后的你正看着这行字——</text>
+                <text x="36" y="304" fill="#132e5e" font-size="23.5" font-family="NotoSerifSC, serif" font-weight="600">留给 2026 年的你：</text>
+                <text x="64" y="388" fill="#0f254d" font-size="44" font-family="CascadiaMono, monospace" font-weight="700" letter-spacing="2">138 - 0517 - 7942</text>
+                <text x="372" y="454" fill="#102954" font-size="28" font-family="NotoSerifSC, serif" font-weight="700">—— 苏晚</text>
+              </svg>
+            </div>
+          </div>
+
+          <div id="ep4-flash"></div>
+
+          <div class="win11-taskbar" id="ep4-tb">
+            <div class="w11-tb-left">
+              <div class="w11-weather-pill"><span id="ep4-w-ico">☀</span><span id="ep4-weather">26°C 晴 · 第 3 轮窗口 06:00</span></div>
+            </div>
+            <div class="w11-tb-center">
+              <div class="w11-tb-icon">⊞</div>
+              <div class="w11-search-pill"><span>🔍</span><span>搜索</span></div>
+              <div class="w11-tb-icon">📁</div>
+              <div class="w11-tb-icon" id="ep4-cam-icon" title="相机">📷</div>
+              <div class="w11-tb-icon active">✳</div>
+            </div>
+            <div class="w11-tb-right">
+              <span>^</span><span>📶</span><span>🔊</span><span>中</span>
+              <div class="w11-clock"><span id="ep4-tb-time">23:32</span><span id="ep4-tb-date">2026/5/16</span></div>
+            </div>
+          </div>
+
+          <div class="copy-kbd-pill" id="ep4-copy-pill" data-layout-allow-overlap="true">Ctrl + C · 已复制</div>
+          <svg class="ui-cursor" id="ep4-cursor" viewBox="0 0 28 32">
+            <path d="M3 2 L3 25 L9 19 L14 29 L18 27 L13 17 L22 17 Z" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+          </svg>
+        </div>
+
+        <!-- Opening Prologue -->
+        <div class="prologue-screen" id="ep4-prologue">
+          <div class="prologue-slide" id="ep4-pro-s1">
+            <div class="prologue-meta">前情提要 · 最终章《6 分钟，4 次脉冲，与 +1095 天》</div>
+            <div class="prologue-title">她察觉了我强装轻松的告别，在 110 堵车时独自守在北侧通道口拦人。</div>
+            <div class="prologue-rule"></div>
+            <div class="prologue-sub">为了拦住对面南口喊不住的我，她情急之下用湿伞柄强挑 2 号箱急停闸引发短路断电——救了我一命，自己却在市一院老院区昏迷整整三年。</div>
+          </div>
+          <div class="prologue-slide" id="ep4-pro-s2">
+            <div class="prologue-meta">2026.05.16 · 晚 23:32</div>
+            <div class="prologue-title">Claude 用 3D 实景和 10kV 电路图拦住了我拉总闸的冲动，主动找出合法零伤亡双通道。</div>
+            <div class="prologue-rule"></div>
+            <div class="prologue-sub">我按下了成功率只有 <span class="prologue-accent">4.7%</span> 的最后一次重新匹配。</div>
+          </div>
+        </div>
+
+        <!-- 5 Bottom-Safe-Zone Zhou Yan Inner Monologues (自言自语) -->
+        <div class="mono-overlay-v4" id="ep4-mono-reconn3" data-layout-allow-overlap="true">
+          <div class="mono-overlay-line">接通了……4.7%，我们赢下这一赌了！可丢包率冲到了 67%，只剩最后六分钟……</div>
+        </div>
+        <div class="mono-overlay-v4" id="ep4-mono-panic" data-layout-allow-overlap="true">
+          <div class="mono-overlay-line">发不出去……连一句话都撑不住！难不成拆成一个词一个词往外发？</div>
+        </div>
+        <div class="mono-overlay-v4" id="ep4-mono-last18" data-layout-allow-overlap="true">
+          <div class="mono-overlay-line">发完这条信道就会永久熔断，她再也回不了消息了……但桌上那本《城市管网图志》还在！让她写在第 88 页，我此刻就能收到回信。</div>
+        </div>
+        <div class="mono-overlay-v4" id="ep4-mono-closure" data-layout-allow-overlap="true">
+          <div class="mono-overlay-line">三条死亡和昏迷记录……全抹除了。程峰被抓，2 号箱换掉了，5 月 19 号夜里零事故……我们真的做到了？</div>
+        </div>
+        <div class="mono-overlay-v4" id="ep4-mono-warm" data-layout-allow-overlap="true">
+          <div class="mono-overlay-line">这一次，我们都平平安安地活到了 2026 年。明天醒来，就拨通这个号码。</div>
+        </div>
+        <div class="mono-overlay-v4" id="ep4-mono-led29" data-layout-allow-overlap="true">
+          <div class="mono-overlay-line">……等等，2023 年的历史信道不是已经永久关了吗？数据线上的灯，怎么又亮了？！</div>
+        </div>
+
+        <!-- Grand Finale Card -->
+        <div id="ep4-end-card">
+          <div style="font-family:var(--font-mono);font-size:18px;letter-spacing:0.22em;color:#e89b7c;">ECHO : ±1095</div>
+          <div style="font-family:var(--font-serif);font-size:62px;font-weight:700;color:#faf8f3;letter-spacing:0.12em;">《1095 天的回声》</div>
+          <div style="width:88px;height:2px;background:linear-gradient(90deg,transparent,#d97757,transparent);"></div>
+          <div style="font-size:20px;color:#cbd5e1;letter-spacing:0.08em;">第一季 完 · 感谢观看</div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          const tl = gsap.timeline({ paused: true });
+          const cam = "#ep4-cam";
+          const cur = V7.createCursor("#ep4-cursor", 960, 480);
+
+          const pTyped = document.getElementById("ep4-p-typed");
+          const pPh = document.getElementById("ep4-p-ph");
+          const cTyped = document.getElementById("ep4-c-typed");
+          const cPh = document.getElementById("ep4-c-ph");
+          const ptimeEl = document.getElementById("ep4-ptime");
+          const pstatEl = document.getElementById("ep4-pstat");
+          const peerEl = document.getElementById("ep4-peer");
+          const peerSub = document.getElementById("ep4-peer-sub");
+          const badgeEl = document.getElementById("ep4-badge");
+          const ledEl = document.getElementById("ep4-led");
+          const tbTimeEl = document.getElementById("ep4-tb-time");
+          const weatherEl = document.getElementById("ep4-weather");
+          const pSendEl = document.getElementById("ep4-p-send");
+
+          const phoneVp = document.getElementById("ep4-p-vp");
+          const claudeVp = document.getElementById("ep4-claude-vp");
+
+          gsap.set(cam, { x: 0, y: 0, scale: 1 });
+          gsap.set(["#ep4-phone-rig", "#ep4-claude", "#ep4-tb"], { opacity: 0 });
+          gsap.set(["#ep4-flash", "#ep4-p-caret", "#ep4-p-sogou", "#ep4-c-caret", "#ep4-c-sogou"], { opacity: 0 });
+          gsap.set("#ep4-webcam", { opacity: 0, scale: 0.96 });
+          gsap.set(["#ep4-ink-svg", "#ep4-end-card"], { opacity: 0 });
+          gsap.set(["#ep4-mono-reconn3", "#ep4-mono-panic", "#ep4-mono-last18", "#ep4-mono-closure", "#ep4-mono-warm", "#ep4-mono-led29"], { opacity: 0 });
+          gsap.set(["#ep4-cl1", "#ep4-cl2", "#ep4-cl3", "#ep4-cl4", "#ep4-cl5", "#ep4-cl6"], { opacity: 0 });
+          gsap.set("#ep4-prologue", { opacity: 1 });
+          gsap.set("#ep4-pro-s1", { opacity: 1, y: 0 });
+          gsap.set("#ep4-pro-s2", { opacity: 0, y: 12 });
+
+          function addMono(sel, at, holdDur = 3.1) {
+            tl.to(["#ep4-claude", "#ep4-phone-rig"], { filter: "brightness(0.84)", duration: 0.4 }, at);
+            tl.to(sel, { opacity: 1, duration: 0.42 }, at + 0.1);
+            tl.to(sel, { opacity: 0, duration: 0.36 }, at + 0.52 + holdDur);
+            tl.to(["#ep4-claude", "#ep4-phone-rig"], { filter: "brightness(1)", duration: 0.36 }, at + 0.56 + holdDur);
+            return at + 0.96 + holdDur;
+          }
+
+          const worldStates = [
+            { at: 0, ptime: "22:40", pstat: "无服务 · Wi-Fi · 28%", peer: "已匹配：#7942", sub: "第 3 轮 · 仅限超短纯文本 · 06:00", badge: "67% LOSS", led: "#f59e0b", tbTime: "23:32", weather: "26°C 晴 · 第 3 轮窗口 06:00", offline: false },
+          ];
+          function pushState(at, patch) {
+            const prev = worldStates[worldStates.length - 1];
+            worldStates.push({ ...prev, ...patch, at });
+          }
+
+          // =========================================================================
+          // PROLOGUE (0.0s -> 9.4s)
+          // =========================================================================
+          tl.fromTo("#ep4-pro-s1", { scale: 0.992 }, { scale: 1.022, duration: 4.35, ease: "none" }, 0);
+          tl.to("#ep4-pro-s1", { opacity: 0, y: -8, duration: 0.5, ease: "power2.in" }, 4.4);
+          tl.to("#ep4-pro-s2", { opacity: 1, y: 0, duration: 0.65, ease: "power2.out" }, 4.95);
+          tl.fromTo("#ep4-pro-s2", { scale: 0.992 }, { scale: 1.02, duration: 3.85, ease: "none" }, 4.95);
+          tl.to("#ep4-pro-s2", { opacity: 0, y: -8, duration: 0.5, ease: "power2.in" }, 8.85);
+          tl.to("#ep4-prologue", { opacity: 0, duration: 0.72, ease: "power2.inOut" }, 9.05);
+          tl.to(["#ep4-phone-rig", "#ep4-claude", "#ep4-tb"], { opacity: 1, duration: 0.68, ease: "power2.out" }, 9.1);
+
+          // =========================================================================
+          // ACT 1: Hell Channel MTU Wall -> Two-Stage Burst Window Discovery!
+          // =========================================================================
+          const act1At = 10.1;
+          tl.to(cam, { ...V7.camPhoneFocus(), duration: 0.55, ease: "power2.out" }, act1At);
+          V7.revealEl(tl, "#ep4-m1", act1At + 0.3, { eventTag: "pop-m1" });
+
+          const mReconnEnd = addMono("#ep4-mono-reconn3", act1At + 1.9, 3.0);
+
+          const p1Aim = cur.moveTo(tl, 270, 819, mReconnEnd + 0.15, { duration: 0.52 });
+          // AUDIT_PAIR: p1Res -> ep4-m2
+          const p1Res = V7.addPinyinTyping(tl, {
+            start: p1Aim + 0.06,
+            typedEl: pTyped,
+            imeEl: document.getElementById("ep4-p-sogou"),
+            pyEl: document.getElementById("ep4-p-py"),
+            candsEl: document.getElementById("ep4-p-cands"),
+            caretEl: document.getElementById("ep4-p-caret"),
+            charDur: 0.028,
+            commitPause: 0.032,
+            baseLeft: 14,
+            maxLeft: 185,
+            charWidth: 11,
+            segments: [
+              { py: "wo'shi'san'nian'hou'de", cands: ["1.我是三年后的", "2.窝是三", "3.握是"], commit: "我是三年后的" },
+              { py: "zhou'yan", cands: ["1.周砚", "2.周燕", "3.周炎"], commit: "周砚" },
+              { raw: "，" },
+              { py: "cheng'feng'zai", cands: ["1.程峰在", "2.成风在", "3.城风"], commit: "程峰在" },
+              { raw: "5" },
+              { py: "yue", cands: ["1.月", "2.越", "3.约"], commit: "月" },
+              { raw: "15" },
+              { py: "ri'yong'qiang'suan", cands: ["1.日用强酸", "2.日永强", "3.日拥"], commit: "日用强酸" },
+              { py: "shi'po'le'bei'ce", cands: ["1.蚀破了北侧", "2.时破了", "3.是破"], commit: "蚀破了北侧" },
+              { py: "tong'dao", cands: ["1.通道", "2.同道", "3.通到"], commit: "通道" },
+              { raw: "2" },
+              { py: "hao'xiang'zhu'lan", cands: ["1.号箱主缆", "2.好箱主", "3.耗箱"], commit: "号箱主缆" },
+              { raw: "，" },
+              { py: "er'qie'ta'wei'zao'le", cands: ["1.而且他伪造了", "2.而切他", "3.儿且"], commit: "而且他伪造了" },
+              { raw: "2022" },
+              { py: "nian'li'jiao'qiao", cands: ["1.年立交桥", "2.年理交", "3.念立"], commit: "年立交桥" },
+              { py: "shu'ju", cands: ["1.数据", "2.数句", "3.输据"], commit: "数据" },
+              { raw: "…" },
+            ],
+          });
+          const p1Send = V7.addSendClick(tl, {
+            start: p1Res.endTime + 0.1,
+            cursor: cur,
+            btnX: 432,
+            btnY: 819,
+            moveDur: 0.28,
+            sendBtnEl: "#ep4-p-send",
+            typedEl: pTyped,
+            caretEl: document.getElementById("ep4-p-caret"),
+            fullText: p1Res.fullText,
+          });
+          V7.revealEl(tl, "#ep4-m2", p1Send + 0.05, { eventTag: "fail-mtu" });
+
+          const mPanicEnd = addMono("#ep4-mono-panic", p1Send + 1.85, 3.1);
+
+          // Ask Claude how to transmit under 67% loss!
+          const ask1At = mPanicEnd + 0.25;
+          tl.to(cam, { ...V7.camClaudeComposer(), duration: 0.52, ease: "power2.inOut" }, ask1At);
+          const c1Aim = cur.moveTo(tl, 1180, 912, ask1At + 0.14, { duration: 0.56 });
+          // AUDIT_PAIR: c1Res -> ep4-u1
+          const c1Res = V7.addPinyinTyping(tl, {
+            start: c1Aim + 0.06,
+            typedEl: cTyped,
+            placeholderEl: cPh,
+            imeEl: document.getElementById("ep4-c-sogou"),
+            pyEl: document.getElementById("ep4-c-py"),
+            candsEl: document.getElementById("ep4-c-cands"),
+            caretEl: document.getElementById("ep4-c-caret"),
+            charDur: 0.034,
+            commitPause: 0.038,
+            baseLeft: 16,
+            maxLeft: 540,
+            charWidth: 16,
+            segments: [
+              { py: "chang'xiao'xi", cands: ["1.长消息", "2.常消息", "3.场消"], commit: "长消息" },
+              { py: "zhi'jie'fa'bu'chu'qu", cands: ["1.直接发不出去", "2.直接法", "3.直结"], commit: "直接发不出去" },
+              { raw: "！" },
+              { py: "wo'chai'cheng'yi'ge'ci", cands: ["1.我拆成一个词", "2.窝拆成", "3.握拆"], commit: "我拆成一个词" },
+              { py: "yi'ge'ci'fa", cands: ["1.一个词发", "2.一个次", "3.一格"], commit: "一个词发" },
+              { py: "ye'bu'xing'ma", cands: ["1.也不行吗", "2.也不星", "3.夜不"], commit: "也不行吗" },
+              { raw: "？" },
+              { py: "zhi'sheng'liu'fen'zhong'le", cands: ["1.只剩六分钟了", "2.直声六", "3.纸绳"], commit: "只剩六分钟了" },
+              { raw: "，" },
+              { py: "zen'me'ba'zheng'tao", cands: ["1.怎么把整套", "2.怎没把", "3.增么"], commit: "怎么把整套" },
+              { py: "fang'an'quan'chuan'guo'qu", cands: ["1.方案全传过去", "2.放案全", "3.方安"], commit: "方案全传过去" },
+              { raw: "？" },
+            ],
+          });
+          const c1Send = V7.addSendClick(tl, {
+            start: c1Res.endTime + 0.12,
+            cursor: cur,
+            btnX: 1789,
+            btnY: 942,
+            moveDur: 0.38,
+            sendBtnEl: "#ep4-c-send",
+            typedEl: cTyped,
+            placeholderEl: cPh,
+            caretEl: document.getElementById("ep4-c-caret"),
+            fullText: c1Res.fullText,
+          });
+          V7.revealEl(tl, "#ep4-u1", c1Send + 0.04);
+          tl.to(cam, { ...V7.camClaudeReply(), duration: 0.5, ease: "power2.inOut" }, c1Send + 0.08);
+          V7.revealEl(tl, "#ep4-a1a", c1Send + 0.24);
+
+          // STAGE 1A: Grim MTU Diagnostic Wall
+          const th1aEnd = V7.addClaudeThinkPill(tl, {
+            start: c1Send + 0.34,
+            pillEl: "#ep4-th1a-box",
+            starEl: "#ep4-th1a-star",
+            topStarEl: "#ep4-top-star",
+            labelEl: document.getElementById("ep4-th1a-label"),
+            dur: 1.4,
+            finalSecs: 2,
+          });
+          const pre1aEnd = V7.addClaudeStream(tl, {
+            start: th1aEnd + 0.08,
+            containerEl: document.getElementById("ep4-pre1a"),
+            charsPerSec: 26,
+            html: "别急，我先采样一下当前 67% 丢包信道的单帧承载上限，看看硬传到底会卡在哪里。",
+          });
+          const tc1aEnd = V7.addRefToolCard(tl, {
+            start: pre1aEnd + 0.12,
+            cardEl: "#ep4-tc1a",
+            headerEl: document.getElementById("ep4-tc1a-hdr"),
+            doneHeaderText: "使用了 1 个工具",
+            steps: [
+              { itemEl: document.getElementById("ep4-tc1a-i1"), subEl: document.getElementById("ep4-tc1a-s1"), stateEl: document.getElementById("ep4-tc1a-st1"), dur: 1.55 },
+            ],
+          });
+          V7.revealEl(tl, "#ep4-art1a", pre1aEnd + 0.22);
+          const st1aEnd = V7.addClaudeStream(tl, {
+            start: tc1aEnd + 0.25,
+            containerEl: document.getElementById("ep4-stream1a"),
+            charsPerSec: 23,
+            html: "千万别拆词硬发，周砚！常态 67% 丢包下，发短词一样会碎成乱码；更致命的是每发一包都会加重旧回环热崩——<strong>六分钟内上限只够发 4 次，第 5 次信道直接永久熔断！</strong>",
+          });
+
+          // STAGE 1B: "……等等！" Burst-Fading Periodicity Eureka + 4 Golden Short Frames!
+          const a1bAt = st1aEnd + 1.05;
+          V7.revealEl(tl, "#ep4-a1b", a1bAt);
+          const th1bEnd = V7.addClaudeThinkPill(tl, {
+            start: a1bAt + 0.2,
+            pillEl: "#ep4-th1b-box",
+            starEl: "#ep4-th1b-star",
+            topStarEl: "#ep4-top-star",
+            labelEl: document.getElementById("ep4-th1b-label"),
+            dur: 1.8,
+            finalSecs: 3,
+          });
+          const pre1bEnd = V7.addClaudeStream(tl, {
+            start: th1bEnd + 0.08,
+            containerEl: document.getElementById("ep4-pre1b"),
+            charsPerSec: 26,
+            html: "……等等！周砚，别慌！看刚才抓下来的底层信噪比采样波形——这 67% 丢包根本不是均匀随机噪声，而是<strong>周期性突发衰落</strong>！我立刻做频谱锁相！",
+          });
+          const tc1bEnd = V7.addRefToolCard(tl, {
+            start: pre1bEnd + 0.12,
+            cardEl: "#ep4-tc1b",
+            headerEl: document.getElementById("ep4-tc1b-hdr"),
+            doneHeaderText: "使用了 2 个工具",
+            steps: [
+              { itemEl: document.getElementById("ep4-tc1b-i1"), subEl: document.getElementById("ep4-tc1b-s1"), stateEl: document.getElementById("ep4-tc1b-st1"), dur: 1.65 },
+              { itemEl: document.getElementById("ep4-tc1b-i2"), subEl: document.getElementById("ep4-tc1b-s2"), stateEl: document.getElementById("ep4-tc1b-st2"), dur: 1.55 },
+            ],
+          });
+          V7.revealEl(tl, "#ep4-art1b", pre1bEnd + 0.22);
+          tl.to("#ep4-snr-path", { strokeDashoffset: 0, duration: 2.5, ease: "power1.inOut" }, pre1bEnd + 0.4);
+          const st1bEnd = V7.addClaudeStream(tl, {
+            start: tc1bEnd + 0.25,
+            containerEl: document.getElementById("ep4-stream1b"),
+            charsPerSec: 23,
+            html: "漂亮！六分钟里每隔 ~80 秒有一道 1.8 秒「清澈脉冲窗」，刚好够发满 4 次，每窗 ≤34 字送达率高达 <strong>98.5%</strong>！<br/>我把立信、省督查抓人、95598 封箱压缩进了前 <strong>3 条应急短帧</strong>——最后第 4 道窗口我留空给你，想对她说什么由你自己写。卡点发第 1 帧！",
+          });
+
+          // =========================================================================
+          // ACT 2: LIVE MILLISECOND PULSE-WINDOW COUNTDOWN + PRE-FILLED PRECISION FIRING (ALL 4 FRAMES!)
+          // =========================================================================
+          const burstAt = st1bEnd + 1.1;
+          tl.to(cam, { x: 0, y: 0, scale: 1, duration: 0.55, ease: "power2.inOut" }, burstAt);
+          pushState(burstAt, { sub: "脉冲窗倒计时同步中… · ARMED", badge: "BURST TX", led: "#16a34a" });
+
+          const setFrameState = (at, idx, stateClass, label) => {
+            tl.to({ f: 0 }, {
+              f: 1, duration: 0.05,
+              onUpdate: function () {
+                if (this.progress() < 0.5) return;
+                const row = document.getElementById("ep4-bf" + idx);
+                const st = document.getElementById("ep4-bs" + idx);
+                row.className = "burst-row " + stateClass;
+                st.textContent = label;
+              },
+            }, at);
+          };
+
+          // --- WIN #1: Pre-paste via Ctrl+C/Ctrl+V -> hover Send -> window opens -> PRECISION FIRE! ---
+          setFrameState(burstAt + 0.1, 1, "active", "ARMED #1");
+          // AUDIT_PAIR: p2Res -> ep4-m3
+          const p2Res = V7.addCopyPasteToPhone(tl, {
+            start: burstAt + 0.18,
+            text: "我从三年后2026来！23:05来电灯闪3下+10086短信，信我照做救命。",
+            quoteEl: "#ep4-win1-quote",
+            cursor: cur,
+            typedEl: pTyped,
+            caretEl: document.getElementById("ep4-p-caret"),
+            pillEl: "#ep4-copy-pill",
+            dragStartX: 689,
+            dragEndX: 1272,
+            dragY: 312,
+            inputX: 270,
+            inputY: 819,
+          });
+          // Hover cursor onto Send button BEFORE WIN #1 opens -> wait 0.45s watching countdown hit 0.00s -> FIRE!
+          const w1Aim = cur.moveTo(tl, 432, 819, p2Res.endTime + 0.02, { duration: 0.24 });
+          const win1Open = w1Aim + 0.42;
+          const p2Send = V7.addSendClick(tl, {
+            start: win1Open + 0.14,
+            cursor: cur,
+            btnX: 432,
+            btnY: 819,
+            moveDur: 0.06,
+            sendBtnEl: "#ep4-p-send",
+            typedEl: pTyped,
+            caretEl: document.getElementById("ep4-p-caret"),
+            fullText: p2Res.fullText,
+          });
+          V7.revealEl(tl, "#ep4-m3", p2Send + 0.04, { eventTag: "send-m3" });
+          setFrameState(p2Send + 0.06, 1, "sent", "已送达 ✓");
+
+          const flashAt = p2Send + 0.85;
+          pushState(flashAt, { ptime: "23:05", tbTime: "23:35" });
+          tl.to("#ep4-flash", { opacity: 1, duration: 0.09, yoyo: true, repeat: 5 }, flashAt);
+          tl.to("#ep4-flash", { opacity: 0, duration: 0.06 }, flashAt + 0.58);
+          V7.revealEl(tl, "#ep4-m4", flashAt + 0.65, { eventTag: "pop-m4" });
+
+          // --- WIN #2: Pre-paste [2/4] via Ctrl+C/Ctrl+V -> hover Send -> WIN #2 opens -> PRECISION FIRE! ---
+          const f2Start = flashAt + 2.1;
+          setFrameState(f2Start, 2, "active", "ARMED #2");
+          // AUDIT_PAIR: p2bRes -> ep4-m5
+          const p2bRes = V7.addCopyPasteToPhone(tl, {
+            start: f2Start + 0.08,
+            text: "明早8点把0.42Hz立交桥造假作业+程峰投省安全生产督查专线。",
+            quoteEl: "#ep4-win2-quote",
+            cursor: cur,
+            typedEl: pTyped,
+            caretEl: document.getElementById("ep4-p-caret"),
+            pillEl: "#ep4-copy-pill",
+            dragStartX: 689,
+            dragEndX: 1223,
+            dragY: 393,
+            inputX: 270,
+            inputY: 819,
+          });
+          const w2Aim = cur.moveTo(tl, 432, 819, p2bRes.endTime + 0.02, { duration: 0.24 });
+          const win2Open = w2Aim + 0.38;
+          const p2bSend = V7.addSendClick(tl, {
+            start: win2Open + 0.14,
+            cursor: cur,
+            btnX: 432,
+            btnY: 819,
+            moveDur: 0.06,
+            sendBtnEl: "#ep4-p-send",
+            typedEl: pTyped,
+            caretEl: document.getElementById("ep4-p-caret"),
+            fullText: p2bRes.fullText,
+          });
+          V7.revealEl(tl, "#ep4-m5", p2bSend + 0.04, { eventTag: "send-m5" });
+          setFrameState(p2bSend + 0.06, 2, "sent", "已送达 ✓");
+
+          // --- WIN #3: Pre-paste [3/4] via Ctrl+C/Ctrl+V -> hover Send -> WIN #3 opens -> PRECISION FIRE! ---
+          const f3Start = p2bSend + 0.9;
+          setFrameState(f3Start, 3, "active", "ARMED #3");
+          // AUDIT_PAIR: p2cRes -> ep4-m6
+          const p2cRes = V7.addCopyPasteToPhone(tl, {
+            start: f3Start + 0.08,
+            text: "明早远拍北侧通道2号箱底渗液拨95598报酸蚀漏电封箱，绝别靠近。",
+            quoteEl: "#ep4-win3-quote",
+            cursor: cur,
+            typedEl: pTyped,
+            caretEl: document.getElementById("ep4-p-caret"),
+            pillEl: "#ep4-copy-pill",
+            dragStartX: 689,
+            dragEndX: 1260,
+            dragY: 474,
+            inputX: 270,
+            inputY: 819,
+          });
+          const w3Aim = cur.moveTo(tl, 432, 819, p2cRes.endTime + 0.02, { duration: 0.24 });
+          const win3Open = w3Aim + 0.38;
+          const p2cSend = V7.addSendClick(tl, {
+            start: win3Open + 0.14,
+            cursor: cur,
+            btnX: 432,
+            btnY: 819,
+            moveDur: 0.06,
+            sendBtnEl: "#ep4-p-send",
+            typedEl: pTyped,
+            caretEl: document.getElementById("ep4-p-caret"),
+            fullText: p2cRes.fullText,
+          });
+          V7.revealEl(tl, "#ep4-m6", p2cSend + 0.04, { eventTag: "send-m6" });
+          setFrameState(p2cSend + 0.06, 3, "sent", "已送达 ✓");
+
+          pushState(p2cSend + 1.35, { ptime: "23:06", badge: "89% LOSS", sub: "最终脉冲窗 · 发后永久熔断", led: "#dc2626" });
+          V7.revealEl(tl, "#ep4-m7", p2cSend + 1.4, { eventTag: "pop-m7" });
+
+          // Clear book-reply logic monologue: she CANNOT reply on Echo after WIN #4, so the desk book IS her reply box!
+          const mLast18End = addMono("#ep4-mono-last18", p2cSend + 3.6, 3.6);
+
+          // --- WIN #4 (CLIMAX!): Keep full desktop visible so viewer sees BOTH live countdown AND frantic hand-typing -> buzzer-beater send at 0.22s left! ---
+          const f4At = mLast18End + 0.2;
+          setFrameState(f4At + 0.05, 4, "active", "FINAL WIN");
+          const p3Aim = cur.moveTo(tl, 270, 819, f4At + 0.1, { duration: 0.45 });
+          // AUDIT_PAIR: p3Res -> ep4-m8
+          const p3Res = V7.addPinyinTyping(tl, {
+            start: p3Aim + 0.06,
+            typedEl: pTyped,
+            imeEl: document.getElementById("ep4-p-sogou"),
+            pyEl: document.getElementById("ep4-p-py"),
+            candsEl: document.getElementById("ep4-p-cands"),
+            caretEl: document.getElementById("ep4-p-caret"),
+            charDur: 0.032,
+            commitPause: 0.036,
+            baseLeft: 14,
+            maxLeft: 185,
+            charWidth: 11,
+            segments: [
+              { py: "wo'jiao'zhou'yan", cands: ["1.我叫周砚", "2.窝叫周", "3.握叫"], commit: "我叫周砚" },
+              { raw: "！" },
+              { py: "fa'wan'jiu'duan'lian", cands: ["1.发完就断联", "2.法完就", "3.罚完"], commit: "发完就断联" },
+              { raw: "，" },
+              { py: "jie", cands: ["1.借", "2.接", "3.结"], commit: "借" },
+              { raw: "《" },
+              { py: "cheng'shi'guan'wang'tu'zhi", cands: ["1.城市管网图志", "2.成事管", "3.呈示"], commit: "城市管网图志" },
+              { raw: "》88" },
+              { py: "ye'hua'mao", cands: ["1.页画猫", "2.夜画猫", "3.业画"], commit: "页画猫" },
+              { py: "liu'lian'xi", cands: ["1.留联系", "2.流联系", "3.刘联"], commit: "留联系" },
+              { raw: "，2026" },
+              { py: "jian", cands: ["1.见", "2.建", "3.件"], commit: "见" },
+              { raw: "。" },
+            ],
+          });
+          // WIN #4 opens mid-typing and closes JUST 0.22s after he slams Send!
+          const p3Send = V7.addSendClick(tl, {
+            start: p3Res.endTime + 0.08,
+            cursor: cur,
+            btnX: 432,
+            btnY: 819,
+            moveDur: 0.24,
+            sendBtnEl: "#ep4-p-send",
+            typedEl: pTyped,
+            caretEl: document.getElementById("ep4-p-caret"),
+            fullText: p3Res.fullText,
+          });
+          const win4Close = p3Send + 0.22;
+          const win4Open = win4Close - 1.8;
+
+          V7.revealEl(tl, "#ep4-m8", p3Send + 0.05, { eventTag: "send-m8" });
+          tl.to({ u4: 0 }, {
+            u4: 1, duration: 0.05,
+            onUpdate: function () {
+              const sent = this.progress() >= 0.5;
+              const m4 = document.getElementById("ep4-bm4");
+              const s4 = document.getElementById("ep4-bsub4");
+              m4.textContent = sent ? "我叫周砚！发完就断联，借《城市管网图志》88页画猫留联系，2026见。" : "[ 留空 · 最终窗自由短帧（≤ 34 字 · 发后永断）]";
+              m4.style.color = sent ? "#1f1e1c" : "#6b645a";
+              m4.style.fontWeight = sent ? "700" : "500";
+              s4.textContent = sent ? "压哨送达 · 跨越三年的实体书回信约定" : "不属应急指令 · 最后一道脉冲窗，留给你自己写给她";
+            },
+          }, p3Send + 0.08);
+          setFrameState(p3Send + 0.1, 4, "sent", "压哨送达 ✓");
+
+          const offAt = win4Close + 0.55;
+          pushState(offAt, { badge: "CLOSED", sub: "历史信道已永久闭合 · 等待拔线", led: "#64748b", tbTime: "23:39", weather: "26°C 晴 · 2026 时间线已闭合", offline: true });
+          V7.revealEl(tl, "#ep4-offline", offAt, { display: "block", eventTag: "offline" });
+
+          // Bind Live Real-Time Millisecond Countdown & Waveform Scan Cursor across all 4 windows!
+          V7.addPulseWindowTimer(tl, {
+            start: burstAt,
+            end: offAt + 1.4,
+            scanLineEl: "#ep4-scan-line",
+            scanDotEl: "#ep4-scan-dot",
+            timerEl: "#ep4-live-timer",
+            windows: [
+              { open: win1Open, close: win1Open + 1.8 },
+              { open: win2Open, close: win2Open + 1.8 },
+              { open: win3Open, close: win3Open + 1.8 },
+              { open: win4Open, close: win4Close },
+            ],
+          });
+
+          // =========================================================================
+          // ACT 3: ZERO CASUALTIES CLOSURE (UNHURRIED + CLAUDE GUIDED!) -> BOOK MIRACLE!
+          // =========================================================================
+          const closeAt = offAt + 2.4;
+          tl.to(cam, { ...V7.camClaudeReply(), duration: 0.55, ease: "power2.inOut" }, closeAt);
+          V7.revealEl(tl, "#ep4-a2", closeAt + 0.2, { eventTag: "bul-closure" });
+          tl.to("#ep4-cl1", { opacity: 1, duration: 0.28 }, closeAt + 0.55);
+          tl.to("#ep4-cl2", { opacity: 1, duration: 0.28 }, closeAt + 1.25);
+          tl.to("#ep4-cl3", { opacity: 1, duration: 0.28 }, closeAt + 1.95);
+          tl.to("#ep4-cl4", { opacity: 1, duration: 0.3 }, closeAt + 2.75);
+          tl.to("#ep4-cl5", { opacity: 1, duration: 0.3 }, closeAt + 3.6);
+          tl.to("#ep4-cl6", { opacity: 1, duration: 0.3 }, closeAt + 4.45);
+
+          const mClosureEnd = addMono("#ep4-mono-closure", closeAt + 4.95, 2.9);
+
+          const st2End = V7.addClaudeStream(tl, {
+            start: mClosureEnd + 0.25,
+            containerEl: document.getElementById("ep4-stream2"),
+            charsPerSec: 20,
+            html: "全部风险节点已闭合，零伤亡，全程合规：5 月 17 日上午电力 95598 只拉下 0.4kV 开关 QF-02 安全换箱，彻底拔除了 5.15 酸蚀暗线与黑盒，市一院 10kV 母线零影响；当晚省督查组联合公安刑拘程峰，5 月 19 日暴雨夜北侧通道平安通行。<br/>顺便一提——你显示器底下那本《城市管网图志》的末页墨迹刚刚更新了。<strong>后面的内容属于你的私人通信，我就不调取摄像头看了。自己翻吧，周砚。</strong>",
+          });
+
+          // Open Book Endpage Camera -> Bright Sunlit Blue-Black Ink Phone Number Reveal!
+          const bookOpenAt = st2End + 1.6;
+          tl.to(cam, { x: 0, y: 0, scale: 1, duration: 0.45, ease: "power2.out" }, bookOpenAt);
+          const camHit = cur.moveTo(tl, 1022, 1054, bookOpenAt + 0.12, { duration: 0.56 });
+          tl.to("#ep4-cam-icon", { scale: 0.88, duration: 0.08, yoyo: true, repeat: 1 }, camHit);
+          tl.to(["#ep4-phone-rig", "#ep4-claude"], { opacity: 0, duration: 0.22 }, camHit + 0.08);
+          tl.to("#ep4-webcam", { opacity: 1, scale: 1, duration: 0.42, ease: "power2.out" }, camHit + 0.14);
+          tl.fromTo("#ep4-endpage-img", { scale: 1.0 }, { scale: 1.045, duration: 4.3, ease: "power1.inOut" }, camHit + 0.2);
+          tl.to("#ep4-ink-svg", { opacity: 0.94, duration: 2.5, ease: "power1.inOut" }, camHit + 0.65);
+
+          const warmAt = camHit + 4.8;
+          tl.to("#ep4-endpage-img", { filter: "brightness(1.42) contrast(1.05) saturate(1.06)", duration: 0.42 }, warmAt);
+          tl.to("#ep4-mono-warm", { opacity: 1, duration: 0.45 }, warmAt + 0.1);
+          tl.to("#ep4-mono-warm", { opacity: 0, duration: 0.35 }, warmAt + 3.5);
+          tl.to("#ep4-endpage-img", { filter: "brightness(1.68) contrast(1.06) saturate(1.08)", scale: 1.0, duration: 0.42, ease: "power2.inOut" }, warmAt + 3.55);
+
+          const wcCloseHit = cur.moveTo(tl, 1694, 66, warmAt + 3.85, { duration: 0.54 });
+          tl.to("#ep4-wc-close", { scale: 0.9, duration: 0.07, yoyo: true, repeat: 1 }, wcCloseHit);
+          tl.to("#ep4-webcam", { opacity: 0, scale: 0.94, duration: 0.42, ease: "power2.inOut" }, wcCloseHit + 0.1);
+          tl.to(["#ep4-phone-rig", "#ep4-claude"], { opacity: 1, duration: 0.36, ease: "power2.out" }, wcCloseHit + 0.18);
+
+          // =========================================================================
+          // ACT 4: SUSPENSEFUL POST-CREDIT TWIST -> LED BLINKS -> +1095 DAYS PROOF -> 2029 SU WAN!
+          // =========================================================================
+          const ledBlinkAt = wcCloseHit + 1.35;
+          pushState(ledBlinkAt, {
+            led: "#d97757",
+            tbTime: "23:41",
+            weather: "26°C 晴 · 检测到未知 USB 逆向握手",
+          });
+          const mLedEnd = addMono("#ep4-mono-led29", ledBlinkAt + 0.4, 3.1);
+
+          // Claude catches the handshake & verifies the flipped sign (+1095 DAYS!) step by step!
+          const verifyAt = mLedEnd + 0.2;
+          tl.to(cam, { ...V7.camClaudeReply(), duration: 0.55, ease: "power2.inOut" }, verifyAt);
+          V7.revealEl(tl, "#ep4-a3", verifyAt + 0.2, { eventTag: "alert-plus1095" });
+          const th2End = V7.addClaudeThinkPill(tl, {
+            start: verifyAt + 0.38,
+            pillEl: "#ep4-th2-box",
+            starEl: "#ep4-th2-star",
+            topStarEl: "#ep4-top-star",
+            labelEl: document.getElementById("ep4-th2-label"),
+            dur: 1.45,
+            finalSecs: 2,
+          });
+          const pre3End = V7.addClaudeStream(tl, {
+            start: th2End + 0.08,
+            containerEl: document.getElementById("ep4-pre3"),
+            charsPerSec: 24,
+            html: "周砚，先别拔数据线！连向 2023 年的信道确实永久闭合了——但在三秒前，旧机底层端口主动握上了一条我从没见过的全新连接。我立刻解析它的绝对时间偏移量……",
+          });
+          const tc2End = V7.addRefToolCard(tl, {
+            start: pre3End + 0.12,
+            cardEl: "#ep4-tc2",
+            headerEl: document.getElementById("ep4-tc2-hdr"),
+            doneHeaderText: "使用了 1 个工具",
+            steps: [
+              { itemEl: document.getElementById("ep4-tc2-i1"), subEl: document.getElementById("ep4-tc2-s1"), stateEl: document.getElementById("ep4-tc2-st1"), dur: 2.1 },
+            ],
+          });
+          V7.revealEl(tl, "#ep4-art3", pre3End + 0.22);
+          // Animate delta flipping from -1095 to +1095!
+          tl.to({ d: -1095 }, {
+            d: 1095, duration: 1.95, ease: "power2.inOut",
+            onUpdate: function () {
+              const p = this.progress();
+              const valEl = document.getElementById("ep4-delta-val");
+              const pillEl = document.getElementById("ep4-delta-pill");
+              const txtEl = document.getElementById("ep4-plus-txt");
+              if (p < 0.78) {
+                const v = Math.round(-1095 + p / 0.78 * 2190);
+                valEl.textContent = (v >= 0 ? "+" : "") + v + " 天";
+                pillEl.textContent = "校对偏移符号…";
+              } else {
+                valEl.textContent = "+1095 天";
+                pillEl.textContent = "Δt = +94,608,000 s (+1095.0 天)";
+                txtEl.textContent = "底层端口监控：旧机 USB 逆向握手完成 · 接入源：2029 年 5 月 16 日（+1095 天）";
+              }
+            },
+          }, pre3End + 0.35);
+
+          const st3aEnd = V7.addClaudeStream(tl, {
+            start: tc2End + 0.25,
+            containerEl: document.getElementById("ep4-stream3a"),
+            charsPerSec: 23,
+            html: "……符号不是负号。不是 -1095 天，是 <strong>+94,608,000 秒（+1095 天）</strong>——这条新连接的接入源，来自 <strong>2029 年 5 月 16 日</strong>！你手机屏幕亮了！",
+          });
+
+          // Pan to Phone -> 2029 Su Wan messages + ARCHIVE_2029_URGENT.7z!
+          const twistAt = st3aEnd + 1.1;
+          pushState(twistAt, {
+            ptime: "22:41",
+            tbTime: "23:41",
+            peer: "已匹配：#9014 (苏晚 · 2029)",
+            sub: "逆向握手成功 · +1095 DAYS",
+            badge: "+1095d",
+            led: "#d97757",
+            weather: "26°C 晴 · 检测到逆向握手 +1095d",
+            offline: false,
+          });
+          tl.to(cam, { ...V7.camPhoneFocus(), duration: 0.55, ease: "power2.inOut" }, twistAt);
+          const p29At = twistAt + 0.35;
+          V7.revealEl(tl, "#ep4-p29-pill", p29At, { display: "block" });
+          V7.revealEl(tl, "#ep4-m9", p29At + 0.35, { eventTag: "pop-m9" });
+          V7.revealEl(tl, "#ep4-m10", p29At + 2.45, { eventTag: "pop-m10" });
+          V7.revealEl(tl, "#ep4-m11", p29At + 4.65, { eventTag: "pop-m11" });
+          V7.revealEl(tl, "#ep4-m12", p29At + 6.4, { eventTag: "pop-m12" });
+
+          // Pull back to FULL DESKTOP -> Claude's iconic final line!
+          const clCloseAt = p29At + 7.9;
+          tl.to(cam, { x: 0, y: 0, scale: 1, duration: 0.65, ease: "power2.inOut" }, clCloseAt);
+          const st3bEnd = V7.addClaudeStream(tl, {
+            start: clCloseAt + 0.55,
+            containerEl: document.getElementById("ep4-stream3b"),
+            charsPerSec: 19,
+            html: "本地只读快照已重新就绪。<strong>准备好了，周砚。</strong>",
+          });
+
+          const endAt = st3bEnd + 3.0;
+          tl.to(["#ep4-phone-rig", "#ep4-claude", "#ep4-tb"], { opacity: 0, duration: 0.45 }, endAt);
+          tl.to("#ep4-end-card", { opacity: 1, duration: 0.65 }, endAt + 0.3);
+
+          const totalDur = Math.ceil((endAt + 5.6) * 2) / 2;
+
+          let lastWsState = null;
+          tl.to({ _ws: 0 }, {
+            _ws: 1, duration: totalDur, ease: "none",
+            onUpdate: function () {
+              const curT = this.progress() * totalDur;
+              let st = worldStates[0];
+              for (let i = 1; i < worldStates.length; i++) {
+                if (worldStates[i].at <= curT) st = worldStates[i];
+                else break;
+              }
+              if (st === lastWsState) return;
+              lastWsState = st;
+              ptimeEl.textContent = st.ptime;
+              pstatEl.textContent = st.pstat;
+              peerEl.textContent = st.peer;
+              peerSub.textContent = st.sub;
+              badgeEl.textContent = st.badge;
+              ledEl.setAttribute("fill", st.led);
+              tbTimeEl.textContent = st.tbTime;
+              weatherEl.textContent = st.weather;
+              if (st.offline) {
+                pPh.textContent = "历史信道已闭合";
+                pSendEl.style.background = "#334155";
+              } else {
+                pPh.textContent = "";
+                pSendEl.style.background = "#1d4ed8";
+              }
+            },
+          }, 0);
+
+          cur.bind(tl, totalDur);
+          V7.addAutoScroll(tl, totalDur, { phoneVp, claudeVp });
+
+          window.__v7TotalDur = totalDur;
+          window.__timelines["ep04-full"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

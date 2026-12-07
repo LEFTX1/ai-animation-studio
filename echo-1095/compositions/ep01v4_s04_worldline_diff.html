@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="../assets/shared/stage_v4.css" />
+    <script src="../assets/shared/v4_engine.js"></script>
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          background: #060b16;
+        }
+        .chrome-body {
+          flex: 1;
+          padding: 28px 46px;
+          background: #f8fafc;
+          display: flex;
+          flex-direction: column;
+          gap: 18px;
+          overflow: hidden;
+        }
+        .search-mock {
+          position: relative;
+          background: #ffffff;
+          border: 1px solid #cbd5e1;
+          border-radius: 12px;
+          padding: 10px 14px 10px 20px;
+          font-size: 19px;
+          color: #0f172a;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+        }
+        .search-go-btn {
+          background: #2563eb;
+          color: #ffffff;
+          font-size: 15px;
+          font-weight: 700;
+          padding: 7px 18px;
+          border-radius: 8px;
+          flex-shrink: 0;
+        }
+        .bulletin-card {
+          background: #ffffff;
+          border: 1px solid #e2e8f0;
+          border-left: 6px solid #dc2626;
+          border-radius: 12px;
+          padding: 24px 28px;
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+        }
+        #v4s4-glitch {
+          position: absolute;
+          inset: 0;
+          background: repeating-linear-gradient(0deg, rgba(239,68,68,0.22) 0px, rgba(56,189,248,0.2) 8px, transparent 16px);
+          pointer-events: none;
+          z-index: 65;
+        }
+        #v4s4-end-card {
+          position: absolute;
+          inset: 0;
+          background: #03050a;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 16px;
+          z-index: 95;
+        }
+      </style>
+
+      <div id="root" data-composition-id="ep01v4-s04-worldline-diff" data-width="1920" data-height="1080">
+        <div id="v4s4-cam" class="win11-stage">
+          <svg class="win11-bloom-svg" viewBox="0 0 1920 1080" fill="none">
+            <path d="M980 540 C1080 310, 1460 280, 1540 520 C1610 740, 1280 910, 1020 760" stroke="rgba(96,165,250,0.2)" stroke-width="48" stroke-linecap="round" />
+          </svg>
+
+          <!-- Left Foreground: Cracked Phone -->
+          <div class="phone-rig" id="v4s4-phone-rig">
+            <div class="phone-chassis">
+              <div class="phone-btn-vol"></div>
+              <div class="phone-btn-pwr"></div>
+              <div class="phone-oled">
+                <div class="phone-earpiece"></div>
+                <div class="phone-punch-hole"></div>
+                <div class="phone-notch-row"><span id="v4s4-ptime">10:22</span><span>无服务 · Wi-Fi · 40%</span></div>
+                <div class="echo-header">
+                  <div>
+                    <div class="echo-peer-id">已匹配：#7942 (苏晚)</div>
+                    <div class="echo-peer-sub" id="v4s4-peer-sub">2023.05.17 · 信任已建立</div>
+                  </div>
+                  <div class="echo-badge" id="v4s4-badge">LIVE</div>
+                </div>
+                <div class="echo-chat-body">
+                  <div class="echo-chat-scroll" id="v4s4-p-scroll">
+                    <div class="msg-row them" id="v4s4-m1">
+                      <div class="msg-bubble">未来人先生，帮我查查吧！三年后的我考上研了吗？还是去设计院搬砖了？</div>
+                      <div class="msg-time">10:22</div>
+                    </div>
+                    <div class="msg-row me" id="v4s4-m2">
+                      <div class="msg-bubble" style="background:#dc2626;">后天 5 月 19 号晚上，绝对不要去南区临江地下通道！死守在宿舍里一步别出门！</div>
+                      <div class="msg-time">10:25</div>
+                    </div>
+                    <div class="msg-row them" id="v4s4-m2b">
+                      <div class="msg-bubble">？？你查到什么了？别吓我……好，我听你的，19 号哪儿也不去！</div>
+                      <div class="msg-time">10:26</div>
+                    </div>
+                    <div class="echo-date-pill" id="v4s4-d19-pill">── 2023年5月19日 ──</div>
+                    <div class="msg-row them" id="v4s4-m3">
+                      <div class="msg-photo-card" style="width:198px;"><img src="assets/images/dorm_desk_safe.png" alt="锁好宿舍门" /></div>
+                      <div class="msg-bubble" style="margin-top:6px;">放心，反锁好门了，一步都没出去！</div>
+                      <div class="msg-time">5.19 21:38</div>
+                    </div>
+                    <div class="echo-date-pill" id="v4s4-d20-pill">── 2023年5月20日 ──</div>
+                    <div class="msg-row them" id="v4s4-m4">
+                      <div class="msg-bubble">奇怪，昨晚宿舍突然电路坏了让我搬来校外住……这房间门怎么从外面卡死了？打不开——</div>
+                      <div class="msg-time">5.20 14:05</div>
+                    </div>
+                    <div id="v4s4-offline" style="background:rgba(148,163,184,0.16);border:1px solid #64748b;border-radius:10px;padding:8px;text-align:center;font-family:var(--font-mono);font-size:13px;color:#cbd5e1;">
+                      对方已离线 · 会话终止
+                    </div>
+                  </div>
+                </div>
+                <div class="echo-input-bar">
+                  <div class="echo-input-box"><span id="v4s4-p-typed"></span><span class="caret" id="v4s4-p-caret"></span></div>
+                  <div class="echo-send-btn" id="v4s4-p-send">发送</div>
+                  <div class="sogou-ime-v4" id="v4s4-p-sogou" style="bottom:68px;left:14px;">
+                    <div class="sogou-pinyin" id="v4s4-p-py">h</div>
+                    <div class="sogou-cands" id="v4s4-p-cands"><span class="sel">1.后</span></div>
+                  </div>
+                </div>
+                <div class="android-nav-pill"></div>
+                <div class="phone-glass-glare"></div>
+                <svg class="phone-shatter-svg" viewBox="0 0 428 878" fill="none">
+                  <g stroke="rgba(0,0,0,0.55)" stroke-width="2.2" stroke-linecap="round">
+                    <path d="M388 58 L338 82 L292 78 L252 104" />
+                    <path d="M388 58 L412 118 L398 164" />
+                    <path d="M26 758 L76 728 L128 738 L178 708" />
+                  </g>
+                  <g stroke="rgba(225,242,255,0.62)" stroke-width="1.05" stroke-linecap="round">
+                    <path d="M388 58 L338 82 L292 78 L252 104" />
+                    <path d="M388 58 L412 118 L398 164" />
+                    <path d="M26 758 L76 728 L128 738 L178 708" />
+                  </g>
+                </svg>
+              </div>
+            </div>
+            <svg class="usb-cable-svg" viewBox="0 0 660 180" fill="none">
+              <path d="M 227 56 C 227 104, 290 112, 658 112" stroke="rgba(0,0,0,0.65)" stroke-width="15" stroke-linecap="round" />
+              <path d="M 227 54 C 227 102, 290 110, 658 110" stroke="#222938" stroke-width="10.5" stroke-linecap="round" />
+              <path d="M 227 54 C 227 102, 290 110, 658 110" stroke="rgba(148,163,184,0.34)" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round" />
+              <rect x="213" y="-2" width="28" height="8" rx="2" fill="#94a3b8" />
+              <rect x="208" y="4" width="38" height="38" rx="6" fill="#2b3344" stroke="#64748b" stroke-width="1" />
+              <rect x="218" y="42" width="18" height="16" rx="3" fill="#171d29" />
+              <circle id="v4s4-led" cx="227" cy="22" r="3.5" fill="#38bdf8" />
+            </svg>
+          </div>
+
+          <!-- Right Panel A: Win11 Chrome Search (LIVE Rewrites when Worldline flips!) -->
+          <div class="chrome-window-v2" id="v4s4-chrome">
+            <div class="chrome-top">
+              <div class="chrome-tab-row">
+                <div class="chrome-tab"><span>🌐</span><span>城市公开政务与新闻检索 · 2026</span></div>
+                <div class="w11-caption-btns"><span>—</span><span>□</span><span>×</span></div>
+              </div>
+              <div class="chrome-omnibox">https://archive.citynews.example/search?q=苏晚+南区大学+2023</div>
+            </div>
+            <div class="chrome-body" id="v4s4-chrome-body">
+              <div class="search-mock">
+                <div>🔍 <span id="v4s4-qtxt"></span><span class="caret" id="v4s4-qcaret"></span></div>
+                <div class="search-go-btn" id="v4s4-search-btn">搜索</div>
+                <div class="sogou-ime-v4" id="v4s4-q-sogou" style="top:58px;left:36px;">
+                  <div class="sogou-pinyin" id="v4s4-q-py">s</div>
+                  <div class="sogou-cands" id="v4s4-q-cands"><span class="sel">1.苏</span></div>
+                </div>
+              </div>
+              <div class="bulletin-card" id="v4s4-bul">
+                <div style="font-family:var(--font-mono);font-size:13px;color:#dc2626;font-weight:700;" id="v4s4-bul-tag">市应急与警方简报 · 2023 年 5 月 20 日归档</div>
+                <div style="font-size:25px;font-weight:800;color:#0f172a;" id="v4s4-bul-title">南区临江老旧地下通道漏电事故，一名女大学生意外身亡</div>
+                <div style="font-size:18px;line-height:1.75;color:#334155;" id="v4s4-bul-body">
+                  2023 年 5 月 19 日晚 <strong>21:40</strong>，南区临江地下人行通道因暴雨倒灌引发配电箱漏电，致一名路过女大学生（<strong>苏晚，21 岁，南区大学建筑系</strong>）触电身亡。经初查排除他杀，系市政设施老化意外。
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Panel B: Genuine Claude Desktop Inline Diff & Control-Variable Table -->
+          <div class="claude-window-v3" id="v4s4-claude">
+            <div class="claude-topbar-v3">
+              <div class="claude-top-left">
+                <svg id="v4s4-star" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.4">
+                  <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" />
+                </svg>
+                <span>本地只读快照 · 历史归档差分</span>
+              </div>
+              <div class="w11-caption-btns"><span>—</span><span>□</span><span>×</span></div>
+            </div>
+
+            <div class="claude-thread-viewport">
+              <div class="claude-thread-inner" id="v4s4-thread">
+                <div class="claude-user-turn" id="v4s4-u1">
+                  网页在我眼前自己改写了！我明明让她锁在宿舍了……难道命运注定她一定要死吗？
+                </div>
+
+                <div class="claude-ai-turn" id="v4s4-a1">
+                  <div class="claude-think-block-v4" id="v4s4-t1a-box">
+                    <div class="claude-think-toggle" id="v4s4-t1a-toggle">正在思考…</div>
+                    <div class="claude-think-trace" id="v4s4-t1a-trace"></div>
+                  </div>
+
+                  <div class="cc-tool-block" id="v4s4-tool-diff">
+                    <div class="cc-tool-head">
+                      <div class="cc-tool-title"><span class="cc-dot" id="v4s4-d1"></span><span>SnapshotDiff(worldline_A, worldline_B) · 已捕获外部历史改写</span></div>
+                      <span class="cc-tool-meta" id="v4s4-m1-meta">运行中…</span>
+                    </div>
+                    <div class="cc-diff-box" id="v4s4-diff-box">
+                      <div class="cc-diff-del" id="v4s4-dl1">- [2023.05.19 21:40] 南区地下通道漏电，路过女生苏晚身亡</div>
+                      <div class="cc-diff-add" id="v4s4-dl2">+ [2023.05.19 21:40] 南区地下通道漏电跳闸，无人员伤亡</div>
+                      <div class="cc-diff-add" id="v4s4-dl3">+ [2023.05.19 22:10] 3 号女生宿舍楼 4 层突发电路检修，部分学生转住校外公寓</div>
+                      <div class="cc-diff-crit" id="v4s4-dl4">+ [2023.05.20 14:20] 校外公寓 402 室门锁反锁及窒息事故，死者：苏晚</div>
+                    </div>
+                  </div>
+
+                  <div class="claude-think-block-v4" id="v4s4-t1b-box">
+                    <div class="claude-think-toggle" id="v4s4-t1b-toggle">正在思考…</div>
+                    <div class="claude-think-trace" id="v4s4-t1b-trace"></div>
+                  </div>
+
+                  <div class="cc-tool-block" id="v4s4-tool-cv">
+                    <div class="cc-tool-head">
+                      <div class="cc-tool-title"><span class="cc-dot" id="v4s4-d2"></span><span>Read("campus_power_logs_2023_05_19.json") · 控制变量对照</span></div>
+                      <span class="cc-tool-meta" id="v4s4-m2-meta">运行中…</span>
+                    </div>
+                    <table class="cc-md-table" id="v4s4-cv-table">
+                      <thead>
+                        <tr><th>世界线对照</th><th>21:40 通道节点</th><th>22:10 后勤水电公文（3 号宿舍楼）</th></tr>
+                      </thead>
+                      <tbody>
+                        <tr><td><strong>世界线 A（原线）</strong></td><td>苏晚触电身亡</td><td>当晚全校水电完好，<strong>零检修记录</strong></td></tr>
+                        <tr><td><strong>世界线 B（新线）</strong></td><td>通道跳闸、苏晚存活</td><td>仅仅 <strong>30 分钟后</strong>，精准“电路故障”调去校外 402</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <div class="cc-code-line" id="v4s4-if">IF target_alive_at(21:40) THEN trigger_plan_B()</div>
+                  <div class="claude-prose-v3" id="v4s4-stream"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="claude-input-area-v3">
+              <div class="claude-composer-v3">
+                <div class="claude-composer-text"><span id="v4s4-c-typed"></span><span class="caret" id="v4s4-c-caret"></span></div>
+                <div class="claude-composer-footer-v3">
+                  <div class="composer-tools-left"><span>+</span><span>☷</span><span>◷</span></div>
+                  <div class="composer-tools-right">
+                    <span>Opus 4.6 ∨</span>
+                    <div class="claude-send-btn" id="v4s4-c-send">↑</div>
+                  </div>
+                </div>
+                <div class="sogou-ime-v4" id="v4s4-c-sogou" style="bottom:112px;left:16px;">
+                  <div class="sogou-pinyin" id="v4s4-c-py">w</div>
+                  <div class="sogou-cands" id="v4s4-c-cands"><span class="sel">1.网</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="v4s4-glitch"></div>
+
+          <div class="win11-taskbar" id="v4s4-tb">
+            <div class="w11-tb-left"><div class="w11-weather-pill"><span>☀</span><span>28°C 晴 · 连续 10 日无降水</span></div></div>
+            <div class="w11-tb-center">
+              <div class="w11-tb-icon">⊞</div>
+              <div class="w11-search-pill"><span>🔍</span><span>搜索</span></div>
+              <div class="w11-tb-icon active" id="v4s4-tb-chrome">🌐</div>
+              <div class="w11-tb-icon" id="v4s4-tb-claude">✳</div>
+            </div>
+            <div class="w11-tb-right">
+              <span>^</span><span>📶</span><span>🔊</span><span>中</span>
+              <div class="w11-clock"><span>23:12</span><span>2026/5/16</span></div>
+            </div>
+          </div>
+
+          <svg class="ui-cursor" id="v4s4-cursor" viewBox="0 0 28 32">
+            <path d="M3 2 L3 25 L9 19 L14 29 L18 27 L13 17 L22 17 Z" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+          </svg>
+        </div>
+
+        <!-- Non-Blocking Eye-Zone Monologues (Zero mid-scene blackout!) -->
+        <div class="mono-overlay-v4" id="v4s4-mono3">
+          <div class="mono-overlay-line">她刚才还在问我，三年后的自己，<span class="mono-em-red">有没有考上研</span>。</div>
+        </div>
+
+        <div class="mono-overlay-v4" id="v4s4-mono4">
+          <div class="mono-overlay-line">不是命运。<span class="mono-em-red">2023 年，有人正在追杀她。</span></div>
+        </div>
+
+        <div id="v4s4-end-card">
+          <div style="font-family:var(--font-serif);font-size:54px;font-weight:700;color:#ffffff;letter-spacing:0.1em;">第一集 完</div>
+          <div style="font-family:var(--font-mono);font-size:20px;color:#93c5fd;">《第 88 页的蓝黑小猫》</div>
+          <div style="font-size:18px;color:#94a3b8;margin-top:8px;">下集：《书脊里的三年物证》</div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          const tl = gsap.timeline({ paused: true });
+          const cam = "#v4s4-cam";
+          const cur = "#v4s4-cursor";
+          const qEl = document.getElementById("v4s4-qtxt");
+          const pTyped = document.getElementById("v4s4-p-typed");
+          const cTyped = document.getElementById("v4s4-c-typed");
+          const ledEl = document.getElementById("v4s4-led");
+          const badgeEl = document.getElementById("v4s4-badge");
+
+          const origTag = "市应急与警方简报 · 2023 年 5 月 20 日归档";
+          const origTitle = "南区临江老旧地下通道漏电事故，一名女大学生意外身亡";
+          const origBody = "2023 年 5 月 19 日晚 <strong>21:40</strong>，南区临江地下人行通道因暴雨倒灌引发配电箱漏电，致一名路过女大学生（<strong>苏晚，21 岁，南区大学建筑系</strong>）触电身亡。经初查排除他杀，系市政设施老化意外。";
+          const newTag = "市应急与警方简报 · 历史归档已更正";
+          const newTitle = "校外公寓 402 室门锁故障窒息事故，一名女大学生身亡";
+          const newBody = "2023 年 5 月 20 日下午 <strong>14:20</strong>，因前夜 3 号宿舍楼突发电路检修而临时安置至校外公寓 402 室的女生（<strong>苏晚，21 岁，建筑系</strong>），被发现门锁反锁窒息身亡。";
+
+          gsap.set(cam, { x: 0, y: 0, scale: 1 });
+          gsap.set(cur, { x: 860, y: 200 });
+          gsap.set(["#v4s4-m1", "#v4s4-m2", "#v4s4-m2b", "#v4s4-d19-pill", "#v4s4-m3", "#v4s4-d20-pill", "#v4s4-m4", "#v4s4-offline"], { opacity: 0, y: 10 });
+          gsap.set("#v4s4-bul", { opacity: 0, y: 14 });
+          gsap.set("#v4s4-claude", { opacity: 0 });
+          gsap.set(["#v4s4-u1", "#v4s4-a1", "#v4s4-tool-diff", "#v4s4-t1b-box", "#v4s4-tool-cv", "#v4s4-if"], { opacity: 0, y: 10 });
+          gsap.set(["#v4s4-qcaret", "#v4s4-q-sogou", "#v4s4-p-caret", "#v4s4-p-sogou", "#v4s4-c-caret", "#v4s4-c-sogou"], { opacity: 0 });
+          gsap.set(["#v4s4-glitch", "#v4s4-mono3", "#v4s4-mono4", "#v4s4-end-card"], { opacity: 0 });
+
+          // 0.35 - 7.8: Suwan asks (phone focus) -> focus Chrome -> Real Pinyin query -> Search click -> Death bulletin focus
+          tl.to(cam, { ...V4.camPhoneChat(290, 1.34), duration: 0.45, ease: "power2.out" }, 0.35);
+          tl.to("#v4s4-m1", { opacity: 1, y: 0, duration: 0.35 }, 0.6);
+          tl.to(cam, { ...V4.camFocus(1120, 250, 1.32, 960, 320), duration: 0.55, ease: "power2.inOut" }, 2.0);
+
+          const qRes = V4.addPinyinTyping(tl, {
+            start: 2.6,
+            typedEl: qEl,
+            imeEl: document.getElementById("v4s4-q-sogou"),
+            pyEl: document.getElementById("v4s4-q-py"),
+            candsEl: document.getElementById("v4s4-q-cands"),
+            caretEl: document.getElementById("v4s4-qcaret"),
+            charDur: 0.045,
+            commitPause: 0.055,
+            baseLeft: 36,
+            maxLeft: 280,
+            charWidth: 16,
+            segments: [
+              { py: "su'wan", cands: ["1.苏晚", "2.素玩", "3.苏万"], commit: "苏晚" },
+              { raw: " " },
+              { py: "nan'qu'da'xue", cands: ["1.南区大学", "2.难去大", "3.南曲"], commit: "南区大学" },
+              { raw: " 2023" },
+            ],
+          });
+
+          // Cursor clicks Search button (keep text inside search box!)
+          const qClick = qRes.endTime + 0.14;
+          tl.to(cur, { x: 1785, y: 176, duration: 0.35, ease: "power2.out" }, qClick);
+          tl.to("#v4s4-search-btn", { scale: 0.9, duration: 0.07, yoyo: true, repeat: 1 }, qClick + 0.36);
+          tl.to("#v4s4-qcaret", { opacity: 0, duration: 0.08 }, qClick + 0.36);
+          tl.to("#v4s4-bul", { opacity: 1, y: 0, duration: 0.38, ease: "power2.out" }, qClick + 0.65);
+          tl.to(cam, { ...V4.camFocus(1150, 325, 1.38, 960, 390), duration: 0.48, ease: "power2.out" }, qClick + 0.65);
+
+          // 7.4 - 12.2: Non-blocking monologue over softly dimmed LIVE death bulletin (ZERO blackout!)
+          const mono3At = qClick + 1.5;
+          tl.to("#v4s4-chrome-body", { filter: "brightness(0.72)", duration: 0.5 }, mono3At);
+          tl.to("#v4s4-mono3", { opacity: 1, duration: 0.45 }, mono3At + 0.15);
+          tl.to("#v4s4-mono3", { opacity: 0, duration: 0.35 }, mono3At + 3.85);
+          tl.to("#v4s4-chrome-body", { filter: "brightness(1)", duration: 0.35 }, mono3At + 3.9);
+
+          // Urgent phone Pinyin warning -> post-send focus UP onto chat -> Suwan agrees -> 5.19 safe photo
+          const warnAt = mono3At + 4.25;
+          tl.to(cam, { ...V4.camPhoneType(), duration: 0.48, ease: "power2.inOut" }, warnAt);
+          tl.to(cur, { x: 348, y: 882, duration: 0.4, ease: "power2.out" }, warnAt + 0.15);
+          const pRes = V4.addPinyinTyping(tl, {
+            start: warnAt + 0.52,
+            typedEl: pTyped,
+            imeEl: document.getElementById("v4s4-p-sogou"),
+            pyEl: document.getElementById("v4s4-p-py"),
+            candsEl: document.getElementById("v4s4-p-cands"),
+            caretEl: document.getElementById("v4s4-p-caret"),
+            charDur: 0.04,
+            commitPause: 0.045,
+            baseLeft: 14,
+            maxLeft: 185,
+            charWidth: 11,
+            segments: [
+              { py: "hou'tian", cands: ["1.后天", "2.猴天", "3.厚添"], commit: "后天" },
+              { raw: " 5.19 " },
+              { py: "wan'shang", cands: ["1.晚上", "2.万商", "3.网伤"], commit: "晚上" },
+              { py: "jue'dui", cands: ["1.绝对", "2.决对", "3.掘对"], commit: "绝对" },
+              { py: "bie'qu", cands: ["1.别去", "2.憋屈", "3.瘪区"], commit: "别去" },
+              { py: "di'xia'tong'dao", cands: ["1.地下通道", "2.低价通", "3.递下"], commit: "地下通道" },
+              { raw: "！" },
+              { py: "si'shou'su'she", cands: ["1.死守宿舍", "2.四手宿", "3.私守"], commit: "死守宿舍" },
+              { raw: "！" },
+            ],
+          });
+          const pSend = V4.addSendClick(tl, {
+            start: pRes.endTime + 0.12,
+            moveDur: 0.28,
+            curEl: cur,
+            btnX: 432,
+            btnY: 868,
+            sendBtnEl: "#v4s4-p-send",
+            typedEl: pTyped,
+            caretEl: document.getElementById("v4s4-p-caret"),
+            fullText: pRes.fullText,
+          });
+
+          tl.to(cam, { ...V4.camPhoneChat(385, 1.38), duration: 0.46, ease: "power2.inOut" }, pSend + 0.04);
+          tl.to("#v4s4-m2", { opacity: 1, y: 0, duration: 0.25 }, pSend + 0.04);
+          tl.to("#v4s4-m2b", { opacity: 1, y: 0, duration: 0.25 }, pSend + 0.75);
+          tl.to("#v4s4-p-scroll", { y: -170, duration: 0.5, ease: "power2.inOut" }, pSend + 1.55);
+          tl.to("#v4s4-d19-pill", { opacity: 1, y: 0, duration: 0.22 }, pSend + 1.65);
+          tl.to("#v4s4-m3", { opacity: 1, y: 0, duration: 0.3 }, pSend + 2.05);
+
+          // 22.8 - 29.8: Pull to desktop -> LIVE Chrome worldline rewrite! -> Phone 5.20 final msg & OFFLINE
+          const rwAt = pSend + 3.0;
+          tl.to(cam, { x: 0, y: 0, scale: 1, duration: 0.45, ease: "power2.out" }, rwAt);
+          tl.to("#v4s4-glitch", { opacity: 1, duration: 0.08, yoyo: true, repeat: 5 }, rwAt + 0.75);
+          tl.to("#v4s4-glitch", { opacity: 0, duration: 0.06 }, rwAt + 1.3);
+          tl.to({ rw: 0 }, {
+            rw: 1, duration: 0.06,
+            onUpdate: function () {
+              const flipped = this.progress() >= 0.5;
+              document.getElementById("v4s4-bul-tag").textContent = flipped ? newTag : origTag;
+              document.getElementById("v4s4-bul-title").textContent = flipped ? newTitle : origTitle;
+              document.getElementById("v4s4-bul-body").innerHTML = flipped ? newBody : origBody;
+            }
+          }, rwAt + 1.0);
+
+          tl.to("#v4s4-p-scroll", { y: -355, duration: 0.6, ease: "power2.inOut" }, rwAt + 2.1);
+          tl.to("#v4s4-d20-pill", { opacity: 1, y: 0, duration: 0.22 }, rwAt + 2.25);
+          tl.to("#v4s4-m4", { opacity: 1, y: 0, duration: 0.3 }, rwAt + 2.65);
+          tl.to("#v4s4-offline", { opacity: 1, y: 0, duration: 0.28 }, rwAt + 4.15);
+          tl.to({ off: 0 }, {
+            off: 1, duration: 0.06,
+            onUpdate: function () {
+              const isOff = this.progress() >= 0.5;
+              ledEl.setAttribute("fill", isOff ? "#64748b" : "#38bdf8");
+              badgeEl.textContent = isOff ? "OFFLINE" : "LIVE";
+              document.getElementById("v4s4-peer-sub").textContent = isOff ? "2023.05.20 · 连接已断开" : "2023.05.17 · 信任已建立";
+            }
+          }, rwAt + 4.15);
+
+          // 30.0 - 54.0: User clicks Claude taskbar icon -> Composer real Pinyin -> Super-AI Diff & Control Variable Analysis
+          const swAt = rwAt + 5.1;
+          tl.to(cur, { x: 1094, y: 1054, duration: 0.42, ease: "power2.out" }, swAt);
+          tl.to("#v4s4-tb-claude", { scale: 0.88, duration: 0.07, yoyo: true, repeat: 1 }, swAt + 0.44);
+          tl.to("#v4s4-chrome", { opacity: 0, duration: 0.2 }, swAt + 0.5);
+          tl.to("#v4s4-claude", { opacity: 1, duration: 0.28 }, swAt + 0.55);
+          tl.to(cam, { ...V4.camFocus(1185, 865, 1.44, 960, 620), duration: 0.45, ease: "power2.inOut" }, swAt + 0.75);
+
+          const cRes = V4.addPinyinTyping(tl, {
+            start: swAt + 1.25,
+            typedEl: cTyped,
+            imeEl: document.getElementById("v4s4-c-sogou"),
+            pyEl: document.getElementById("v4s4-c-py"),
+            candsEl: document.getElementById("v4s4-c-cands"),
+            caretEl: document.getElementById("v4s4-c-caret"),
+            charDur: 0.04,
+            commitPause: 0.045,
+            baseLeft: 16,
+            maxLeft: 520,
+            charWidth: 16,
+            segments: [
+              { py: "wang'ye", cands: ["1.网页", "2.王爷", "3.往夜"], commit: "网页" },
+              { py: "zai'wo", cands: ["1.在我", "2.再握", "3.载我"], commit: "在我" },
+              { py: "yan'qian", cands: ["1.眼前", "2.演前", "3.严签"], commit: "眼前" },
+              { py: "zi'ji", cands: ["1.自己", "2.字迹", "3.自挤"], commit: "自己" },
+              { py: "gai'xie'le", cands: ["1.改写了", "2.该写", "3.盖谢"], commit: "改写了" },
+              { raw: "！" },
+              { py: "ming'yun", cands: ["1.命运", "2.明云", "3.名运"], commit: "命运" },
+              { py: "zhu'ding", cands: ["1.注定", "2.住定", "3.助定"], commit: "注定" },
+              { py: "ta'yi'ding", cands: ["1.她一定", "2.他一定", "3.踏一"], commit: "她一定" },
+              { py: "yao'si'ma", cands: ["1.要死吗", "2.要四吗", "3.药死"], commit: "要死吗" },
+              { raw: "？" },
+            ],
+          });
+
+          const cSend = V4.addSendClick(tl, {
+            start: cRes.endTime + 0.12,
+            moveDur: 0.3,
+            curEl: cur,
+            btnX: 1789,
+            btnY: 945,
+            sendBtnEl: "#v4s4-c-send",
+            typedEl: cTyped,
+            caretEl: document.getElementById("v4s4-c-caret"),
+            fullText: cRes.fullText,
+          });
+
+          tl.to("#v4s4-u1", { opacity: 1, y: 0, duration: 0.25 }, cSend + 0.04);
+          tl.to(cam, { ...V4.camFocus(1195, 420, 1.38, 960, 480), duration: 0.5, ease: "power2.inOut" }, cSend + 0.08);
+          tl.to("#v4s4-a1", { opacity: 1, y: 0, duration: 0.25 }, cSend + 0.3);
+
+          const th1aEnd = V4.addClaudeThinking(tl, {
+            start: cSend + 0.35,
+            duration: 2.0,
+            starEl: "#v4s4-star",
+            toggleEl: document.getElementById("v4s4-t1a-toggle"),
+            traceEl: document.getElementById("v4s4-t1a-trace"),
+            thoughts: "先稳住他。刚才浏览器的本地只读快照恰好缓存了改写前的 Worldline A 归档，立刻做行级差分，比对到底有哪些外部事件跟着改了。",
+            finalLabel: "已思考 2 秒 ›",
+            startSec: 0,
+            endSec: 2.0,
+          });
+
+          const diffEnd = V4.addToolCall(tl, {
+            start: th1aEnd + 0.06,
+            runDur: 1.65,
+            blockEl: "#v4s4-tool-diff",
+            dotEl: document.getElementById("v4s4-d1"),
+            metaEl: document.getElementById("v4s4-m1-meta"),
+            stdoutEls: ["#v4s4-dl1", "#v4s4-dl2", "#v4s4-dl3", "#v4s4-dl4"],
+            elapsedText: "0.6s",
+          });
+
+          tl.to("#v4s4-t1b-box", { opacity: 1, y: 0, duration: 0.2 }, diffEnd + 0.06);
+          const th1bEnd = V4.addClaudeThinking(tl, {
+            start: diffEnd + 0.1,
+            duration: 1.45,
+            starEl: "#v4s4-star",
+            toggleEl: document.getElementById("v4s4-t1b-toggle"),
+            traceEl: document.getElementById("v4s4-t1b-trace"),
+            thoughts: "等等……不对劲。仅仅因为她 21:40 活了下来，30 分钟后宿舍就精准停电把她调走？调取当年 3 号宿舍楼原始后勤电力日志对照！",
+            finalLabel: "已思考 3 秒 ›",
+            startSec: 2.0,
+            endSec: 3.45,
+          });
+
+          // Smooth minor scroll so SnapshotDiff top stays crisp AND Read + IF + Stream fit unclipped!
+          tl.to("#v4s4-thread", { y: -88, duration: 0.55, ease: "power2.inOut" }, th1bEnd + 0.02);
+          const cvEnd = V4.addToolCall(tl, {
+            start: th1bEnd + 0.08,
+            runDur: 1.1,
+            blockEl: "#v4s4-tool-cv",
+            dotEl: document.getElementById("v4s4-d2"),
+            metaEl: document.getElementById("v4s4-m2-meta"),
+            stdoutEls: ["#v4s4-cv-table"],
+            elapsedText: "0.5s",
+          });
+
+          tl.to("#v4s4-if", { opacity: 1, y: 0, duration: 0.28 }, cvEnd + 0.08);
+          const stEnd = V4.addClaudeStream(tl, {
+            start: cvEnd + 0.35,
+            containerEl: document.getElementById("v4s4-stream"),
+            html: "如果宿舍电路老化是自然发生的，不管她 21:40 死没死都该坏。有人在确认她没进通道的 30 分钟内人工触发了备用方案——<span class='hl-red'>2023 年有一个精通设施伪装的人，正在追杀她。</span>",
+          });
+
+          // Non-blocking final monologue over softly dimmed live Claude -> Clean End Card
+          const fMono = stEnd + 1.05;
+          tl.to("#v4s4-claude", { filter: "brightness(0.68)", duration: 0.45 }, fMono);
+          tl.to("#v4s4-mono4", { opacity: 1, duration: 0.45 }, fMono + 0.1);
+          tl.to("#v4s4-mono4", { opacity: 0, duration: 0.35 }, fMono + 3.2);
+          tl.to(["#v4s4-phone-rig", "#v4s4-claude", "#v4s4-tb"], { opacity: 0, duration: 0.3 }, fMono + 3.3);
+          tl.to("#v4s4-end-card", { opacity: 1, duration: 0.45 }, fMono + 3.5);
+
+          window.__timelines["ep01v4-s04-worldline-diff"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

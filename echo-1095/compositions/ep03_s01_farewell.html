@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="../assets/shared/stage.css" />
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          background: #0b0f17;
+        }
+        .math-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 12px;
+        }
+        .math-box {
+          background: #111827;
+          border: 1px solid #334155;
+          border-radius: 12px;
+          padding: 12px 14px;
+          color: #f1f5f9;
+        }
+        .math-k {
+          font-family: var(--font-mono);
+          font-size: 12px;
+          color: #94a3b8;
+        }
+        .math-v {
+          font-family: var(--font-mono);
+          font-size: 24px;
+          font-weight: 800;
+          margin-top: 4px;
+        }
+        .archive-chip {
+          background: #ecfdf5;
+          border: 1px solid #10b981;
+          border-radius: 12px;
+          padding: 12px 16px;
+          color: #064e3b;
+          font-family: var(--font-mono);
+          font-size: 14px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+        }
+        .rematch-bar {
+          height: 76px;
+          padding: 12px 16px;
+          background: #151923;
+          border-top: 1px solid var(--echo-border);
+          display: flex;
+          align-items: center;
+        }
+        .rematch-btn {
+          width: 100%;
+          height: 44px;
+          border-radius: 12px;
+          background: #1e293b;
+          border: 1px solid #475569;
+          color: #e2e8f0;
+          font-size: 15px;
+          font-weight: 700;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+      </style>
+
+      <div id="root" data-composition-id="ep03-s01-farewell" data-width="1920" data-height="1080">
+        <div id="ep03-s01-cam" class="scene-camera">
+          <div class="desktop-grid-glow"></div>
+
+          <!-- Half-greyed desktop icons -->
+          <div class="desktop-icons" style="opacity:0.42;filter:grayscale(0.85);">
+            <div class="desk-icon"><div class="desk-icon-box"><span>📁</span></div><div class="desk-icon-label">路径不存在</div></div>
+            <div class="desk-icon"><div class="desk-icon-box"><span>💻</span></div><div class="desk-icon-label">已断开</div></div>
+          </div>
+
+          <!-- Left: Scrcpy Echo at 2023.05.19 22:05 (41% loss) -->
+          <div class="scrcpy-window" id="ep03-s01-scrcpy">
+            <div class="scrcpy-titlebar">
+              <span>Scrcpy · Mi_Old_2023 (USB)</span>
+              <span style="color:#f87171;">41% LOSS · CRITICAL</span>
+            </div>
+            <div class="phone-screen">
+              <div class="phone-statusbar"><span>22:12</span><span>2023.05.19 · ICU 维持中</span></div>
+              <div class="echo-header">
+                <div class="echo-peer">
+                  <div class="echo-peer-id">已匹配：#7942 (苏晚)</div>
+                  <div class="echo-peer-sub">她安全了 · 程峰已被刑拘</div>
+                </div>
+                <div class="echo-badge" style="color:#fca5a5;border-color:#ef4444;">41% LOSS</div>
+              </div>
+              <div class="echo-chat-body">
+                <div class="msg-row them">
+                  <div class="msg-bubble">今天一直按你说的待在宿舍里没出门，真的谢谢你……怎么不说话了？</div>
+                  <div class="msg-time">22:06</div>
+                </div>
+                <div class="msg-row me" id="ep03-s01-farewell-msg">
+                  <div class="msg-bubble">程峰抓住了，以后没人能伤害你了。我这边旧手机彻底撑不住了，信号马上就断。好好考你的研，平平安安的，再见。</div>
+                  <div class="msg-time">22:12</div>
+                </div>
+              </div>
+              <div class="echo-input-bar">
+                <div class="echo-input-box"><span id="ep03-s01-typed"></span><span class="caret" id="ep03-s01-caret"></span></div>
+                <div class="echo-send-btn">发送</div>
+              </div>
+              <div class="rematch-bar">
+                <div class="rematch-btn" id="ep03-s01-rematch">↻ 重新匹配（重回 5 月 16 日）</div>
+              </div>
+              <svg class="phone-crack-svg" viewBox="0 0 438 906" fill="none">
+                <path d="M438 140 L312 204 L268 188 L195 256" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Right: Claude Honest Math + Respectful Boundary -->
+          <div class="claude-window" id="ep03-s01-claude">
+            <div class="claude-titlebar">
+              <div class="claude-brand">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.2">
+                  <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" />
+                </svg>
+                <span>Claude</span>
+              </div>
+              <div class="claude-model-pill">Probabilistic Audit</div>
+            </div>
+            <div class="claude-body">
+              <div class="claude-user-msg">如果我现在点重新匹配……能接通的概率到底是多少？</div>
+
+              <div class="claude-assistant-msg" id="ep03-s01-math-msg">
+                <div class="claude-thinking-row">已思考 2 秒 ›</div>
+                <div class="math-grid">
+                  <div class="math-box">
+                    <div class="math-k">当前丢包率</div>
+                    <div class="math-v" style="color:#fbbf24;">41.0%</div>
+                  </div>
+                  <div class="math-box">
+                    <div class="math-k">成功重连概率</div>
+                    <div class="math-v" style="color:#60a5fa;">31.4%</div>
+                  </div>
+                  <div class="math-box" style="border-color:#ef4444;">
+                    <div class="math-k">彻底断联风险</div>
+                    <div class="math-v" style="color:#f87171;">68.6%</div>
+                  </div>
+                </div>
+                <div class="claude-prose" style="font-size:17px;line-height:1.58;">
+                  <p>一旦重连回到 5 月 16 日，程峰会恢复自由；如果我们掉进那 68.6% 的断联区间，就再也没有人能救她了。</p>
+                  <p>反过来，如果你接受当前世界线——<strong>苏晚 100% 活着，程峰也已经坐牢了。</strong></p>
+                </div>
+              </div>
+
+              <div class="claude-assistant-msg" id="ep03-s01-archive-msg">
+                <div class="archive-chip">
+                  <span>▶ 已将 2023–2026 个人重要笔记与代码打包至本地加密只读区（仅作为纪念存档）</span>
+                  <span style="font-weight:700;">SAVED</span>
+                </div>
+                <div class="claude-prose" style="font-size:18px;">
+                  <p>我尊重你的决定，周砚。</p>
+                  <p style="font-weight:700;color:#b45309;">但在连接彻底断开前——左边窗口，她回你了。</p>
+                </div>
+              </div>
+            </div>
+            <div class="claude-input-area">
+              <div class="claude-composer">
+                <div class="claude-composer-text" style="color:#5c564c;">第三集 · 沉默的道别</div>
+                <div class="claude-composer-footer">
+                  <span>时间线稳定度：CRITICAL</span>
+                  <div class="claude-send-circle">↑</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="taskbar">
+            <div class="tb-left"><div class="tb-weather"><span>☁</span><span>宿主呼吸机维持中 · 桌面部分索引灰化</span></div></div>
+            <div class="tb-center"><div class="tb-app active">📱</div><div class="tb-app active">✳</div></div>
+            <div class="tb-right"><span>拼</span><span>23:25 · 2026/05/16</span></div>
+          </div>
+
+          <svg class="ui-cursor" id="ep03-s01-cursor" viewBox="0 0 28 32">
+            <path d="M3 2 L3 25 L9 19 L14 29 L18 27 L13 17 L22 17 Z" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+          </svg>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          const tl = gsap.timeline({ paused: true });
+          const cam = "#ep03-s01-cam";
+          const cur = "#ep03-s01-cursor";
+          const typedEl = document.getElementById("ep03-s01-typed");
+
+          gsap.set(cam, { x: 0, y: 0, scale: 1 });
+          gsap.set(cur, { x: 360, y: 928 });
+          gsap.set("#ep03-s01-math-msg", { opacity: 0, y: 14 });
+          gsap.set("#ep03-s01-archive-msg", { opacity: 0, y: 14 });
+          gsap.set("#ep03-s01-farewell-msg", { opacity: 0, y: 14 });
+          gsap.set("#ep03-s01-caret", { opacity: 0 });
+
+          // Cursor hovers ominously over [重新匹配]
+          tl.to("#ep03-s01-rematch", { borderColor: "#f87171", backgroundColor: "#334155", duration: 0.4 }, 2.5);
+          // 11.479: Claude math breakdown
+          tl.to("#ep03-s01-math-msg", { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 11.479);
+
+          // 24.5: Cursor gently moves away from Rematch UP to input box — choosing not to risk her life
+          tl.to("#ep03-s01-rematch", { borderColor: "#475569", backgroundColor: "#1e293b", duration: 0.3 }, 24.2);
+          tl.to(cur, { x: 290, y: 855, duration: 1.2, ease: "power2.inOut" }, 24.4);
+          tl.to("#ep03-s01-caret", { opacity: 1, duration: 0.1 }, 25.8);
+
+          const farewell = "程峰抓住了，以后没人能伤害你了。再见。";
+          tl.to({ p: 0 }, {
+            p: 1, duration: 4.8, ease: "none",
+            onUpdate: function () {
+              const pr = this.progress();
+              typedEl.textContent = pr > 0.96 ? "" : farewell.slice(0, Math.floor(pr * farewell.length));
+            }
+          }, 25.937);
+          tl.to("#ep03-s01-caret", { opacity: 0, duration: 0.1 }, 30.8);
+          tl.to("#ep03-s01-farewell-msg", { opacity: 1, y: 0, duration: 0.45 }, 31.0);
+
+          // 36.22: Claude quietly packs personal archive & warns she replied
+          tl.to("#ep03-s01-archive-msg", { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 36.22);
+
+          window.__timelines["ep03-s01-farewell"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

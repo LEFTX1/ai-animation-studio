@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="../assets/shared/stage_v6.css" />
+    <script src="../assets/shared/v6_engine.js"></script>
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          background: #060b16;
+        }
+        #v6s3-morning-tint {
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(135deg, rgba(254, 240, 138, 0.16) 0%, rgba(14, 165, 233, 0.08) 100%);
+          pointer-events: none;
+          z-index: 8;
+        }
+        #v6s3-flash {
+          position: absolute;
+          inset: 0;
+          background: rgba(224, 242, 254, 0.28);
+          pointer-events: none;
+          z-index: 60;
+        }
+        .voice-transcript-box {
+          background: #1d2534;
+          border: 1px solid rgba(56, 189, 248, 0.55);
+          border-radius: 14px;
+          border-top-left-radius: 4px;
+          padding: 9px 12px;
+          display: flex;
+          flex-direction: column;
+          gap: 5px;
+        }
+        .wave-bars {
+          display: flex;
+          align-items: center;
+          gap: 3px;
+          height: 16px;
+        }
+        .wave-bar {
+          width: 4px;
+          height: 12px;
+          border-radius: 2px;
+          background: #38bdf8;
+        }
+        #v6s3-webcam {
+          position: absolute;
+          top: 44px;
+          left: 200px;
+          width: 1520px;
+          height: 856px;
+          background: #0b0f17;
+          border: 1px solid rgba(148, 163, 184, 0.36);
+          border-radius: 14px;
+          box-shadow: 0 34px 96px rgba(0, 0, 0, 0.88);
+          overflow: hidden;
+          display: flex;
+          flex-direction: column;
+          z-index: 54;
+        }
+        .wc-bar {
+          height: 44px;
+          background: #151d2c;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+          padding: 0 20px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          font-family: var(--font-mono);
+          font-size: 14px;
+          color: #cbd5e1;
+        }
+        .wc-stage {
+          position: relative;
+          flex: 1;
+          background: #05070b;
+          overflow: hidden;
+        }
+        .wc-stage img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+        }
+        #v6s3-ink-svg {
+          position: absolute;
+          left: 53%;
+          top: 25%;
+          width: 410px;
+        }
+        #v6s3-phone-rig .echo-chat-body {
+          justify-content: flex-start;
+        }
+      </style>
+
+      <div id="root" data-composition-id="ep01v6-s03-trust-and-night" data-width="1920" data-height="1080">
+        <div id="v6s3-cam" class="win11-stage">
+          <div id="v6s3-morning-tint"></div>
+          <svg class="win11-bloom-svg" viewBox="0 0 1920 1080" fill="none">
+            <path d="M980 540 C1080 310, 1460 280, 1540 520 C1610 740, 1280 910, 1020 760" stroke="rgba(96,165,250,0.22)" stroke-width="48" stroke-linecap="round" />
+          </svg>
+
+          <!-- Right: Continuous Claude Thread Carrying Over S2 Verdict -->
+          <div class="claude-window-v3" id="v6s3-claude">
+            <div class="claude-topbar-v3">
+              <div class="claude-top-left">
+                <svg id="v6s3-star" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.4">
+                  <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" />
+                </svg>
+                <span>log_stream.py · 图像与时间核验</span>
+              </div>
+              <div class="w11-caption-btns"><span>—</span><span>□</span><span>×</span></div>
+            </div>
+
+            <div class="claude-thread-viewport">
+              <div class="claude-thread-inner" id="v6s3-thread">
+                <!-- CARRY-OVER FROM END OF S2 -->
+                <div class="claude-ai-turn history-dim">
+                  <div class="cl-tool-card">
+                    <div class="cl-tool-header"><span>使用了 2 个工具</span><span>⌄</span></div>
+                    <div class="cl-tool-list">
+                      <div class="cl-tool-item">
+                        <div class="cl-tool-left">
+                          <div class="cl-step-icon">🔬</div>
+                          <div class="cl-step-copy">
+                            <div class="cl-step-title">比对镜头指纹与 AI 生成痕迹</div>
+                            <div class="cl-step-sub">同一镜头现场连拍 98.4% · 生成伪影 0.2%</div>
+                          </div>
+                        </div>
+                        <div class="cl-step-state done">✓</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="claude-prose-v3" style="font-weight:700;color:#991b1b;">你这台旧手机上的连接，延迟了整整 1095 天。屏幕对面，是 2023 年 5 月 16 日。</div>
+                </div>
+
+                <!-- BEAT 1: 23:05 Proof -->
+                <div class="claude-user-turn" id="v6s3-u1">她根本不信，让我预言下一分钟发生什么！快帮我想个她马上能亲眼看到的！</div>
+
+                <div class="claude-ai-turn" id="v6s3-a1">
+                  <div class="cl-think-v6" id="v6s3-th1-box">
+                    <div class="cl-think-head">
+                      <svg class="cl-star-inline" id="v6s3-th1-star" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.4">
+                        <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" />
+                      </svg>
+                      <span id="v6s3-th1-label">正在思考…</span>
+                    </div>
+                    <div class="cl-think-steps" id="v6s3-th1-steps"></div>
+                  </div>
+                  <div class="cl-tool-card" id="v6s3-tc1">
+                    <div class="cl-tool-header"><span id="v6s3-tc1-hdr">正在使用工具</span><span>⌄</span></div>
+                    <div class="cl-tool-list">
+                      <div class="cl-tool-item" id="v6s3-tc1-i1">
+                        <div class="cl-tool-left">
+                          <div class="cl-step-icon">⚡</div>
+                          <div class="cl-step-copy">
+                            <div class="cl-step-title">检索 2023.05.16 晚南区供电所抢修日志</div>
+                            <div class="cl-step-sub" id="v6s3-tc1-s1">23:05:00 自动重合闸复电，瞬间波动致应急灯连闪 3 下</div>
+                          </div>
+                        </div>
+                        <div class="cl-step-state running" id="v6s3-tc1-st1"></div>
+                      </div>
+                      <div class="cl-tool-item" id="v6s3-tc1-i2">
+                        <div class="cl-tool-left">
+                          <div class="cl-step-icon">💬</div>
+                          <div class="cl-step-copy">
+                            <div class="cl-step-title">核对校园贴吧当晚实时发帖</div>
+                            <div class="cl-step-sub" id="v6s3-tc1-s2">23:05:12 学生发帖：“闪三下来电，移动立马发了致歉短信！”</div>
+                          </div>
+                        </div>
+                        <div class="cl-step-state running" id="v6s3-tc1-st2"></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="cl-artifact-card" id="v6s3-art1">
+                    <div class="cl-art-title"><span>2023.05.16 晚 · 精确到秒的可验证节点</span><span style="color:#b85334;">距 23:05 仅剩 45 秒</span></div>
+                    <div class="art-timeline-row">
+                      <div class="art-tl-node"><div class="art-tl-time">22:32</div><div class="art-tl-desc">10kV 雷击跳闸</div></div>
+                      <div class="art-tl-node hot"><div class="art-tl-time">23:05:00</div><div class="art-tl-desc">应急灯连闪三下后复电</div></div>
+                      <div class="art-tl-node hot"><div class="art-tl-time">23:05:12</div><div class="art-tl-desc">收到移动停电致歉短信</div></div>
+                    </div>
+                  </div>
+                  <div class="claude-prose-v3" id="v6s3-stream1"></div>
+                </div>
+
+                <!-- BEAT 2: Vague Human Question -> AI Proposes Two Hypotheses + Book Test -->
+                <div class="claude-user-turn" id="v6s3-u2">卧槽她真信了……可我现在脑子还是懵的，这到底是平行世界还是同一个时空啊？我跟她说的话，到底会不会影响到我这边？</div>
+
+                <div class="claude-ai-turn" id="v6s3-a2">
+                  <div class="cl-think-v6" id="v6s3-th2-box">
+                    <div class="cl-think-head">
+                      <svg class="cl-star-inline" id="v6s3-th2-star" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.4">
+                        <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" />
+                      </svg>
+                      <span id="v6s3-th2-label">正在思考…</span>
+                    </div>
+                    <div class="cl-think-steps" id="v6s3-th2-steps"></div>
+                  </div>
+                  <div class="cl-tool-card" id="v6s3-tc2">
+                    <div class="cl-tool-header"><span id="v6s3-tc2-hdr">正在使用工具</span><span>⌄</span></div>
+                    <div class="cl-tool-list">
+                      <div class="cl-tool-item" id="v6s3-tc2-i1">
+                        <div class="cl-tool-left">
+                          <div class="cl-step-icon">📦</div>
+                          <div class="cl-step-copy">
+                            <div class="cl-step-title">检索「搬家整理」旧物装箱清单</div>
+                            <div class="cl-step-sub" id="v6s3-tc2-s1">找到唯一跨三年交集：南区老图书馆注销旧书（TU99-041）</div>
+                          </div>
+                        </div>
+                        <div class="cl-step-state running" id="v6s3-tc2-st1"></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="cl-artifact-card" id="v6s3-art2">
+                    <div class="art-file-box">
+                      纸箱 #04 · 2023.09 毕业旧书摊购入二手书 6 本<br/>
+                      ▸ 南区老图书馆注销书 <span class="art-hl-mark">《城市管网图志》（TU99-041）</span> · 第 88 页空白
+                    </div>
+                  </div>
+                  <div class="claude-prose-v3" id="v6s3-stream2"></div>
+                </div>
+
+                <!-- BEAT 3: Late-Night Protagonist-AI Dialogue & Diagnostic (ZERO lazy day jump!) -->
+                <div class="claude-user-turn" id="v6s3-u3">睡不着……这台旧手机卡都拔了两年，它到底怎么连上三年前的？还有，明天纸上要是真多出字来，会不会有什么蝴蝶效应？</div>
+
+                <div class="claude-ai-turn" id="v6s3-a3">
+                  <div class="cl-tool-card" id="v6s3-tc3">
+                    <div class="cl-tool-header"><span id="v6s3-tc3-hdr">正在使用工具</span><span>⌄</span></div>
+                    <div class="cl-tool-list">
+                      <div class="cl-tool-item" id="v6s3-tc3-i1">
+                        <div class="cl-tool-left">
+                          <div class="cl-step-icon">📡</div>
+                          <div class="cl-step-copy">
+                            <div class="cl-step-title">读取旧手机 Echo 本地连接日志</div>
+                            <div class="cl-step-sub" id="v6s3-tc3-s1">Echo 公共服务器 2024.08 已关停 · 当前经由未知本地回环收发</div>
+                          </div>
+                        </div>
+                        <div class="cl-step-state running" id="v6s3-tc3-st1"></div>
+                      </div>
+                      <div class="cl-tool-item" id="v6s3-tc3-i2">
+                        <div class="cl-tool-left">
+                          <div class="cl-step-icon">🕒</div>
+                          <div class="cl-step-copy">
+                            <div class="cl-step-title">分析数据包路径与时间偏移</div>
+                            <div class="cl-step-sub" id="v6s3-tc3-s2">恒定偏移：-1095 天（无法定位远端物理节点）</div>
+                          </div>
+                        </div>
+                        <div class="cl-step-state running" id="v6s3-tc3-st2"></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="claude-prose-v3" id="v6s3-stream3"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="claude-input-area-v3">
+              <div class="claude-composer-v3">
+                <div class="claude-composer-text"><span id="v6s3-c-typed"></span><span class="caret" id="v6s3-c-caret"></span></div>
+                <div class="claude-composer-footer-v3">
+                  <div class="composer-tools-left"><span>+</span><span>☷</span><span>◷</span></div>
+                  <div class="composer-tools-right">
+                    <span>Claude</span>
+                    <div class="claude-send-btn" id="v6s3-c-send">↑</div>
+                  </div>
+                </div>
+                <div class="sogou-ime-v4" id="v6s3-c-sogou" style="bottom:112px;left:16px;">
+                  <div class="sogou-pinyin" id="v6s3-c-py">t</div>
+                  <div class="sogou-cands" id="v6s3-c-cands"><span class="sel">1.她</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Left Foreground: Compact Phone w/ Continuous S2 Tail -->
+          <div class="phone-rig" id="v6s3-phone-rig">
+            <div class="phone-chassis">
+              <div class="phone-btn-vol"></div>
+              <div class="phone-btn-pwr"></div>
+              <div class="phone-oled">
+                <div class="phone-earpiece"></div>
+                <div class="phone-punch-hole"></div>
+                <div class="phone-notch-row"><span id="v6s3-ptime">23:02</span><span>无服务 · Wi-Fi · 41%</span></div>
+                <div class="echo-header">
+                  <div>
+                    <div class="echo-peer-id" id="v6s3-peer">已匹配：#7942</div>
+                    <div class="echo-peer-sub" id="v6s3-peer-sub">2023.05.16 → 2026.05.16</div>
+                  </div>
+                  <div class="echo-badge">LIVE</div>
+                </div>
+                <div class="echo-chat-body">
+                  <div class="echo-chat-scroll" id="v6s3-p-scroll">
+                    <!-- CARRY-OVER TAIL FROM S2 -->
+                    <div class="msg-row me history-dim">
+                      <div class="msg-bubble">在玻璃雾气上写下「7391」，对着大屏重拍一张，一分钟内发我。</div>
+                      <div class="msg-time">22:42:10</div>
+                    </div>
+                    <div class="msg-row them history-dim">
+                      <div class="msg-photo-card" style="width:170px;"><img src="assets/images/glass_7391.png" alt="7391" /></div>
+                      <div class="msg-time">22:42:48</div>
+                    </div>
+
+                    <div class="msg-row me" id="v6s3-m0">
+                      <div class="msg-bubble">我这边是 2026 年。你手机连到了三年后。</div>
+                      <div class="msg-time">23:03</div>
+                    </div>
+                    <div class="msg-row them" id="v6s3-m0b">
+                      <div class="msg-bubble">神经病吧？那你倒是说说下一分钟会发生什么？</div>
+                      <div class="msg-time">23:03</div>
+                    </div>
+                    <div class="msg-row me" id="v6s3-m1">
+                      <div class="msg-bubble">23:05 整你们走廊应急灯会连闪三下后复电，紧接着收到移动致歉短信。</div>
+                      <div class="msg-time">23:04</div>
+                    </div>
+                    <div class="msg-row them" id="v6s3-voice">
+                      <div class="voice-transcript-box">
+                        <div style="display:flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:12px;color:#7dd3fc;">
+                          <span>🎙 0:03</span>
+                          <div class="wave-bars">
+                            <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+                          </div>
+                          <span>语音转文字</span>
+                        </div>
+                        <div style="font-size:14.5px;color:#ffffff;font-weight:600;">“真来电了！灯闪了三下！！短信也来了！！”</div>
+                      </div>
+                      <div class="msg-time">23:05</div>
+                    </div>
+                    <div class="msg-row them" id="v6s3-m1b">
+                      <div class="msg-bubble">天哪……你真是 2026 年的？！我叫苏晚，建筑系大三！</div>
+                      <div class="msg-time">23:06</div>
+                    </div>
+                    <div class="msg-row me" id="v6s3-m1c">
+                      <div class="msg-bubble">明天去老图书馆三楼找《城市管网图志》TU99-041，第 88 页随便画个图案，先别说画了什么！</div>
+                      <div class="msg-time">23:12</div>
+                    </div>
+                    <div class="msg-row them" id="v6s3-m1d">
+                      <div class="msg-bubble">好神秘哈哈哈，行！明早八点下课就去，晚安未来人！</div>
+                      <div class="msg-time">23:14</div>
+                    </div>
+                    <div class="echo-date-pill" id="v6s3-day2-pill">── 2023年5月17日 ──</div>
+                    <div class="msg-row them" id="v6s3-m2a">
+                      <div class="msg-bubble">早安！雨停啦，刚下早八往老图书馆走~</div>
+                      <div class="msg-time">08:16</div>
+                    </div>
+                    <div class="msg-row me" id="v6s3-m2b">
+                      <div class="msg-bubble">早，书已翻到第 88 页摊桌上，还是全白的。</div>
+                      <div class="msg-time">08:18</div>
+                    </div>
+                    <div class="msg-row them" id="v6s3-m2">
+                      <div class="msg-bubble">找到了！刚用蓝黑钢笔画完啦，你现在低头看书！！</div>
+                      <div class="msg-time">09:41</div>
+                    </div>
+                    <div class="msg-row them" id="v6s3-m3">
+                      <div class="msg-photo-card" style="width:195px;"><img src="assets/images/library_book_hand.png" alt="图书馆借书" /></div>
+                      <div class="msg-time">09:41</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="echo-input-bar">
+                  <div class="echo-input-box"><span id="v6s3-p-typed"></span><span class="caret" id="v6s3-p-caret"></span></div>
+                  <div class="echo-send-btn" id="v6s3-p-send">发送</div>
+                  <div class="sogou-ime-v4" id="v6s3-p-sogou" style="bottom:66px;left:14px;">
+                    <div class="sogou-pinyin" id="v6s3-p-py">w</div>
+                    <div class="sogou-cands" id="v6s3-p-cands"><span class="sel">1.我</span></div>
+                  </div>
+                </div>
+                <div class="android-nav-pill"></div>
+                <div class="phone-glass-glare"></div>
+                <svg class="phone-shatter-svg" viewBox="0 0 428 790" fill="none">
+                  <g stroke="rgba(0,0,0,0.55)" stroke-width="2.2" stroke-linecap="round">
+                    <path d="M388 54 L338 78 L292 74 L252 98" />
+                    <path d="M388 54 L412 112 L398 156" />
+                    <path d="M26 680 L76 650 L128 660 L178 630" />
+                  </g>
+                  <g stroke="rgba(225,242,255,0.62)" stroke-width="1.05" stroke-linecap="round">
+                    <path d="M388 54 L338 78 L292 74 L252 98" />
+                    <path d="M388 54 L412 112 L398 156" />
+                    <path d="M26 680 L76 650 L128 660 L178 630" />
+                  </g>
+                </svg>
+              </div>
+            </div>
+            <svg class="usb-cable-svg" viewBox="0 0 660 180" fill="none">
+              <path d="M 227 56 C 227 104, 290 112, 658 112" stroke="rgba(0,0,0,0.65)" stroke-width="15" stroke-linecap="round" />
+              <path d="M 227 54 C 227 102, 290 110, 658 110" stroke="#222938" stroke-width="10.5" stroke-linecap="round" />
+              <path d="M 227 54 C 227 102, 290 110, 658 110" stroke="rgba(148,163,184,0.34)" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round" />
+              <rect x="213" y="-2" width="28" height="8" rx="2" fill="#94a3b8" />
+              <rect x="208" y="4" width="38" height="38" rx="6" fill="#2b3344" stroke="#64748b" stroke-width="1" />
+              <rect x="218" y="42" width="18" height="16" rx="3" fill="#171d29" />
+              <circle cx="227" cy="22" r="3.5" fill="#38bdf8" />
+            </svg>
+          </div>
+
+          <div id="v6s3-flash"></div>
+
+          <!-- User-Opened Desktop Camera App -->
+          <div id="v6s3-webcam">
+            <div class="wc-bar">
+              <span>📷 桌面俯拍相机 · 《城市管网图志》TU99-041 第 88 页</span>
+              <div class="w11-caption-btns dark" id="v6s3-wc-close"><span>—</span><span>□</span><span>×</span></div>
+            </div>
+            <div class="wc-stage">
+              <img id="v6s3-book-img" src="assets/images/book_blank_p88.png" alt="第88页空白纸" />
+              <svg id="v6s3-ink-svg" viewBox="0 0 380 280" fill="none">
+                <path d="M125 148 C108 136, 104 98, 128 82 L123 48 L152 67 C165 62, 188 62, 200 67 L228 48 L223 82 C248 98, 244 136, 226 148 C215 168, 136 168, 125 148 Z" stroke="#26406b" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="155" cy="108" r="4.5" fill="#26406b" />
+                <circle cx="196" cy="108" r="4.5" fill="#26406b" />
+                <path d="M168 122 Q175 130 182 122" stroke="#26406b" stroke-width="2.8" stroke-linecap="round" />
+                <text x="64" y="218" fill="#26406b" font-size="24" font-family="NotoSerifSC">2023.5.17 你好，未来</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="win11-taskbar" id="v6s3-tb">
+            <div class="w11-tb-left"><div class="w11-weather-pill"><span>☀</span><span id="v6s3-weather">26°C 晴 · 连续 9 日无降水</span></div></div>
+            <div class="w11-tb-center">
+              <div class="w11-tb-icon">⊞</div>
+              <div class="w11-search-pill"><span>🔍</span><span>搜索</span></div>
+              <div class="w11-tb-icon">📁</div>
+              <div class="w11-tb-icon" id="v6s3-cam-icon" title="相机">📷</div>
+              <div class="w11-tb-icon active">✳</div>
+            </div>
+            <div class="w11-tb-right">
+              <span>^</span><span>📶</span><span>🔊</span><span>中</span>
+              <div class="w11-clock"><span id="v6s3-tb-time">23:02</span><span id="v6s3-tb-date">2026/5/16</span></div>
+            </div>
+          </div>
+
+          <svg class="ui-cursor" id="v6s3-cursor" viewBox="0 0 28 32">
+            <path d="M3 2 L3 25 L9 19 L14 29 L18 27 L13 17 L22 17 Z" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+          </svg>
+        </div>
+
+        <!-- Overnight Transition Title Card -->
+        <div class="day-card-v6" id="v6s3-day-card">
+          <div class="day-card-main">5 月 17 日，上午 09:40。</div>
+          <div class="day-card-sub">次日 · 晴 · 28°C</div>
+        </div>
+
+        <div class="mono-overlay-v4" id="v6s3-mono-night">
+          <div class="mono-overlay-line">那一晚我几乎没合眼。旧书就摊在台灯底下，第 88 页白得刺眼。</div>
+        </div>
+
+        <div class="mono-overlay-v4" id="v6s3-whisper">
+          <div class="mono-overlay-line">三年前落下的墨水，刚刚在我眼前干透了。</div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          const tl = gsap.timeline({ paused: true });
+          const cam = "#v6s3-cam";
+          const cur = "#v6s3-cursor";
+          const pTyped = document.getElementById("v6s3-p-typed");
+          const cTyped = document.getElementById("v6s3-c-typed");
+          const ptimeEl = document.getElementById("v6s3-ptime");
+          const peerEl = document.getElementById("v6s3-peer");
+          const peerSub = document.getElementById("v6s3-peer-sub");
+          const tbTimeEl = document.getElementById("v6s3-tb-time");
+
+          gsap.set(cam, { x: 0, y: 0, scale: 1 });
+          gsap.set(cur, { x: 245, y: 819 });
+          gsap.set(
+            ["#v6s3-m0", "#v6s3-m0b", "#v6s3-m1", "#v6s3-voice", "#v6s3-m1b", "#v6s3-m1c", "#v6s3-m1d", "#v6s3-day2-pill", "#v6s3-m2a", "#v6s3-m2b", "#v6s3-m2", "#v6s3-m3"],
+            { opacity: 0, y: 10 }
+          );
+          gsap.set(["#v6s3-u1", "#v6s3-a1", "#v6s3-th1-box", "#v6s3-tc1", "#v6s3-art1", "#v6s3-u2", "#v6s3-a2", "#v6s3-th2-box", "#v6s3-tc2", "#v6s3-art2", "#v6s3-u3", "#v6s3-a3", "#v6s3-tc3"], { opacity: 0, y: 10 });
+          gsap.set(["#v6s3-p-caret", "#v6s3-p-sogou", "#v6s3-c-caret", "#v6s3-c-sogou"], { opacity: 0 });
+          gsap.set(["#v6s3-flash", "#v6s3-morning-tint", "#v6s3-whisper", "#v6s3-mono-night", "#v6s3-day-card"], { opacity: 0 });
+          gsap.set("#v6s3-webcam", { opacity: 0, scale: 0.96 });
+          gsap.set("#v6s3-ink-svg", { opacity: 0, scale: 0.95 });
+
+          // ===== BEAT 1: Compact phone claim -> scoff (held to read) -> Ask Claude -> 23:05 Proof! =====
+          tl.to(cam, { ...V6.camPhoneFocus(), duration: 0.45, ease: "power2.inOut" }, 0.25);
+          tl.to(cur, { x: 348, y: 819, duration: 0.4, ease: "power2.out" }, 0.35);
+
+          const p0Res = V6.addPinyinTyping(tl, {
+            start: 0.75,
+            typedEl: pTyped,
+            imeEl: document.getElementById("v6s3-p-sogou"),
+            pyEl: document.getElementById("v6s3-p-py"),
+            candsEl: document.getElementById("v6s3-p-cands"),
+            caretEl: document.getElementById("v6s3-p-caret"),
+            charDur: 0.044,
+            commitPause: 0.05,
+            baseLeft: 14,
+            maxLeft: 175,
+            charWidth: 11,
+            segments: [
+              { py: "wo'zhe'bian", cands: ["1.我这边", "2.窝这边", "3.握着"], commit: "我这边" },
+              { py: "shi", cands: ["1.是", "2.时", "3.事"], commit: "是" },
+              { raw: " 2026 " },
+              { py: "nian", cands: ["1.年", "2.念", "3.粘"], commit: "年" },
+              { raw: "，" },
+              { py: "lian'dao'le", cands: ["1.连到了", "2.练到", "3.联到"], commit: "连到了" },
+              { py: "san'nian'hou", cands: ["1.三年后", "2.散年", "3.伞年"], commit: "三年后" },
+              { raw: "。" },
+            ],
+          });
+          const p0Send = V6.addSendClick(tl, {
+            start: p0Res.endTime + 0.12,
+            moveDur: 0.28,
+            curEl: cur,
+            btnX: 432,
+            btnY: 819,
+            sendBtnEl: "#v6s3-p-send",
+            typedEl: pTyped,
+            caretEl: document.getElementById("v6s3-p-caret"),
+            fullText: p0Res.fullText,
+          });
+          tl.to("#v6s3-m0", { opacity: 1, y: 0, duration: 0.26 }, p0Send + 0.05);
+          tl.to("#v6s3-m0b", { opacity: 1, y: 0, duration: 0.28 }, p0Send + 1.0);
+
+          // Hold long enough to read scoff before moving to Claude
+          const cq1Start = p0Send + 3.2;
+          tl.to(cam, { ...V6.camClaudeComposer(), duration: 0.5, ease: "power2.inOut" }, cq1Start);
+          tl.to(cur, { x: 1420, y: 912, duration: 0.35, ease: "power2.out" }, cq1Start + 0.1);
+          const c1Res = V6.addPinyinTyping(tl, {
+            start: cq1Start + 0.52,
+            typedEl: cTyped,
+            imeEl: document.getElementById("v6s3-c-sogou"),
+            pyEl: document.getElementById("v6s3-c-py"),
+            candsEl: document.getElementById("v6s3-c-cands"),
+            caretEl: document.getElementById("v6s3-c-caret"),
+            charDur: 0.042,
+            commitPause: 0.05,
+            baseLeft: 16,
+            maxLeft: 520,
+            charWidth: 16,
+            segments: [
+              { py: "ta'gen'ben", cands: ["1.她根本", "2.他根本", "3.踏根"], commit: "她根本" },
+              { py: "bu'xin", cands: ["1.不信", "2.补新", "3.步信"], commit: "不信" },
+              { raw: "，" },
+              { py: "bang'wo", cands: ["1.帮我", "2.傍晚", "3.榜文"], commit: "帮我" },
+              { py: "xiang'ge", cands: ["1.想个", "2.像个", "3.相隔"], commit: "想个" },
+              { py: "ta'ma'shang", cands: ["1.她马上", "2.他马上", "3.踏马"], commit: "她马上" },
+              { py: "neng'kan'dao'de", cands: ["1.能看到的", "2.能砍到", "3.农看"], commit: "能看到的" },
+              { raw: "！" },
+            ],
+          });
+          const c1Send = V6.addSendClick(tl, {
+            start: c1Res.endTime + 0.12,
+            moveDur: 0.3,
+            curEl: cur,
+            btnX: 1789,
+            btnY: 942,
+            sendBtnEl: "#v6s3-c-send",
+            typedEl: cTyped,
+            caretEl: document.getElementById("v6s3-c-caret"),
+            fullText: c1Res.fullText,
+          });
+
+          tl.to("#v6s3-thread", { y: -160, duration: 0.55, ease: "power2.inOut" }, c1Send);
+          tl.to("#v6s3-u1", { opacity: 1, y: 0, duration: 0.25 }, c1Send + 0.04);
+          tl.to(cam, { ...V6.camClaudeReply(380, 1.38), duration: 0.5, ease: "power2.inOut" }, c1Send + 0.08);
+          tl.to("#v6s3-a1", { opacity: 1, y: 0, duration: 0.25 }, c1Send + 0.3);
+
+          const th1End = V6.addClaudeThinkSteps(tl, {
+            start: c1Send + 0.36,
+            boxEl: "#v6s3-th1-box",
+            starEl: "#v6s3-th1-star",
+            topStarEl: "#v6s3-star",
+            labelEl: document.getElementById("v6s3-th1-label"),
+            stepsEl: document.getElementById("v6s3-th1-steps"),
+            lineDur: 1.35,
+            collapseAfter: true,
+            collapseHold: 0.4,
+            lines: [
+              "对面是 2023 年 5 月 16 日 23:04。不能猜天气，那太含糊了。",
+              "必须找一个精确到秒、她睁眼就能看见、而且绝不可能瞎蒙的突发节点——停电复电时刻。"
+            ],
+            finalSecs: 3,
+          });
+          const tc1End = V6.addRefToolCard(tl, {
+            start: th1End + 0.06,
+            cardEl: "#v6s3-tc1",
+            headerEl: document.getElementById("v6s3-tc1-hdr"),
+            doneHeaderText: "使用了 2 个工具",
+            steps: [
+              { itemEl: document.getElementById("v6s3-tc1-i1"), subEl: document.getElementById("v6s3-tc1-s1"), stateEl: document.getElementById("v6s3-tc1-st1"), dur: 1.1 },
+              { itemEl: document.getElementById("v6s3-tc1-i2"), subEl: document.getElementById("v6s3-tc1-s2"), stateEl: document.getElementById("v6s3-tc1-st2"), dur: 1.05 },
+            ],
+          });
+          tl.to("#v6s3-art1", { opacity: 1, y: 0, duration: 0.28 }, tc1End + 0.04);
+          const st1End = V6.addClaudeStream(tl, {
+            start: tc1End + 0.45,
+            containerEl: document.getElementById("v6s3-stream1"),
+            charsPerSec: 24,
+            html: "来不及多解释，离复电只剩四十五秒，把这句立刻发她：<br/><strong>「23:05 整你们走廊应急灯会连闪三下后复电，紧接着收到移动致歉短信。」</strong>",
+          });
+
+          // Phone focus -> Send prediction -> 23:05 flash + voice + self-intro -> HOLD!
+          const predTime = st1End + 0.9;
+          tl.to(cam, { ...V6.camPhoneFocus(), duration: 0.48, ease: "power2.inOut" }, predTime);
+          tl.to("#v6s3-m1", { opacity: 1, y: 0, duration: 0.28 }, predTime + 0.45);
+          tl.to({ s: 0 }, {
+            s: 5, duration: 2.1, ease: "none",
+            onUpdate: function () {
+              const sec = Math.min(5, Math.floor(this.progress() * 5.2));
+              ptimeEl.textContent = sec >= 5 ? "23:05:00" : ("23:04:" + String(55 + sec).padStart(2, "0"));
+              tbTimeEl.textContent = sec >= 5 ? "23:05" : "23:04";
+            }
+          }, predTime + 0.75);
+          const flashAt = predTime + 2.85;
+          tl.to("#v6s3-flash", { opacity: 1, duration: 0.09, yoyo: true, repeat: 5 }, flashAt);
+          tl.to("#v6s3-flash", { opacity: 0, duration: 0.06 }, flashAt + 0.58);
+          tl.to("#v6s3-voice", { opacity: 1, y: 0, duration: 0.3 }, flashAt + 0.55);
+          tl.to([".wave-bar"], { scaleY: 1.65, stagger: 0.07, duration: 0.16, yoyo: true, repeat: 7 }, flashAt + 0.6);
+          tl.to("#v6s3-m1b", { opacity: 1, y: 0, duration: 0.3 }, flashAt + 2.0);
+          tl.to("#v6s3-p-scroll", { y: -120, duration: 0.45, ease: "power2.out" }, flashAt + 1.8);
+          tl.to({ p: 0 }, {
+            p: 1, duration: 0.06,
+            onUpdate: function () { peerEl.textContent = this.progress() >= 0.5 ? "已匹配：#7942 (苏晚)" : "已匹配：#7942"; }
+          }, flashAt + 2.0);
+
+          // ===== BEAT 2: Vague bewildered human question -> Claude designs the Moving-Box Book test! =====
+          const b2Start = flashAt + 4.4;
+          tl.to(cam, { ...V6.camClaudeComposer(), duration: 0.5, ease: "power2.inOut" }, b2Start);
+          tl.to(cur, { x: 1420, y: 912, duration: 0.35, ease: "power2.out" }, b2Start + 0.1);
+          const c2Res = V6.addPinyinTyping(tl, {
+            start: b2Start + 0.52,
+            typedEl: cTyped,
+            imeEl: document.getElementById("v6s3-c-sogou"),
+            pyEl: document.getElementById("v6s3-c-py"),
+            candsEl: document.getElementById("v6s3-c-cands"),
+            caretEl: document.getElementById("v6s3-c-caret"),
+            charDur: 0.04,
+            commitPause: 0.045,
+            baseLeft: 16,
+            maxLeft: 540,
+            charWidth: 16,
+            segments: [
+              { py: "ta'zhen'xin'le", cands: ["1.她真信了", "2.他真信", "3.踏真"], commit: "她真信了" },
+              { raw: "……" },
+              { py: "ke'wo'nao'zi", cands: ["1.可我脑子", "2.课我脑", "3.客卧"], commit: "可我脑子" },
+              { py: "hai'shi'meng'de", cands: ["1.还是懵的", "2.还是梦", "3.海市"], commit: "还是懵的" },
+              { raw: "，" },
+              { py: "zhe'dao'di'shi", cands: ["1.这到底是", "2.这倒地", "3.哲道"], commit: "这到底是" },
+              { py: "ping'xing'shi'jie", cands: ["1.平行世界", "2.评星世", "3.屏行"], commit: "平行世界" },
+              { py: "hai'shi'tong'yi'ge", cands: ["1.还是同一个", "2.还是统一", "3.还是一"], commit: "还是同一个" },
+              { py: "shi'kong'a", cands: ["1.时空啊", "2.失控啊", "3.事空"], commit: "时空啊" },
+              { raw: "？" },
+            ],
+          });
+          const c2Send = V6.addSendClick(tl, {
+            start: c2Res.endTime + 0.12,
+            moveDur: 0.3,
+            curEl: cur,
+            btnX: 1789,
+            btnY: 942,
+            sendBtnEl: "#v6s3-c-send",
+            typedEl: cTyped,
+            caretEl: document.getElementById("v6s3-c-caret"),
+            fullText: c2Res.fullText,
+          });
+
+          tl.to("#v6s3-thread", { y: -625, duration: 0.65, ease: "power2.inOut" }, c2Send);
+          tl.to("#v6s3-u2", { opacity: 1, y: 0, duration: 0.25 }, c2Send + 0.05);
+          tl.to(cam, { ...V6.camClaudeReply(400, 1.38), duration: 0.5, ease: "power2.inOut" }, c2Send + 0.1);
+          tl.to("#v6s3-a2", { opacity: 1, y: 0, duration: 0.25 }, c2Send + 0.32);
+
+          const th2End = V6.addClaudeThinkSteps(tl, {
+            start: c2Send + 0.38,
+            boxEl: "#v6s3-th2-box",
+            starEl: "#v6s3-th2-star",
+            topStarEl: "#v6s3-star",
+            labelEl: document.getElementById("v6s3-th2-label"),
+            stepsEl: document.getElementById("v6s3-th2-steps"),
+            lineDur: 1.5,
+            collapseAfter: true,
+            collapseHold: 0.4,
+            lines: [
+              "这才是关键。平行世界互不干涉，但如果是同一条时间线，她 2023 年碰过的东西，现在应该留下痕迹。",
+              "翻一下你搬家上传的旧物清单，找找有没有她明天能拿到、现在又在你手边的实体。"
+            ],
+            finalSecs: 3,
+          });
+          const tc2End = V6.addRefToolCard(tl, {
+            start: th2End + 0.06,
+            cardEl: "#v6s3-tc2",
+            headerEl: document.getElementById("v6s3-tc2-hdr"),
+            doneHeaderText: "使用了 1 个工具",
+            steps: [
+              { itemEl: document.getElementById("v6s3-tc2-i1"), subEl: document.getElementById("v6s3-tc2-s1"), stateEl: document.getElementById("v6s3-tc2-st1"), dur: 1.35 },
+            ],
+          });
+          tl.to("#v6s3-art2", { opacity: 1, y: 0, duration: 0.28 }, tc2End + 0.04);
+          const st2End = V6.addClaudeStream(tl, {
+            start: tc2End + 0.4,
+            containerEl: document.getElementById("v6s3-stream2"),
+            charsPerSec: 23,
+            html: "两种可能：要么是<strong>平行分支</strong>，互不影响；要么你们正坐在<strong>同一条因果线</strong>上。<br/>有个办法能直接验出来——你纸箱 #04 里那本从老图书馆流出的《城市管网图志》（TU99-041），明天她还能从三楼借到。你先翻开第 88 页确认白纸，让她明早盲画个记号，别提前告诉你画什么。",
+          });
+
+          // Send book request on Phone -> Suwan's goodnight reply (held!)
+          const b3Start = st2End + 1.4;
+          tl.to(cam, { ...V6.camPhoneFocus(), duration: 0.48, ease: "power2.inOut" }, b3Start);
+          tl.to("#v6s3-p-scroll", { y: -250, duration: 0.45, ease: "power2.out" }, b3Start + 0.3);
+          tl.to("#v6s3-m1c", { opacity: 1, y: 0, duration: 0.28 }, b3Start + 0.55);
+          tl.to("#v6s3-m1d", { opacity: 1, y: 0, duration: 0.28 }, b3Start + 1.85);
+          tl.to({ tk: 0 }, {
+            tk: 1, duration: 0.06,
+            onUpdate: function () {
+              const l = this.progress() >= 0.5;
+              ptimeEl.textContent = l ? "23:14" : "23:06";
+              tbTimeEl.textContent = l ? "23:14" : "23:05";
+            }
+          }, b3Start + 1.85);
+
+          // ===== BEAT 3: Late-Night Protagonist-AI Dialogue & Hardware Log Check + Monologue =====
+          const nightStart = b3Start + 4.3;
+          tl.to(cam, { ...V6.camClaudeComposer(), duration: 0.5, ease: "power2.inOut" }, nightStart);
+          tl.to(cur, { x: 1420, y: 912, duration: 0.35, ease: "power2.out" }, nightStart + 0.1);
+          const c3Res = V6.addPinyinTyping(tl, {
+            start: nightStart + 0.48,
+            typedEl: cTyped,
+            imeEl: document.getElementById("v6s3-c-sogou"),
+            pyEl: document.getElementById("v6s3-c-py"),
+            candsEl: document.getElementById("v6s3-c-cands"),
+            caretEl: document.getElementById("v6s3-c-caret"),
+            charDur: 0.04,
+            commitPause: 0.045,
+            baseLeft: 16,
+            maxLeft: 540,
+            charWidth: 16,
+            segments: [
+              { py: "shui'bu'zhao", cands: ["1.睡不着", "2.水不着", "3.谁不"], commit: "睡不着" },
+              { raw: "……" },
+              { py: "ka'dou'ba'le", cands: ["1.卡都拔了", "2.卡都吧", "3.喀都"], commit: "卡都拔了" },
+              { py: "liang'nian", cands: ["1.两年", "2.量年", "3.亮年"], commit: "两年" },
+              { raw: "，" },
+              { py: "hui'bu'hui", cands: ["1.会不会", "2.回不回", "3.汇不"], commit: "会不会" },
+              { py: "you'hu'die'xiao'ying", cands: ["1.有蝴蝶效应", "2.有胡蝶", "3.又护"], commit: "有蝴蝶效应" },
+              { raw: "？" },
+            ],
+          });
+          const c3Send = V6.addSendClick(tl, {
+            start: c3Res.endTime + 0.12,
+            moveDur: 0.3,
+            curEl: cur,
+            btnX: 1789,
+            btnY: 942,
+            sendBtnEl: "#v6s3-c-send",
+            typedEl: cTyped,
+            caretEl: document.getElementById("v6s3-c-caret"),
+            fullText: c3Res.fullText,
+          });
+
+          tl.to("#v6s3-thread", { y: -960, duration: 0.65, ease: "power2.inOut" }, c3Send);
+          tl.to("#v6s3-u3", { opacity: 1, y: 0, duration: 0.25 }, c3Send + 0.05);
+          tl.to(cam, { ...V6.camClaudeReply(420, 1.38), duration: 0.5, ease: "power2.inOut" }, c3Send + 0.1);
+          tl.to("#v6s3-a3", { opacity: 1, y: 0, duration: 0.25 }, c3Send + 0.32);
+
+          const tc3End = V6.addRefToolCard(tl, {
+            start: c3Send + 0.38,
+            cardEl: "#v6s3-tc3",
+            headerEl: document.getElementById("v6s3-tc3-hdr"),
+            doneHeaderText: "使用了 2 个工具",
+            steps: [
+              { itemEl: document.getElementById("v6s3-tc3-i1"), subEl: document.getElementById("v6s3-tc3-s1"), stateEl: document.getElementById("v6s3-tc3-st1"), dur: 1.15 },
+              { itemEl: document.getElementById("v6s3-tc3-i2"), subEl: document.getElementById("v6s3-tc3-s2"), stateEl: document.getElementById("v6s3-tc3-st2"), dur: 1.05 },
+            ],
+          });
+
+          const st3End = V6.addClaudeStream(tl, {
+            start: tc3End + 0.25,
+            containerEl: document.getElementById("v6s3-stream3"),
+            charsPerSec: 23,
+            html: "Echo 的公共服务器两年前就彻底关了，它现在走的是条我没见过的本地回环，偏移锁死在负 1095 天。<br/>至于蝴蝶效应……坦白说，谁也没试过。明天看到那本书的结果之前，<strong>先别提任何关于她未来的事</strong>。",
+          });
+
+          // Late-night inner monologue before overnight cut
+          const monoNightAt = st3End + 1.4;
+          tl.to(["#v6s3-claude", "#v6s3-phone-rig"], { filter: "brightness(0.45)", duration: 0.6 }, monoNightAt);
+          tl.to("#v6s3-mono-night", { opacity: 1, duration: 0.45 }, monoNightAt + 0.15);
+          tl.to("#v6s3-mono-night", { opacity: 0, duration: 0.4 }, monoNightAt + 3.0);
+
+          // ===== BEAT 4: Dignified Overnight Transition Card (5.16 -> 5.17 09:40) =====
+          const dayEnd = V6.addDayCard(tl, {
+            start: monoNightAt + 3.45,
+            cardEl: "#v6s3-day-card",
+            hideEls: ["#v6s3-phone-rig", "#v6s3-claude", "#v6s3-tb"],
+            holdDur: 1.75,
+            onMidpoint: function (isDay2) {
+              document.getElementById("v6s3-claude").style.filter = "brightness(1)";
+              document.getElementById("v6s3-phone-rig").style.filter = "brightness(1)";
+              document.getElementById("v6s3-morning-tint").style.opacity = isDay2 ? "1" : "0";
+              ptimeEl.textContent = isDay2 ? "09:42" : "23:14";
+              peerSub.textContent = isDay2 ? "2023.05.17 · 早安" : "2023.05.16 → 2026.05.16";
+              tbTimeEl.textContent = isDay2 ? "09:42" : "23:14";
+              document.getElementById("v6s3-tb-date").textContent = isDay2 ? "2026/5/17" : "2026/5/16";
+              document.getElementById("v6s3-weather").textContent = isDay2 ? "28°C 晴 · 连续 10 日无降水" : "26°C 晴 · 连续 9 日无降水";
+            },
+          });
+
+          // Back on morning desktop -> focus compact phone -> scroll & hold morning messages!
+          tl.to(cam, { ...V6.camPhoneFocus(), duration: 0.45, ease: "power2.out" }, dayEnd - 0.1);
+          tl.to("#v6s3-p-scroll", { y: -620, duration: 0.7, ease: "power2.inOut" }, dayEnd);
+          tl.to("#v6s3-day2-pill", { opacity: 1, y: 0, duration: 0.25 }, dayEnd + 0.15);
+          tl.to("#v6s3-m2a", { opacity: 1, y: 0, duration: 0.24 }, dayEnd + 0.35);
+          tl.to("#v6s3-m2b", { opacity: 1, y: 0, duration: 0.24 }, dayEnd + 0.65);
+          tl.to("#v6s3-m2", { opacity: 1, y: 0, duration: 0.3 }, dayEnd + 1.35);
+          tl.to("#v6s3-m3", { opacity: 1, y: 0, duration: 0.32 }, dayEnd + 2.35);
+
+          // Hold photo & message comfortably -> open Camera -> Page 88 ink materializes!
+          const camOpenAt = dayEnd + 4.4;
+          tl.to(cam, { x: 0, y: 0, scale: 1, duration: 0.45, ease: "power2.out" }, camOpenAt);
+          tl.to(cur, { x: 1022, y: 1054, duration: 0.42, ease: "power2.out" }, camOpenAt + 0.15);
+          tl.to("#v6s3-cam-icon", { scale: 0.88, duration: 0.08, yoyo: true, repeat: 1 }, camOpenAt + 0.6);
+          tl.to(["#v6s3-phone-rig", "#v6s3-claude"], { opacity: 0, duration: 0.2 }, camOpenAt + 0.64);
+          tl.to("#v6s3-webcam", { opacity: 1, scale: 1, duration: 0.38, ease: "power2.out" }, camOpenAt + 0.68);
+
+          tl.to("#v6s3-ink-svg", { opacity: 0.84, scale: 1, duration: 2.1, ease: "power1.inOut" }, camOpenAt + 1.25);
+          tl.to("#v6s3-book-img", { filter: "brightness(0.78)", duration: 0.5 }, camOpenAt + 3.15);
+          tl.to("#v6s3-whisper", { opacity: 1, duration: 0.5 }, camOpenAt + 3.25);
+
+          // Clean close back to morning desktop at scene tail for seamless S4 carry-over
+          const closeCamAt = camOpenAt + 6.35;
+          tl.to("#v6s3-whisper", { opacity: 0, duration: 0.35 }, closeCamAt);
+          tl.to("#v6s3-book-img", { filter: "brightness(1)", duration: 0.3 }, closeCamAt + 0.05);
+          tl.to(cur, { x: 1694, y: 66, duration: 0.38, ease: "power2.out" }, closeCamAt + 0.35);
+          tl.to("#v6s3-wc-close", { scale: 0.9, duration: 0.07, yoyo: true, repeat: 1 }, closeCamAt + 0.75);
+          tl.to("#v6s3-webcam", { opacity: 0, scale: 0.96, duration: 0.25 }, closeCamAt + 0.85);
+          tl.to(["#v6s3-phone-rig", "#v6s3-claude"], { opacity: 1, duration: 0.24 }, closeCamAt + 0.88);
+
+          window.__timelines["ep01v6-s03-trust-and-night"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

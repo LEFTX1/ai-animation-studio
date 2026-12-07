@@ -1,0 +1,35 @@
+{
+  "total_duration": 294.5,
+  "scenes": {
+    "s01": {
+      "id": "ep01v6-s01-discovery",
+      "file": "ep01v6_s01_discovery.html",
+      "start": 0,
+      "duration": 34.5
+    },
+    "s02": {
+      "id": "ep01v6-s02-forensics",
+      "file": "ep01v6_s02_forensics.html",
+      "start": 34.5,
+      "duration": 62.5
+    },
+    "s03": {
+      "id": "ep01v6-s03-trust-and-night",
+      "file": "ep01v6_s03_trust_and_night.html",
+      "start": 97,
+      "duration": 81.5
+    },
+    "s04": {
+      "id": "ep01v6-s04-ai-search-and-warning",
+      "file": "ep01v6_s04_ai_search_and_warning.html",
+      "start": 178.5,
+      "duration": 69.5
+    },
+    "s05": {
+      "id": "ep01v6-s05-claude-deduction",
+      "file": "ep01v6_s05_claude_deduction.html",
+      "start": 248,
+      "duration": 46.5
+    }
+  }
+}

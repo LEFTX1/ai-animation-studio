@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="../assets/shared/stage.css" />
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          background: #0b0f17;
+        }
+        .corrupt {
+          background: rgba(239, 68, 68, 0.28);
+          border: 1px solid #f87171;
+          color: #fecaca;
+          padding: 0 3px;
+          border-radius: 3px;
+          font-family: var(--font-mono);
+        }
+        .fail-toast {
+          background: rgba(153, 27, 27, 0.92);
+          border: 1px solid #f87171;
+          color: #fee2e2;
+          padding: 8px 12px;
+          border-radius: 10px;
+          font-family: var(--font-mono);
+          font-size: 13px;
+          text-align: center;
+        }
+        .snr-panel {
+          background: #0e1422;
+          border: 1px solid #f59e0b;
+          border-radius: 14px;
+          padding: 16px 20px;
+          color: #f8fafc;
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+        }
+        .burst-card {
+          background: #09131e;
+          border: 1px solid #38bdf8;
+          border-radius: 14px;
+          padding: 16px 20px;
+          color: #e0f2fe;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+        #ep04-s01-static {
+          position: absolute;
+          inset: 0;
+          background: repeating-linear-gradient(0deg, rgba(255,255,255,0.12) 0px, rgba(0,0,0,0.2) 3px);
+          pointer-events: none;
+          z-index: 70;
+        }
+      </style>
+
+      <div id="root" data-composition-id="ep04-s01-hell-channel" data-width="1920" data-height="1080">
+        <div id="ep04-s01-cam" class="scene-camera">
+          <div class="desktop-grid-glow"></div>
+
+          <!-- Left: Scrcpy Echo 67% Packet Loss Hell Channel -->
+          <div class="scrcpy-window" id="ep04-s01-scrcpy">
+            <div class="scrcpy-titlebar">
+              <span>Scrcpy · Mi_Old_2023 (USB)</span>
+              <span style="color:#f87171;">67% LOSS · WINDOW 06:00</span>
+            </div>
+            <div class="phone-screen">
+              <div class="phone-statusbar"><span>22:40</span><span>2023.05.16 · 仅纯文本</span></div>
+              <div class="echo-header">
+                <div class="echo-peer">
+                  <div class="echo-peer-id">已匹配：#7942</div>
+                  <div class="echo-peer-sub">第 3 轮 · 倒计时 06:00 永久闭合</div>
+                </div>
+                <div class="echo-badge" style="color:#fca5a5;border-color:#ef4444;">67% LOSS</div>
+              </div>
+              <div class="echo-chat-body">
+                <div class="echo-notice" style="color:#fbbf24;background:rgba(245,158,11,0.14);">图片通道已瘫痪 · 仅限超短纯文本</div>
+                <div class="msg-row them" id="ep04-s01-m1">
+                  <div class="msg-bubble">外面雷<span class="corrupt">[□□]</span>停电了，<span class="corrupt">[□□□]</span>下好黑……刚才群里说有暴雨<span class="corrupt">[□]</span>警？</div>
+                  <div class="msg-time">22:40 · CRC 受损 67%</div>
+                </div>
+                <div class="msg-row me" id="ep04-s01-long">
+                  <div class="msg-bubble" style="background:#374151;color:#cbd5e1;border:1px dashed #ef4444;">我是三年后的周砚，程峰在 5 月 15 日给地下通道配电箱主缆泼了蚀刻液，而且他城郊有个危化仓库…</div>
+                  <div class="msg-time" style="color:#f87171;">! 发送失败 / 校验超限</div>
+                </div>
+                <div class="fail-toast" id="ep04-s01-failtoast">✕ 长文本包丢失 · 校验超限 (MTU=32B)</div>
+              </div>
+              <div class="echo-input-bar">
+                <div class="echo-input-box" style="color:#fbbf24;">切换至 11 秒脉冲短帧发送…</div>
+                <div class="echo-send-btn" style="background:#334155;">排队</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Claude SNR Spectrum + 11s Low-Loss Burst Window Discovery -->
+          <div class="claude-window" id="ep04-s01-claude">
+            <div class="claude-titlebar">
+              <div class="claude-brand">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.2">
+                  <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" />
+                </svg>
+                <span>Claude</span>
+              </div>
+              <div class="claude-model-pill">Information Theory · Burst Coding</div>
+            </div>
+
+            <div class="claude-body" style="padding:22px 44px 12px;gap:14px;">
+              <div class="snr-panel" id="ep04-s01-snr">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span style="font-family:var(--font-mono);font-size:14px;color:#fbbf24;font-weight:700;">▶ 信道信噪比与丢包衰落监测</span>
+                  <span style="font-family:var(--font-mono);font-size:20px;color:#f87171;font-weight:800;">剩余窗口 06:00</span>
+                </div>
+                <div style="font-size:16px;line-height:1.5;color:#e2e8f0;">
+                  丢包率 <strong>67%</strong>，图片通道完全瘫痪。6 分钟后信道归零闭合，<strong>再无第四次机会</strong>。
+                </div>
+              </div>
+
+              <div class="claude-assistant-msg" id="ep04-s01-burst" style="max-width:100%;">
+                <div class="claude-thinking-row" style="color:#0369a1;font-weight:700;">已思考 1 秒 › 突发性衰落窗口探测 & 极简纠错短帧编码</div>
+                <div class="burst-card">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <span style="font-size:17px;font-weight:700;">并非均匀丢包——每间隔 11 秒存在 1.8 秒低丢包脉冲窗！</span>
+                    <span style="font-family:var(--font-mono);font-size:16px;font-weight:800;color:#4ade80;">送达率 98.5%</span>
+                  </div>
+                  <svg viewBox="0 0 880 155" width="100%" height="150" style="background:#040810;border-radius:10px;border:1px solid #1e293b;">
+                    <!-- High noise baseline -->
+                    <path d="M20 42 L60 44 L95 40 L130 43 L160 128 L225 128 L245 42 L310 40 L370 43 L400 128 L465 128 L485 41 L550 44 L610 42 L640 128 L705 128 L725 42 L860 42" fill="none" stroke="#ef4444" stroke-width="2.6" />
+                    <!-- Clean 1.8s Burst Windows highlighted green -->
+                    <rect x="155" y="16" width="75" height="122" rx="6" fill="rgba(34,197,94,0.22)" stroke="#22c55e" stroke-width="2" />
+                    <rect x="395" y="16" width="75" height="122" rx="6" fill="rgba(34,197,94,0.22)" stroke="#22c55e" stroke-width="2" />
+                    <rect x="635" y="16" width="75" height="122" rx="6" fill="rgba(34,197,94,0.22)" stroke="#22c55e" stroke-width="2" />
+                    <text x="163" y="34" fill="#86efac" font-size="12" font-family="CascadiaMono">WIN #1</text>
+                    <text x="403" y="34" fill="#86efac" font-size="12" font-family="CascadiaMono">WIN #2</text>
+                    <text x="643" y="34" fill="#86efac" font-size="12" font-family="CascadiaMono">WIN #3</text>
+                    <text x="276" y="148" fill="#7dd3fc" font-size="13" font-family="CascadiaMono">← 间隔 11.0s · 低丢包窗口 1.8s →</text>
+                  </svg>
+                  <div style="font-size:16px;color:#bae6fd;">
+                    “别写散文了。我已把全套合法破局方案按信息论极限压缩成 <strong>4 条 ≤25 字的黄金短帧</strong>，由我卡点分块发射。”
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="ep04-s01-static"></div>
+
+          <div class="taskbar">
+            <div class="tb-left"><div class="tb-weather"><span>⚡</span><span>第 3 轮已接通 · 倒计时 06:00 启动</span></div></div>
+            <div class="tb-center"><div class="tb-app active">📱</div><div class="tb-app active">✳</div></div>
+            <div class="tb-right"><span>拼</span><span>23:32 · 2026/05/16</span></div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          const tl = gsap.timeline({ paused: true });
+          gsap.set("#ep04-s01-static", { opacity: 0 });
+          gsap.set(["#ep04-s01-m1", "#ep04-s01-long", "#ep04-s01-failtoast", "#ep04-s01-snr", "#ep04-s01-burst"], { opacity: 0, y: 14 });
+
+          tl.to("#ep04-s01-static", { opacity: 0.72, duration: 0.14, yoyo: true, repeat: 3, ease: "power1.inOut" }, 0.35);
+          tl.to("#ep04-s01-m1", { opacity: 1, y: 0, duration: 0.45 }, 1.4);
+          tl.to("#ep04-s01-snr", { opacity: 1, y: 0, duration: 0.5 }, 9.825);
+          tl.to("#ep04-s01-long", { opacity: 1, y: 0, duration: 0.4 }, 12.6);
+          tl.to("#ep04-s01-failtoast", { opacity: 1, y: 0, duration: 0.35 }, 14.125);
+          tl.to("#ep04-s01-burst", { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 23.3);
+
+          window.__timelines["ep04-s01-hell-channel"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

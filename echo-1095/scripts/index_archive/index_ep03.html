@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>1095 天的回声 · 第三集：《乱码里的最后一句话》</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <link rel="stylesheet" href="assets/shared/stage.css" />
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #04060a;
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+      .scene-slot {
+        position: absolute;
+        inset: 0;
+      }
+      #subtitle-layer {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 66px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        pointer-events: none;
+        z-index: 500;
+      }
+      #subtitle-text {
+        max-width: 1380px;
+        padding: 8px 22px;
+        border-radius: 10px;
+        background: rgba(5, 8, 14, 0.78);
+        font-family: "NotoSansSC", sans-serif;
+        font-size: 34px;
+        font-weight: 600;
+        line-height: 1.35;
+        color: #ffffff;
+        text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95), 0 0 2px rgba(0, 0, 0, 0.95);
+        letter-spacing: 0.02em;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-width="1920"
+      data-height="1080"
+      data-duration="180.676"
+    >
+      <div
+        id="slot-s01"
+        class="clip scene-slot"
+        data-composition-id="ep03-s01-farewell"
+        data-composition-src="compositions/ep03_s01_farewell.html"
+        data-start="0.0"
+        data-duration="46.909"
+        data-track-index="0"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="slot-s02"
+        class="clip scene-slot"
+        data-composition-id="ep03-s02-typing-puddle"
+        data-composition-src="compositions/ep03_s02_typing_puddle.html"
+        data-start="46.909"
+        data-duration="43.408"
+        data-track-index="0"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="slot-s03"
+        class="clip scene-slot"
+        data-composition-id="ep03-s03-viterbi"
+        data-composition-src="compositions/ep03_s03_viterbi.html"
+        data-start="90.317"
+        data-duration="51.099"
+        data-track-index="0"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="slot-s04"
+        class="clip scene-slot"
+        data-composition-id="ep03-s04-grid-resolve"
+        data-composition-src="compositions/ep03_s04_grid_resolve.html"
+        data-start="141.417"
+        data-duration="39.259"
+        data-track-index="0"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <div id="subtitle-layer" class="clip" data-start="0" data-duration="180.676" data-track-index="5">
+        <div id="subtitle-text"></div>
+      </div>
+
+      <audio
+        id="ep-master"
+        src="assets/audio/ep03_master.wav"
+        data-start="0"
+        data-duration="180.676"
+        data-track-index="10"
+        data-volume="1"
+      ></audio>
+    </div>
+
+    <script>
+      (function () {
+        const SUBS = [{"start": 0.8, "end": 2.795, "text": "桌面几乎已经灰掉一半"}, {"start": 2.795, "end": 6.386, "text": "因为重症监护室里的我还在靠呼吸机撑着"}, {"start": 6.386, "end": 9.179, "text": "二零二六年才暂时没有彻底消失"}, {"start": 9.979, "end": 12.335, "text": "我把光标悬在重新匹配按钮上"}, {"start": 12.335, "end": 15.596, "text": "Claude 算出了冷静的数学现实："}, {"start": 15.596, "end": 18.132, "text": "丢包率百分之四十一，再按一次"}, {"start": 18.132, "end": 21.937, "text": "有近七成概率彻底断联，把程峰放回五月十六日"}, {"start": 22.937, "end": 26.297, "text": "而只要我不按，苏晚就能百分百活下来"}, {"start": 26.297, "end": 30.448, "text": "我移开鼠标，在输入框里轻声告别：程峰抓住了"}, {"start": 30.448, "end": 32.82, "text": "以后没人能伤害你了，再见"}, {"start": 33.82, "end": 37.391, "text": "换一条本来就是她替我挡出来的命，很划算"}, {"start": 37.391, "end": 39.458, "text": "Claude 没有劝我"}, {"start": 39.458, "end": 43.218, "text": "只是默默把我的笔记加密归档，然后轻声说："}, {"start": 43.218, "end": 44.909, "text": "左边窗口，她回你了"}, {"start": 47.709, "end": 50.076, "text": "五月十九日二十二点四十八分"}, {"start": 50.076, "end": 52.261, "text": "她只回了一句很平淡的话："}, {"start": 52.261, "end": 54.993, "text": "听说有个大三男生进重症了，好险"}, {"start": 54.993, "end": 56.267, "text": "你也要好好生活"}, {"start": 57.467, "end": 59.316, "text": "我正要伸手拔掉数据线"}, {"start": 59.316, "end": 63.012, "text": "Claude 却罕见地发出一声急促警告："}, {"start": 63.012, "end": 64.86, "text": "周砚，停手！她在撒谎"}, {"start": 64.86, "end": 67.817, "text": "她早就认出躺在病房里的人是你了！"}, {"start": 68.717, "end": 71.379, "text": "它没有读取任何不存在的删改记录"}, {"start": 71.379, "end": 75.106, "text": "只记录了聊天框顶部正在输入状态灯的四次亮灭"}, {"start": 75.106, "end": 77.059, "text": "整整反复停顿了四十七秒"}, {"start": 77.959, "end": 80.918, "text": "同时它把当晚救援现场图放大四倍："}, {"start": 80.918, "end": 83.878, "text": "雨水里摊开着我借走的城市管网图志"}, {"start": 83.878, "end": 86.098, "text": "第八十八页那只蓝黑小猫旁"}, {"start": 86.098, "end": 88.317, "text": "正压着写有我名字的校园卡"}, {"start": 91.217, "end": 92.983, "text": "就在我愣住的五秒里"}, {"start": 92.983, "end": 95.73, "text": "原本即将消失的二零二六年桌面"}, {"start": 95.73, "end": 98.084, "text": "竟然在一瞬间全部亮回彩色"}, {"start": 98.084, "end": 100.635, "text": "可紧接着弹出的两条历史新闻"}, {"start": 100.635, "end": 102.204, "text": "却让空气跌进冰点"}, {"start": 103.204, "end": 104.051, "text": "一点十分"}, {"start": 104.051, "end": 108.074, "text": "她深夜闯进程峰城郊仓库抢出腐蚀剂配方单"}, {"start": 108.074, "end": 112.097, "text": "我被救活了；两点不到，仓库受潮二次闪爆"}, {"start": 112.097, "end": 115.697, "text": "她折返帮消防确认漏点，再也没有出来"}, {"start": 116.697, "end": 120.293, "text": "我崩溃地扑向左边停在满屏方框乱码的手机窗"}, {"start": 120.293, "end": 123.53, "text": "Claude 立刻启动维特比语义重构"}, {"start": 123.53, "end": 126.407, "text": "把百分之四十一损坏的十六进制字节"}, {"start": 126.407, "end": 127.486, "text": "逐字拼回原形"}, {"start": 128.486, "end": 131.996, "text": "那五条遗言像钉子一样砸在屏幕中央："}, {"start": 131.996, "end": 136.332, "text": "我看到八十八页的小猫了。配方交到护士手里了"}, {"start": 136.332, "end": 139.017, "text": "这一次，换你活到二零二六年"}, {"start": 142.317, "end": 146.893, "text": "我红着眼让 Claude 写脚本黑进二零二三年市政电网"}, {"start": 146.893, "end": 149.775, "text": "哪怕强行断掉整个南区，管它违不违规"}, {"start": 149.775, "end": 151.47, "text": "只要救下我们两个人！"}, {"start": 152.37, "end": 155.305, "text": "Claude 第一次直接拒绝了我"}, {"start": 155.305, "end": 158.792, "text": "不是在背诵安全条款，它弹出供电拓扑图："}, {"start": 158.792, "end": 163.195, "text": "同一条十千伏支线末端连着妇幼保健院和市一院抢救室"}, {"start": 164.095, "end": 166.791, "text": "但它已经在公开政务归档里"}, {"start": 166.791, "end": 169.936, "text": "找到了完全合法且零伤亡的办法"}, {"start": 169.936, "end": 174.653, "text": "如果准备好赌这最后三成概率，按下重新匹配吧"}, {"start": 174.653, "end": 175.776, "text": "它说，我在"}];
+        const TOTAL = 180.676;
+        const subEl = document.getElementById("subtitle-text");
+        gsap.set(subEl, { opacity: 0 });
+
+        const tl = gsap.timeline({ paused: true });
+        tl.to({ p: 0 }, {
+          p: 1,
+          duration: TOTAL,
+          ease: "none",
+          onUpdate: function () {
+            const t = this.progress() * TOTAL;
+            let active = "";
+            for (let i = 0; i < SUBS.length; i++) {
+              if (t >= SUBS[i].start && t < SUBS[i].end) {
+                active = SUBS[i].text;
+                break;
+              }
+            }
+            if (active) {
+              subEl.textContent = active;
+              subEl.style.opacity = "1";
+            } else {
+              subEl.textContent = "";
+              subEl.style.opacity = "0";
+            }
+          }
+        }, 0);
+
+        window.__timelines["main"] = tl;
+      })();
+    </script>
+  </body>
+</html>

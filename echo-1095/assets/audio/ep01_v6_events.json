@@ -1,0 +1,1856 @@
+{
+  "total_duration": 294.5,
+  "scenes": {
+    "s01": {
+      "id": "ep01v6-s01-discovery",
+      "file": "ep01v6_s01_discovery.html",
+      "start": 0,
+      "duration": 34.5,
+      "maxEnd": 32.94,
+      "events": [
+        {
+          "kind": "TWEEN",
+          "target": "#v6s1-usb-fill",
+          "start": 0.35,
+          "dur": 1.4
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s1-cursor",
+          "start": 2.4,
+          "dur": 0.55
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s1-usb-modal",
+          "start": 3.2,
+          "dur": 0.25
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s1-cursor",
+          "start": 3.9,
+          "dur": 0.65
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s1-whisper",
+          "start": 4.65,
+          "dur": 0.4
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s1-whisper",
+          "start": 7.65,
+          "dur": 0.35
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s1-echo-tile",
+          "start": 8.1,
+          "dur": 0.08
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s1-phone-home",
+          "start": 8.2,
+          "dur": 0.18
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s1-echo-app",
+          "start": 8.25,
+          "dur": 0.22
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s1-splash",
+          "start": 8.3,
+          "dur": 0.12
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s1-splash",
+          "start": 8.95,
+          "dur": 0.3
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s1-cam",
+          "start": 9.45,
+          "dur": 0.48
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s1-m1",
+          "start": 9.55,
+          "dur": 0.32
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s1-cursor",
+          "start": 11.9,
+          "dur": 0.42
+        },
+        {
+          "kind": "TYPING",
+          "start": 12.44,
+          "end": 15.877,
+          "dur": 3.437
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s1-cursor",
+          "start": 16.017,
+          "dur": 0.32
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s1-p-send",
+          "start": 16.337,
+          "dur": 0.07
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s1-m2",
+          "start": 16.487,
+          "dur": 0.28
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s1-m3",
+          "start": 17.337,
+          "dur": 0.28
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s1-m4",
+          "start": 18.737,
+          "dur": 0.34
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s1-cursor",
+          "start": 20.837,
+          "dur": 0.42
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s1-cam",
+          "start": 21.337,
+          "dur": 0.45
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s1-photo-viewer",
+          "start": 21.387,
+          "dur": 0.35
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s1-cursor",
+          "start": 22.637,
+          "dur": 0.34
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s1-cursor",
+          "start": 22.997,
+          "dur": 1.45
+        },
+        {
+          "kind": "ZOOM",
+          "start": 22.997,
+          "end": 24.447,
+          "dur": 1.45
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s1-cursor",
+          "start": 24.527,
+          "dur": 0.3
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s1-cursor",
+          "start": 24.867,
+          "dur": 0.55
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s1-pv-img",
+          "start": 25.697,
+          "dur": 0.55
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s1-mono-center",
+          "start": 25.847,
+          "dur": 0.45
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s1-mc-l1",
+          "start": 26.047,
+          "dur": 0.55
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s1-mc-l2",
+          "start": 28.047,
+          "dur": 0.6
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s1-mono-center",
+          "start": 31.497,
+          "dur": 0.4
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s1-pv-img",
+          "start": 31.597,
+          "dur": 0.35
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s1-cursor",
+          "start": 32.047,
+          "dur": 0.42
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s1-pv-close",
+          "start": 32.497,
+          "dur": 0.07
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s1-photo-viewer",
+          "start": 32.647,
+          "dur": 0.25
+        }
+      ]
+    },
+    "s02": {
+      "id": "ep01v6-s02-forensics",
+      "file": "ep01v6_s02_forensics.html",
+      "start": 34.5,
+      "duration": 62.5,
+      "maxEnd": 59.51,
+      "events": [
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-drag-ghost",
+          "start": 0.35,
+          "dur": 0.12
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-cursor",
+          "start": 0.42,
+          "dur": 0.72
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-drag-ghost",
+          "start": 0.42,
+          "dur": 0.72
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-drag-ghost",
+          "start": 1.15,
+          "dur": 0.1
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-cam",
+          "start": 1.35,
+          "dur": 0.48
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-cursor",
+          "start": 1.45,
+          "dur": 0.4
+        },
+        {
+          "kind": "TYPING",
+          "start": 1.94,
+          "end": 8.447,
+          "dur": 6.507
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-cursor",
+          "start": 8.607,
+          "dur": 0.34
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-send",
+          "start": 8.947,
+          "dur": 0.07
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-thread",
+          "start": 9.047,
+          "dur": 0.55
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-u1",
+          "start": 9.087,
+          "dur": 0.28
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-cam",
+          "start": 9.127,
+          "dur": 0.55
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-a1",
+          "start": 9.367,
+          "dur": 0.24
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-th1-box",
+          "start": 9.427,
+          "dur": 0.2
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-star",
+          "start": 9.427,
+          "dur": 2.9
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-th1-star",
+          "start": 9.427,
+          "dur": 2.9
+        },
+        {
+          "kind": "THINK",
+          "start": 9.427,
+          "end": 12.777,
+          "dur": 3.35
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-tc1",
+          "start": 12.857,
+          "dur": 0.22
+        },
+        {
+          "kind": "TOOLCARD",
+          "start": 12.937,
+          "end": 15.637,
+          "dur": 2.7
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-thread",
+          "start": 15.777,
+          "dur": 0.5
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-art1",
+          "start": 15.837,
+          "dur": 0.28
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-yr-26",
+          "start": 16.377,
+          "dur": 0.2
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-yr-25",
+          "start": 16.577,
+          "dur": 0.2
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-yr-24",
+          "start": 16.777,
+          "dur": 0.2
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-yr-23",
+          "start": 16.977,
+          "dur": 0.25
+        },
+        {
+          "kind": "STREAM",
+          "start": 17.177,
+          "end": 22.09,
+          "dur": 4.913
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-cam",
+          "start": 24.29,
+          "dur": 0.55
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-cursor",
+          "start": 24.54,
+          "dur": 0.4
+        },
+        {
+          "kind": "TYPING",
+          "start": 24.98,
+          "end": 27.419,
+          "dur": 2.438
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-cursor",
+          "start": 27.559,
+          "dur": 0.28
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-p-send",
+          "start": 27.839,
+          "dur": 0.07
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-p-m1",
+          "start": 27.989,
+          "dur": 0.26
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-p-m2",
+          "start": 28.839,
+          "dur": 0.26
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-p-m3",
+          "start": 31.339,
+          "dur": 0.32
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-cursor",
+          "start": 32.839,
+          "dur": 0.4
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-cam",
+          "start": 33.259,
+          "dur": 0.42
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-photo-7391",
+          "start": 33.289,
+          "dur": 0.3
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-cursor",
+          "start": 33.789,
+          "dur": 0.34
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-cursor",
+          "start": 34.149,
+          "dur": 1.1
+        },
+        {
+          "kind": "ZOOM",
+          "start": 34.149,
+          "end": 35.249,
+          "dur": 1.1
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-7391-img",
+          "start": 35.499,
+          "dur": 0.4
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-whisper",
+          "start": 35.599,
+          "dur": 0.4
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-whisper",
+          "start": 38.699,
+          "dur": 0.35
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-7391-img",
+          "start": 38.699,
+          "dur": 0.3
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-cursor",
+          "start": 38.949,
+          "dur": 0.38
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-pv-close",
+          "start": 39.349,
+          "dur": 0.07
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-photo-7391",
+          "start": 39.449,
+          "dur": 0.25
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-drag-ghost",
+          "start": 39.899,
+          "dur": 0.1
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-cursor",
+          "start": 39.939,
+          "dur": 0.68
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-drag-ghost",
+          "start": 39.939,
+          "dur": 0.68
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-drag-ghost",
+          "start": 40.639,
+          "dur": 0.1
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-cam",
+          "start": 40.749,
+          "dur": 0.45
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-cursor",
+          "start": 40.799,
+          "dur": 0.35
+        },
+        {
+          "kind": "TYPING",
+          "start": 41.289,
+          "end": 44.8,
+          "dur": 3.511
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-cursor",
+          "start": 44.94,
+          "dur": 0.32
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-send",
+          "start": 45.26,
+          "dur": 0.07
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-thread",
+          "start": 45.36,
+          "dur": 0.65
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-u2",
+          "start": 45.42,
+          "dur": 0.28
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-cam",
+          "start": 45.46,
+          "dur": 0.55
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-a2",
+          "start": 45.71,
+          "dur": 0.25
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-th2-box",
+          "start": 45.76,
+          "dur": 0.2
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-star",
+          "start": 45.76,
+          "dur": 3
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-th2-star",
+          "start": 45.76,
+          "dur": 3
+        },
+        {
+          "kind": "THINK",
+          "start": 45.76,
+          "end": 49.21,
+          "dur": 3.45
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-tc2",
+          "start": 49.29,
+          "dur": 0.22
+        },
+        {
+          "kind": "TOOLCARD",
+          "start": 49.37,
+          "end": 51.97,
+          "dur": 2.6
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-thread",
+          "start": 52.11,
+          "dur": 0.48
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-art2",
+          "start": 52.16,
+          "dur": 0.26
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-c-b1",
+          "start": 52.46,
+          "dur": 0.2
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-c-b2",
+          "start": 52.71,
+          "dur": 0.2
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-c-b3",
+          "start": 52.96,
+          "dur": 0.2
+        },
+        {
+          "kind": "STREAM",
+          "start": 53.16,
+          "end": 56.812,
+          "dur": 3.652
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s2-cam",
+          "start": 56.962,
+          "dur": 0.9
+        },
+        {
+          "kind": "STREAM",
+          "start": 57.162,
+          "end": 59.512,
+          "dur": 2.35
+        }
+      ]
+    },
+    "s03": {
+      "id": "ep01v6-s03-trust-and-night",
+      "file": "ep01v6_s03_trust_and_night.html",
+      "start": 97,
+      "duration": 81.5,
+      "maxEnd": 79.63,
+      "events": [
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-cam",
+          "start": 0.25,
+          "dur": 0.45
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-cursor",
+          "start": 0.35,
+          "dur": 0.4
+        },
+        {
+          "kind": "TYPING",
+          "start": 0.79,
+          "end": 3.018,
+          "dur": 2.228
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-cursor",
+          "start": 3.138,
+          "dur": 0.28
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-p-send",
+          "start": 3.418,
+          "dur": 0.07
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-m0",
+          "start": 3.568,
+          "dur": 0.26
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-m0b",
+          "start": 4.518,
+          "dur": 0.28
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-cam",
+          "start": 6.718,
+          "dur": 0.5
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-cursor",
+          "start": 6.818,
+          "dur": 0.35
+        },
+        {
+          "kind": "TYPING",
+          "start": 7.278,
+          "end": 9.766,
+          "dur": 2.488
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-cursor",
+          "start": 9.886,
+          "dur": 0.3
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-c-send",
+          "start": 10.186,
+          "dur": 0.07
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-thread",
+          "start": 10.286,
+          "dur": 0.55
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-u1",
+          "start": 10.326,
+          "dur": 0.25
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-cam",
+          "start": 10.366,
+          "dur": 0.5
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-a1",
+          "start": 10.586,
+          "dur": 0.25
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-th1-box",
+          "start": 10.646,
+          "dur": 0.2
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-star",
+          "start": 10.646,
+          "dur": 2.7
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-th1-star",
+          "start": 10.646,
+          "dur": 2.7
+        },
+        {
+          "kind": "THINK",
+          "start": 10.646,
+          "end": 13.746,
+          "dur": 3.1
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-tc1",
+          "start": 13.806,
+          "dur": 0.22
+        },
+        {
+          "kind": "TOOLCARD",
+          "start": 13.886,
+          "end": 16.036,
+          "dur": 2.15
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-art1",
+          "start": 16.216,
+          "dur": 0.28
+        },
+        {
+          "kind": "STREAM",
+          "start": 16.626,
+          "end": 19.209,
+          "dur": 2.583
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-cam",
+          "start": 20.109,
+          "dur": 0.48
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-m1",
+          "start": 20.559,
+          "dur": 0.28
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-flash",
+          "start": 22.959,
+          "dur": 0.09
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-flash",
+          "start": 23.539,
+          "dur": 0.06
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-voice",
+          "start": 23.509,
+          "dur": 0.3
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-m1b",
+          "start": 24.959,
+          "dur": 0.3
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-p-scroll",
+          "start": 24.759,
+          "dur": 0.45
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-cam",
+          "start": 27.359,
+          "dur": 0.5
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-cursor",
+          "start": 27.459,
+          "dur": 0.35
+        },
+        {
+          "kind": "TYPING",
+          "start": 27.919,
+          "end": 31.692,
+          "dur": 3.773
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-cursor",
+          "start": 31.812,
+          "dur": 0.3
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-c-send",
+          "start": 32.112,
+          "dur": 0.07
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-thread",
+          "start": 32.212,
+          "dur": 0.65
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-u2",
+          "start": 32.262,
+          "dur": 0.25
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-cam",
+          "start": 32.312,
+          "dur": 0.5
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-a2",
+          "start": 32.532,
+          "dur": 0.25
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-th2-box",
+          "start": 32.592,
+          "dur": 0.2
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-star",
+          "start": 32.592,
+          "dur": 3
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-th2-star",
+          "start": 32.592,
+          "dur": 3
+        },
+        {
+          "kind": "THINK",
+          "start": 32.592,
+          "end": 35.992,
+          "dur": 3.4
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-tc2",
+          "start": 36.052,
+          "dur": 0.22
+        },
+        {
+          "kind": "TOOLCARD",
+          "start": 36.132,
+          "end": 37.482,
+          "dur": 1.35
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-art2",
+          "start": 37.662,
+          "dur": 0.28
+        },
+        {
+          "kind": "STREAM",
+          "start": 38.022,
+          "end": 43.631,
+          "dur": 5.609
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-cam",
+          "start": 45.031,
+          "dur": 0.48
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-p-scroll",
+          "start": 45.331,
+          "dur": 0.45
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-m1c",
+          "start": 45.581,
+          "dur": 0.28
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-m1d",
+          "start": 46.881,
+          "dur": 0.28
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-cam",
+          "start": 49.331,
+          "dur": 0.5
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-cursor",
+          "start": 49.431,
+          "dur": 0.35
+        },
+        {
+          "kind": "TYPING",
+          "start": 49.851,
+          "end": 52.41,
+          "dur": 2.559
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-cursor",
+          "start": 52.53,
+          "dur": 0.3
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-c-send",
+          "start": 52.83,
+          "dur": 0.07
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-thread",
+          "start": 52.93,
+          "dur": 0.65
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-u3",
+          "start": 52.98,
+          "dur": 0.25
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-cam",
+          "start": 53.03,
+          "dur": 0.5
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-a3",
+          "start": 53.25,
+          "dur": 0.25
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-tc3",
+          "start": 53.31,
+          "dur": 0.22
+        },
+        {
+          "kind": "TOOLCARD",
+          "start": 53.39,
+          "end": 55.59,
+          "dur": 2.2
+        },
+        {
+          "kind": "STREAM",
+          "start": 55.98,
+          "end": 60.11,
+          "dur": 4.13
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-mono-night",
+          "start": 61.66,
+          "dur": 0.45
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-mono-night",
+          "start": 64.51,
+          "dur": 0.4
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-day-card",
+          "start": 64.96,
+          "dur": 0.45
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-day-card",
+          "start": 67.16,
+          "dur": 0.45
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-cam",
+          "start": 67.66,
+          "dur": 0.45
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-p-scroll",
+          "start": 67.76,
+          "dur": 0.7
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-day2-pill",
+          "start": 67.91,
+          "dur": 0.25
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-m2a",
+          "start": 68.11,
+          "dur": 0.24
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-m2b",
+          "start": 68.41,
+          "dur": 0.24
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-m2",
+          "start": 69.11,
+          "dur": 0.3
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-m3",
+          "start": 70.11,
+          "dur": 0.32
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-cam",
+          "start": 72.16,
+          "dur": 0.45
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-cursor",
+          "start": 72.31,
+          "dur": 0.42
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-cam-icon",
+          "start": 72.76,
+          "dur": 0.08
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-webcam",
+          "start": 72.84,
+          "dur": 0.38
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-ink-svg",
+          "start": 73.41,
+          "dur": 2.1
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-book-img",
+          "start": 75.31,
+          "dur": 0.5
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-whisper",
+          "start": 75.41,
+          "dur": 0.5
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-whisper",
+          "start": 78.51,
+          "dur": 0.35
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-book-img",
+          "start": 78.56,
+          "dur": 0.3
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-cursor",
+          "start": 78.86,
+          "dur": 0.38
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-wc-close",
+          "start": 79.26,
+          "dur": 0.07
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s3-webcam",
+          "start": 79.36,
+          "dur": 0.25
+        }
+      ]
+    },
+    "s04": {
+      "id": "ep01v6-s04-ai-search-and-warning",
+      "file": "ep01v6_s04_ai_search_and_warning.html",
+      "start": 178.5,
+      "duration": 69.5,
+      "maxEnd": 66.21,
+      "events": [
+        {
+          "kind": "TWEEN",
+          "target": "#v6s4-cam",
+          "start": 0.3,
+          "dur": 0.48
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s4-m1",
+          "start": 0.6,
+          "dur": 0.32
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s4-cam",
+          "start": 3.9,
+          "dur": 0.52
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s4-cursor",
+          "start": 4.02,
+          "dur": 0.4
+        },
+        {
+          "kind": "TYPING",
+          "start": 4.49,
+          "end": 7.537,
+          "dur": 3.047
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s4-cursor",
+          "start": 7.657,
+          "dur": 0.3
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s4-c-send",
+          "start": 7.957,
+          "dur": 0.07
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s4-thread",
+          "start": 8.057,
+          "dur": 0.55
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s4-u1",
+          "start": 8.097,
+          "dur": 0.25
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s4-cam",
+          "start": 8.137,
+          "dur": 0.52
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s4-a1",
+          "start": 8.357,
+          "dur": 0.25
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s4-th1-box",
+          "start": 8.417,
+          "dur": 0.2
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s4-star",
+          "start": 8.417,
+          "dur": 3.9
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s4-th1-star",
+          "start": 8.417,
+          "dur": 3.9
+        },
+        {
+          "kind": "THINK",
+          "start": 8.417,
+          "end": 12.717,
+          "dur": 4.3
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s4-tc1",
+          "start": 12.777,
+          "dur": 0.22
+        },
+        {
+          "kind": "TOOLCARD",
+          "start": 12.857,
+          "end": 15.257,
+          "dur": 2.4
+        },
+        {
+          "kind": "STREAM",
+          "start": 15.517,
+          "end": 18.708,
+          "dur": 3.19
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s4-thread",
+          "start": 19.458,
+          "dur": 0.48
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s4-bul",
+          "start": 19.608,
+          "dur": 0.42
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s4-mono3",
+          "start": 23.528,
+          "dur": 0.45
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s4-mono3",
+          "start": 26.808,
+          "dur": 0.35
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s4-cam",
+          "start": 27.408,
+          "dur": 0.48
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s4-cursor",
+          "start": 27.558,
+          "dur": 0.38
+        },
+        {
+          "kind": "TYPING",
+          "start": 27.968,
+          "end": 30.618,
+          "dur": 2.65
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s4-cursor",
+          "start": 30.738,
+          "dur": 0.28
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s4-p-send",
+          "start": 31.018,
+          "dur": 0.07
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s4-p-scroll",
+          "start": 31.118,
+          "dur": 0.45
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s4-m2",
+          "start": 31.158,
+          "dur": 0.26
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s4-m2b",
+          "start": 32.018,
+          "dur": 0.28
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s4-cam",
+          "start": 34.718,
+          "dur": 0.5
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s4-cursor",
+          "start": 34.818,
+          "dur": 0.35
+        },
+        {
+          "kind": "TYPING",
+          "start": 35.258,
+          "end": 37.278,
+          "dur": 2.02
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s4-cursor",
+          "start": 37.398,
+          "dur": 0.28
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s4-c-send",
+          "start": 37.678,
+          "dur": 0.07
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s4-thread",
+          "start": 37.778,
+          "dur": 0.6
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s4-u2",
+          "start": 37.818,
+          "dur": 0.25
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s4-cam",
+          "start": 37.858,
+          "dur": 0.5
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s4-a2",
+          "start": 38.078,
+          "dur": 0.25
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s4-th2-box",
+          "start": 38.138,
+          "dur": 0.2
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s4-star",
+          "start": 38.138,
+          "dur": 2.7
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s4-th2-star",
+          "start": 38.138,
+          "dur": 2.7
+        },
+        {
+          "kind": "THINK",
+          "start": 38.138,
+          "end": 41.188,
+          "dur": 3.05
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s4-tc2",
+          "start": 41.248,
+          "dur": 0.22
+        },
+        {
+          "kind": "TOOLCARD",
+          "start": 41.328,
+          "end": 42.478,
+          "dur": 1.15
+        },
+        {
+          "kind": "STREAM",
+          "start": 42.768,
+          "end": 46.376,
+          "dur": 3.609
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s4-mono-wait",
+          "start": 47.746,
+          "dur": 0.45
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s4-mono-wait",
+          "start": 50.426,
+          "dur": 0.35
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s4-day19",
+          "start": 50.876,
+          "dur": 0.45
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s4-day19",
+          "start": 52.976,
+          "dur": 0.45
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s4-thread",
+          "start": 53.476,
+          "dur": 0.08
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s4-cam",
+          "start": 53.576,
+          "dur": 0.45
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s4-p-scroll",
+          "start": 53.576,
+          "dur": 0.55
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s4-d19-pill",
+          "start": 53.676,
+          "dur": 0.25
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s4-m3",
+          "start": 53.926,
+          "dur": 0.3
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s4-day20",
+          "start": 57.026,
+          "dur": 0.45
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s4-day20",
+          "start": 58.926,
+          "dur": 0.45
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s4-cam",
+          "start": 59.526,
+          "dur": 0.45
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s4-p-scroll",
+          "start": 59.526,
+          "dur": 0.55
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s4-d20-pill",
+          "start": 59.626,
+          "dur": 0.25
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s4-m4",
+          "start": 60.076,
+          "dur": 0.34
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s4-offline",
+          "start": 63.126,
+          "dur": 0.3
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s4-cam",
+          "start": 64.826,
+          "dur": 0.65
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s4-bul-shim",
+          "start": 65.676,
+          "dur": 0.1
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s4-bul-shim",
+          "start": 66.126,
+          "dur": 0.08
+        }
+      ]
+    },
+    "s05": {
+      "id": "ep01v6-s05-claude-deduction",
+      "file": "ep01v6_s05_claude_deduction.html",
+      "start": 248,
+      "duration": 46.5,
+      "maxEnd": 42.97,
+      "events": [
+        {
+          "kind": "TWEEN",
+          "target": "#v6s5-cam",
+          "start": 0.85,
+          "dur": 0.55
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s5-cursor",
+          "start": 0.95,
+          "dur": 0.4
+        },
+        {
+          "kind": "TYPING",
+          "start": 1.49,
+          "end": 4.454,
+          "dur": 2.964
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s5-cursor",
+          "start": 4.594,
+          "dur": 0.3
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s5-c-send",
+          "start": 4.894,
+          "dur": 0.07
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s5-thread",
+          "start": 4.994,
+          "dur": 0.55
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s5-u1",
+          "start": 5.034,
+          "dur": 0.25
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s5-cam",
+          "start": 5.074,
+          "dur": 0.5
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s5-a1",
+          "start": 5.294,
+          "dur": 0.25
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s5-th1-box",
+          "start": 5.354,
+          "dur": 0.2
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s5-star",
+          "start": 5.354,
+          "dur": 2.8
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s5-th1-star",
+          "start": 5.354,
+          "dur": 2.8
+        },
+        {
+          "kind": "THINK",
+          "start": 5.354,
+          "end": 8.554,
+          "dur": 3.2
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s5-tc1",
+          "start": 8.614,
+          "dur": 0.22
+        },
+        {
+          "kind": "TOOLCARD",
+          "start": 8.694,
+          "end": 10.044,
+          "dur": 1.35
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s5-art-diff",
+          "start": 10.184,
+          "dur": 0.25
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s5-dl1",
+          "start": 10.384,
+          "dur": 0.25
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s5-dl2",
+          "start": 10.784,
+          "dur": 0.25
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s5-dl3",
+          "start": 11.184,
+          "dur": 0.25
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s5-dl4",
+          "start": 11.634,
+          "dur": 0.3
+        },
+        {
+          "kind": "STREAM",
+          "start": 12.034,
+          "end": 14.898,
+          "dur": 2.864
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s5-thread",
+          "start": 16.298,
+          "dur": 0.65
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s5-th2-box",
+          "start": 16.448,
+          "dur": 0.2
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s5-star",
+          "start": 16.448,
+          "dur": 3
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s5-th2-star",
+          "start": 16.448,
+          "dur": 3
+        },
+        {
+          "kind": "THINK",
+          "start": 16.448,
+          "end": 19.848,
+          "dur": 3.4
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s5-tc2",
+          "start": 19.908,
+          "dur": 0.22
+        },
+        {
+          "kind": "TOOLCARD",
+          "start": 19.988,
+          "end": 21.388,
+          "dur": 1.4
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s5-branch-card",
+          "start": 21.578,
+          "dur": 0.3
+        },
+        {
+          "kind": "STREAM",
+          "start": 22.178,
+          "end": 25.368,
+          "dur": 3.19
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s5-thread",
+          "start": 26.668,
+          "dur": 0.55
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s5-quote",
+          "start": 26.968,
+          "dur": 0.35
+        },
+        {
+          "kind": "STREAM",
+          "start": 27.568,
+          "end": 30.711,
+          "dur": 3.143
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s5-cam",
+          "start": 32.011,
+          "dur": 1.2
+        },
+        {
+          "kind": "STREAM",
+          "start": 32.261,
+          "end": 36.524,
+          "dur": 4.263
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s5-mono4",
+          "start": 39.044,
+          "dur": 0.45
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s5-mono4",
+          "start": 42.174,
+          "dur": 0.38
+        },
+        {
+          "kind": "TWEEN",
+          "target": "#v6s5-end-card",
+          "start": 42.474,
+          "dur": 0.5
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="../assets/shared/stage_v2.css" />
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          background: #060b16;
+        }
+        .chrome-body {
+          flex: 1;
+          padding: 28px 46px;
+          background: #f8fafc;
+          display: flex;
+          flex-direction: column;
+          gap: 18px;
+          overflow: hidden;
+        }
+        .search-mock {
+          background: #ffffff;
+          border: 1px solid #cbd5e1;
+          border-radius: 12px;
+          padding: 13px 20px;
+          font-size: 19px;
+          color: #0f172a;
+        }
+        .bulletin-card {
+          background: #ffffff;
+          border: 1px solid #e2e8f0;
+          border-left: 6px solid #dc2626;
+          border-radius: 12px;
+          padding: 24px 28px;
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+        }
+        /* Worldline Diff Modal */
+        #v2s4-diff {
+          position: absolute;
+          top: 32px;
+          left: 552px;
+          right: 46px;
+          height: 958px;
+          background: rgba(10, 14, 22, 0.97);
+          border: 2px solid #ef4444;
+          border-radius: 12px;
+          box-shadow: 0 30px 90px rgba(0, 0, 0, 0.88);
+          padding: 24px 30px;
+          display: flex;
+          flex-direction: column;
+          gap: 14px;
+          z-index: 48;
+          color: #f1f5f9;
+        }
+        .diff-code {
+          background: #060911;
+          border: 1px solid rgba(255, 255, 255, 0.12);
+          border-radius: 10px;
+          padding: 14px 18px;
+          font-family: var(--font-mono);
+          font-size: 15px;
+          line-height: 1.65;
+          display: flex;
+          flex-direction: column;
+          gap: 6px;
+        }
+        .diff-del {
+          background: rgba(239, 68, 68, 0.16);
+          color: #fca5a5;
+          padding: 4px 10px;
+          border-radius: 6px;
+        }
+        .diff-add {
+          background: rgba(34, 197, 94, 0.15);
+          color: #bbf7d0;
+          padding: 4px 10px;
+          border-radius: 6px;
+        }
+        .cv-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 16px;
+        }
+        .cv-box {
+          background: #111827;
+          border: 1px solid #334155;
+          border-radius: 12px;
+          padding: 14px 18px;
+          font-size: 15px;
+          line-height: 1.6;
+        }
+        .if-punch {
+          background: #3f0d12;
+          border: 2px solid #f87171;
+          border-radius: 12px;
+          padding: 14px 20px;
+          font-family: var(--font-mono);
+          font-size: 20px;
+          font-weight: 800;
+          color: #fef2f2;
+          text-align: center;
+        }
+        #v2s4-glitch {
+          position: absolute;
+          inset: 0;
+          background: repeating-linear-gradient(0deg, rgba(239,68,68,0.22) 0px, rgba(56,189,248,0.2) 8px, transparent 16px);
+          pointer-events: none;
+          z-index: 65;
+        }
+        #v2s4-end-card {
+          position: absolute;
+          inset: 0;
+          background: #03050a;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 16px;
+          z-index: 95;
+        }
+      </style>
+
+      <div id="root" data-composition-id="ep01v2-s04-worldline-diff" data-width="1920" data-height="1080">
+        <div id="v2s4-cam" class="win11-stage">
+          <svg class="win11-bloom-svg" viewBox="0 0 1920 1080" fill="none">
+            <path d="M980 540 C1080 310, 1460 280, 1540 520 C1610 740, 1280 910, 1020 760" stroke="rgba(96,165,250,0.2)" stroke-width="48" stroke-linecap="round" />
+          </svg>
+
+          <!-- Left: Cracked Phone -->
+          <div class="phone-rig" id="v2s4-phone-rig">
+            <div class="phone-chassis">
+              <div class="phone-btn-vol"></div>
+              <div class="phone-btn-pwr"></div>
+              <div class="phone-oled" id="v2s4-oled">
+                <div class="phone-earpiece"></div>
+                <div class="phone-punch-hole"></div>
+                <div class="phone-notch-row"><span id="v2s4-ptime">10:22</span><span>无服务 · Wi-Fi · 40%</span></div>
+                <div class="echo-header">
+                  <div>
+                    <div class="echo-peer-id">已匹配：#7942 (苏晚)</div>
+                    <div class="echo-peer-sub" id="v2s4-psub">2023.05.17 · 信任已建立</div>
+                  </div>
+                  <div class="echo-badge" id="v2s4-badge">LIVE</div>
+                </div>
+                <div class="echo-chat-body">
+                  <div class="msg-row them" id="v2s4-m1">
+                    <div class="msg-bubble">未来人先生，帮我查查吧！三年后的我考上研了吗？还是去设计院搬砖了？</div>
+                    <div class="msg-time">10:22</div>
+                  </div>
+                  <div class="msg-row me" id="v2s4-m2">
+                    <div class="msg-bubble" style="background:#dc2626;">后天 5 月 19 号晚上，绝对不要去南区临江地下通道！死守在宿舍里一步别出门！</div>
+                    <div class="msg-time">10:25</div>
+                  </div>
+                  <div class="msg-row them" id="v2s4-m3">
+                    <div class="msg-photo-card" style="width:210px;"><img src="assets/images/dorm_desk_safe.png" alt="锁好宿舍门" /></div>
+                    <div class="msg-bubble" style="margin-top:6px;">放心，锁好门了，一步都没出去！</div>
+                    <div class="msg-time">5.19 21:38</div>
+                  </div>
+                  <div class="msg-row them" id="v2s4-m4">
+                    <div class="msg-bubble">奇怪，昨晚宿舍突然电路坏了让我搬来校外住……这房间门怎么从外面卡死了？打不开——</div>
+                    <div class="msg-time">5.20 14:05</div>
+                  </div>
+                  <div id="v2s4-offline" style="margin-top:auto;background:rgba(148,163,184,0.16);border:1px solid #64748b;border-radius:10px;padding:8px;text-align:center;font-family:var(--font-mono);font-size:13px;color:#cbd5e1;">
+                    对方已离线 · 会话终止
+                  </div>
+                </div>
+                <div class="echo-input-bar">
+                  <div class="echo-input-box" style="color:#94a3b8;">会话状态监控中</div>
+                  <div class="echo-send-btn">发送</div>
+                </div>
+                <div class="android-nav-pill"></div>
+                <div class="phone-glass-glare"></div>
+                <svg class="phone-shatter-svg" viewBox="0 0 428 878" fill="none">
+                  <g stroke="rgba(0,0,0,0.55)" stroke-width="2.2" stroke-linecap="round">
+                    <path d="M388 58 L338 82 L292 78 L252 104" />
+                    <path d="M388 58 L412 118 L398 164" />
+                    <path d="M26 758 L76 728 L128 738 L178 708" />
+                  </g>
+                  <g stroke="rgba(225,242,255,0.62)" stroke-width="1.05" stroke-linecap="round">
+                    <path d="M388 58 L338 82 L292 78 L252 104" />
+                    <path d="M388 58 L412 118 L398 164" />
+                    <path d="M26 758 L76 728 L128 738 L178 708" />
+                  </g>
+                </svg>
+              </div>
+            </div>
+            <svg class="usb-cable-svg" viewBox="0 0 660 180" fill="none">
+              <path d="M 227 56 C 227 104, 290 112, 658 112" stroke="rgba(0,0,0,0.65)" stroke-width="15" stroke-linecap="round" />
+              <path d="M 227 54 C 227 102, 290 110, 658 110" stroke="#222938" stroke-width="10.5" stroke-linecap="round" />
+              <path d="M 227 54 C 227 102, 290 110, 658 110" stroke="rgba(148,163,184,0.34)" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round" />
+              <rect x="213" y="-2" width="28" height="8" rx="2" fill="#94a3b8" />
+              <rect x="208" y="4" width="38" height="38" rx="6" fill="#2b3344" stroke="#64748b" stroke-width="1" />
+              <rect x="218" y="42" width="18" height="16" rx="3" fill="#171d29" />
+              <circle id="v2s4-led" cx="227" cy="22" r="3.5" fill="#38bdf8" />
+            </svg>
+          </div>
+
+          <!-- Right: Win11 Chrome 2026 Search -->
+          <div class="chrome-window-v2" id="v2s4-chrome">
+            <div class="chrome-top">
+              <div class="chrome-tab-row">
+                <div class="chrome-tab"><span>🌐</span><span>城市公开政务与新闻检索 · 2026</span></div>
+                <div class="w11-caption-btns"><span>—</span><span>□</span><span>×</span></div>
+              </div>
+              <div class="chrome-omnibox">https://archive.citynews.example/search?q=苏晚+南区大学+2023</div>
+            </div>
+            <div class="chrome-body">
+              <div class="search-mock" id="v2s4-qbox">🔍 <span id="v2s4-qtxt"></span></div>
+              <div class="bulletin-card" id="v2s4-bul">
+                <div style="font-family:var(--font-mono);font-size:13px;color:#dc2626;font-weight:700;">市应急与警方简报 · 2023 年 5 月 20 日归档</div>
+                <div style="font-size:25px;font-weight:800;color:#0f172a;">南区临江老旧地下通道漏电事故，一名女大学生意外身亡</div>
+                <div style="font-size:18px;line-height:1.75;color:#334155;">
+                  2023 年 5 月 19 日晚 <strong>21:40</strong>，南区临江地下人行通道因暴雨倒灌引发配电箱漏电，致一名路过女大学生（<strong>苏晚，21 岁，南区大学建筑系</strong>）触电身亡。经初查排除他杀，系市政设施老化意外。
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Worldline Diff #1 + Control Variable Proof -->
+          <div id="v2s4-diff">
+            <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,0.12);padding-bottom:10px;">
+              <div style="font-size:21px;font-weight:700;">Claude · 本地只读快照捕获历史改写（Worldline Diff #1）</div>
+              <div class="echo-badge" style="background:rgba(239,68,68,0.2);color:#fca5a5;border-color:#ef4444;">WORLDLINE DIFF</div>
+            </div>
+            <div class="diff-code">
+              <div class="diff-del">- [2023.05.19 21:40] 南区地下通道漏电，女生苏晚触电身亡</div>
+              <div class="diff-add">+ [2023.05.19 21:40] 地下通道漏电跳闸，无人员伤亡</div>
+              <div class="diff-add">+ [2023.05.19 22:10] 南区大学 3 号女生宿舍楼突发电路检修，部分学生转住校外公寓</div>
+              <div class="diff-add" style="background:rgba(153,27,27,0.45);color:#fecaca;border-left:4px solid #ef4444;">
+                + [2023.05.20 14:20] 校外公寓 402 室反锁事故，死者：苏晚
+              </div>
+            </div>
+            <div class="cv-grid" id="v2s4-cv">
+              <div class="cv-box" style="border-color:#60a5fa;">
+                <div style="font-family:var(--font-mono);color:#93c5fd;font-size:13px;">世界线 A（她 21:40 死了）</div>
+                <div style="margin-top:4px;">3 号女生宿舍楼当晚<strong>电路完好无损，零检修</strong>。</div>
+              </div>
+              <div class="cv-box" style="border-color:#f87171;">
+                <div style="font-family:var(--font-mono);color:#fca5a5;font-size:13px;">世界线 B（她 21:40 活着）</div>
+                <div style="margin-top:4px;">仅仅 30 分钟后（22:10），宿舍楼<strong>精准“电路故障”</strong>把她调去 402。</div>
+              </div>
+            </div>
+            <div class="if-punch" id="v2s4-if">IF target_alive_at(21:40) THEN trigger_plan_B()</div>
+          </div>
+
+          <div id="v2s4-glitch"></div>
+
+          <!-- Cinematic Inner Monologue #3 (mid-scene shock) & #4 (ending punchline) -->
+          <div class="mono-cinematic" id="v2s4-mono3">
+            <div class="mono-rule"></div>
+            <div class="mono-serif-line">她刚才还在问我，</div>
+            <div class="mono-serif-line">三年后的自己，<span class="mono-em-red">有没有考上研</span>。</div>
+            <div class="mono-rule"></div>
+          </div>
+
+          <div class="mono-cinematic" id="v2s4-mono4">
+            <div class="mono-rule"></div>
+            <div class="mono-serif-line">不是命运。</div>
+            <div class="mono-serif-line"><span class="mono-em-red">2023 年，有人正在追杀她。</span></div>
+            <div class="mono-rule"></div>
+          </div>
+
+          <div id="v2s4-end-card">
+            <div style="font-family:var(--font-serif);font-size:54px;font-weight:700;color:#ffffff;letter-spacing:0.1em;">第一集 完</div>
+            <div style="font-family:var(--font-mono);font-size:20px;color:#93c5fd;">《第 88 页的蓝黑小猫》</div>
+            <div style="font-size:18px;color:#94a3b8;margin-top:8px;">下集：《书脊里的三年物证》</div>
+          </div>
+
+          <div class="win11-taskbar" id="v2s4-tb">
+            <div class="w11-tb-left"><div class="w11-weather-pill"><span>☀</span><span>26°C 晴 · 连续 9 日无降水</span></div></div>
+            <div class="w11-tb-center">
+              <div class="w11-tb-icon">⊞</div>
+              <div class="w11-search-pill"><span>🔍</span><span>搜索</span></div>
+              <div class="w11-tb-icon active">🌐</div>
+              <div class="w11-tb-icon active">✳</div>
+            </div>
+            <div class="w11-tb-right">
+              <span>^</span><span>📶</span><span>🔊</span><span>中</span>
+              <div class="w11-clock"><span>23:12</span><span>2026/5/16</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          const tl = gsap.timeline({ paused: true });
+          const qEl = document.getElementById("v2s4-qtxt");
+          const ledEl = document.getElementById("v2s4-led");
+          const badgeEl = document.getElementById("v2s4-badge");
+
+          gsap.set(["#v2s4-m1", "#v2s4-m2", "#v2s4-m3", "#v2s4-m4", "#v2s4-offline"], { opacity: 0, y: 12 });
+          gsap.set("#v2s4-bul", { opacity: 0, y: 14 });
+          gsap.set("#v2s4-diff", { opacity: 0, scale: 0.96 });
+          gsap.set(["#v2s4-cv", "#v2s4-if"], { opacity: 0, y: 14 });
+          gsap.set("#v2s4-glitch", { opacity: 0 });
+          gsap.set(["#v2s4-mono3", "#v2s4-mono4", "#v2s4-end-card"], { opacity: 0 });
+
+          // 0.8 - 9.0: Suwan asks future -> Chrome search -> Cold 2023.5.20 Death Bulletin
+          tl.to("#v2s4-m1", { opacity: 1, y: 0, duration: 0.4 }, 0.8);
+          const q = "苏晚 南区大学 2023";
+          tl.to({ p: 0 }, {
+            p: 1, duration: 1.6, ease: "none",
+            onUpdate: function () { qEl.textContent = q.slice(0, Math.floor(this.progress() * q.length)); }
+          }, 4.2);
+          tl.to("#v2s4-bul", { opacity: 1, y: 0, duration: 0.45 }, 8.6);
+
+          // 11.8 - 17.0: Monologue #3 (fade base desktop cleanly to 0!)
+          tl.to(["#v2s4-phone-rig", "#v2s4-chrome", "#v2s4-tb"], { opacity: 0, duration: 0.3 }, 11.7);
+          tl.to("#v2s4-mono3", { opacity: 1, duration: 0.6 }, 12.0);
+          tl.to("#v2s4-mono3", { opacity: 0, duration: 0.4 }, 16.6);
+          tl.to(["#v2s4-phone-rig", "#v2s4-chrome", "#v2s4-tb"], { opacity: 1, duration: 0.3 }, 17.0);
+
+          // 17.5 - 24.5: Warn her 5.19 -> locked dorm photo arrives
+          tl.to("#v2s4-m2", { opacity: 1, y: 0, duration: 0.4 }, 17.6);
+          tl.to("#v2s4-m3", { opacity: 1, y: 0, duration: 0.45 }, 22.0);
+
+          // 25.2 - 35.0: Glitch rewrite -> Worldline Diff #1 + Phone goes offline + USB LED dims!
+          tl.to("#v2s4-glitch", { opacity: 1, duration: 0.08, yoyo: true, repeat: 5 }, 25.2);
+          tl.to("#v2s4-chrome", { opacity: 0, duration: 0.2 }, 25.4);
+          tl.to("#v2s4-diff", { opacity: 1, scale: 1, duration: 0.45 }, 25.6);
+          tl.to("#v2s4-m4", { opacity: 1, y: 0, duration: 0.4 }, 29.0);
+          tl.to("#v2s4-offline", { opacity: 1, y: 0, duration: 0.35 }, 31.2);
+          tl.to({ off: 0 }, {
+            off: 1, duration: 0.08,
+            onUpdate: function () {
+              const isOff = this.progress() >= 0.5;
+              ledEl.setAttribute("fill", isOff ? "#64748b" : "#38bdf8");
+              badgeEl.textContent = isOff ? "OFFLINE" : "LIVE";
+            }
+          }, 31.2);
+
+          // 35.5 - 43.8: Control variable proof + IF trigger_plan_B
+          tl.to("#v2s4-cv", { opacity: 1, y: 0, duration: 0.5 }, 36.0);
+          tl.to("#v2s4-if", { opacity: 1, y: 0, duration: 0.45 }, 40.5);
+
+          // 44.6 - 52.0: Monologue #4 -> End card
+          tl.to(["#v2s4-phone-rig", "#v2s4-diff", "#v2s4-tb"], { opacity: 0, duration: 0.3 }, 44.5);
+          tl.to("#v2s4-mono4", { opacity: 1, duration: 0.6 }, 44.8);
+          tl.to("#v2s4-mono4", { opacity: 0, duration: 0.4 }, 48.5);
+          tl.to("#v2s4-end-card", { opacity: 1, duration: 0.5 }, 48.9);
+
+          window.__timelines["ep01v2-s04-worldline-diff"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

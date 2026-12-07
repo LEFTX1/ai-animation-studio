@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>1095 天的回声 · 第一集 v6</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script src="assets/shared/v6_engine.js"></script>
+    <link rel="stylesheet" href="assets/shared/stage_v6.css" />
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #03050a;
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+      .scene-slot {
+        position: absolute;
+        inset: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-width="1920"
+      data-height="1080"
+      data-duration="294.5"
+    >
+      <div
+        id="slot-s01"
+        class="clip scene-slot"
+        data-composition-id="ep01v6-s01-discovery"
+        data-composition-src="compositions/ep01v6_s01_discovery.html"
+        data-start="0"
+        data-duration="34.5"
+        data-track-index="0"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="slot-s02"
+        class="clip scene-slot"
+        data-composition-id="ep01v6-s02-forensics"
+        data-composition-src="compositions/ep01v6_s02_forensics.html"
+        data-start="34.5"
+        data-duration="62.5"
+        data-track-index="0"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="slot-s03"
+        class="clip scene-slot"
+        data-composition-id="ep01v6-s03-trust-and-night"
+        data-composition-src="compositions/ep01v6_s03_trust_and_night.html"
+        data-start="97"
+        data-duration="81.5"
+        data-track-index="0"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="slot-s04"
+        class="clip scene-slot"
+        data-composition-id="ep01v6-s04-ai-search-and-warning"
+        data-composition-src="compositions/ep01v6_s04_ai_search_and_warning.html"
+        data-start="178.5"
+        data-duration="69.5"
+        data-track-index="0"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="slot-s05"
+        class="clip scene-slot"
+        data-composition-id="ep01v6-s05-claude-deduction"
+        data-composition-src="compositions/ep01v6_s05_claude_deduction.html"
+        data-start="248"
+        data-duration="46.5"
+        data-track-index="0"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <audio
+        id="ep01-v6-master"
+        src="assets/audio/ep01_v6_master.wav"
+        data-start="0"
+        data-duration="294.5"
+        data-track-index="10"
+        data-volume="1"
+      ></audio>
+    </div>
+
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+        tl.to({ p: 0 }, { p: 1, duration: 294.5, ease: "none" }, 0);
+        window.__timelines["main"] = tl;
+      })();
+    </script>
+  </body>
+</html>
