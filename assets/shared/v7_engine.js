@@ -1711,72 +1711,512 @@
   function addMonteCarloAnim(tl, opts) {
     const start = opts.start;
     const dur = opts.dur || 3.4;
-    const svg = getEl(opts.svgEl);
+    const canvas = getEl(opts.canvasEl || opts.svgEl);
     const okEl = getEl(opts.okEl);
     const failEl = getEl(opts.failEl);
     const nEl = getEl(opts.nEl);
+    const okSubEl = getEl(opts.okSubEl);
+    const failSubEl = getEl(opts.failSubEl);
     const barOk = getEl(opts.barOkEl);
     const barFail = getEl(opts.barFailEl);
+    const totalTrials = opts.totalTrials || 1000000;
     const targetOk = opts.targetOk !== undefined ? opts.targetOk : 4.7;
-    const NS = "http://www.w3.org/2000/svg";
+    const targetSurvCount = Math.round((totalTrials * targetOk) / 100) + 12; // 47,012 / 1,000,000 = 4.7012%
+    const targetDeadCount = totalTrials - targetSurvCount;
 
-    // Deterministic survivors scattered across the 10x10 lattice (5/100 visual cells ~= 4.7%)
-    const survivorSet = new Set([14, 37, 52, 78, 86]);
-    const cells = [];
-    const histBars = [];
-    // Right-side 16-bin SNR distribution histogram (bins 0..12 = fuse-blown crimson, bins 13..15 = survivor emerald tail!)
-    const binHeights = [8, 16, 28, 44, 62, 78, 88, 84, 72, 56, 40, 26, 16, 10, 6, 3];
+    // Seeded deterministic PRNG (Mulberry32) -> 100% seek-safe across GPU Chrome workers!
+    function mulberry32(seed) {
+      let a = seed >>> 0;
+      return function () {
+        a |= 0;
+        a = (a + 0x6d2b79f5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
 
-    if (svg && typeof document.createElementNS === "function") {
-      const g = document.createElementNS(NS, "g");
-      g.setAttribute("id", "mc-lattice-dyn");
+    const rng = mulberry32(20230519);
+    function randn() {
+      const u1 = Math.max(1e-7, rng());
+      const u2 = rng();
+      return Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
+    }
 
-      // 10x10 Live Outcome Matrix (x=16..264, y=30..136 inside 0..152 viewBox)
-      const cols = 10;
-      const rows = 10;
-      const cw = 21;
-      const ch = 8.4;
-      const gx = 3.6;
-      const gy = 2.4;
-      for (let r = 0; r < rows; r++) {
-        for (let c = 0; c < cols; c++) {
-          const idx = r * cols + c;
-          const surv = survivorSet.has(idx);
-          const rect = document.createElementNS(NS, "rect");
-          rect.setAttribute("x", (16 + c * (cw + gx)).toFixed(1));
-          rect.setAttribute("y", (30 + r * (ch + gy)).toFixed(1));
-          rect.setAttribute("width", String(cw));
-          rect.setAttribute("height", String(ch));
-          rect.setAttribute("rx", "2");
-          rect.setAttribute("fill", "#ebe5d9");
-          rect.setAttribute("stroke", "#d8d0c2");
-          rect.setAttribute("stroke-width", "0.6");
-          g.appendChild(rect);
-          // Diagonal sweep arrival order
-          const order = (r * 0.65 + c * 0.35) / 10 + ((idx * 37) % 17) * 0.012;
-          cells.push({ el: rect, surv, lockAt: Math.min(0.88, 0.06 + order * 0.72), idx });
+    // Generate 3,400 correlated 2D phase-space sample clusters (each ~= 294 parallel GPU paths -> 1,000,000 total!)
+    // X = SNR in [-25.5, -10.5] dB (threshold wall at -14.0 dB), Y = burst loss jitter in [50%, 84%]
+    // Exact 4.7% survival ratio (160 razor-sharp emerald stars right of -14.0 dB vs 3,240 crimson collapse nebula!)
+    const PARTICLE_N = 3400;
+    const particles = [];
+    const BINS = 48;
+    const binCounts = new Float32Array(BINS);
+    const SNR_MIN = -25.5;
+    const SNR_MAX = -10.5;
+    const SNR_WALL = -14.0;
+    const targetSurvDots = Math.round((PARTICLE_N * targetOk) / 100); // 160 crisp emerald survivors
+
+    for (let i = 0; i < PARTICLE_N; i++) {
+      const isSurv = i < targetSurvDots;
+      let snr, jitter;
+      if (isSurv) {
+        // Exponential tail past -14.0 dB survival wall
+        const tail = -Math.log(Math.max(1e-4, 1 - rng() * 0.96)) * 0.88;
+        snr = Math.min(SNR_MAX - 0.25, SNR_WALL + 0.08 + tail);
+        // Lower-right coherent survival pocket (lower burst loss jitter!)
+        jitter = Math.max(51.2, Math.min(72.5, 62.0 - (snr - SNR_WALL) * 2.1 + randn() * 3.2));
+      } else {
+        // Dense crimson collapse nebula left of -14.0 dB (mean -18.6 dB, sd 2.25 dB)
+        let s = -18.65 + randn() * 2.35;
+        while (s >= SNR_WALL - 0.06 || s <= SNR_MIN + 0.25) {
+          s = -18.65 + randn() * 2.35;
+        }
+        snr = s;
+        // Negatively correlated with SNR: worse SNR -> higher burst loss jitter
+        const baseJ = 65.5 + (-18.6 - snr) * 1.65;
+        jitter = Math.max(51.5, Math.min(83.2, baseJ + randn() * 4.4));
+      }
+
+      const binIdx = Math.max(0, Math.min(BINS - 1, Math.floor(((snr - SNR_MIN) / (SNR_MAX - SNR_MIN)) * BINS)));
+      binCounts[binIdx] += 1;
+
+      const u = (snr - SNR_MIN) / (SNR_MAX - SNR_MIN);
+      const v = 1 - (jitter - 50) / 34; // 0=top (84%), 1=bottom (50%)
+      // Wavefront arrival combines log-time burst + subtle spatial sweep so emergence looks alive & organic
+      const arriveAt = Math.min(0.92, Math.pow(rng(), 0.78) * 0.84 + u * 0.07);
+      particles.push({
+        u,
+        v,
+        snr,
+        isSurv,
+        arriveAt,
+        size: isSurv ? 1.65 + rng() * 0.85 : 1.4 + rng() * 1.0,
+        phase: rng() * Math.PI * 2,
+      });
+    }
+    // Smooth histogram counts slightly for ultra-clean scientific PDF silhouette while keeping realistic statistical grain
+    let maxBin = 1;
+    const smoothBins = new Float32Array(BINS);
+    for (let i = 0; i < BINS; i++) {
+      const prev = binCounts[Math.max(0, i - 1)];
+      const cur = binCounts[i];
+      const next = binCounts[Math.min(BINS - 1, i + 1)];
+      smoothBins[i] = prev * 0.22 + cur * 0.56 + next * 0.22;
+      if (smoothBins[i] > maxBin) maxBin = smoothBins[i];
+    }
+
+    // Precompute realistic Law-of-Large-Numbers convergence trace (80 steps from log10(N)=2 -> 6)
+    const CONV_STEPS = 80;
+    const convVals = [];
+    const convCi = [];
+    let runningNoise = 0;
+    for (let k = 0; k < CONV_STEPS; k++) {
+      const f = k / (CONV_STEPS - 1);
+      const nSim = Math.pow(10, 2 + f * 4); // 10^2 .. 10^6
+      const se = Math.sqrt((targetOk * (100 - targetOk)) / nSim); // standard error in %
+      const ci = Math.min(9.5, 1.96 * se * 1.35);
+      runningNoise = runningNoise * 0.62 + randn() * se * 1.15;
+      const damp = Math.pow(1 - f, 1.4);
+      const val = Math.max(0.8, Math.min(14.5, targetOk + runningNoise * damp + Math.sin(k * 0.55) * se * 0.8 * damp));
+      convVals.push(k >= CONV_STEPS - 3 ? targetOk : val);
+      convCi.push(ci);
+    }
+
+    const wallU = (SNR_WALL - SNR_MIN) / (SNR_MAX - SNR_MIN);
+    const wallBin = Math.floor(wallU * BINS);
+
+    function drawCanvas(pr, curDead, curSurv) {
+      if (!canvas || !canvas.getContext) return;
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width;
+      const H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+
+      // Deep Obsidian Scientific Telemetry Deck Background
+      const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+      bgGrad.addColorStop(0, "#0b111b");
+      bgGrad.addColorStop(0.55, "#0e1522");
+      bgGrad.addColorStop(1, "#0a1019");
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle global telemetry micro-grid
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.065)";
+      ctx.lineWidth = 1;
+      for (let gx = 0; gx <= W; gx += 32) {
+        ctx.beginPath();
+        ctx.moveTo(gx, 0);
+        ctx.lineTo(gx, H);
+        ctx.stroke();
+      }
+      for (let gy = 0; gy <= H; gy += 32) {
+        ctx.beginPath();
+        ctx.moveTo(0, gy);
+        ctx.lineTo(W, gy);
+        ctx.stroke();
+      }
+
+      // ================= LEFT PANEL: 2D PHASE-SPACE MONTE CARLO CLOUD =================
+      const lx = 16, ly = 14, lw = 628, lh = 348;
+      ctx.fillStyle = "rgba(15, 23, 38, 0.88)";
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.22)";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.roundRect(lx, ly, lw, lh, 10);
+      ctx.fill();
+      ctx.stroke();
+
+      // Plot inner bounds (left panel)
+      const px = lx + 62, py = ly + 46, pw = lw - 82, ph = lh - 98;
+      const wallX = px + wallU * pw;
+
+      // Subtle zone shading: crimson left, emerald right of -14dB laser wall
+      const redZone = ctx.createLinearGradient(px, py, wallX, py);
+      redZone.addColorStop(0, "rgba(220, 38, 38, 0.03)");
+      redZone.addColorStop(1, "rgba(220, 38, 38, 0.12)");
+      ctx.fillStyle = redZone;
+      ctx.fillRect(px, py, wallX - px, ph);
+
+      const grnZone = ctx.createLinearGradient(wallX, py, px + pw, py);
+      grnZone.addColorStop(0, "rgba(34, 197, 94, 0.16)");
+      grnZone.addColorStop(1, "rgba(34, 197, 94, 0.04)");
+      ctx.fillStyle = grnZone;
+      ctx.fillRect(wallX, py, px + pw - wallX, ph);
+
+      // Inner coordinate gridlines
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.12)";
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        const yy = py + (ph * i) / 4;
+        ctx.beginPath();
+        ctx.moveTo(px, yy);
+        ctx.lineTo(px + pw, yy);
+        ctx.stroke();
+      }
+      for (let i = 0; i <= 5; i++) {
+        const xx = px + (pw * i) / 5;
+        ctx.beginPath();
+        ctx.moveTo(xx, py);
+        ctx.lineTo(xx, py + ph);
+        ctx.stroke();
+      }
+
+      // Draw 3,400 Monte Carlo phase-space particles
+      for (let i = 0; i < PARTICLE_N; i++) {
+        const p = particles[i];
+        if (pr < p.arriveAt) continue;
+        const age = pr - p.arriveAt;
+        const x = px + p.u * pw;
+        const y = py + p.v * ph;
+
+        if (p.isSurv) {
+          if (age < 0.055) {
+            ctx.fillStyle = "rgba(187, 247, 208, 0.95)";
+            ctx.beginPath();
+            ctx.arc(x, y, p.size * 1.9, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.fillStyle = "rgba(34, 197, 94, 0.26)";
+          ctx.beginPath();
+          ctx.arc(x, y, p.size * 1.95, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "#4ade80";
+          ctx.beginPath();
+          ctx.arc(x, y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          if (age < 0.04) {
+            ctx.fillStyle = "rgba(251, 191, 36, 0.92)";
+            ctx.beginPath();
+            ctx.arc(x, y, p.size * 1.35, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.fillStyle = p.snr > -16.2 ? "rgba(249, 115, 22, 0.58)" : "rgba(239, 68, 68, 0.52)";
+            ctx.fillRect(x - p.size * 0.65, y - p.size * 0.65, p.size * 1.3, p.size * 1.3);
+          }
         }
       }
 
-      // 16-Bin Real-Time SNR Threshold Histogram (x=300..620, baseY=124)
-      const bw = 16;
-      const bgap = 4;
-      for (let i = 0; i < binHeights.length; i++) {
-        const isSafe = i >= 13;
-        const maxH = binHeights[i];
-        const rect = document.createElementNS(NS, "rect");
-        rect.setAttribute("x", String(300 + i * (bw + bgap)));
-        rect.setAttribute("y", "124");
-        rect.setAttribute("width", String(bw));
-        rect.setAttribute("height", "0");
-        rect.setAttribute("rx", "2.5");
-        rect.setAttribute("fill", isSafe ? "#16a34a" : (i >= 10 ? "#d97757" : "#b91c1c"));
-        rect.setAttribute("opacity", isSafe ? "0.95" : "0.72");
-        g.appendChild(rect);
-        histBars.push({ el: rect, maxH, isSafe, idx: i });
+      // Sweeping vertical telemetry scan beam while sampling is active
+      if (pr > 0.02 && pr < 0.96) {
+        const scanX = px + ((pr * 2.4) % 1) * pw;
+        const beamGrad = ctx.createLinearGradient(scanX - 36, 0, scanX + 4, 0);
+        beamGrad.addColorStop(0, "rgba(56, 189, 248, 0)");
+        beamGrad.addColorStop(0.85, "rgba(56, 189, 248, 0.18)");
+        beamGrad.addColorStop(1, "rgba(125, 211, 252, 0.72)");
+        ctx.fillStyle = beamGrad;
+        ctx.fillRect(Math.max(px, scanX - 36), py, Math.min(40, scanX - px + 4), ph);
       }
-      svg.appendChild(g);
+
+      // Glowing -14.0 dB Laser Survival Wall
+      ctx.save();
+      ctx.strokeStyle = "#4ade80";
+      ctx.lineWidth = 2.5;
+      ctx.setLineDash([7, 5]);
+      ctx.shadowColor = "rgba(74, 222, 128, 0.85)";
+      ctx.shadowBlur = 10;
+      ctx.beginPath();
+      ctx.moveTo(wallX, py);
+      ctx.lineTo(wallX, py + ph);
+      ctx.stroke();
+      ctx.restore();
+
+      // Left Panel Header & Axis Labels
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = "700 21px NotoSansSC, sans-serif";
+      ctx.fillText("2D 相空间抽样云（10⁶ 并发轨迹）", lx + 16, ly + 31);
+
+      ctx.fillStyle = "#4ade80";
+      ctx.font = "700 17.5px CascadiaMono, NotoSansSC, monospace";
+      ctx.textAlign = "right";
+      ctx.fillText("存活窗 > -14dB", lx + lw - 16, ly + 31);
+      ctx.textAlign = "left";
+
+      // Y-axis ticks (burst loss jitter)
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "600 15.5px CascadiaMono, monospace";
+      ctx.textAlign = "right";
+      ctx.fillText("84%", px - 8, py + 12);
+      ctx.fillText("67%", px - 8, py + ph * 0.5 + 5);
+      ctx.fillText("50%", px - 8, py + ph + 4);
+      ctx.textAlign = "left";
+
+      // X-axis ticks (SNR)
+      ctx.fillText("-25 dB", px, py + ph + 21);
+      ctx.fillText("-19 dB", px + pw * 0.41, py + ph + 21);
+      ctx.fillStyle = "#4ade80";
+      ctx.font = "700 16px CascadiaMono, monospace";
+      ctx.textAlign = "center";
+      ctx.fillText("-14.0 dB 熔断壁", wallX, py + ph + 21);
+      ctx.textAlign = "left";
+
+      // Bottom telemetry strip inside left panel (100% locked to stat tiles!)
+      ctx.font = "700 17px CascadiaMono, NotoSansSC, monospace";
+      ctx.fillStyle = "#fca5a5";
+      ctx.fillText("✕ 熔断 " + curDead.toLocaleString("en-US"), lx + 16, ly + lh - 10);
+      ctx.fillStyle = "#4ade80";
+      ctx.textAlign = "right";
+      ctx.fillText("● 存活 " + curSurv.toLocaleString("en-US"), lx + lw - 16, ly + lh - 10);
+      ctx.textAlign = "left";
+
+      // ================= RIGHT TOP PANEL: 48-BIN CONTINUOUS SNR PDF =================
+      const rx = 658, ry = 14, rw = 606, rh1 = 192;
+      ctx.fillStyle = "rgba(15, 23, 38, 0.88)";
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.22)";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.roundRect(rx, ry, rw, rh1, 10);
+      ctx.fill();
+      ctx.stroke();
+
+      const hx = rx + 18, hy = ry + 42, hw = rw - 36, hh = rh1 - 70;
+      const hWallX = hx + wallU * hw;
+
+      // Survival right-tail highlight band
+      ctx.fillStyle = "rgba(34, 197, 94, 0.14)";
+      ctx.fillRect(hWallX, hy, hx + hw - hWallX, hh);
+
+      // 48-Bin fine histogram + continuous spline envelope
+      const hEase = 1 - Math.pow(1 - Math.min(1, pr * 1.12), 2.3);
+      const binW = hw / BINS;
+      const pts = [];
+      for (let i = 0; i < BINS; i++) {
+        const isSafe = i >= wallBin;
+        const jit = pr < 0.94 ? 1 + Math.sin(pr * 28 + i * 1.3) * (1 - pr) * 0.24 : 1;
+        const barH = Math.max(2, Math.min(hh - 4, (smoothBins[i] / maxBin) * (hh - 10) * hEase * jit));
+        const bx = hx + i * binW;
+        const by = hy + hh - barH;
+        pts.push({ x: bx + binW * 0.5, y: by });
+
+        if (isSafe) {
+          const gBar = ctx.createLinearGradient(0, by, 0, hy + hh);
+          gBar.addColorStop(0, "#4ade80");
+          gBar.addColorStop(1, "#15803d");
+          ctx.fillStyle = gBar;
+        } else {
+          const rBar = ctx.createLinearGradient(0, by, 0, hy + hh);
+          rBar.addColorStop(0, i >= wallBin - 7 ? "#fb923c" : "#f87171");
+          rBar.addColorStop(1, "rgba(153, 27, 27, 0.72)");
+          ctx.fillStyle = rBar;
+        }
+        ctx.fillRect(bx + 1, by, Math.max(2, binW - 2.2), barH);
+      }
+
+      // Luminous smooth PDF density curve overlay
+      if (pts.length > 2 && hEase > 0.05) {
+        ctx.save();
+        ctx.strokeStyle = "rgba(248, 250, 252, 0.88)";
+        ctx.lineWidth = 2.2;
+        ctx.shadowColor = "rgba(248, 250, 252, 0.45)";
+        ctx.shadowBlur = 6;
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x, pts[0].y);
+        for (let i = 1; i < pts.length - 1; i++) {
+          const mx = (pts[i].x + pts[i + 1].x) * 0.5;
+          const my = (pts[i].y + pts[i + 1].y) * 0.5;
+          ctx.quadraticCurveTo(pts[i].x, pts[i].y, mx, my);
+        }
+        ctx.lineTo(pts[pts.length - 1].x, pts[pts.length - 1].y);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // -14dB Laser wall in PDF
+      ctx.save();
+      ctx.strokeStyle = "#4ade80";
+      ctx.lineWidth = 2.3;
+      ctx.setLineDash([6, 4]);
+      ctx.shadowColor = "rgba(74, 222, 128, 0.8)";
+      ctx.shadowBlur = 8;
+      ctx.beginPath();
+      ctx.moveTo(hWallX, hy);
+      ctx.lineTo(hWallX, hy + hh);
+      ctx.stroke();
+      ctx.restore();
+
+      // Baseline & crisp non-overlapping ticks for PDF
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.35)";
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(hx, hy + hh);
+      ctx.lineTo(hx + hw, hy + hh);
+      ctx.stroke();
+
+      ctx.fillStyle = "#fca5a5";
+      ctx.font = "700 19.5px NotoSansSC, sans-serif";
+      ctx.fillText("◀ 永久熔断密度区 (95.30%)", rx + 16, ry + 29);
+
+      ctx.fillStyle = "#4ade80";
+      ctx.font = "700 19.5px CascadiaMono, NotoSansSC, monospace";
+      ctx.textAlign = "right";
+      ctx.fillText("存活尾区 4.70%", rx + rw - 16, ry + 29);
+      ctx.textAlign = "left";
+
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "600 15.5px CascadiaMono, monospace";
+      ctx.fillText("-25 dB", hx, hy + hh + 20);
+      ctx.fillStyle = "#4ade80";
+      ctx.font = "700 16px CascadiaMono, monospace";
+      ctx.textAlign = "center";
+      ctx.fillText("-14 dB 熔断壁", hWallX - 6, hy + hh + 20);
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#94a3b8";
+      ctx.fillText("-10.5 dB", hx + hw, hy + hh + 20);
+      ctx.textAlign = "left";
+
+      // ================= RIGHT BOTTOM PANEL: LAW-OF-LARGE-NUMBERS CONVERGENCE CURVE =================
+      const ry2 = 218, rh2 = 144;
+      ctx.fillStyle = "rgba(15, 23, 38, 0.88)";
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.22)";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.roundRect(rx, ry2, rw, rh2, 10);
+      ctx.fill();
+      ctx.stroke();
+
+      const cx = rx + 60, cy = ry2 + 37, cw = rw - 78, ch = rh2 - 64;
+      const mapY = (pct) => cy + ch - (Math.max(0, Math.min(15, pct)) / 15) * ch;
+      const targetY = mapY(targetOk);
+
+      // Horizontal asymptote grid
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.14)";
+      ctx.lineWidth = 1;
+      [0, 5, 10, 15].forEach((v) => {
+        const yy = mapY(v);
+        ctx.beginPath();
+        ctx.moveTo(cx, yy);
+        ctx.lineTo(cx + cw, yy);
+        ctx.stroke();
+      });
+
+      // Dashed 4.70% convergence target line
+      ctx.strokeStyle = "rgba(74, 222, 128, 0.52)";
+      ctx.lineWidth = 1.6;
+      ctx.setLineDash([5, 4]);
+      ctx.beginPath();
+      ctx.moveTo(cx, targetY);
+      ctx.lineTo(cx + cw, targetY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Progressive convergence curve & 95% confidence funnel up to current pr
+      const maxK = Math.max(1, Math.min(CONV_STEPS - 1, Math.floor(pr * (CONV_STEPS - 1))));
+      if (pr > 0.02) {
+        ctx.fillStyle = "rgba(56, 189, 248, 0.16)";
+        ctx.beginPath();
+        for (let k = 0; k <= maxK; k++) {
+          const xx = cx + (k / (CONV_STEPS - 1)) * cw;
+          const yy = mapY(convVals[k] + convCi[k]);
+          if (k === 0) ctx.moveTo(xx, yy);
+          else ctx.lineTo(xx, yy);
+        }
+        for (let k = maxK; k >= 0; k--) {
+          const xx = cx + (k / (CONV_STEPS - 1)) * cw;
+          const yy = mapY(convVals[k] - convCi[k]);
+          ctx.lineTo(xx, yy);
+        }
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.save();
+        const lineGrad = ctx.createLinearGradient(cx, 0, cx + cw, 0);
+        lineGrad.addColorStop(0, "#fbbf24");
+        lineGrad.addColorStop(0.55, "#38bdf8");
+        lineGrad.addColorStop(1, "#4ade80");
+        ctx.strokeStyle = lineGrad;
+        ctx.lineWidth = 2.8;
+        ctx.shadowColor = "rgba(74, 222, 128, 0.7)";
+        ctx.shadowBlur = 8;
+        ctx.beginPath();
+        for (let k = 0; k <= maxK; k++) {
+          const xx = cx + (k / (CONV_STEPS - 1)) * cw;
+          const yy = mapY(convVals[k]);
+          if (k === 0) ctx.moveTo(xx, yy);
+          else ctx.lineTo(xx, yy);
+        }
+        ctx.stroke();
+
+        const headX = cx + (maxK / (CONV_STEPS - 1)) * cw;
+        const headY = mapY(convVals[maxK]);
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.arc(headX, headY, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Convergence panel headers & axis ticks
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = "700 18.5px NotoSansSC, sans-serif";
+      ctx.fillText("大数定律收敛曲线 · 95% 置信带", rx + 16, ry2 + 26);
+
+      ctx.fillStyle = "#38bdf8";
+      ctx.font = "700 17px CascadiaMono, monospace";
+      ctx.textAlign = "right";
+      ctx.fillText(pr >= 0.94 ? "CI: 4.70% ± 0.04%" : "σ 收敛中…", rx + rw - 16, ry2 + 26);
+      ctx.textAlign = "left";
+
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "600 14.5px CascadiaMono, monospace";
+      ctx.textAlign = "right";
+      ctx.fillText("15%", cx - 8, mapY(15) + 5);
+      ctx.fillStyle = "#4ade80";
+      ctx.fillText("4.7%", cx - 8, targetY + 5);
+      ctx.fillStyle = "#94a3b8";
+      ctx.fillText("0%", cx - 8, mapY(0) + 4);
+      ctx.textAlign = "left";
+
+      ctx.fillText("10²", cx, cy + ch + 19);
+      ctx.textAlign = "center";
+      ctx.fillText("10⁴", cx + cw * 0.5, cy + ch + 19);
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#4ade80";
+      ctx.font = "700 15px CascadiaMono, monospace";
+      ctx.fillText("10⁶ (1,000,000)", cx + cw, cy + ch + 19);
+      ctx.textAlign = "left";
     }
+
+    // Initial clean t=0 render
+    drawCanvas(0, 0, 0);
 
     let lastKey = -1;
     tl.to(
@@ -1791,42 +2231,20 @@
           if (key === lastKey) return;
           lastKey = key;
 
-          for (let i = 0; i < cells.length; i++) {
-            const c = cells[i];
-            let fill = "#ebe5d9";
-            let stroke = "#d8d0c2";
-            if (pr >= c.lockAt) {
-              fill = c.surv ? "#16a34a" : "#cf5545";
-              stroke = c.surv ? "#14532d" : "#a63a2c";
-            } else if (pr >= c.lockAt - 0.14) {
-              // Active sampling flicker right ahead of the sweep wave
-              const flick = (key + c.idx) % 3 === 0;
-              fill = flick ? "#f59e0b" : "#e2c7a4";
-              stroke = "#d97757";
-            }
-            if (c.el.getAttribute("fill") !== fill) c.el.setAttribute("fill", fill);
-            if (c.el.getAttribute("stroke") !== stroke) c.el.setAttribute("stroke", stroke);
-          }
+          const nVal = Math.min(totalTrials, Math.round(Math.pow(pr, 1.35) * totalTrials));
+          const kIdx = Math.max(0, Math.min(CONV_STEPS - 1, Math.floor(pr * (CONV_STEPS - 1))));
+          const dispOk = pr <= 0.02 ? 0 : (pr >= 0.95 ? targetOk : convVals[kIdx]);
+          const dispFail = pr <= 0.02 ? 0 : Math.max(0, 100 - dispOk);
+          const curSurv = pr >= 0.95 ? targetSurvCount : Math.round((nVal * dispOk) / 100);
+          const curDead = Math.max(0, nVal - curSurv);
 
-          const hEase = 1 - Math.pow(1 - Math.min(1, pr * 1.08), 2.4);
-          for (let i = 0; i < histBars.length; i++) {
-            const b = histBars[i];
-            const jitter = pr < 0.94 ? 1 + Math.sin(pr * 26 + b.idx * 1.7) * (1 - pr) * 0.22 : 1;
-            const h = Math.max(0, Math.min(86, b.maxH * hEase * jitter));
-            const hStr = h.toFixed(1);
-            const yStr = (124 - h).toFixed(1);
-            if (b.el.getAttribute("height") !== hStr) b.el.setAttribute("height", hStr);
-            if (b.el.getAttribute("y") !== yStr) b.el.setAttribute("y", yStr);
-          }
-
-          const nVal = Math.min(10000, Math.round(Math.pow(pr, 1.25) * 10000));
-          const osc = pr >= 0.95 ? 0 : Math.sin(pr * 20) * (1 - pr) * 5.8 + (1 - pr) * 4.5;
-          const dispOk = pr <= 0.02 ? 0 : (pr >= 0.95 ? targetOk : Math.max(2.2, Math.min(24, targetOk + osc)));
-          const dispFail = pr <= 0.02 ? 0 : Number((100 - dispOk).toFixed(1));
+          drawCanvas(pr, curDead, curSurv);
 
           if (nEl) nEl.textContent = "N = " + nVal.toLocaleString("en-US");
-          if (okEl) okEl.textContent = dispOk.toFixed(1) + "%";
-          if (failEl) failEl.textContent = dispFail.toFixed(1) + "%";
+          if (okEl) okEl.textContent = dispOk.toFixed(2) + "%";
+          if (failEl) failEl.textContent = dispFail.toFixed(2) + "%";
+          if (okSubEl) okSubEl.textContent = "存活 " + curSurv.toLocaleString("en-US") + " 次";
+          if (failSubEl) failSubEl.textContent = "熔断 " + curDead.toLocaleString("en-US") + " 次";
           if (barOk) barOk.style.width = Math.max(2, dispOk).toFixed(1) + "%";
           if (barFail) barFail.style.width = Math.max(2, dispFail).toFixed(1) + "%";
         },

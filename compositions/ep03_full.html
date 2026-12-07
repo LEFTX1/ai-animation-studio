@@ -234,8 +234,8 @@
                         <div class="cl-tool-left">
                           <div class="cl-step-icon">📊</div>
                           <div class="cl-step-copy">
-                            <div class="cl-step-title">蒙特卡洛 10,000 次随机抽样仿真与暴雨路况核算</div>
-                            <div class="cl-step-sub" id="ep3-tc1-s1">64.0% 丢包下成功重连仅 4.7% · 永久熔断风险高达 95.3% · 110 应急车内涝延误 28 分钟</div>
+                            <div class="cl-step-title">蒙特卡洛 1,000,000 次并行随机抽样仿真与暴雨路况核算</div>
+                            <div class="cl-step-sub" id="ep3-tc1-s1">1,000,000 条信道轨迹收敛 · 存活 47,012 次 (4.70%) · 熔断 952,988 次 (95.30%) · 110 延误 28 分钟</div>
                           </div>
                         </div>
                         <div class="cl-step-state running" id="ep3-tc1-st1"></div>
@@ -244,44 +244,29 @@
                   </div>
                   <div class="ep-card" id="ep3-art1" style="gap:9px;">
                     <div class="ep-card-head">
-                      <span>MONTE CARLO SIMULATION · 第 3 轮回环重连随机抽样仿真</span>
+                      <span>MONTE CARLO ENGINE · 百万级并行随机抽样与相空间坍塌仿真</span>
                       <span class="ep-pill red" id="ep3-mc-n">N = 0</span>
                     </div>
-                    <div class="ep-plot-box" data-layout-allow-occlusion="true" style="padding:8px 10px 6px;">
-                      <div class="ep-plot-top" data-layout-allow-occlusion="true">
-                        <span>左：100 组抽样概率矩阵（每格 = 100 次试验 · 红=熔断 / 绿=接通）</span>
-                        <span style="color:#b91c1c;font-weight:700;">右：信噪比分布与 -14dB 熔断壁</span>
-                      </div>
-                      <svg id="ep3-mc-svg" viewBox="0 0 640 152" style="width:100%;height:236px;display:block;">
-                        <!-- Left Frame: 10x10 Stochastic Outcome Lattice -->
-                        <rect x="8" y="6" width="268" height="140" rx="6" fill="#ffffff" stroke="#e5e0d5" stroke-width="1.2" />
-                        <text x="16" y="22" fill="#3f3b35" font-size="13" font-family="NotoSansSC, sans-serif" font-weight="700">10×10 实时结局方阵（绿 = 存活）</text>
-                        <!-- Right Frame: 16-Bin Real-Time SNR Threshold Histogram -->
-                        <rect x="288" y="6" width="344" height="140" rx="6" fill="#ffffff" stroke="#e5e0d5" stroke-width="1.2" />
-                        <rect x="556" y="12" width="70" height="112" rx="4" fill="rgba(22,163,74,0.09)" />
-                        <line x1="556" y1="12" x2="556" y2="128" stroke="#166534" stroke-width="2" stroke-dasharray="4 3" />
-                        <text x="298" y="24" fill="#991b1b" font-size="13.5" font-family="NotoSansSC, sans-serif" font-weight="700">◀ 永久熔断区（95.3%）</text>
-                        <text x="562" y="26" fill="#166534" font-size="13" font-family="NotoSansSC, sans-serif" font-weight="700">存活区</text>
-                        <text x="562" y="44" fill="#166534" font-size="14.5" font-family="CascadiaMono, monospace" font-weight="700">4.7%</text>
-                        <line x1="296" y1="124" x2="624" y2="124" stroke="#d8d0c2" stroke-width="1.4" />
-                        <text x="298" y="140" fill="#57524a" font-size="12.5" font-family="CascadiaMono, monospace" font-weight="600">-24 dB</text>
-                        <text x="518" y="140" fill="#166534" font-size="12.5" font-family="CascadiaMono, monospace" font-weight="700">-14 dB 阈值</text>
-                      </svg>
+                    <div class="ep-plot-box" data-layout-allow-occlusion="true" style="padding:7px 9px 7px;background:#0b111b;border-color:#1e293b;">
+                      <canvas id="ep3-mc-canvas" width="1280" height="376" style="width:100%;aspect-ratio:1280/376;height:auto;display:block;border-radius:7px;"></canvas>
                     </div>
                     <div class="ep-grid-3">
                       <div class="ep-stat-tile warn">
-                        <span class="ep-stat-lbl">当前丢包率</span>
+                        <span class="ep-stat-lbl">当前丢包 / 样本规模</span>
                         <span class="ep-stat-val">64.0%</span>
+                        <div style="font-family:var(--font-mono);font-size:13.5px;color:#9a3412;font-weight:700;">10⁶ 次并行 · CI ±0.04%</div>
                       </div>
                       <div class="ep-stat-tile ok">
-                        <span class="ep-stat-lbl">重连成功概率</span>
-                        <span class="ep-stat-val" id="ep3-prob-ok">0.0%</span>
-                        <div style="height:6px;background:#dcfce7;border-radius:99px;overflow:hidden;margin-top:4px;"><div id="ep3-bar-ok" style="height:100%;width:0%;background:#16a34a;"></div></div>
+                        <span class="ep-stat-lbl">重连存活概率</span>
+                        <span class="ep-stat-val" id="ep3-prob-ok">0.00%</span>
+                        <div style="font-family:var(--font-mono);font-size:13.5px;color:#166534;font-weight:700;" id="ep3-prob-ok-sub">存活 0 次</div>
+                        <div style="height:6px;background:#dcfce7;border-radius:99px;overflow:hidden;margin-top:3px;"><div id="ep3-bar-ok" style="height:100%;width:0%;background:#16a34a;"></div></div>
                       </div>
                       <div class="ep-stat-tile danger">
                         <span class="ep-stat-lbl">永久熔断风险</span>
-                        <span class="ep-stat-val" id="ep3-prob-fail">0.0%</span>
-                        <div style="height:6px;background:#fee2e2;border-radius:99px;overflow:hidden;margin-top:4px;"><div id="ep3-bar-fail" style="height:100%;width:0%;background:#dc2626;"></div></div>
+                        <span class="ep-stat-val" id="ep3-prob-fail">0.00%</span>
+                        <div style="font-family:var(--font-mono);font-size:13.5px;color:#991b1b;font-weight:700;" id="ep3-prob-fail-sub">熔断 0 次</div>
+                        <div style="height:6px;background:#fee2e2;border-radius:99px;overflow:hidden;margin-top:3px;"><div id="ep3-bar-fail" style="height:100%;width:0%;background:#dc2626;"></div></div>
                       </div>
                     </div>
                     <div class="ep-grid-2">
@@ -1003,8 +988,8 @@
           const pre1End = V7.addClaudeStream(tl, {
             start: th1End + 0.08,
             containerEl: document.getElementById("ep3-pre1"),
-            charsPerSec: 25,
-            html: "我按前两轮的非线性衰减斜率和当前 64% 丢包率，现场跑一万次蒙特卡洛随机抽样仿真，把真实概率摆在你面前。",
+            charsPerSec: 25.5,
+            html: "我按前两轮的非线性衰减斜率和当前 64% 丢包率，现场跑一百万次蒙特卡洛并行仿真，把真实收敛概率摆在你面前。",
           });
           const tc1End = V7.addRefToolCard(tl, {
             start: pre1End + 0.12,
@@ -1019,19 +1004,22 @@
           const mcEnd = V7.addMonteCarloAnim(tl, {
             start: pre1End + 0.35,
             dur: 3.3,
-            svgEl: "#ep3-mc-svg",
+            canvasEl: "#ep3-mc-canvas",
             okEl: "#ep3-prob-ok",
             failEl: "#ep3-prob-fail",
+            okSubEl: "#ep3-prob-ok-sub",
+            failSubEl: "#ep3-prob-fail-sub",
             nEl: "#ep3-mc-n",
             barOkEl: "#ep3-bar-ok",
             barFailEl: "#ep3-bar-fail",
+            totalTrials: 1000000,
             targetOk: 4.7,
           });
           const st1End = V7.addClaudeStream(tl, {
             start: Math.max(tc1End, mcEnd) + 0.25,
             containerEl: document.getElementById("ep3-stream1"),
-            charsPerSec: 21,
-            html: "<strong>4.7% 对 95.3%。</strong>一百组随机方阵里，九十五格全部红灯熔断，只亮起五个绿点。逻辑非常残酷：点重连回 5 月 16 日，程峰立刻恢复自由——只有 <strong>4.7%</strong> 能侥幸接通；一旦掉进 <strong>95.3% 永久熔断</strong>，就没人能再救她，<strong>苏晚必死无疑，程峰也会逍遥法外。</strong><br/>反过来不重连，她 100% 平安，程峰坐牢。110 又全堵在涝区 28 分钟赶不及……不管你怎么选，我都尊重你，周砚。",
+            charsPerSec: 21.6,
+            html: "<strong>4.70% 对 95.30%。</strong>一百万次并行仿真里，九十五万多次红海熔断，仅四万七千次侥幸穿壁。逻辑非常残酷：点重连回 5 月 16 日，程峰立刻恢复自由——只有 <strong>4.7%</strong> 能侥幸接通；一旦掉进 <strong>95.3% 永久熔断</strong>，就没人能再救她，<strong>苏晚必死无疑，程峰也会逍遥法外。</strong><br/>反过来不重连，她 100% 平安，程峰坐牢。110 又全堵在涝区 28 分钟赶不及……不管你怎么选，我都尊重你，周砚。",
           });
 
           const mChoiceEnd = addMono("#ep3-mono-choice", st1End + 1.5, 3.2);
