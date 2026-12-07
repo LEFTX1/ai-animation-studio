@@ -56,6 +56,7 @@ def main() -> int:
     p.add_argument("--audio", default=None, help="Override audio WAV path")
     p.add_argument("--start", type=float, default=None, help="Start second")
     p.add_argument("--end", type=float, default=None, help="End second")
+    p.add_argument("--patch", default=None, help="Single-shot hot-swap time ranges in seconds, e.g. 22:34 or 22:34,120:132 (auto-refuses if global CSS/fonts/duration changed)")
     p.add_argument("--format", choices=["jpeg", "png"], default="jpeg")
     p.add_argument("-q", "--quality", type=int, default=97)
     p.add_argument("--cq", type=int, default=14)
@@ -104,7 +105,10 @@ def main() -> int:
             if args.ep and not args.audio_only:
                 idx_cmd = ["python", "scripts/build_index_v7.py"] if args.ep == "ep01" else ["python", "scripts/build_index_ep.py", args.ep]
                 subprocess.run(idx_cmd, cwd=str(ROOT), check=True)
+                cmd += ["--ep-key", args.ep]
             cmd += ["--output", args.output]
+            if args.patch:
+                cmd += ["--patch", args.patch]
             if args.audio_only:
                 cmd.append("--audio-only")
                 if args.input:

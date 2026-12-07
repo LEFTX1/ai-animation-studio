@@ -67,6 +67,8 @@ function parseArgs(argv) {
     cacheDir: path.join(ROOT, ".turbo_cache"),
     start: null,
     end: null,
+    patchRanges: null,
+    epKey: null,
   };
   for (let i = 2; i < argv.length; i++) {
     const a = argv[i];
@@ -93,8 +95,99 @@ function parseArgs(argv) {
     else if (a === "--cache-dir") args.cacheDir = path.resolve(ROOT, argv[++i]);
     else if (a === "--start") args.start = parseFloat(argv[++i]);
     else if (a === "--end") args.end = parseFloat(argv[++i]);
+    else if (a === "--patch") { args.patchRanges = argv[++i]; args.useCache = true; }
+    else if (a === "--ep-key") args.epKey = argv[++i];
   }
   return args;
+}
+
+function deriveEpKey(compPath, explicitKey) {
+  if (explicitKey) return explicitKey;
+  const base = path.basename(compPath, path.extname(compPath)).toLowerCase();
+  const m = base.match(/^(ep\d{2})/);
+  return m ? m[1] : base;
+}
+
+function computeGlobalStyleSig() {
+  const h = crypto.createHash("sha1");
+  for (const rel of ["assets/shared/stage_v7.css", "assets/shared/stage_v6.css"]) {
+    const abs = path.join(ROOT, rel);
+    if (fs.existsSync(abs)) h.update(rel).update(fs.readFileSync(abs));
+  }
+  const fontDir = path.join(ROOT, "assets/fonts");
+  if (fs.existsSync(fontDir)) {
+    for (const f of fs.readdirSync(fontDir).sort()) {
+      const st = fs.statSync(path.join(fontDir, f));
+      h.update(f).update(String(st.size)).update(String(Math.floor(st.mtimeMs)));
+    }
+  }
+  return h.digest("hex").slice(0, 16);
+}
+
+function parsePatchRanges(spec, fps, startFrame, endFrame) {
+  if (!spec) return null;
+  const out = [];
+  for (const rawSeg of spec.split(",")) {
+    const seg = rawSeg.trim();
+    if (!seg) continue;
+    const parts = seg.split(":");
+    if (parts.length !== 2) throw new Error(`Invalid --patch range "${seg}" (expected START:END in seconds)`);
+    const s0 = parseFloat(parts[0]);
+    const s1 = parseFloat(parts[1]);
+    if (!Number.isFinite(s0) || !Number.isFinite(s1) || s1 <= s0) {
+      throw new Error(`Invalid --patch bounds "${seg}"`);
+    }
+    // Add ±1.0s safety pad so boundary transitions/fades are cleanly re-rendered
+    const f0 = Math.max(startFrame, Math.floor((s0 - 1.0) * fps));
+    const f1 = Math.min(endFrame, Math.ceil((s1 + 1.0) * fps));
+    out.push({ s0, s1, f0, f1 });
+  }
+  return out.length > 0 ? out : null;
+}
+
+function findLatestCompleteBase(cacheDir, epKey, expectedMeta) {
+  const ptrFile = path.join(cacheDir, `latest_${epKey}.json`);
+  if (!fs.existsSync(ptrFile)) return { ok: false, reason: `no prior full-render baseline (latest_${epKey}.json missing)` };
+  let ptr;
+  try {
+    ptr = JSON.parse(fs.readFileSync(ptrFile, "utf-8"));
+  } catch {
+    return { ok: false, reason: `corrupt latest_${epKey}.json` };
+  }
+  const baseDir = ptr.segDir && path.isAbsolute(ptr.segDir) ? ptr.segDir : path.join(cacheDir, ptr.segDir || "");
+  const metaFile = path.join(baseDir, "meta.json");
+  if (!fs.existsSync(metaFile)) return { ok: false, reason: "baseline meta.json missing" };
+  const baseMeta = JSON.parse(fs.readFileSync(metaFile, "utf-8"));
+
+  // STRICT GLOBAL-CHANGE GUARDS (Fail-Closed -> force full clean render!)
+  if (baseMeta.globalStyleSig !== expectedMeta.globalStyleSig) {
+    return { ok: false, reason: "Global CSS or fonts changed (stage_v7/v6.css / assets/fonts)" };
+  }
+  if (baseMeta.startFrame !== expectedMeta.startFrame || baseMeta.endFrame !== expectedMeta.endFrame) {
+    return { ok: false, reason: `Episode frame count changed (${baseMeta.endFrame - baseMeta.startFrame} -> ${expectedMeta.endFrame - expectedMeta.startFrame})` };
+  }
+  if (baseMeta.encoderSig !== expectedMeta.encoderSig) {
+    return { ok: false, reason: "Render quality/encoder/partSize settings changed" };
+  }
+  // Verify every single partition exists & is valid
+  for (let f = expectedMeta.startFrame; f < expectedMeta.endFrame; f += expectedMeta.partSize) {
+    const to = Math.min(expectedMeta.endFrame, f + expectedMeta.partSize);
+    const pf = path.join(baseDir, `part_${String(f).padStart(6, "0")}_${String(to).padStart(6, "0")}.mp4`);
+    if (!fs.existsSync(pf) || fs.statSync(pf).size <= 2048) {
+      return { ok: false, reason: `baseline partition missing (${path.basename(pf)})` };
+    }
+  }
+  return { ok: true, baseDir, baseMeta };
+}
+
+function hardlinkOrCopy(src, dst) {
+  if (src === dst) return;
+  try {
+    if (fs.existsSync(dst)) fs.unlinkSync(dst);
+    fs.linkSync(src, dst);
+  } catch {
+    fs.copyFileSync(src, dst);
+  }
 }
 
 function sampleCpuTimes() {
@@ -469,17 +562,23 @@ async function main() {
   const tWall0 = performance.now();
   const cssBytes = fs.readFileSync(path.join(ROOT, "assets/shared/stage_v7.css"));
   const jsBytes = fs.readFileSync(path.join(ROOT, "assets/shared/v7_engine.js"));
+  const globalStyleSig = computeGlobalStyleSig();
 
   let rawJobs = [];
   if (args.batchFile) {
+    if (args.patchRanges) {
+      console.log("[PATCH GUARD] --patch is forbidden in --all/--batch global mode -> forcing FULL clean render!");
+      args.patchRanges = null;
+    }
     rawJobs = JSON.parse(fs.readFileSync(path.resolve(ROOT, args.batchFile), "utf-8"));
   } else {
     if (!args.output) throw new Error("--output (or --batch) is required");
     const idxCfg = parseIndexConfig(path.join(ROOT, "index.html"));
+    const compResolved = args.composition ? path.resolve(ROOT, args.composition) : idxCfg.compSrc;
     rawJobs = [
       {
-        epKey: "single",
-        composition: args.composition ? path.resolve(ROOT, args.composition) : idxCfg.compSrc,
+        epKey: deriveEpKey(compResolved, args.epKey),
+        composition: compResolved,
         audio: args.audio ? path.resolve(ROOT, args.audio) : idxCfg.audioPath,
         duration: idxCfg.duration,
         output: path.resolve(ROOT, args.output),
@@ -516,12 +615,13 @@ async function main() {
     const totalFrames = endFrame - startFrame;
     grandTotalFrames += totalFrames;
 
+    const encoderSig = `v54:${args.fps}:${args.format}:${args.quality}:${args.cq}:${partSize}:p4:high:base`;
     const buildHash = crypto
       .createHash("sha1")
       .update(renderHtml)
       .update(cssBytes)
       .update(jsBytes)
-      .update(`v53:${args.fps}:${args.format}:${args.quality}:${args.cq}:${partSize}:p4:high:base`)
+      .update(encoderSig)
       .digest("hex")
       .slice(0, 12);
 
@@ -530,6 +630,53 @@ async function main() {
     const segDir = args.useCache ? persistentDir : ephemeralDir;
     if (!args.useCache) ephemeralDirs.push(ephemeralDir);
     fs.mkdirSync(segDir, { recursive: true });
+
+    const jobMeta = {
+      epKey: rj.epKey,
+      buildHash,
+      encoderSig,
+      globalStyleSig,
+      startFrame,
+      endFrame,
+      fps: args.fps,
+      partSize,
+      duration: rj.duration,
+      segDir: path.basename(segDir),
+      updatedAt: new Date().toISOString(),
+    };
+
+    // Explicit Single-Shot Patch Mode with Strict Global-Change Fail-Closed Guards
+    let patchBaseDir = null;
+    let parsedPatch = null;
+    if (args.patchRanges && rawJobs.length === 1 && startFrame === 0 && endFrame === Math.round(rj.duration * args.fps)) {
+      const check = findLatestCompleteBase(args.cacheDir, rj.epKey, jobMeta);
+      if (!check.ok) {
+        console.log(`[PATCH GUARD] Refused --patch (${check.reason}) -> running FULL clean render!`);
+      } else {
+        const ranges = parsePatchRanges(args.patchRanges, args.fps, startFrame, endFrame);
+        const totalParts = Math.ceil((endFrame - startFrame) / partSize);
+        let dirtyParts = 0;
+        for (let f = startFrame; f < endFrame; f += partSize) {
+          const to = Math.min(endFrame, f + partSize);
+          if (ranges.some((rg) => f < rg.f1 && to > rg.f0)) dirtyParts++;
+        }
+        const ratio = dirtyParts / Math.max(1, totalParts);
+        if (dirtyParts === 0) {
+          console.log(`[PATCH GUARD] Patch range "${args.patchRanges}" matched 0 frames -> running FULL clean render!`);
+        } else if (ratio > 0.4) {
+          console.log(
+            `[PATCH GUARD] Refused --patch: covers ${dirtyParts}/${totalParts} parts (${(ratio * 100).toFixed(0)}% > 40%) -> running FULL clean render!`
+          );
+        } else {
+          patchBaseDir = check.baseDir;
+          parsedPatch = ranges;
+          console.log(
+            `[render_turbo v5.4 PATCH] Verified global guards (CSS/fonts/duration unchanged) | ` +
+            `re-rendering ${dirtyParts}/${totalParts} dirty parts (${args.patchRanges}, ±1s pad) & hardlinking ${totalParts - dirtyParts} clean parts from ${path.basename(patchBaseDir)}`
+          );
+        }
+      }
+    }
 
     const aacPromise = audioPath ? getCachedAacPath(audioPath, startSec, args.cacheDir) : Promise.resolve(null);
 
@@ -540,6 +687,9 @@ async function main() {
       outPath,
       startSec,
       totalFrames,
+      segDir,
+      jobMeta,
+      isFullRange: startFrame === 0 && endFrame === Math.round(rj.duration * args.fps),
       parts: [],
       remainingMissParts: 0,
       aacPromise,
@@ -548,8 +698,15 @@ async function main() {
 
     for (let f = startFrame; f < endFrame; f += partSize) {
       const to = Math.min(endFrame, f + partSize);
-      const mp4File = path.join(segDir, `part_${String(f).padStart(6, "0")}_${String(to).padStart(6, "0")}.mp4`);
-      const hit = args.useCache && fs.existsSync(mp4File) && fs.statSync(mp4File).size > 2048;
+      const partName = `part_${String(f).padStart(6, "0")}_${String(to).padStart(6, "0")}.mp4`;
+      const mp4File = path.join(segDir, partName);
+      const isDirty = parsedPatch ? parsedPatch.some((rg) => f < rg.f1 && to > rg.f0) : false;
+
+      if (patchBaseDir && !isDirty) {
+        hardlinkOrCopy(path.join(patchBaseDir, partName), mp4File);
+      }
+
+      const hit = !isDirty && args.useCache && fs.existsSync(mp4File) && fs.statSync(mp4File).size > 2048;
 
       const partObj = {
         job,
@@ -602,6 +759,18 @@ async function main() {
   // ULTRA-FAST 100% CACHE HIT PATH
   if (flatUnits.length === 0) {
     await Promise.all(jobs.map((j) => j.muxPromise));
+    if (args.useCache) {
+      for (const job of jobs) {
+        if (job.isFullRange) {
+          fs.writeFileSync(path.join(job.segDir, "meta.json"), JSON.stringify(job.jobMeta, null, 2), "utf-8");
+          fs.writeFileSync(
+            path.join(args.cacheDir, `latest_${job.epKey}.json`),
+            JSON.stringify({ epKey: job.epKey, segDir: path.basename(job.segDir), buildHash: job.jobMeta.buildHash, updatedAt: job.jobMeta.updatedAt }, null, 2),
+            "utf-8"
+          );
+        }
+      }
+    }
     if (args.stitchOut && jobs.length > 1) {
       await stitchEpisodes(jobs.map((j) => j.outPath), path.resolve(ROOT, args.stitchOut), args.faststart);
     }
@@ -613,10 +782,11 @@ async function main() {
     return;
   }
 
-  // Launch RAM HTTP server + Sweet-Spot 12x GPU Chrome Warm Fleet!
+  // Launch RAM HTTP server + Sweet-Spot GPU Chrome Fleet (auto-scaled for small --patch bursts!)
   const { server, baseUrl } = await startRamHttpServer(renderPages);
   const chromePath = findChromeShell();
-  const workerCount = Math.max(1, Math.min(args.workers, flatUnits.length));
+  const optimalWorkers = flatUnits.length <= 24 ? Math.max(4, Math.ceil(flatUnits.length / 2)) : args.workers;
+  const workerCount = Math.max(1, Math.min(args.workers, optimalWorkers, flatUnits.length));
   const nvencSem = new Semaphore(Math.max(1, args.nvencSlots));
 
   const launchFlags = [
@@ -804,6 +974,20 @@ async function main() {
 
   for (const job of jobs) triggerEpisodeMux(job);
   await Promise.all(jobs.map((j) => j.muxPromise));
+
+  // Persist baseline metadata & latest_<epKey>.json pointer for future safe --patch micro-edits!
+  if (args.useCache) {
+    for (const job of jobs) {
+      if (job.isFullRange) {
+        fs.writeFileSync(path.join(job.segDir, "meta.json"), JSON.stringify(job.jobMeta, null, 2), "utf-8");
+        fs.writeFileSync(
+          path.join(args.cacheDir, `latest_${job.epKey}.json`),
+          JSON.stringify({ epKey: job.epKey, segDir: path.basename(job.segDir), buildHash: job.jobMeta.buildHash, updatedAt: job.jobMeta.updatedAt }, null, 2),
+          "utf-8"
+        );
+      }
+    }
+  }
 
   let stitchSec = 0;
   if (args.stitchOut && jobs.length > 1) {
