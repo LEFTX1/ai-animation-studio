@@ -29,7 +29,8 @@ description: "《1095 天的回声》（echo-1095）系列级专属制作规范�
    - 每集片头必须带「前情提要」（`.prologue-screen`）。
 6. **常用校验、渲染与同步命令（目录 `e:\temp\echo-1095`）**：
    - 逐字与禁词审计：`python scripts/audit_ep01_v7_text.py` 与 `python scripts/audit_ep_text.py [ep02|ep03|ep04]`
-   - 单集/全集 GPU 极速渲染：`python scripts/render_turbo.py --ep <epXX> --output out/_new_<epXX>.mp4 --cache` 或 `python scripts/render_turbo.py --all --cache`
+   - 全量 GPU 极速渲染（整体/样式/时长改动必用）：`python scripts/render_turbo.py --ep <epXX> --output out/_new_<epXX>.mp4 --cache` 或 `python scripts/render_turbo.py --all --cache`
+   - 孤立单镜头热替换（仅单镜头微调，自动拦截全局 CSS/字体/时长变动与 `>40%` 区间）：`python scripts/render_turbo.py --ep <epXX> --output out/_new_<epXX>.mp4 --patch START:END`
    - 原子替换与全季合集无损拼接：`python scripts/finalize_series.py`（遇占用自动调用 `fdel replace --no-kill`）
    - 同步至多作品云端合集仓库：`python e:\temp\ai-animation-studio\sync_project.py echo-1095 --source e:/temp/echo-1095 --push`
    - QQ 推送（仅用户明确要求时）：目标文件 `e:\temp\echo-1095\out\1095天的回声_第一季全4集合集.mp4`，严格核验聊天对象为「我的手机」。
