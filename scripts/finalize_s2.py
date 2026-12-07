@@ -5,10 +5,16 @@ from pathlib import Path
 out = Path(r"e:\temp\echo-1095\out")
 mapping = [
     ("_new_s2_ep01.mp4", "1095天的回声_S2第1集_138-0517-7942.mp4"),
-    ("_new_s2_ep02.mp4", "1095天的回声_S2第2集_过拟合的回声.mp4"),
-    ("_new_s2_ep03.mp4", "1095天的回声_S2第3集_降维碾压.mp4"),
-    ("_new_s2_ep04.mp4", "1095天的回声_S2第4集_离线盲区.mp4"),
+    ("_new_s2_ep02.mp4", "1095天的回声_S2第2集_第一道锁.mp4"),
+    ("_new_s2_ep03.mp4", "1095天的回声_S2第3集_提前一秒的答案.mp4"),
+    ("_new_s2_ep04.mp4", "1095天的回声_S2第4集_B3-88与小猫拐弯.mp4"),
     ("_new_s2_ep05.mp4", "1095天的回声_S2第5集_上游的锚点.mp4"),
+]
+# Clean up superseded v1 Season 2 episode filenames so only latest final MP4s stay in out/
+obsolete_v1 = [
+    "1095天的回声_S2第2集_过拟合的回声.mp4",
+    "1095天的回声_S2第3集_降维碾压.mp4",
+    "1095天的回声_S2第4集_离线盲区.mp4",
 ]
 locked = []
 final_eps = []
@@ -29,6 +35,12 @@ def replace_or_unlock(src: Path, dst: Path) -> bool:
             return True
         return False
 
+
+for old_name in obsolete_v1:
+    old_p = out / old_name
+    if old_p.exists():
+        subprocess.run(["fdel", "delete", str(old_p), "--no-kill", "--permanent", "--json"], capture_output=True)
+        print("REMOVED_OBSOLETE_V1:", old_name)
 
 for tmp_name, dst_name in mapping:
     src = out / tmp_name
@@ -78,7 +90,7 @@ else:
     print("LOCKED_FULL -> SAVED AS:", alt_full.name)
     locked.append((full_dst.name, alt_full.name))
 
-print("=== SEASON 2 FINAL VERIFICATION ===")
+print("=== SEASON 2 v2.1 FINAL VERIFICATION ===")
 verify_names = final_eps + [full_dst.name if full_dst.exists() else alt_full.name]
 for name in verify_names:
     p = out / name
