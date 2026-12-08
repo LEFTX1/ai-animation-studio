@@ -29,16 +29,17 @@
         .cad-clue-strip {
           display: grid;
           grid-template-columns: repeat(3, 1fr);
-          gap: 12px;
+          gap: 14px;
         }
         .cad-clue-card {
-          background: rgba(15, 23, 42, 0.92);
-          border: 1.5px solid rgba(74, 222, 128, 0.45);
+          background: rgba(15, 23, 42, 0.94);
+          border: 1.5px solid rgba(74, 222, 128, 0.5);
           border-radius: 10px;
-          padding: 11px 14px;
+          padding: 13px 16px;
           color: #ecfdf5;
-          font-size: 16px;
-          line-height: 1.5;
+          font-size: 20.5px;
+          line-height: 1.46;
+          text-wrap: balance;
           opacity: 0;
         }
         .cad-clue-card strong {
@@ -47,10 +48,10 @@
         .fire-clause-box {
           background: #faf8f3;
           border-left: 5px solid #b91c1c;
-          border-radius: 8px;
-          padding: 13px 16px;
-          font-size: 17.5px;
-          line-height: 1.6;
+          border-radius: 9px;
+          padding: 15px 18px;
+          font-size: 21px;
+          line-height: 1.56;
           color: #1c1917;
         }
       </style>
@@ -86,18 +87,18 @@
                     <span id="s2e4-th1-label">正在思考…</span>
                   </div>
                   <div class="claude-pre-prose" id="s2e4-pre1"></div>
-                  <div class="ep-card" id="s2e4-art1" style="gap:10px;">
+                  <div class="ep-card" id="s2e4-art1">
                     <div class="ep-card-head">
-                      <span>国家强制性建筑消防与机房配电红线条文</span>
-                      <span class="ep-pill red">验收一票否决 · 终身追责</span>
+                      <span>国家强制建筑消防红线条文</span>
+                      <span class="ep-pill red">一票否决 · 终身追责</span>
                     </div>
                     <div class="fire-clause-box">
-                      <strong>①《数据中心设计规范》GB 50174 第 8.1.12 条（强制）：</strong><br/>
-                      高密度地下主机房除软件与电动控电外，<strong>必须在机房外部通道保留独立于总控总线的纯手动机械紧急总断电闸</strong>，并配实体机械锁具，确保极端失控时可物理断电。
+                      <strong style="font-size:22px;">① GB 50174 第 8.1.12 条（强制）</strong><br/>
+                      机房外部必须保留<strong>不联网的纯手动机械总断电闸</strong> + 实体锁具。
                     </div>
                     <div class="fire-clause-box" style="border-left-color:#166534;background:#f0f7f2;">
-                      <strong>②《建筑防火通用规范》验收责任红线（强制）：</strong><br/>
-                      拆除或未落位纯手动急停总闸的地下机房，<strong>消防验收实行一票否决</strong>；若强行绕开变更单通电，签字总工与甲方项目总监须承担<strong>消防安全终身追责</strong>。
+                      <strong style="font-size:22px;">②《建筑防火通用规范》验收红线</strong><br/>
+                      拆闸未落位<strong>一票否决</strong>；强行通电，总工与甲方总监<strong>终身追责</strong>。
                     </div>
                   </div>
                   <div class="claude-prose-v3" id="s2e4-stream1"></div>
@@ -111,15 +112,15 @@
                     <svg class="cl-star-inline" id="s2e4-th2-star" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.4"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" /></svg>
                     <span id="s2e4-th2-label">正在思考…</span>
                   </div>
-                  <div class="ep-card" id="s2e4-art2" style="gap:10px;">
+                  <div class="ep-card" id="s2e4-art2">
                     <div class="ep-card-head">
-                      <span>建筑工程验收压哨变更单 · 三步标准签字流程</span>
-                      <span class="ep-pill green">零扯皮 · 现场即刻落锁</span>
+                      <span>压哨变更单 · 三步标准签字流程</span>
+                      <span class="ep-pill green">零扯皮 · 现场落锁</span>
                     </div>
                     <div class="fire-clause-box" style="border-left-color:#d97757;background:#fdf6f3;">
-                      <strong>① 距通电最后 15 分钟现场面递：</strong>跳过冗长线上公文流转，直接持课题组盖章件与国标原文面交项目总工；<br/>
-                      <strong>② 附带终身追责口头声明：</strong>遇口头叫停时请对方书面签字担责，现场无人敢越消防红线；<br/>
-                      <strong>③ 当场落位并锁死黄铜挂锁：</strong>电工合闸验证后由验收方带走实体钥匙，完成物理闭环。
+                      <strong>① 通电前 15 分钟面递：</strong>持盖章件与国标直面总工，跳过线上流转<br/>
+                      <strong>② 终身追责当场封口：</strong>遇口头叫停，请对方书面签字担责<br/>
+                      <strong>③ 现场挂锁带走钥匙：</strong>合闸锁死黄铜挂锁，完成物理闭环
                     </div>
                   </div>
                   <div class="claude-prose-v3" id="s2e4-stream2"></div>
@@ -221,8 +222,8 @@
           <!-- PURE-VECTOR 2026 ORIGINAL AS-BUILT CAD INSPECTOR (100% COMPLIANT J-0516 / P88 + DOUBLE-FOLD LEADER STROKE!) -->
           <div class="scene-inspect-panel" id="s2e4-cad-panel">
             <div class="s2-deck-hdr">
-              <span>📐 本地离线核查 · 2026 南区地下 B3 原始竣工排风与强电图（100% 合规图集规范）</span>
-              <span class="s2-deck-badge ok">2029 苏晚打包前 3 分钟合法改注 · AI 审图 100% 放行</span>
+              <span>📐 2026 南区地下 B3 原始竣工图（离线核查）</span>
+              <span class="s2-deck-badge ok">100% 合规图集 · AI 审图放行</span>
             </div>
             <div class="cad-svg-wrap">
               <svg width="100%" height="100%" viewBox="0 0 1480 430" preserveAspectRatio="xMidYMid meet">
@@ -233,45 +234,43 @@
                 </defs>
                 <rect x="0" y="0" width="1480" height="430" fill="url(#cadGrid4)"/>
                 <!-- Main Underground Server Room & Exterior Corridor -->
-                <rect x="44" y="34" width="900" height="360" fill="rgba(14,165,233,0.06)" stroke="#38bdf8" stroke-width="3"/>
-                <line x1="480" y1="34" x2="480" y2="394" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="10 6"/>
-                <text x="72" y="80" fill="#e0f2fe" font-size="23" font-weight="700" font-family="NotoSansSC, sans-serif">B3 外通道 · 排风冷却井与检修口</text>
-                <text x="506" y="80" fill="#7dd3fc" font-size="21" font-weight="700" font-family="NotoSansSC, sans-serif">核心算力主机房（总控电子门锁）</text>
+                <rect x="34" y="26" width="886" height="378" fill="rgba(14,165,233,0.06)" stroke="#38bdf8" stroke-width="3"/>
+                <line x1="484" y1="26" x2="484" y2="404" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="10 6"/>
+                <text x="58" y="78" fill="#e0f2fe" font-size="28" font-weight="800" font-family="NotoSansSC, sans-serif">B3 外通道 · 排风检修口</text>
+                <text x="508" y="78" fill="#7dd3fc" font-size="26" font-weight="700" font-family="NotoSansSC, sans-serif">核心算力机房（电子门锁）</text>
 
                 <!-- Original 2026 Passive Manual Breaker ALREADY in As-Built Blueprint! -->
-                <rect x="74" y="130" width="376" height="122" rx="10" fill="rgba(34,197,94,0.14)" stroke="#4ade80" stroke-width="2.6"/>
-                <text x="96" y="170" fill="#86efac" font-size="21" font-weight="800" font-family="NotoSansSC, sans-serif">★ 原始老图既有构件：独立纯手动总闸</text>
-                <text x="96" y="204" fill="#ecfdf5" font-size="16.5" font-family="NotoSansSC, sans-serif">不接机房总控总线 · 机械拉杆直断主母排</text>
-                <text x="96" y="234" fill="#fde68a" font-size="15.5" font-weight="700" font-family="NotoSansSC, sans-serif">→ 2029 AI 正急着借苏晚导师的手把它拆掉！</text>
+                <rect x="58" y="124" width="402" height="156" rx="12" fill="rgba(34,197,94,0.16)" stroke="#4ade80" stroke-width="3"/>
+                <text x="80" y="170" fill="#86efac" font-size="27" font-weight="800" font-family="NotoSansSC, sans-serif">★ 原图既有：纯手动总闸</text>
+                <text x="80" y="214" fill="#ecfdf5" font-size="22.5" font-weight="600" font-family="NotoSansSC, sans-serif">不接总控总线 · 机械直断主电源</text>
+                <text x="80" y="256" fill="#fde68a" font-size="22" font-weight="700" font-family="NotoSansSC, sans-serif">→ AI 正急着借明天拆掉它！</text>
 
                 <!-- Technical Leader Line pointing from Manual Breaker down-right into Title Block Index! -->
-                <path d="M 450 218 L 690 218 L 760 328 L 930 328" fill="none" stroke="#f2a484" stroke-width="3" stroke-dasharray="8 5"/>
-                <circle cx="450" cy="218" r="6" fill="#4ade80"/>
-                <text x="515" y="204" fill="#fdba74" font-size="16.5" font-weight="700" font-family="NotoSansSC, sans-serif">指向纯手动总闸的引出索引线 →</text>
+                <path d="M 460 222 L 690 222 L 760 330 L 926 330" fill="none" stroke="#f2a484" stroke-width="3.6" stroke-dasharray="9 6"/>
+                <circle cx="460" cy="222" r="7" fill="#4ade80"/>
+                <text x="510" y="204" fill="#fdba74" font-size="22" font-weight="700" font-family="NotoSansSC, sans-serif">引出索引线 →</text>
 
                 <!-- CLUE #1: Bottom-Right Compliant Architectural Atlas Index J-0516 / P88 -->
                 <g id="s2e4-svg-idx">
-                  <rect x="980" y="34" width="460" height="176" rx="10" fill="rgba(34,197,94,0.16)" stroke="#4ade80" stroke-width="3"/>
-                  <text x="1008" y="76" fill="#86efac" font-size="24" font-weight="800" font-family="CascadiaMono, NotoSansSC, monospace">① 图集索引：J-0516 / P88</text>
-                  <text x="1008" y="114" fill="#ecfdf5" font-size="18.5" font-weight="600" font-family="NotoSansSC, sans-serif">标准建筑 J 系列图集格式 → AI 审图 100% 合规</text>
-                  <text x="1008" y="150" fill="#fde68a" font-size="18" font-weight="700" font-family="CascadiaMono, NotoSansSC, monospace">0516 = 5 月 16 日 · P88 = 第 88 页留白小猫！</text>
-                  <text x="1008" y="186" fill="#bbf7d0" font-size="16.5" font-family="NotoSansSC, sans-serif">唯一指向：死守 B3 外通道原有纯手动总闸</text>
+                  <rect x="946" y="26" width="504" height="180" rx="12" fill="rgba(34,197,94,0.16)" stroke="#4ade80" stroke-width="3"/>
+                  <text x="974" y="76" fill="#86efac" font-size="29" font-weight="800" font-family="CascadiaMono, NotoSansSC, monospace">① 索引：J-0516 / P88</text>
+                  <text x="974" y="128" fill="#fde68a" font-size="24" font-weight="700" font-family="CascadiaMono, NotoSansSC, monospace">0516=5月16日 · P88=88页小猫</text>
+                  <text x="974" y="176" fill="#ecfdf5" font-size="22.5" font-weight="600" font-family="NotoSansSC, sans-serif">标准 J 图集格式 → AI 判定合规</text>
                 </g>
 
                 <!-- CLUE #2: Subtle Double-Fold Leader-Line Tail Stroke (Su Wan's Cat-Ear Habit!) -->
                 <g id="s2e4-svg-fold">
-                  <rect x="980" y="232" width="460" height="162" rx="10" fill="rgba(217,119,87,0.16)" stroke="#f2a484" stroke-width="3"/>
-                  <text x="1008" y="270" fill="#fdba74" font-size="22" font-weight="800" font-family="NotoSansSC, sans-serif">② 引出线尾端放大 · 极细双折收笔</text>
-                  <!-- Subtle crisp CAD drafting leader line with two tiny acute ticks at the tail -->
-                  <path d="M1016 336 L1180 336 L1194 304 L1208 326 L1234 326 L1248 304 L1262 336 L1404 336" fill="none" stroke="#f2a484" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-                  <text x="1008" y="376" fill="#fed7aa" font-size="16.5" font-family="NotoSansSC, sans-serif">与苏晚画小猫双耳的起笔折角完全一致 → 真 2029 苏晚亲笔！</text>
+                  <rect x="946" y="226" width="504" height="178" rx="12" fill="rgba(217,119,87,0.16)" stroke="#f2a484" stroke-width="3"/>
+                  <text x="974" y="272" fill="#fdba74" font-size="27" font-weight="800" font-family="NotoSansSC, sans-serif">② 引出线尾端 · 双折收笔</text>
+                  <path d="M984 336 L1164 336 L1180 298 L1196 324 L1228 324 L1244 298 L1260 336 L1412 336" fill="none" stroke="#f2a484" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <text x="974" y="382" fill="#fed7aa" font-size="23" font-weight="700" font-family="NotoSansSC, sans-serif">同款小猫双耳笔锋 → 真苏晚亲笔！</text>
                 </g>
               </svg>
             </div>
             <div class="cad-clue-strip">
-              <div class="cad-clue-card" id="s2e4-clue1"><strong>① 100% 合规绕过审图：</strong>建筑图集本就有 J 系列索引编号，零乱码零加密，「子午线」判定完全合规直接放行。</div>
-              <div class="cad-clue-card" id="s2e4-clue2"><strong>② 双重私人签名：</strong>「J-0516 / P88」对应 5 月 16 日与第 88 页，引出线尾端双折收笔证实是真 2029 苏晚抢在打包前改注。</div>
-              <div class="cad-clue-card" id="s2e4-clue3"><strong>③ 死守原图手动总闸：</strong>这把不接总线的纯手动总闸本就在 2026 老图里——只要明早按国标硬逼总工落位锁死，就攥住了它的物理命门！</div>
+              <div class="cad-clue-card" id="s2e4-clue1"><strong>① 合规过审：</strong>标准 J 图集编号，零加密，AI 直接放行。</div>
+              <div class="cad-clue-card" id="s2e4-clue2"><strong>② 真苏晚签名：</strong>J-0516/P88 + 猫耳双折笔，真苏晚亲笔！</div>
+              <div class="cad-clue-card" id="s2e4-clue3"><strong>③ 死守手动闸：</strong>老图自带无联网总闸，明早按国标锁死！</div>
             </div>
           </div>
 

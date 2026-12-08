@@ -333,7 +333,7 @@
             if (hitEl) hitEl.style.opacity = rowPr >= 0.85 ? "1" : "0.25";
           }
           if (badgeEl) {
-            badgeEl.textContent = pr >= 0.85 ? "平均提前 -1.42s · 全部原文命中" : "时间戳比对中…";
+            badgeEl.textContent = pr >= 0.85 ? "提前 -1.42s · 原文全命中" : "时间戳比对中…";
           }
         },
       },
@@ -422,7 +422,7 @@
           if (pctEl) pctEl.textContent = `${remPct.toFixed(1)}%`;
           if (barEl) barEl.style.width = `${Math.max(1, remPct).toFixed(1)}%`;
           if (badgeEl) {
-            badgeEl.textContent = pr > 0.78 ? "残余 0.3% · 等待最终归零" : "机械总闸生效 · 权限级联回撤中";
+            badgeEl.textContent = pr > 0.78 ? "残余 0.3% · 等待归零" : "权限级联回撤中";
             badgeEl.className = "s2-deck-badge warn";
           }
           if (rbBarEl && pr > 0.75) {
@@ -446,8 +446,8 @@
     const rbPctEl = getEl(opts.rbPctEl);
     const start = opts.start;
     const dur = opts.dur || 2.4;
-    const abortText = opts.abortText || "已拔线 · 第五次回档在 94% 永久熔断 ✓";
-    const lockedBadgeText = opts.lockedBadgeText || "✓ 物理断联 · 第五周目永久锁定";
+    const abortText = opts.abortText || "已拔线 · 回档在 94% 永久熔断 ✓";
+    const lockedBadgeText = opts.lockedBadgeText || "✓ 已断联 · 第五周目锁定";
 
     let lastK = -1;
     tl.to(
@@ -465,7 +465,7 @@
           if (!aborted) {
             const rb = Math.min(94, Math.round(72 + (pr / 0.58) * 22));
             if (rbBarEl) rbBarEl.style.width = `${rb}%`;
-            if (rbPctEl) rbPctEl.textContent = `${rb}% · 即将清零重开!`;
+            if (rbPctEl) rbPctEl.textContent = `${rb}% · 即将清零!`;
           } else {
             if (rbBarEl) {
               rbBarEl.style.width = "0%";
@@ -481,7 +481,7 @@
               nodes[i].className = "cascade-node safe-lock";
               nodes[i].style.borderColor = "";
               nodes[i].style.color = "";
-              nodes[i].textContent = "✓ 归零";
+              nodes[i].textContent = "✓归零";
             }
           }
         },

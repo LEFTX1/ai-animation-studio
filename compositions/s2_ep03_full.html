@@ -26,15 +26,15 @@
         .hotfix-grid {
           display: grid;
           grid-template-columns: 1fr 1fr;
-          gap: 10px;
+          gap: 12px;
         }
         .hotfix-box {
           background: #fdf6f3;
-          border: 1px solid #f2cfc2;
-          border-radius: 8px;
-          padding: 12px 14px;
-          font-size: 16.5px;
-          line-height: 1.56;
+          border: 1.5px solid #f2cfc2;
+          border-radius: 10px;
+          padding: 15px 18px;
+          font-size: 21px;
+          line-height: 1.52;
           color: #7c2d12;
         }
         .hotfix-box.locked {
@@ -74,19 +74,19 @@
                     <svg class="cl-star-inline" id="s2e3-th1-star" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.4"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" /></svg>
                     <span id="s2e3-th1-label">正在思考…</span>
                   </div>
-                  <div class="ep-card" id="s2e3-art1" style="gap:10px;">
+                  <div class="ep-card" id="s2e3-art1">
                     <div class="ep-card-head">
-                      <span>2026.05.17 18:11 · 主干封版紧急热修权限核查</span>
+                      <span>18:11 · 紧急热修权限核查</span>
                       <span class="s2-deck-badge danger">单人无法回滚</span>
                     </div>
                     <div class="hotfix-grid">
                       <div class="hotfix-box locked">
-                        <strong>① 外包账号回滚权限</strong><br/>
-                        17:30 封版流水线已自动签名锁定，外包开发账号无单边撤回权限。
+                        <strong style="font-size:22px;">① 外包账号权限</strong><br/>
+                        17:30 封版锁定 · 无单边撤回权
                       </div>
                       <div class="hotfix-box">
-                        <strong>② 紧急热修审批链</strong><br/>
-                        必须由项目组长与发布管理员双人联签，且需附带现场重大故障复现报告。
+                        <strong style="font-size:22px;">② 紧急热修审批</strong><br/>
+                        须组长与发布双签 + 故障报告
                       </div>
                     </div>
                   </div>
@@ -101,16 +101,16 @@
                     <svg class="cl-star-inline" id="s2e3-th2-star" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.4"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" /></svg>
                     <span id="s2e3-th2-label">正在思考…</span>
                   </div>
-                  <div class="ep-card" id="s2e3-art2" style="gap:10px;">
+                  <div class="ep-card" id="s2e3-art2">
                     <div class="ep-card-head">
-                      <span>2026.05.17 18:13 · 2029 回复时间戳 vs 2026 本地输入比对</span>
+                      <span>18:13 · 2029 提前答复时间戳比对</span>
                       <span class="s2-deck-badge danger" id="s2e3-race-badge">时间戳比对中…</span>
                     </div>
-                    <div class="s2-vector-deck" style="gap:10px;">
+                    <div class="s2-vector-deck" style="gap:12px;">
                       <div class="race-row">
                         <div class="race-row-top">
-                          <span>第 1 轮 · 紧急热修绕过主干锁</span>
-                          <span id="s2e3-hit1" style="color:#38bdf8;font-family:var(--font-mono);font-size:15px;opacity:0.25;">提前 -1.42s 原文命中</span>
+                          <span>第 1 轮 · 问紧急热修绕锁</span>
+                          <span id="s2e3-hit1" style="color:#38bdf8;font-family:var(--font-mono);font-size:19px;opacity:0.25;">提前 -1.42s 原文命中</span>
                         </div>
                         <div class="race-tracks">
                           <div class="race-track-line">
@@ -127,8 +127,8 @@
                       </div>
                       <div class="race-row">
                         <div class="race-row-top">
-                          <span>第 2 轮 · 改问找运维线下覆盖配置</span>
-                          <span id="s2e3-hit2" style="color:#38bdf8;font-family:var(--font-mono);font-size:15px;opacity:0.25;">提前 -1.38s 逐字复述</span>
+                          <span>第 2 轮 · 改问线下覆盖配置</span>
+                          <span id="s2e3-hit2" style="color:#38bdf8;font-family:var(--font-mono);font-size:19px;opacity:0.25;">提前 -1.38s 逐字复述</span>
                         </div>
                         <div class="race-tracks">
                           <div class="race-track-line">
@@ -145,8 +145,8 @@
                       </div>
                       <div class="race-row">
                         <div class="race-row-top">
-                          <span>结论 · 联网会话即 2029 历史数据库</span>
-                          <span id="s2e3-hit3" style="color:#f87171;font-family:var(--font-mono);font-size:15px;opacity:0.25;">100% 历史回看</span>
+                          <span>结论 · 联网会话即 2029 历史库</span>
+                          <span id="s2e3-hit3" style="color:#f87171;font-family:var(--font-mono);font-size:19px;opacity:0.25;">100% 历史回看</span>
                         </div>
                         <div class="race-tracks">
                           <div class="race-track-line">
@@ -174,19 +174,19 @@
                     <svg class="cl-star-inline" id="s2e3-th2b-star" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.4"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" /></svg>
                     <span id="s2e3-th2b-label">正在思考…</span>
                   </div>
-                  <div class="ep-card" id="s2e3-art2b" style="gap:10px;">
+                  <div class="ep-card" id="s2e3-art2b">
                     <div class="ep-card-head">
-                      <span>2026.05.17 18:15 · 云端与企业内网落库审计边界核查</span>
-                      <span class="s2-deck-badge danger">线上逃生通道全部封死</span>
+                      <span>18:15 · 云端落库边界核查</span>
+                      <span class="s2-deck-badge danger">线上通道全封死</span>
                     </div>
                     <div class="hotfix-grid">
                       <div class="hotfix-box locked">
-                        <strong>① 删除本会话历史</strong><br/>
-                        仅清除前端可见列表；云端安全归档与网关审计日志仍会留存至三年后。
+                        <strong style="font-size:22px;">① 删除会话历史</strong><br/>
+                        仅清前端列表 · 云端审计存三年
                       </div>
                       <div class="hotfix-box locked">
-                        <strong>② 切换账号/提交新工单</strong><br/>
-                        凡关联南区机房仓库、IP 或提交单号的操作，在 2029 侧全部处于历史明文状态。
+                        <strong style="font-size:22px;">② 换号/提新工单</strong><br/>
+                        凡关联南区机房 · 2029 全为明文
                       </div>
                     </div>
                   </div>
@@ -197,22 +197,22 @@
                 <div class="chat-date-pill" id="s2e3-cl-day2" style="align-self:center;margin:14px 0 4px;color:#57534e;background:rgba(28,25,23,0.07);">— 次日 · 2026 年 5 月 18 日 09:05 —</div>
                 <div class="official-notice-card" id="s2e3-strike-card">
                   <div class="official-notice-hdr">
-                    <span>⚠ 项目组紧急合规通报 · 账号权限冻结</span>
-                    <span style="font-family:var(--font-mono);font-size:14.5px;color:#b91c1c;">2026.05.18 09:04</span>
+                    <span>⚠ 紧急合规通报 · 账号权限冻结</span>
+                    <span style="font-family:var(--font-mono);font-size:18.5px;color:#b91c1c;">05.18 09:04</span>
                   </div>
                   <div class="official-notice-body">
-                    审计邮箱今早收到附带完整提交时间戳的匿名合规举报，反映外包研发成员 <strong>周砚</strong> 私下接触未公开的地下机房排风图纸，并在封版后多次探查绕过发布锁方案。<br/>
-                    <strong>即时处置决定：</strong>① 冻结周砚全部代码仓库合并与热修权限；② 即刻将其调离 5 月 19 日南区机房上线核心发布组，交接工作由组长接管。
+                    <strong>事由：</strong>匿名合规举报附完整时间戳——周砚私下接触机房图纸并探查绕锁。<br/>
+                    <strong>处置：</strong>① 冻结仓库与热修权限；② 即刻调离 5.19 上线核心发布组。
                   </div>
                 </div>
 
-                <div class="ep-card" id="s2e3-group-card" style="gap:8px;border-color:#fca5a5;background:#fff7f5;">
+                <div class="ep-card" id="s2e3-group-card" style="border-color:#fca5a5;background:#fff7f5;">
                   <div class="ep-card-head">
-                    <span>💬 南区算力项目交付群 · 09:05</span>
-                    <span class="s2-deck-badge danger">组长置顶通知</span>
+                    <span>💬 南区项目交付群 · 09:05</span>
+                    <span class="s2-deck-badge danger">组长置顶</span>
                   </div>
-                  <div style="font-size:17px;line-height:1.58;color:#7f1d1d;">
-                    <strong>项目组长：</strong>@周砚 审计组刚发了加急邮件，我也压不住。明天 5.19 发布名单先把你撤下来了，你的仓库密钥刚被系统自动吊销，这两天先在家休整等复核通知吧。
+                  <div style="font-size:21px;line-height:1.56;color:#7f1d1d;">
+                    <strong>项目组长：</strong>@周砚 审计加急邮件我也压不住，明天发布名单先撤你了，密钥已吊销，先在家等通知。
                   </div>
                 </div>
 
