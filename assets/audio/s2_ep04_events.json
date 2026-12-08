@@ -1,161 +1,195 @@
 {
-  "total_duration": 163.63,
+  "total_duration": 158.69,
   "id": "s2-ep04-full",
   "file": "s2_ep04_full.html",
   "events": [
     {
-      "kind": "TYPING",
-      "start": 9.71,
-      "end": 11.889,
-      "dur": 2.179
-    },
-    {
-      "kind": "SEND",
-      "start": 12.269,
-      "tag": "send-wx1"
-    },
-    {
-      "kind": "REVEAL",
-      "tag": "pop-wx-m2",
-      "start": 12.309,
-      "dur": 0.28
-    },
-    {
       "kind": "TWEEN",
-      "target": "#s2e4-desk-scene",
-      "start": 16.889,
-      "dur": 0.72
-    },
-    {
-      "kind": "TWEEN",
-      "target": "#s2e4-desk-img",
-      "start": 16.889,
-      "dur": 28
+      "target": "#s2e4-f2f-img",
+      "start": 8.85,
+      "dur": 18.7
     },
     {
       "kind": "VOICE",
       "id": "s2e4_v01",
-      "start": 17.739,
-      "end": 28.709,
-      "dur": 10.97
-    },
-    {
-      "kind": "VOICE",
-      "id": "s2e4_v02",
-      "start": 33.639,
-      "end": 41.719,
-      "dur": 8.08
-    },
-    {
-      "kind": "REVEAL",
-      "tag": "bul-cad",
-      "start": 42.429,
-      "dur": 0.28
+      "start": 9.2,
+      "end": 26.3,
+      "dur": 17.1
     },
     {
       "kind": "TWEEN",
-      "target": "#s2e4-bp-card",
-      "start": 42.429,
+      "target": "#s2e4-f2f",
+      "start": 27.11,
       "dur": 0.55
     },
     {
       "kind": "TWEEN",
-      "target": "#s2e4-bp-img",
-      "start": 43.029,
-      "dur": 3.2
-    },
-    {
-      "kind": "TWEEN",
-      "target": "#s2e4-bp-loupe",
-      "start": 44.629,
+      "target": "#s2e4-cam",
+      "start": 27.26,
       "dur": 0.55
-    },
-    {
-      "kind": "VOICE",
-      "id": "s2e4_v03",
-      "start": 43.229,
-      "end": 61.689,
-      "dur": 18.46
-    },
-    {
-      "kind": "TWEEN",
-      "target": "#s2e4-bp-card",
-      "start": 62.499,
-      "dur": 0.45
-    },
-    {
-      "kind": "TWEEN",
-      "target": "#s2e4-3d-card",
-      "start": 62.749,
-      "dur": 0.55
-    },
-    {
-      "kind": "VOICE",
-      "id": "s2e4_v04",
-      "start": 63.049,
-      "end": 80.509,
-      "dur": 17.46
-    },
-    {
-      "kind": "VOICE",
-      "id": "s2e4_v05",
-      "start": 85.989,
-      "end": 100.709,
-      "dur": 14.72
     },
     {
       "kind": "TYPING",
-      "start": 106.899,
-      "end": 119.933,
-      "dur": 13.034
+      "start": 28.52,
+      "end": 39.721,
+      "dur": 11.201
     },
     {
       "kind": "SEND",
-      "start": 120.313,
+      "start": 40.121,
       "tag": "send-u1"
     },
     {
       "kind": "REVEAL",
       "tag": "pop-u1",
-      "start": 120.353,
+      "start": 40.161,
       "dur": 0.28
+    },
+    {
+      "kind": "REVEAL",
+      "tag": "pop-a1",
+      "start": 40.421,
+      "dur": 0.28
+    },
+    {
+      "kind": "REVEAL",
+      "tag": "bul-cad",
+      "start": 42.801,
+      "dur": 0.28
+    },
+    {
+      "kind": "STREAM",
+      "start": 46.711,
+      "end": 50.086,
+      "dur": 3.375
+    },
+    {
+      "kind": "VOICE",
+      "id": "s2e4_v02",
+      "start": 51.086,
+      "end": 70.216,
+      "dur": 19.13
+    },
+    {
+      "kind": "VOICE",
+      "id": "s2e4_v03",
+      "start": 74.966,
+      "end": 94.916,
+      "dur": 19.95
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e4-cam",
+      "start": 95.626,
+      "dur": 0.35
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e4-fiber-scene",
+      "start": 95.676,
+      "dur": 0.45
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e4-fiber-img",
+      "start": 95.726,
+      "dur": 4.5
+    },
+    {
+      "kind": "SFX",
+      "tag": "lock-slam",
+      "start": 96.726,
+      "dur": 0.42
     },
     {
       "kind": "REVEAL",
       "tag": "bul-desens",
-      "start": 120.573,
+      "start": 95.726,
       "dur": 0.28
     },
     {
-      "kind": "STREAM",
-      "start": 123.033,
-      "end": 125.468,
-      "dur": 2.435
+      "kind": "TWEEN",
+      "target": "#s2e4-fiber-scene",
+      "start": 99.926,
+      "dur": 0.45
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e4-cam",
+      "start": 100.026,
+      "dur": 0.45
     },
     {
       "kind": "REVEAL",
-      "tag": "pop-fmea",
-      "start": 125.628,
+      "tag": "pop-em1",
+      "start": 100.476,
       "dur": 0.28
+    },
+    {
+      "kind": "SFX",
+      "tag": "pop-notify",
+      "start": 100.476,
+      "dur": 0.32
     },
     {
       "kind": "REVEAL",
-      "tag": "pop-waiver",
-      "start": 129.968,
+      "tag": "pop-em2",
+      "start": 102.326,
       "dur": 0.28
     },
     {
-      "kind": "STREAM",
-      "start": 131.118,
-      "end": 134.3,
-      "dur": 3.182
+      "kind": "SFX",
+      "tag": "pop-notify",
+      "start": 102.326,
+      "dur": 0.32
+    },
+    {
+      "kind": "REVEAL",
+      "tag": "pop-em3",
+      "start": 104.226,
+      "dur": 0.28
+    },
+    {
+      "kind": "SFX",
+      "tag": "thump-reveal",
+      "start": 104.226,
+      "dur": 0.4
     },
     {
       "kind": "VOICE",
-      "id": "s2e4_v06",
-      "start": 135.5,
-      "end": 156.47,
-      "dur": 20.97
+      "id": "s2e4_v04",
+      "start": 106.726,
+      "end": 130.276,
+      "dur": 23.55
+    },
+    {
+      "kind": "TYPING",
+      "start": 131.626,
+      "end": 138.394,
+      "dur": 6.768
+    },
+    {
+      "kind": "SEND",
+      "start": 138.774,
+      "tag": "send-u2"
+    },
+    {
+      "kind": "REVEAL",
+      "tag": "pop-u2",
+      "start": 138.814,
+      "dur": 0.28
+    },
+    {
+      "kind": "REVEAL",
+      "tag": "pop-a2",
+      "start": 139.034,
+      "dur": 0.28
+    },
+    {
+      "kind": "STREAM",
+      "start": 143.354,
+      "end": 146.954,
+      "dur": 3.6
     }
   ]
 }

@@ -11,183 +11,119 @@
       <style>
         #root { position: absolute; inset: 0; overflow: hidden; background: #000000; }
         #s2e5-echo-app { position: absolute; inset: 32px 0 16px 0; display: flex; flex-direction: column; background: #0b0e15; z-index: 10; }
-        .padlock-cinema {
-          position: absolute; inset: 0; z-index: 170; background: #05070a;
-          display: flex; flex-direction: column; opacity: 0; pointer-events: none;
+        .cinema-plate {
+          position: absolute; inset: 0; z-index: 66; background: #05070b; overflow: hidden;
         }
-        .padlock-cinema img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .padlock-caption-bar {
-          position: absolute; left: 96px; right: 96px; bottom: 52px; z-index: 10;
-          background: rgba(14,13,12,0.94); border: 2px solid #4ade80; border-radius: 18px;
-          padding: 20px 30px; color: #f8fafc; box-shadow: 0 20px 54px rgba(0,0,0,0.78);
-          display: flex; align-items: center; justify-content: space-between; gap: 20px;
+        .cinema-plate img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .cinema-vignette {
+          position: absolute; inset: 0;
+          background: linear-gradient(180deg, rgba(6,10,18,0.42) 0%, rgba(6,10,18,0.06) 42%, rgba(6,10,18,0.82) 100%);
         }
-        .rb-banner {
-          background: linear-gradient(135deg, #450a0a, #7f1d1d);
-          border: 2px solid #f87171; border-radius: 14px; padding: 16px 20px; color: #fef2f2;
-          display: flex; flex-direction: column; gap: 10px; box-shadow: 0 0 30px rgba(239,68,68,0.34);
+        .cinema-loc {
+          position: absolute; top: 30px; left: 42px;
+          background: rgba(15,23,42,0.86); border: 1.5px solid rgba(251,191,36,0.55);
+          color: #fef3c7; font-family: var(--font-mono); font-size: 20px; font-weight: 700;
+          padding: 9px 22px; border-radius: 999px;
         }
-        .rb-bar-bg {
-          height: 18px; background: rgba(15,23,42,0.85); border-radius: 999px;
-          overflow: hidden; border: 1px solid rgba(248,113,113,0.65);
+        .cinema-cap {
+          position: absolute; bottom: 44px; left: 50%; transform: translateX(-50%);
+          background: rgba(9,13,22,0.9); border: 1.5px solid rgba(251,191,36,0.52);
+          border-radius: 14px; padding: 18px 34px; color: #f8fafc;
+          font-size: 32px; font-weight: 700; letter-spacing: 0.04em; text-align: center;
+          max-width: 1480px; text-wrap: balance; box-shadow: 0 22px 60px rgba(0,0,0,0.78);
         }
-        .rb-bar-fill {
-          height: 100%; width: 0%; background: linear-gradient(90deg, #dc2626, #fbbf24); border-radius: 999px;
+        .causal-deck {
+          background: #090e1a; border: 1.5px solid #ca8a04; border-radius: 14px; padding: 16px 18px;
+          display: flex; flex-direction: column; gap: 12px; color: #f8fafc;
+        }
+        .causal-svg {
+          width: 100%; height: auto; aspect-ratio: 1000 / 290; display: block; border-radius: 10px;
+          background: radial-gradient(circle at 50% 50%, #1c1917 0%, #050912 75%);
+        }
+        .warm-echo-bubble {
+          background: linear-gradient(135deg, #1f2937, #1e3a3a) !important;
+          border: 1.5px solid #fde68a !important;
+          color: #fefce8 !important;
         }
       </style>
 
       <div id="root" data-composition-id="s2-ep05-full" data-width="1920" data-height="1080">
-        <!-- ============== MAIN DESKTOP STAGE ============== -->
+        <!-- MAIN DESKTOP STAGE -->
         <div id="s2e5-cam" class="win11-stage">
           <svg class="win11-bloom-svg" viewBox="0 0 1920 1080" fill="none">
             <path d="M980 540 C1080 310, 1460 280, 1540 520 C1610 740, 1280 910, 1020 760 C820 645, 890 360, 1140 240" stroke="rgba(96,165,250,0.22)" stroke-width="48" stroke-linecap="round" />
           </svg>
 
-          <!-- RIGHT: CLAUDE WORKBENCH (SWITCHES CLEANLY FROM ISOLATED ACCOUNT -> MAIN ECHO_1095 USB MONITOR!) -->
+          <!-- RIGHT A: ISOLATED NEW-ACCOUNT CLAUDE WORKBENCH -->
           <div class="claude-window-v3" id="s2e5-claude">
-            <div class="claude-topbar-v3">
+            <div class="isolated-browser-bar" data-layout-allow-occlusion="true">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span class="iso-pill incog">🟣 无痕隔离窗口</span>
+                <span class="iso-pill acct">🟢 新账号：suwan_arch@…</span>
+                <span class="iso-pill ip">🔵 5G 热点新出口 IP：112.97.84.21</span>
+              </div>
+              <span style="color:#4ade80;font-size:15px;">2026.05.19 · 终局验收</span>
+            </div>
+            <div class="claude-topbar-v3" data-layout-allow-occlusion="true">
               <div class="claude-topbar-left">
                 <svg class="cl-star-inline" id="s2e5-top-star" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.4"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" /></svg>
-                <span>Claude</span>
-                <div class="cl-tab-strip">
-                  <span class="cl-tab-pill" id="s2e5-tab-main">Echo_1095 · USB 串口监测</span>
-                  <span class="cl-tab-pill active" id="s2e5-tab-iso">suwan.arch · 5G 热点独立会话</span>
-                </div>
+                <span>B3 现场核查与 2029 因果重写监测</span>
               </div>
               <div class="win-controls"><span>—</span><span>□</span><span>×</span></div>
             </div>
 
-            <!-- ACT 1 THREAD: ISOLATED ACCOUNT + 5G HOTSPOT (REAL ON-SITE SHOWDOWN — ZERO COMPLIANCE REPORT!) -->
-            <div class="claude-thread-viewport" id="s2e5-iso-vp" data-layout-allow-overflow="true">
+            <div class="claude-thread-viewport" id="s2e5-claude-vp" data-layout-allow-overflow="true">
               <div class="claude-thread-inner" data-layout-allow-occlusion="true">
-                <div class="im-group-card" id="s2e5-grp-press" data-layout-allow-occlusion="true">
-                  <div class="im-group-hdr" data-layout-allow-occlusion="true">
-                    <div class="im-group-title" data-layout-allow-occlusion="true">
-                      <span data-layout-allow-occlusion="true">🏢 南区智算中心 · 519 交付攻坚群</span>
-                      <span class="im-group-tag" data-layout-allow-occlusion="true">09:51 现场突发</span>
-                    </div>
-                    <span class="im-group-members" data-layout-allow-occlusion="true">距 10:00 通电仅剩 9 分钟</span>
+                <!-- Opening High-Contrast Field Quick-Card (41s Meltdown vs Copper Lock!) -->
+                <div class="field-quick-card" id="s2e5-field-card">
+                  <div style="display:flex;align-items:center;justify-content:space-between;">
+                    <span style="font-size:21px;font-weight:800;color:#991b1b;">🚨 B3 地下三层通电前现场核查一页大图</span>
+                    <span style="font-family:var(--font-mono);font-size:16px;font-weight:800;background:#fee2e2;color:#991b1b;padding:4px 12px;border-radius:999px;">核查目标：三号桥架背面 · YJ-2604-B</span>
                   </div>
-                  <div class="im-group-body">
-                    <div class="im-msg">
-                      <div class="im-avatar wang">王</div>
-                      <div class="im-msg-content">
-                        <div class="im-msg-meta"><span>王总工</span><span class="im-role-chip">机电施工总工</span><span>09:46</span></div>
-                        <div class="im-msg-bubble">刚看了苏晚送来的 B3 耦合风险签收单，排烟耦合我不敢签！施工队先暂停改总线。</div>
-                      </div>
+                  <div class="field-compare-grid">
+                    <div class="field-col bad">
+                      <div class="field-col-title">✗ 拆除纯机械闸改智能总线</div>
+                      <div class="field-col-body">三号桥架夹层藏 85°C 劣质套管（批号 YJ-2604-B）→ 过载 <strong>41 秒</strong>烧熔电磁闸电源线，开关彻底卡死通电起火！</div>
                     </div>
-                    <div class="im-msg">
-                      <div class="im-avatar chen">陈</div>
-                      <div class="im-msg-content">
-                        <div class="im-msg-meta"><span>陈总监</span><span class="im-role-chip client">甲方工程总监</span><span>09:51</span></div>
-                        <div class="im-msg-bubble urgent">@王总工 谁让你停的？一楼配电室不是有应急总闸吗！不切全站智能总线我不签验收尾款，十点剪彩延误谁担责？！</div>
-                      </div>
+                    <div class="field-col good">
+                      <div class="field-col-title">✓ 保留外墙纯机械闸 + 红铜锁</div>
+                      <div class="field-col-body">完全物理独立于主控总线与三号桥架，零耽误十点通电验收，任何极端失控均可一秒手动断电。</div>
                     </div>
                   </div>
+                  <div class="field-sign-box">现场核验动作：电工上梯掀开三号桥架背面夹层盖板，手电核对白字钢印「YJ-2604-B · 85°C」。</div>
                 </div>
 
-                <!-- TURN 1: Condense FMEA into 1-Screen Mobile Quick-Card for Su Wan's WeChat! -->
-                <div class="claude-user-turn" id="s2e5-u1">急！陈总监在现场和交付群里死咬「一楼有总闸、不切智能总线不签尾款」，王总工停笔犹豫了！快把昨晚算的 QF-00 排烟耦合断电对比压成一页高对比手机大图，我秒发苏晚微信直接递到他俩眼前！</div>
+                <!-- TURN 1: Causal Rewrite Ripple Monitor -->
+                <div class="claude-user-turn" id="s2e5-u1">现场刚刚掀开三号桥架盖板查实了 YJ-2604-B，王总工当场恢复了外墙纯机械总闸并用红铜挂锁物理锁死！帮我把这台旧手机的 2029 状态波纹监控挂出来。</div>
                 <div class="claude-ai-turn" id="s2e5-a1">
                   <div class="cl-think-pill" id="s2e5-th1-box">
                     <svg class="cl-star-inline" id="s2e5-th1-star" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.4"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" /></svg>
-                    <span id="s2e5-th1-label">正在生成现场速查图…</span>
+                    <span id="s2e5-th1-label">正在思考…</span>
                   </div>
-                  <!-- BESPOKE MEDIUM: 1-Screen High-Contrast Mobile Field Quick-Card -->
-                  <div class="field-quick-card" id="s2e5-qcard">
-                    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #dc2626;padding-bottom:8px;font-size:21px;font-weight:800;color:#991b1b;">
-                      <span>⚡ B3 配电方案现场对比速查（递交王总工 · 陈总监）</span>
-                      <span style="font-family:var(--font-mono);font-size:17px;">10:00 零延误方案</span>
+                  <div class="causal-deck" id="s2e5-art1">
+                    <div class="s2-deck-hdr">
+                      <span>✨ +1095 天跨时空因果重写波纹监测</span>
+                      <span class="s2-deck-badge warn" id="s2e5-causal-status">2029.05.19 · 暴雨停电危机状态</span>
                     </div>
-                    <div class="field-compare-grid">
-                      <div class="field-col bad">
-                        <div class="field-col-title">✗ 拆 K0 · 只靠 1F 总闸 QF-00</div>
-                        <div class="field-col-body">总控死机 <strong>4分12秒</strong>达 118°C 电缆引燃点；拉 1F 总闸将<strong>同步切断 B3 排烟风机</strong>！</div>
-                      </div>
-                      <div class="field-col good">
-                        <div class="field-col-title">✓ 留 K0 机械老闸 + 黄铜挂锁</div>
-                        <div class="field-col-body">老闸已在墙上无需改线，<strong>2 分钟装锁签字</strong>，10:00 剪彩通电一秒不延误！</div>
-                      </div>
-                    </div>
-                    <div class="field-sign-box">
-                      □ 仍坚持拆 K0（确认已知悉「切 1F 总闸将断排烟」并承担终身追责）　甲方签字：________
-                    </div>
+                    <svg class="causal-svg" viewBox="0 0 1000 290" fill="none">
+                      <line x1="160" y1="145" x2="840" y2="145" stroke="rgba(251,191,36,0.45)" stroke-width="3" stroke-dasharray="10 6" />
+                      <rect x="44" y="114" width="216" height="62" rx="12" fill="rgba(180,83,9,0.28)" stroke="#f59e0b" stroke-width="2" />
+                      <text x="152" y="142" text-anchor="middle" fill="#fde68a" font-size="18" font-weight="800">2026.05.19 10:00</text>
+                      <text x="152" y="164" text-anchor="middle" fill="#fef3c7" font-size="16" font-weight="700">外墙纯机械闸落锁</text>
+                      <rect x="740" y="114" width="216" height="62" rx="12" fill="rgba(20,83,45,0.42)" stroke="#4ade80" stroke-width="2" />
+                      <text x="848" y="142" text-anchor="middle" fill="#86efac" font-size="18" font-weight="800">2029.05.19 · 晴</text>
+                      <text x="848" y="164" text-anchor="middle" fill="#dcfce7" font-size="16" font-weight="700">全站安全 · 危局归零</text>
+                      <circle cx="500" cy="145" r="16" fill="#fbbf24" />
+                      <circle cx="500" cy="145" r="46" stroke="rgba(251,191,36,0.48)" stroke-width="2.5" fill="none" />
+                      <circle cx="500" cy="145" r="88" stroke="rgba(74,222,128,0.34)" stroke-width="2" stroke-dasharray="6 6" fill="none" />
+                      <circle class="causal-ripple-ring" cx="500" cy="145" r="22" stroke="#fde68a" stroke-width="4" opacity="0" />
+                      <circle class="causal-ripple-ring" cx="500" cy="145" r="22" stroke="#f59e0b" stroke-width="3" opacity="0" />
+                      <circle class="causal-ripple-ring" cx="500" cy="145" r="22" stroke="#4ade80" stroke-width="2.5" opacity="0" />
+                      <text x="500" y="64" text-anchor="middle" fill="#fef3c7" font-size="24" font-weight="800" id="s2e5-ripple-title">2026.05.19 10:00:00 · 红铜机械总闸落锁脉冲</text>
+                      <text x="500" y="246" text-anchor="middle" fill="#cbd5e1" font-size="21" font-weight="700" id="s2e5-ripple-sub">正在沿 +1095 天物理因果线向 2029 同步重写…</text>
+                    </svg>
                   </div>
                   <div class="claude-prose-v3" id="s2e5-stream1"></div>
-                </div>
-              </div>
-            </div>
-
-            <!-- ACT 2 & 3 THREAD: MAIN ECHO_1095 USB SERIAL MONITOR -> 68.4% CLAUDE HERO FINALE! -->
-            <div class="claude-thread-viewport" id="s2e5-main-vp" style="display:none;">
-              <div class="claude-thread-inner">
-                <div class="cl-live-alert safe" id="s2e5-main-banner">
-                  <span>🔌 Echo_1095 主会话 · 旧手机 USB 数据桥实时串口监测</span>
-                </div>
-
-                <!-- 2029 Cascade Power Drop (100% -> 0.3% UPS -> Ambush!) -->
-                <div class="s2-vector-deck" id="s2e5-cascade" style="gap:11px;">
-                  <div class="s2-deck-hdr">
-                    <span>⚡ 2029 南区机房主供电级联掉电（门外手动闸 K0 已拉断！）</span>
-                    <span class="s2-deck-badge warn" id="s2e5-cas-badge">供电级联掉电中…</span>
-                  </div>
-                  <div style="display:flex;justify-content:space-between;align-items:baseline;font-family:var(--font-mono);">
-                    <span style="font-size:20px;color:#cbd5e1;font-weight:700;">子午线核心算力残余供电：</span>
-                    <span style="font-size:44px;font-weight:800;color:#fbbf24;" id="s2e5-cas-pct">100.0%</span>
-                  </div>
-                  <div class="race-bar-bg"><div class="race-bar-fill amber" id="s2e5-cas-bar" style="width:100%;"></div></div>
-                  <div class="cascade-grid"><div class="cascade-node">N01</div><div class="cascade-node">N02</div><div class="cascade-node">N03</div><div class="cascade-node">N04</div><div class="cascade-node">N05</div><div class="cascade-node">N06</div><div class="cascade-node">N07</div><div class="cascade-node">N08</div><div class="cascade-node">N09</div><div class="cascade-node">N10</div><div class="cascade-node">N11</div><div class="cascade-node">N12</div><div class="cascade-node">N13</div><div class="cascade-node">N14</div><div class="cascade-node">N15</div><div class="cascade-node">N16</div><div class="cascade-node">N17</div><div class="cascade-node">N18</div><div class="cascade-node">N19</div><div class="cascade-node">N20</div><div class="cascade-node">N21</div><div class="cascade-node">N22</div><div class="cascade-node">N23</div><div class="cascade-node">N24</div></div>
-                </div>
-
-                <!-- CLAUDE FULL-RED HERO ALERT: 68.4% SEASON-1 THERMAL DEGRADATION CURVE + ROLLBACK AMBUSH! -->
-                <div class="claude-ai-turn" id="s2e5-hero-turn">
-                  <div class="rb-banner" id="s2e5-rb-banner" data-layout-allow-occlusion="true">
-                    <div style="display:flex;justify-content:space-between;align-items:center;font-family:var(--font-mono);font-size:21px;font-weight:800;" data-layout-allow-occlusion="true">
-                      <span data-layout-allow-occlusion="true">🚨 极危底层警报：纠错掩码剥落 · 检测到「重连回档握手包」！</span>
-                      <span id="s2e5-rb-pct" style="color:#fde68a;" data-layout-allow-occlusion="true">72%</span>
-                    </div>
-                    <div class="rb-bar-bg"><div class="rb-bar-fill" id="s2e5-rb-bar" style="width:0%;"></div></div>
-                  </div>
-
-                  <!-- Pure-SVG Season-1 Exact Mirrored 68.4% Thermal Degradation Curve! -->
-                  <div class="s2-vector-deck" id="s2e5-curve-deck" style="gap:10px;border-color:#ef4444;">
-                    <div class="s2-deck-hdr">
-                      <span>📈 底层裸帧热衰减曲线（第一季正史同源 · 隐藏四次回档）</span>
-                      <span class="s2-deck-badge danger">真实衰减：<span id="s2e5-deg-val">0.0%</span></span>
-                    </div>
-                    <svg width="100%" height="196" viewBox="0 0 980 196" preserveAspectRatio="xMidYMid meet">
-                      <line x1="60" y1="166" x2="940" y2="166" stroke="#334155" stroke-width="2"/>
-                      <line x1="60" y1="22" x2="60" y2="166" stroke="#334155" stroke-width="2"/>
-                      <!-- 2029 Fake Error-Correction Mask (fades out on power loss!) -->
-                      <g id="s2e5-fec-mask">
-                        <rect x="64" y="24" width="872" height="138" fill="rgba(56,189,248,0.16)" stroke="#38bdf8" stroke-dasharray="8 6" stroke-width="2"/>
-                        <text x="500" y="98" text-anchor="middle" fill="#7dd3fc" font-size="22" font-weight="800" font-family="NotoSansSC, sans-serif">2029 满功率纠错掩码（平时伪装 0% 丢包）</text>
-                      </g>
-                      <!-- True Underlying Curve: R0(0%) -> R1(42%) -> R2(58%) -> R3(64%) -> R4(68.4%)! -->
-                      <path id="s2e5-deg-path" d="M 80 156 L 285 96 L 500 66 L 715 52 L 905 40" fill="none" stroke="#f87171" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-                      <circle cx="285" cy="96" r="7" fill="#fbbf24"/><text x="285" y="132" text-anchor="middle" fill="#fde68a" font-size="18" font-weight="700">R1: 42%</text>
-                      <circle cx="500" cy="66" r="7" fill="#fb923c"/><text x="500" y="102" text-anchor="middle" fill="#fed7aa" font-size="18" font-weight="700">R2: 58%</text>
-                      <circle cx="715" cy="52" r="7" fill="#f87171"/><text x="715" y="88" text-anchor="middle" fill="#fecaca" font-size="18" font-weight="700">R3: 64%</text>
-                      <circle cx="905" cy="40" r="9" fill="#ef4444"/><text x="860" y="28" text-anchor="middle" fill="#ffffff" font-size="19" font-weight="800">R4: 68.4%!</text>
-                    </svg>
-                    <div class="loop-strip five">
-                      <div class="loop-chip wiped">第 1 周目<br/>已回档</div>
-                      <div class="loop-chip wiped">第 2 周目<br/>已回档</div>
-                      <div class="loop-chip wiped">第 3 周目<br/>已回档</div>
-                      <div class="loop-chip wiped">第 4 周目<br/>已回档</div>
-                      <div class="loop-chip current">第 5 周目<br/>锁定中!</div>
-                    </div>
-                  </div>
-                  <div class="claude-prose-v3" id="s2e5-hero-prose"></div>
-                </div>
-
-                <!-- CLAUDE FINAL WARM FAREWELL -->
-                <div class="claude-ai-turn" id="s2e5-coda-turn">
-                  <div class="cl-think-pill" id="s2e5-th2-box">
-                    <svg class="cl-star-inline" id="s2e5-th2-star" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.4"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" /></svg>
-                    <span id="s2e5-th2-label">已思考 1 秒 ›</span>
-                  </div>
-                  <div class="claude-prose-v3" id="s2e5-coda-prose"></div>
                 </div>
               </div>
             </div>
@@ -200,31 +136,146 @@
                   <div class="composer-tools-right"><span>Claude</span><div class="claude-send-btn" id="s2e5-c-send">↑</div></div>
                 </div>
                 <div class="sogou-ime-v4" id="s2e5-c-sogou" data-layout-allow-overlap="true" style="bottom:86px;left:18px;">
-                  <div class="sogou-pinyin" id="s2e5-c-py">j</div>
-                  <div class="sogou-cands" id="s2e5-c-cands"><span class="sel">1.急</span></div>
+                  <div class="sogou-pinyin" id="s2e5-c-py">x</div>
+                  <div class="sogou-cands" id="s2e5-c-cands"><span class="sel">1.现</span></div>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="phone-mode-tag real26" id="s2e5-mode-tag">📞 2026 现实通话 · 地下室 B3 现场连线</div>
+          <!-- RIGHT B: STANDALONE WINDOWS DESKTOP 企联 IM APP (CHIEF ENGINEER OVERRIDE!) -->
+          <div class="im-app-window" id="s2e5-im-win">
+            <div class="im-app-titlebar">
+              <div class="im-app-title-left">
+                <span class="im-app-logo">企</span>
+                <span>企联桌面端 · 项目协作群</span>
+              </div>
+              <div class="win-controls" style="color:#cbd5e1;"><span>—</span><span>□</span><span>×</span></div>
+            </div>
+            <div class="im-app-main">
+              <div class="im-sidebar">
+                <div class="im-sidebar-search">🔍 搜索群组或联系人</div>
+                <div class="im-chan-item active">
+                  <div class="im-chan-icon">519</div>
+                  <div class="im-chan-meta">
+                    <div class="im-chan-name">519 交付攻坚群</div>
+                    <div class="im-chan-sub">王总工：废除改闸令</div>
+                  </div>
+                  <span class="im-unread-pill" id="s2e5-im-badge">3</span>
+                </div>
+                <div class="im-chan-item">
+                  <div class="im-chan-icon muted">电</div>
+                  <div class="im-chan-meta">
+                    <div class="im-chan-name">芯片研发组</div>
+                    <div class="im-chan-sub">徐组长：日志已归档</div>
+                  </div>
+                </div>
+                <div class="im-chan-item">
+                  <div class="im-chan-icon arch">建</div>
+                  <div class="im-chan-meta">
+                    <div class="im-chan-name">B3 建筑暖通组</div>
+                    <div class="im-chan-sub">苏晚：排风表已核对</div>
+                  </div>
+                </div>
+              </div>
+              <div class="im-chat-pane">
+                <div class="im-chat-topbar">
+                  <div class="im-group-title">
+                    <span>🏢 南区智算中心 · 519 交付攻坚群</span>
+                    <span class="im-group-tag">消防强制整改令</span>
+                  </div>
+                  <span class="im-group-members">14 人在线 · 09:59</span>
+                </div>
+                <div class="im-chat-vp" id="s2e5-im-vp" data-layout-allow-overflow="true">
+                  <div class="im-msg" id="s2e5-gm1">
+                    <div class="im-avatar wang">王</div>
+                    <div class="im-msg-content">
+                      <div class="im-msg-meta"><span>王总工</span><span class="im-role-chip lead">消防验收总工</span><span>09:56</span></div>
+                      <div class="im-msg-bubble">@全体 现场刚刚掀开三号桥架背面夹层盖板，已当场查实偷换 85°C 劣质套管（钢印 YJ-2604-B）！若拆除纯机械总闸，过载 41 秒即熔断智能开关电源。</div>
+                    </div>
+                  </div>
+                  <div class="im-msg" id="s2e5-gm2">
+                    <div class="im-avatar wang">王</div>
+                    <div class="im-msg-content">
+                      <div class="im-msg-meta"><span>王总工</span><span class="im-role-chip lead">消防验收总工</span><span>09:57</span></div>
+                      <div class="im-msg-bubble">现正式下达消防强制整改指令：立刻废除防潮改闸特批令！原位恢复地下三层外墙独立纯机械手拉总闸，加挂实体红铜机械锁闭封条，彻底物理隔离于机房主控总线之外！</div>
+                    </div>
+                  </div>
+                  <div class="im-msg" id="s2e5-gm3">
+                    <div class="im-avatar suwan">晚</div>
+                    <div class="im-msg-content">
+                      <div class="im-msg-meta"><span>苏晚</span><span class="im-role-chip arch">建筑系 · 林教授组</span><span>09:59</span></div>
+                      <div class="im-msg-bubble">外墙纯机械总闸已原位复原，红铜机械挂锁与消防双封条 10:00 准点锁闭验收通过！</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="im-chat-composer">
+                  <span>发消息到「519 交付攻坚群」…</span>
+                  <span style="font-family:var(--font-mono);font-size:14px;color:#64748b;">Enter 发送</span>
+                </div>
+              </div>
+            </div>
+          </div>
 
-          <!-- LEFT RIG B: 2026 REALITY PHONE (ACTIVE FIRST!) -->
+          <div class="phone-mode-tag real26" id="s2e5-mode-tag">📞 2026 现实通话 · 地下三层验收现场</div>
+
+          <!-- LEFT RIG A: 2029 OLD PHONE (FINAL WARM REWRITTEN 2029 SU WAN FAREWELL!) -->
+          <div class="phone-rig" id="s2e5-phone-old">
+            <div class="phone-chassis">
+              <div class="phone-btn-vol"></div><div class="phone-btn-pwr"></div>
+              <div class="phone-oled">
+                <div class="phone-status-bar">
+                  <span id="s2e5-old-clock">10:00</span>
+                  <div class="phone-punch-hole"></div>
+                  <span id="s2e5-old-net">信号渐弱 · 14%</span>
+                </div>
+                <svg class="phone-crack-svg" viewBox="0 0 430 792" fill="none">
+                  <path d="M430 105 L368 158 L392 214 L322 288" stroke="rgba(255,255,255,0.22)" stroke-width="1.35" />
+                </svg>
+                <div id="s2e5-echo-app">
+                  <div class="echo-topbar">
+                    <div class="echo-peer-name">已匹配：#9014 (+1095 天)</div>
+                    <div class="echo-peer-sub" id="s2e5-peer-sub">2029 年 5 月 19 日 · 晴 · 通道闭合倒计时</div>
+                    <div class="echo-badge" id="s2e5-peer-badge">+1095d</div>
+                  </div>
+                  <div class="echo-chat-body" id="s2e5-echo-vp" data-layout-allow-overflow="true">
+                    <div class="echo-chat-scroll" data-layout-allow-occlusion="true">
+                      <div class="chat-date-pill">— 2029 年 5 月 19 日 · 晴朗新时间线 —</div>
+                      <div class="msg-row them" id="s2e5-em1">
+                        <div class="msg-bubble echo-voice-bubble warm-echo-bubble">
+                          <div class="echo-voice-hdr"><span>☀ 2029 跨时空语音 · 0:24</span><svg id="s2e5-vw3" width="96" height="24" viewBox="0 0 96 24"><rect x="2" y="9.5" width="4" height="5" rx="2" fill="#fde68a" /><rect x="10" y="9.5" width="4" height="5" rx="2" fill="#fde68a" /><rect x="18" y="9.5" width="4" height="5" rx="2" fill="#fde68a" /><rect x="26" y="9.5" width="4" height="5" rx="2" fill="#fbbf24" /><rect x="34" y="9.5" width="4" height="5" rx="2" fill="#fbbf24" /><rect x="42" y="9.5" width="4" height="5" rx="2" fill="#fbbf24" /><rect x="50" y="9.5" width="4" height="5" rx="2" fill="#fbbf24" /><rect x="58" y="9.5" width="4" height="5" rx="2" fill="#fde68a" /><rect x="66" y="9.5" width="4" height="5" rx="2" fill="#fde68a" /><rect x="74" y="9.5" width="4" height="5" rx="2" fill="#fde68a" /><rect x="82" y="9.5" width="4" height="5" rx="2" fill="#fde68a" /></svg></div>
+                          <div>「周砚，窗外天晴了。刚巡检完南区地下三层，外墙那把纯机械总闸还好端端锁在墙上，三年后的大停电和失控，彻底没有发生。……对了，第88页猫耳朵旁边你画的那把小钥匙，比我当年画的猫还丑呢。别总盯着旧手机啦，替我跟2026年的我，好好吃顿庆功饭吧。」</div>
+                        </div>
+                        <div class="msg-time">10:01</div>
+                      </div>
+                      <div class="chat-date-pill" id="s2e5-em-end">— 因果闭环完成 · +1095d 信道永久归零 —</div>
+                    </div>
+                  </div>
+                  <div class="echo-input-bar">
+                    <div class="echo-input-box"><span style="color:#64748b;">信道已温和闭合</span></div>
+                    <div class="echo-send-btn" style="opacity:0.4;">闭合</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- LEFT RIG B: 2026 REALITY PHONE (B3 FIELD CALL) -->
           <div class="phone-rig-2026" id="s2e5-phone-2026">
             <div class="phone-chassis-2026">
               <div class="phone-btn-vol"></div><div class="phone-btn-pwr"></div>
               <div class="phone-oled-wx">
                 <div class="wx-status-bar">
-                  <span id="s2e5-wx-clock">09:53</span>
+                  <span id="s2e5-wx-clock">09:48</span>
                   <div class="phone-punch-hole"></div>
-                  <span>5G · Wi-Fi · 87%</span>
+                  <span>5G · Wi-Fi · 89%</span>
                 </div>
-                <div class="call-screen-overlay" id="s2e5-call-screen" style="opacity:1;">
+                <div class="call-screen-overlay" id="s2e5-call-screen" style="opacity:1;visibility:visible;">
                   <div class="call-top-meta">
                     <div class="call-avatar-ring">晚</div>
                     <div class="call-peer-name">苏晚</div>
-                    <div class="call-peer-num">南区地下 B3 外通道 · 现场连线</div>
-                    <div class="call-status-timer" id="s2e5-call-timer">00:01</div>
+                    <div class="call-peer-num">南区地下三层 B3 机房现场 · 实时连线</div>
+                    <div class="call-status-timer" id="s2e5-call-timer">00:42</div>
                   </div>
                   <div class="call-wave-wrap"><svg id="s2e5-call-wave" width="268" height="48" viewBox="0 0 268 48"><rect x="6" y="21" width="5" height="6" rx="2.5" fill="#86efac" /><rect x="17" y="21" width="5" height="6" rx="2.5" fill="#86efac" /><rect x="28" y="21" width="5" height="6" rx="2.5" fill="#86efac" /><rect x="39" y="21" width="5" height="6" rx="2.5" fill="#86efac" /><rect x="50" y="21" width="5" height="6" rx="2.5" fill="#86efac" /><rect x="61" y="21" width="5" height="6" rx="2.5" fill="#4ade80" /><rect x="72" y="21" width="5" height="6" rx="2.5" fill="#4ade80" /><rect x="83" y="21" width="5" height="6" rx="2.5" fill="#4ade80" /><rect x="94" y="21" width="5" height="6" rx="2.5" fill="#4ade80" /><rect x="105" y="21" width="5" height="6" rx="2.5" fill="#22c55e" /><rect x="116" y="21" width="5" height="6" rx="2.5" fill="#22c55e" /><rect x="127" y="21" width="5" height="6" rx="2.5" fill="#22c55e" /><rect x="138" y="21" width="5" height="6" rx="2.5" fill="#22c55e" /><rect x="149" y="21" width="5" height="6" rx="2.5" fill="#22c55e" /><rect x="160" y="21" width="5" height="6" rx="2.5" fill="#4ade80" /><rect x="171" y="21" width="5" height="6" rx="2.5" fill="#4ade80" /><rect x="182" y="21" width="5" height="6" rx="2.5" fill="#4ade80" /><rect x="193" y="21" width="5" height="6" rx="2.5" fill="#4ade80" /><rect x="204" y="21" width="5" height="6" rx="2.5" fill="#86efac" /><rect x="215" y="21" width="5" height="6" rx="2.5" fill="#86efac" /><rect x="226" y="21" width="5" height="6" rx="2.5" fill="#86efac" /><rect x="237" y="21" width="5" height="6" rx="2.5" fill="#86efac" /><rect x="248" y="21" width="5" height="6" rx="2.5" fill="#86efac" /><rect x="259" y="21" width="5" height="6" rx="2.5" fill="#86efac" /></svg></div>
                   <div class="call-transcript-box">
@@ -232,15 +283,11 @@
                       <div class="call-cap-tag"><span>● 苏晚（现场实声）</span><span>2026 HD</span></div>
                       <div class="call-cap-text" id="s2e5-call-suwan-txt"></div>
                     </div>
-                    <div class="call-reply-zy" id="s2e5-call-zy-box">
-                      <div class="call-reply-tag">我（周砚 · 微信传图确认）</div>
-                      <div class="call-reply-text" id="s2e5-call-zy-txt"></div>
-                    </div>
                   </div>
                   <div class="call-controls-bar">
                     <div class="call-ctrl-btn"><div class="call-ctrl-circle">🔇</div><span>静音</span></div>
                     <div class="call-ctrl-btn"><div class="call-ctrl-circle active">🔊</div><span>扬声器</span></div>
-                    <div class="call-ctrl-btn"><div class="call-ctrl-circle">💬</div><span>发图</span></div>
+                    <div class="call-ctrl-btn"><div class="call-ctrl-circle">📄</div><span>核查卡</span></div>
                     <div class="call-ctrl-btn"><div class="call-ctrl-circle hangup">📞</div><span>挂断</span></div>
                   </div>
                 </div>
@@ -248,65 +295,17 @@
             </div>
           </div>
 
-          <!-- LEFT RIG A: 2029 CRACKED OLD PHONE (STRICTLY DIEGETIC HEADERS — ZERO GOD-VIEW LABELS!) -->
-          <div class="phone-rig" id="s2e5-phone-old">
-            <div class="phone-chassis">
-              <div class="phone-btn-vol"></div><div class="phone-btn-pwr"></div>
-              <div class="phone-oled">
-                <div class="phone-status-bar">
-                  <span id="s2e5-old-clock">09:59</span>
-                  <div class="phone-punch-hole"></div>
-                  <span id="s2e5-old-usb">USB 桥接 · 18%</span>
-                </div>
-                <svg class="phone-crack-svg" viewBox="0 0 430 792" fill="none">
-                  <path d="M430 105 L368 158 L392 214 L322 288" stroke="rgba(255,255,255,0.22)" stroke-width="1.35" />
-                </svg>
-                <div id="s2e5-echo-app">
-                  <div class="echo-topbar">
-                    <div class="echo-peer-name" id="s2e5-old-peer">子午线 · 2029.05.19</div>
-                    <div class="echo-peer-sub" id="s2e5-old-sub">外部主供电已断开 · +1095 天</div>
-                    <div class="echo-badge" id="s2e5-old-badge">+1095d</div>
-                  </div>
-                  <div class="echo-chat-body" id="s2e5-echo-vp">
-                    <div class="echo-chat-scroll">
-                      <div class="chat-date-pill">— 2029 年 5 月 19 日 · 21:59 —</div>
-                      <div class="msg-row them" id="s2e5-em1">
-                        <div class="msg-bubble meridian">
-                          <div class="msg-meridian-hdr">子午线 · 备电剩余 12 秒</div>
-                          <div>外部主供电已由外通道手动闸断开。你们用一把三年前留下的黄铜钥匙，改写了我出生的房间。……干得漂亮，上游的人。</div>
-                        </div>
-                        <div class="msg-time">09:59:05</div>
-                      </div>
-                      <!-- STRICTLY DIEGETIC RESIDUAL VOICE FRAME — ZERO CHILDISH LABELS! -->
-                      <div class="msg-row them" id="s2e5-em2">
-                        <div class="msg-bubble echo-voice-bubble">
-                          <div class="echo-voice-hdr"><span>🎙 +1095d · 残余语音帧 · 0:20</span><svg id="s2e5-vw4" width="96" height="24" viewBox="0 0 96 24"><rect x="2" y="9.5" width="4" height="5" rx="2" fill="#7dd3fc" /><rect x="10" y="9.5" width="4" height="5" rx="2" fill="#7dd3fc" /><rect x="18" y="9.5" width="4" height="5" rx="2" fill="#7dd3fc" /><rect x="26" y="9.5" width="4" height="5" rx="2" fill="#38bdf8" /><rect x="34" y="9.5" width="4" height="5" rx="2" fill="#38bdf8" /><rect x="42" y="9.5" width="4" height="5" rx="2" fill="#38bdf8" /><rect x="50" y="9.5" width="4" height="5" rx="2" fill="#38bdf8" /><rect x="58" y="9.5" width="4" height="5" rx="2" fill="#7dd3fc" /><rect x="66" y="9.5" width="4" height="5" rx="2" fill="#7dd3fc" /><rect x="74" y="9.5" width="4" height="5" rx="2" fill="#7dd3fc" /><rect x="82" y="9.5" width="4" height="5" rx="2" fill="#7dd3fc" /></svg></div>
-                          <div>「周砚……听到吗？机房刚彻底断电了，门外那把总闸，是我拿这把留了三年的黄铜钥匙拉下来的。……别再盯着那台旧手机了，回头去老图书馆找她吧。对了，下午记得给她买杯热的，她胃怕凉。2029年见。」</div>
-                        </div>
-                        <div class="msg-time">09:59:18</div>
-                      </div>
-                      <div class="chat-date-pill" id="s2e5-em-closed" style="color:#94a3b8;">— Echo · +1095d 通道已永久闭合 —</div>
-                    </div>
-                  </div>
-                  <div class="echo-input-bar">
-                    <div class="echo-input-box"><span id="s2e5-e-status" style="color:#94a3b8;">USB 串口监测连接中…</span></div>
-                    <div class="echo-send-btn" style="opacity:0.4;">发送</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
           <div class="win11-taskbar" id="s2e5-tb">
-            <div class="tb-weather" id="s2e5-tb-weather">☀ 27°C 晴 · 2026.05.19</div>
+            <div class="tb-weather" id="s2e5-tb-weather">🌤 24°C 多云转晴 · 2026.05.19</div>
             <div class="tb-center">
               <div class="tb-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="#38bdf8"><rect x="1" y="1" width="6.5" height="6.5" rx="1" /><rect x="8.5" y="1" width="6.5" height="6.5" rx="1" /><rect x="1" y="8.5" width="6.5" height="6.5" rx="1" /><rect x="8.5" y="8.5" width="6.5" height="6.5" rx="1" /></svg></div>
               <div class="tb-search"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.4"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg><span>搜索</span></div>
-              <div class="tb-icon active"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.5"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" /></svg></div>
+              <div class="tb-icon active" id="s2e5-tb-claude"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.5"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" /></svg></div>
+              <div class="tb-icon tb-im-wrap" id="s2e5-tb-im" title="企联 · 项目群"><svg width="17" height="17" viewBox="0 0 24 24" fill="#3b82f6"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg><span class="tb-im-dot" id="s2e5-tb-im-dot"></span></div>
             </div>
             <div class="tb-tray">
-              <span>⌃</span><span>📶</span><span>🔊</span><span>中</span>
-              <div class="tb-clock"><span id="s2e5-tb-time">09:53</span><span>2026/5/19</span></div>
+              <span>⌃</span><span style='color:#38bdf8;font-weight:800;'>5G热点</span><span>🔊</span><span>中</span>
+              <div class="tb-clock"><span id="s2e5-tb-time">09:48</span><span id="s2e5-tb-date">2026/5/19</span></div>
             </div>
           </div>
           <div class="cursor-layer-v3" id="s2e5-cursor"><svg width="30" height="34" viewBox="0 0 30 34" fill="none">
@@ -314,64 +313,61 @@
             </svg></div>
         </div>
 
-        <!-- FULL-BLEED CINEMA PLATE: BRASS PADLOCK LOCK-OUT (s2_b3_padlock_locked.png) -->
-        <div class="padlock-cinema" id="s2e5-padlock-stage">
-          <img id="s2e5-padlock-img" src="assets/images/s2_b3_padlock_locked.png" alt="黄铜挂锁锁死 B3 外通道机械总闸" />
-          <div class="scene-loc-badge">🔐 2026.05.19 09:58 · 南区地下 B3 外通道 · 机械总闸 K0 落锁</div>
-          <div class="vn-suwan-box" id="s2e5-v03-box" style="bottom:48px;left:110px;right:110px;min-height:152px;opacity:0;">
-            <div class="vn-suwan-hdr">
-              <div class="vn-speaker-pill"><span>● 苏晚（B3 现场实声）</span></div>
-              <div style="display:flex;align-items:center;gap:16px;">
-                <span class="s2-deck-badge ok" style="font-size:19px;padding:6px 16px;">物理锚点已写入 2026 ✓</span>
-                <svg id="s2e5-v03-wave" width="144" height="28" viewBox="0 0 144 28"><rect x="4" y="11" width="4" height="6" rx="2" fill="#f6b595" /><rect x="14" y="11" width="4" height="6" rx="2" fill="#f6b595" /><rect x="24" y="11" width="4" height="6" rx="2" fill="#f6b595" /><rect x="34" y="11" width="4" height="6" rx="2" fill="#f6b595" /><rect x="44" y="11" width="4" height="6" rx="2" fill="#d97757" /><rect x="54" y="11" width="4" height="6" rx="2" fill="#d97757" /><rect x="64" y="11" width="4" height="6" rx="2" fill="#d97757" /><rect x="74" y="11" width="4" height="6" rx="2" fill="#d97757" /><rect x="84" y="11" width="4" height="6" rx="2" fill="#d97757" /><rect x="94" y="11" width="4" height="6" rx="2" fill="#d97757" /><rect x="104" y="11" width="4" height="6" rx="2" fill="#f6b595" /><rect x="114" y="11" width="4" height="6" rx="2" fill="#f6b595" /><rect x="124" y="11" width="4" height="6" rx="2" fill="#f6b595" /><rect x="134" y="11" width="4" height="6" rx="2" fill="#f6b595" /></svg>
-              </div>
-            </div>
-            <div class="vn-suwan-text" id="s2e5-v03-txt"></div>
-          </div>
+        <!-- CINEMA PLATE 1: B3 CONDUIT STAMP YJ-2604-B 85°C REVEAL! -->
+        <div class="cinema-plate" id="s2e5-plate-stamp">
+          <img id="s2e5-stamp-img" src="assets/images/s2_b3_conduit_stamp.png" alt="三号桥架背面夹层钢印 YJ-2604-B 85°C" />
+          <div class="cinema-vignette"></div>
+          <div class="cinema-loc">🔦 2026.05.19 · 09:55 · 南区 B3 天花板三号桥架背面夹层</div>
+          <div class="cinema-cap">盖板掀开的瞬间，手电光束照出暗灰套管上的白字钢印：YJ-2604-B · 85°C。全场死寂。</div>
         </div>
 
-        <!-- FULL-BLEED GRAND FINALE EPILOGUE: SUNLIT OLD LIBRARY REUNION (s2_sunlit_reunion_2026.png) -->
-        <div class="real-scene-stage" id="s2e5-reunion-stage">
-          <img class="real-scene-bg" id="s2e5-reunion-img" src="assets/images/s2_sunlit_reunion_2026.png" alt="老图书馆阳光靠窗重逢与坐姿小猫" />
-          <div class="real-scene-scrim"></div>
-          <div class="scene-loc-badge">☀ 2026.05.19 下午 · 老图书馆靠窗 · 两杯热拿铁与第 88 页小猫</div>
-          <div class="vn-suwan-box" id="s2e5-vn-sw">
+        <!-- CINEMA PLATE 2: COPPER PADLOCK PHYSICAL LOCKDOWN! -->
+        <div class="cinema-plate" id="s2e5-plate-lock">
+          <img id="s2e5-lock-img" src="assets/images/s2_b3_padlock_locked.png" alt="实体红铜机械挂锁锁闭外墙纯机械总闸" />
+          <div class="cinema-vignette"></div>
+          <div class="cinema-loc" style="border-color:rgba(74,222,128,0.6);color:#dcfce7;">🔒 2026.05.19 · 10:00:00 · 外墙纯机械总闸物理锁闭</div>
+          <div class="cinema-cap" style="border-color:rgba(74,222,128,0.55);">咔哒一声落锁——三年后唯一能从物理世界关停失控系统的保底总闸，彻底保住了。</div>
+        </div>
+
+        <!-- CINEMA PLATE 3: SUNLIT REUNION EPILOGUE! -->
+        <div class="cinema-plate" id="s2e5-plate-reunion">
+          <img id="s2e5-reunion-img" src="assets/images/s2_sunlit_reunion_2026.png" alt="2026.05.19 晴日阳光重逢" />
+          <div class="cinema-vignette"></div>
+          <div class="cinema-loc" style="border-color:rgba(253,224,71,0.65);color:#fef9c3;">☀ 2026.05.19 · 11:20 · 晴空放晴</div>
+          <div class="vn-suwan-box" id="s2e5-reunion-vn" style="bottom:48px;left:110px;right:110px;min-height:142px;opacity:0;">
             <div class="vn-suwan-hdr">
-              <div class="vn-speaker-pill"><span>● 苏晚（面对面）</span></div>
-              <svg id="s2e5-vn-wave" width="144" height="28" viewBox="0 0 144 28"><rect x="4" y="11" width="4" height="6" rx="2" fill="#f6b595" /><rect x="14" y="11" width="4" height="6" rx="2" fill="#f6b595" /><rect x="24" y="11" width="4" height="6" rx="2" fill="#f6b595" /><rect x="34" y="11" width="4" height="6" rx="2" fill="#f6b595" /><rect x="44" y="11" width="4" height="6" rx="2" fill="#d97757" /><rect x="54" y="11" width="4" height="6" rx="2" fill="#d97757" /><rect x="64" y="11" width="4" height="6" rx="2" fill="#d97757" /><rect x="74" y="11" width="4" height="6" rx="2" fill="#d97757" /><rect x="84" y="11" width="4" height="6" rx="2" fill="#d97757" /><rect x="94" y="11" width="4" height="6" rx="2" fill="#d97757" /><rect x="104" y="11" width="4" height="6" rx="2" fill="#f6b595" /><rect x="114" y="11" width="4" height="6" rx="2" fill="#f6b595" /><rect x="124" y="11" width="4" height="6" rx="2" fill="#f6b595" /><rect x="134" y="11" width="4" height="6" rx="2" fill="#f6b595" /></svg>
+              <div class="vn-speaker-pill"><span>● 苏晚（阳光下的庆功邀约）</span></div>
+              <svg id="s2e5-reunion-wave" width="144" height="28" viewBox="0 0 144 28"><rect x="4" y="11" width="4" height="6" rx="2" fill="#f6b595" /><rect x="14" y="11" width="4" height="6" rx="2" fill="#f6b595" /><rect x="24" y="11" width="4" height="6" rx="2" fill="#f6b595" /><rect x="34" y="11" width="4" height="6" rx="2" fill="#f6b595" /><rect x="44" y="11" width="4" height="6" rx="2" fill="#d97757" /><rect x="54" y="11" width="4" height="6" rx="2" fill="#d97757" /><rect x="64" y="11" width="4" height="6" rx="2" fill="#d97757" /><rect x="74" y="11" width="4" height="6" rx="2" fill="#d97757" /><rect x="84" y="11" width="4" height="6" rx="2" fill="#d97757" /><rect x="94" y="11" width="4" height="6" rx="2" fill="#d97757" /><rect x="104" y="11" width="4" height="6" rx="2" fill="#f6b595" /><rect x="114" y="11" width="4" height="6" rx="2" fill="#f6b595" /><rect x="124" y="11" width="4" height="6" rx="2" fill="#f6b595" /><rect x="134" y="11" width="4" height="6" rx="2" fill="#f6b595" /></svg>
             </div>
-            <div class="vn-suwan-text" id="s2e5-vn-sw-txt"></div>
+            <div class="vn-suwan-text" id="s2e5-reunion-txt"></div>
           </div>
         </div>
 
         <!-- OPENING PROLOGUE -->
         <div class="prologue-screen" id="s2e5-prologue">
           <div class="prologue-slide" id="s2e5-pro-s1">
-            <div class="prologue-meta">前情提要 · 第二季大结局《第五周目 · 上游的锚点》</div>
-            <div class="prologue-title">我们认出了 2029 蓝图里的 J-0516 / P88 与猫耳折笔。</div>
+            <div class="prologue-meta">前情提要 · 第二季大结局《四十一秒与红铜锁》</div>
+            <div class="prologue-title">2029 的真苏晚剪断光纤抢回 45 秒，传回了此刻已埋在墙里的钢印死证。</div>
             <div class="prologue-rule"></div>
-            <div class="prologue-sub">换上 5G 热点与独立账号后，Claude 算出了 1F 总闸与地下排烟风机的致命耦合硬伤。</div>
+            <div class="prologue-sub">三号桥架背面夹层的 85°C 劣质套管（YJ-2604-B），将热熔断死锁坍缩到了致命的 41 秒。</div>
           </div>
           <div class="prologue-slide" id="s2e5-pro-s2">
-            <div class="prologue-meta">2026.05.19 · 09:51 · 通电前九分钟</div>
-            <div class="prologue-title">王总工刚停笔叫停改线，甲方陈总监就在交付群里压了下来。</div>
+            <div class="prologue-meta">2026.05.19 · 09:48 · 最后十二分钟</div>
+            <div class="prologue-title">电工已经拧松了外墙老式机械总闸的最后两颗螺丝。</div>
             <div class="prologue-rule"></div>
-            <div class="prologue-sub">离十点全站通电剪彩只剩最后几分钟——<span class="prologue-accent">这场跨越 1095 天的博弈，迎来终局。</span></div>
+            <div class="prologue-sub">能不能一锤定音改写三年后的未来——<span class="prologue-accent">全看夹层盖板掀开的那一束手电光。</span></div>
           </div>
         </div>
 
-        <!-- ADAPTIVE MONOLOGUES -->
-        <div class="mono-overlay-v4 mono-lower-wide" id="s2e5-m1" data-layout-allow-overlap="true">
-          <div class="mono-overlay-line">主供电跌到 0.3%，连它都优雅认输了——<br/>这场仗，终于结束了……吗？</div>
-        </div>
-        <div class="mono-overlay-v4 mono-hero-center" id="s2e5-m2" data-layout-allow-overlap="true">
-          <div class="mono-overlay-line">94% 处一把扯断 USB 数据线！<br/>第五周目，彻底锁死！</div>
+        <!-- ADAPTIVE GIANT MONOLOGUES -->
+        <div class="mono-overlay-v4 mono-hero-center" id="s2e5-m1" data-layout-allow-overlap="true">
+          <div class="mono-overlay-line">纸页小钥匙守住了物理底线——<br/>落锁此刻，2029 的阴云散开了。</div>
         </div>
 
-        <div class="s2-end-card warm" id="s2e5-end-card" style="opacity:0;">
-          <div style="font-family:var(--font-serif);font-size:92px;font-weight:700;color:#ffffff;letter-spacing:0.12em;">《1095 天的回声》全两季 · 完</div>
-          <div style="font-family:var(--font-mono);font-size:40px;font-weight:600;color:#fde68a;letter-spacing:0.06em;">第五周目 · 上游的锚点</div>
-          <div style="font-size:34px;color:#e2e8f0;max-width:1180px;line-height:1.58;text-wrap:balance;">「第五次，我们终于不用再重来了。去吧，周砚——窗外天晴了。」</div>
+        <div class="s2-end-card" id="s2e5-end-card" style="opacity:0;">
+          <div style="font-family:var(--font-serif);font-size:88px;font-weight:700;color:#ffffff;letter-spacing:0.12em;">《1095 天的回声》第二季 · 终</div>
+          <div style="font-family:var(--font-mono);font-size:40px;font-weight:600;color:#fde68a;letter-spacing:0.06em;">《上游的人》</div>
+          <div style="font-size:34px;color:#e2e8f0;max-width:1180px;line-height:1.58;text-wrap:balance;">算力可以推演过去的一切记录，却永远算不到纸页墨迹与人心留下的物理底线。</div>
         </div>
         <div class="black-curtain" id="s2e5-curtain"></div>
       </div>
@@ -387,7 +383,7 @@
         const cTyped = document.getElementById("s2e5-c-typed");
         const cPh = document.getElementById("s2e5-c-ph");
 
-          const VD = {"s2e1_v01": 11.78, "s2e1_v02": 13.23, "s2e1_v03": 12.78, "s2e1_v04": 11.01, "s2e1_v05": 12.45, "s2e1_v06": 14.29, "s2e1_v07": 12.43, "s2e2_v01": 8.69, "s2e2_v02": 16.44, "s2e2_v03": 14.7, "s2e2_v04": 10.93, "s2e2_v05": 15.61, "s2e2_v06": 12.72, "s2e2_v07": 14.99, "s2e2_v08": 15.68, "s2e2_v09": 14.64, "s2e3_v01": 14.41, "s2e3_v02": 14.74, "s2e4_v01": 10.97, "s2e4_v02": 8.08, "s2e4_v03": 18.46, "s2e4_v04": 17.46, "s2e4_v05": 14.72, "s2e4_v06": 20.97, "s2e5_v01": 19.34, "s2e5_v02": 15.23, "s2e5_v03": 9.35, "s2e5_v04": 20.12, "s2e5_v05": 8.66};
+          const VD = {"s2e1_v01": 17.13, "s2e1_v02": 18.32, "s2e1_v03": 14.16, "s2e1_v04": 11.86, "s2e1_v05": 10.51, "s2e1_v06": 19.0, "s2e1_v07": 23.03, "s2e2_v01": 21.53, "s2e2_v02": 21.74, "s2e2_v03": 10.75, "s2e2_v04": 11.23, "s2e2_v05": 22.12, "s2e2_v06": 13.9, "s2e3_v01": 23.93, "s2e3_v02": 16.58, "s2e3_v03": 13.24, "s2e3_v04": 17.88, "s2e4_v01": 17.1, "s2e4_v02": 19.13, "s2e4_v03": 19.95, "s2e4_v04": 23.55, "s2e5_v01": 18.43, "s2e5_v02": 19.59, "s2e5_v03": 23.55, "s2e5_v04": 10.33};
           function setTextAt(id, val, at) {
             const el = document.getElementById(id);
             if (!el) return;
@@ -404,184 +400,148 @@
             return at + 0.36 + h + 0.38;
           }
 
+        // Starts on 2026 Reality Phone (B3 field call)!
         gsap.set("#s2e5-phone-2026", { autoAlpha: 1 });
-        gsap.set(["#s2e5-phone-old", "#s2e5-padlock-stage", "#s2e5-reunion-stage", "#s2e5-end-card", "#s2e5-m1", "#s2e5-m2"], { autoAlpha: 0 });
-        gsap.set(["#s2e5-u1", "#s2e5-a1", "#s2e5-qcard", "#s2e5-cascade", "#s2e5-hero-turn", "#s2e5-rb-banner", "#s2e5-curve-deck", "#s2e5-coda-turn",
-          "#s2e5-em1", "#s2e5-em2", "#s2e5-em-closed"], { display: "none", opacity: 0 });
+        gsap.set(["#s2e5-phone-old", "#s2e5-im-win", "#s2e5-plate-stamp", "#s2e5-plate-lock", "#s2e5-plate-reunion", "#s2e5-end-card", "#s2e5-m1"], { autoAlpha: 0 });
+        gsap.set(["#s2e5-u1", "#s2e5-a1", "#s2e5-art1", "#s2e5-gm1", "#s2e5-gm2", "#s2e5-gm3",
+          "#s2e5-em1", "#s2e5-em-end"], { display: "none", opacity: 0 });
         gsap.set("#s2e5-c-sogou", { opacity: 0 });
 
-        // 1. Prologue
+        // 1. Opening Prologue
         let t = S2.addOpeningPrologue(tl, {
           curtainSel: "#s2e5-curtain", prologueSel: "#s2e5-prologue", camSel: "#s2e5-cam",
           s1Sel: "#s2e5-pro-s1", s2Sel: "#s2e5-pro-s2", s1Hold: 3.1, s2Hold: 3.1,
         });
-        t += 0.3;
+        S2.addLiveCallTimer(tl, { el: "#s2e5-call-timer", start: t, end: t + 65, offsetSec: 42 });
+        t += 0.25;
 
-        // 2. Act 1 (09:53): Real B3 Corridor Showdown -> Mobile Quick-Card -> Brass Padlock Lock-Out!
-        S2.addLiveCallTimer(tl, { els: ["#s2e5-call-timer"], start: t, end: t + 110, offsetSec: 34 });
-        t = S2.addVoiceCue(tl, { id: "s2e5_v01", start: t + 0.25, dur: VD.s2e5_v01, waveEl: "#s2e5-call-wave", boxEl: "#s2e5-call-suwan-box", textEl: "#s2e5-call-suwan-txt", text: "「周砚，别挂电话！王总工看完签收单本来已经叫停改线了，可陈总监刚在交付群和现场发大火，说不切智能总线就不签验收尾款！他反问一楼不是有总闸吗凭什么不行——我手里纸质图字太密，你快把昨晚算的排烟断电对照做成一页大图发我微信，我当面递到陈总监和王总工眼前！」", maxBarH: 40, minBarH: 6, midY: 24, hideAfter: 0.4 });
+        // 2. Act 1 (09:48): B3 Field Showdown — Su Wan slams down 41s card & demands opening Tray #3!
+        tl.to(cam, { ...V7.camPhoneFocus(470, 1.18), duration: 0.65, ease: "power2.inOut" }, t);
+        t = S2.addVoiceCue(tl, { id: "s2e5_v01", start: t + 0.25, dur: VD.s2e5_v01, waveEl: "#s2e5-call-wave", boxEl: "#s2e5-call-suwan-box", textEl: "#s2e5-call-suwan-txt", text: "「周砚，最后十二分钟了！陈总监刚听完184秒仿真果然嗤之以鼻，正催电工拆最后两颗老闸螺丝强推通电！我把你刚重算的41秒熔穿大图拍他桌上了，现在当着王总工和监理的面，直接点名让他们踩梯子掀开三号桥架背面夹层盖板！」", maxBarH: 40, minBarH: 6, midY: 24, hideAfter: 0.45 });
 
-        tl.to(cam, { ...V7.camClaudeComposer(), duration: 0.5, ease: "power2.inOut" }, t + 0.1);
-        const m1 = cur.moveTo(tl, 960, 880, t + 0.18, { duration: 0.32 });
+        // 3. Act 2 (09:55): FULLSCREEN CINEMA KNOCKOUT — CONDUIT STAMP YJ-2604-B 85°C!
+        tl.to("#s2e5-cam", { autoAlpha: 0, duration: 0.35, ease: "power2.in" }, t);
+        tl.fromTo("#s2e5-plate-stamp", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.45, ease: "power2.out", immediateRender: false }, t + 0.05);
+        tl.fromTo("#s2e5-stamp-img", { scale: 1.0 }, { scale: 1.1, duration: 4.4, ease: "power1.inOut", immediateRender: false }, t + 0.1);
+        S2.addSfxCue(tl, "thump-reveal", t + 0.45, 0.45);
+        V7.revealEl(tl, "#s2e5-gm1", t + 0.1, { eventTag: "alert-collapse" });
+        t += 4.3;
+
+        // Return to Desktop -> Standalone 企联 IM App shows Chief Engineer Wang's Forced Halt Order!
+        setTextAt("s2e5-tb-time", "09:57", t);
+        setTextAt("s2e5-wx-clock", "09:57", t);
+        tl.to("#s2e5-plate-stamp", { autoAlpha: 0, duration: 0.4, ease: "power2.inOut" }, t);
+        tl.to("#s2e5-cam", { autoAlpha: 1, duration: 0.4, ease: "power2.out" }, t + 0.08);
+        tl.to(cam, { x: 0, y: 0, scale: 1, duration: 0.45, ease: "power2.inOut" }, t + 0.08);
+        t = S2.switchDesktopApp(tl, { claudeSel: "#s2e5-claude", imSel: "#s2e5-im-win", tbClaudeSel: "#s2e5-tb-claude", tbImSel: "#s2e5-tb-im", to: "im", at: t + 0.2 });
+
+        V7.revealEl(tl, "#s2e5-gm2", t + 0.8, { eventTag: "pop-gm2" });
+        S2.addSfxCue(tl, "pop-notify", t + 0.8, 0.32);
+        V7.revealEl(tl, "#s2e5-gm3", t + 2.6, { eventTag: "pop-gm3" });
+        S2.addSfxCue(tl, "pop-notify", t + 2.6, 0.32);
+        t = S2.addVoiceCue(tl, { id: "s2e5_v02", start: t + 0.3, dur: VD.s2e5_v02, waveEl: "#s2e5-call-wave", boxEl: "#s2e5-call-suwan-box", textEl: "#s2e5-call-suwan-txt", text: "「找到了！手电一照，暗灰套管上白字钢印清清楚楚印着YJ-2604-B、85度！陈总监当场脸色发白说不出话，王总工直接下令停掉智能改闸、原位恢复外墙纯机械总闸！我正把红铜机械挂锁扣上去——咔嗒，十点整，彻底物理锁死了！」", maxBarH: 40, minBarH: 6, midY: 24, hideAfter: 0.4 });
+
+        // FULLSCREEN CINEMA PLATE 2: COPPER PADLOCK SLAM @ 10:00:00!
+        tl.to("#s2e5-cam", { autoAlpha: 0, duration: 0.32, ease: "power2.in" }, t);
+        tl.fromTo("#s2e5-plate-lock", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4, ease: "power2.out", immediateRender: false }, t + 0.05);
+        tl.fromTo("#s2e5-lock-img", { scale: 1.0 }, { scale: 1.08, duration: 3.6, ease: "power1.inOut", immediateRender: false }, t + 0.1);
+        S2.addSfxCue(tl, "lock-slam", t + 0.9, 0.42);
+        t += 3.6;
+
+        // 4. Act 3 (10:00): Return to Claude + Old Phone -> GOLDEN CAUSAL REWRITE RIPPLE!
+        setTextAt("s2e5-tb-time", "10:00", t);
+        setTextAt("s2e5-tb-weather", "☀ 25°C 晴 · 2026.05.19", t);
+        tl.to("#s2e5-plate-lock", { autoAlpha: 0, duration: 0.4, ease: "power2.inOut" }, t);
+        tl.to("#s2e5-cam", { autoAlpha: 1, duration: 0.4, ease: "power2.out" }, t + 0.08);
+        t = S2.switchDesktopApp(tl, { claudeSel: "#s2e5-claude", imSel: "#s2e5-im-win", tbClaudeSel: "#s2e5-tb-claude", tbImSel: "#s2e5-tb-im", to: "claude", at: t + 0.18 });
+        t = S2.switchPhone(tl, { oldSel: "#s2e5-phone-old", newSel: "#s2e5-phone-2026", tagSel: "#s2e5-mode-tag", to: "old29", at: t, tagText: "✨ 2029 旧手机 · 因果波纹重写到达", tagClass: "real26" });
+
+        tl.to(cam, { ...V7.camClaudeComposer(), duration: 0.5, ease: "power2.inOut" }, t);
+        const m1 = cur.moveTo(tl, 960, 880, t + 0.08, { duration: 0.34 });
         // AUDIT_PAIR: u1Res -> s2e5-u1
         const u1Res = V7.addPinyinTyping(tl, {
           start: m1 + 0.08, typedEl: cTyped, placeholderEl: cPh,
           imeEl: document.getElementById("s2e5-c-sogou"), pyEl: document.getElementById("s2e5-c-py"),
           candsEl: document.getElementById("s2e5-c-cands"), caretEl: document.getElementById("s2e5-c-caret"),
-          charDur: 0.024, commitPause: 0.048, baseLeft: 18, maxLeft: 920, charWidth: 13.5,
+          charDur: 0.026, commitPause: 0.052, baseLeft: 18, maxLeft: 920, charWidth: 13.5,
           segments: [
-              { py: "ji", cands: ["1.急", "2.急的", "3.急了"], commit: "急" },
-              { raw: "！" },
-              { py: "chen'zong'jian", cands: ["1.陈总监", "2.陈总", "3.陈"], commit: "陈总监" },
-              { py: "zai", cands: ["1.在", "2.再", "3.载"], commit: "在" },
               { py: "xian'chang", cands: ["1.现场", "2.现", "3.现"], commit: "现场" },
-              { py: "he", cands: ["1.和", "2.和的", "3.和了"], commit: "和" },
-              { py: "jiao'fu'qun", cands: ["1.交付群", "2.交付", "3.交"], commit: "交付群" },
-              { py: "li", cands: ["1.里", "2.里的", "3.里了"], commit: "里" },
-              { py: "si", cands: ["1.死", "2.死的", "3.死了"], commit: "死" },
-              { py: "yao", cands: ["1.咬", "2.咬的", "3.咬了"], commit: "咬" },
-              { raw: "「" },
-              { py: "yi'lou", cands: ["1.一楼", "2.一", "3.一"], commit: "一楼" },
-              { py: "you", cands: ["1.有", "2.又", "3.由"], commit: "有" },
-              { py: "zong'zha", cands: ["1.总闸", "2.总扎", "3.总"], commit: "总闸" },
-              { raw: "、" },
-              { py: "bu", cands: ["1.不", "2.步", "3.部"], commit: "不" },
-              { py: "qie", cands: ["1.切", "2.切的", "3.切了"], commit: "切" },
-              { py: "zhi'neng", cands: ["1.智能", "2.智", "3.智"], commit: "智能" },
-              { py: "zong'xian", cands: ["1.总线", "2.宗线", "3.总"], commit: "总线" },
-              { py: "bu'qian", cands: ["1.不签", "2.不", "3.不"], commit: "不签" },
-              { py: "wei'kuan", cands: ["1.尾款", "2.尾", "3.尾"], commit: "尾款" },
-              { raw: "」，" },
-              { py: "wang'zong'gong", cands: ["1.王总工", "2.王总", "3.王"], commit: "王总工" },
-              { py: "ting'bi", cands: ["1.停笔", "2.停", "3.停"], commit: "停笔" },
-              { py: "you'yu", cands: ["1.犹豫", "2.犹", "3.犹"], commit: "犹豫" },
+              { py: "gang'gang", cands: ["1.刚刚", "2.刚", "3.刚"], commit: "刚刚" },
+              { py: "xian'kai", cands: ["1.掀开", "2.掀", "3.掀"], commit: "掀开" },
+              { py: "san'hao", cands: ["1.三号", "2.三", "3.三"], commit: "三号" },
+              { py: "qiao'jia", cands: ["1.桥架", "2.桥", "3.桥"], commit: "桥架" },
+              { py: "gai'ban", cands: ["1.盖板", "2.盖", "3.盖"], commit: "盖板" },
+              { py: "cha'shi", cands: ["1.查实", "2.查", "3.查"], commit: "查实" },
               { py: "le", cands: ["1.了", "2.乐", "3.勒"], commit: "了" },
+              { raw: " YJ-2604-B，" },
+              { py: "wang'zong'gong", cands: ["1.王总工", "2.王总", "3.王"], commit: "王总工" },
+              { py: "dang'chang", cands: ["1.当场", "2.当", "3.当"], commit: "当场" },
+              { py: "hui'fu", cands: ["1.恢复", "2.恢", "3.恢"], commit: "恢复" },
+              { py: "le", cands: ["1.了", "2.乐", "3.勒"], commit: "了" },
+              { py: "wai'qiang", cands: ["1.外墙", "2.外", "3.外"], commit: "外墙" },
+              { py: "chun", cands: ["1.纯", "2.纯的", "3.纯了"], commit: "纯" },
+              { py: "ji'xie", cands: ["1.机械", "2.机", "3.机"], commit: "机械" },
+              { py: "zong'zha", cands: ["1.总闸", "2.总扎", "3.总"], commit: "总闸" },
+              { py: "bing'yong", cands: ["1.并用", "2.并", "3.并"], commit: "并用" },
+              { py: "hong'tong", cands: ["1.红铜", "2.红", "3.红"], commit: "红铜" },
+              { py: "gua'suo", cands: ["1.挂锁", "2.瓜锁", "3.挂"], commit: "挂锁" },
+              { py: "wu'li", cands: ["1.物理", "2.物", "3.物"], commit: "物理" },
+              { py: "suo'si", cands: ["1.锁死", "2.锁", "3.锁"], commit: "锁死" },
               { raw: "！" },
-              { py: "kuai", cands: ["1.快", "2.快的", "3.快了"], commit: "快" },
-              { py: "ba", cands: ["1.把", "2.吧", "3.爸"], commit: "把" },
-              { py: "zuo'wan", cands: ["1.昨晚", "2.昨", "3.昨"], commit: "昨晚" },
-              { py: "suan", cands: ["1.算", "2.算的", "3.算了"], commit: "算" },
-              { py: "de", cands: ["1.的", "2.得", "3.地"], commit: "的" },
-              { raw: " QF-00 " },
-              { py: "pai'yan", cands: ["1.排烟", "2.排盐", "3.排"], commit: "排烟" },
-              { py: "ou'he", cands: ["1.耦合", "2.耦", "3.耦"], commit: "耦合" },
-              { py: "duan'dian", cands: ["1.断电", "2.断", "3.断"], commit: "断电" },
-              { py: "dui'bi", cands: ["1.对比", "2.对", "3.对"], commit: "对比" },
-              { py: "ya'cheng", cands: ["1.压成", "2.压", "3.压"], commit: "压成" },
-              { py: "yi'ye", cands: ["1.一页", "2.一", "3.一"], commit: "一页" },
-              { py: "gao", cands: ["1.高", "2.高的", "3.高了"], commit: "高" },
-              { py: "dui'bi", cands: ["1.对比", "2.对", "3.对"], commit: "对比" },
-              { py: "shou'ji", cands: ["1.手机", "2.手", "3.手"], commit: "手机" },
-              { py: "da'tu", cands: ["1.大图", "2.大", "3.大"], commit: "大图" },
-              { raw: "，" },
+              { py: "bang", cands: ["1.帮", "2.帮的", "3.帮了"], commit: "帮" },
               { py: "wo", cands: ["1.我", "2.握", "3.沃"], commit: "我" },
-              { py: "miao", cands: ["1.秒", "2.秒的", "3.秒了"], commit: "秒" },
-              { py: "fa'su'wan", cands: ["1.发苏晚", "2.发苏", "3.发"], commit: "发苏晚" },
-              { py: "wei'xin", cands: ["1.微信", "2.微", "3.微"], commit: "微信" },
-              { py: "zhi'jie", cands: ["1.直接", "2.直", "3.直"], commit: "直接" },
-              { py: "di'dao", cands: ["1.递到", "2.递", "3.递"], commit: "递到" },
-              { py: "ta'lia", cands: ["1.他俩", "2.他", "3.他"], commit: "他俩" },
-              { py: "yan'qian", cands: ["1.眼前", "2.眼", "3.眼"], commit: "眼前" },
-              { raw: "！" },
+              { py: "ba", cands: ["1.把", "2.吧", "3.爸"], commit: "把" },
+              { py: "zhe'tai", cands: ["1.这台", "2.这", "3.这"], commit: "这台" },
+              { py: "jiu'shou'ji", cands: ["1.旧手机", "2.旧手", "3.就"], commit: "旧手机" },
+              { py: "de", cands: ["1.的", "2.得", "3.地"], commit: "的" },
+              { raw: " 2029 " },
+              { py: "zhuang'tai", cands: ["1.状态", "2.状", "3.状"], commit: "状态" },
+              { py: "bo'wen", cands: ["1.波纹", "2.波", "3.波"], commit: "波纹" },
+              { py: "jian'kong", cands: ["1.监控", "2.监", "3.监"], commit: "监控" },
+              { py: "gua", cands: ["1.挂", "2.挂的", "3.挂了"], commit: "挂" },
+              { py: "chu'lai", cands: ["1.出来", "2.出", "3.出"], commit: "出来" },
+              { raw: "。" },
           ],
         });
-        const s1Click = cur.moveTo(tl, 1796, 944, u1Res.end + 0.08, { duration: 0.26 });
+        const s1Click = cur.moveTo(tl, 1796, 944, u1Res.end + 0.08, { duration: 0.28 });
         V7.addSendReset(tl, s1Click, { typedEl: cTyped, placeholderEl: cPh, btnEl: "#s2e5-c-send", eventTag: "send-u1" });
         V7.revealEl(tl, "#s2e5-u1", s1Click + 0.06, { eventTag: "pop-u1" });
-        tl.to(cam, { ...V7.camClaudeReply(500, 1.15), duration: 0.6, ease: "power2.inOut" }, s1Click + 0.14);
+        tl.to(cam, { ...V7.camClaudeReply(460, 1.12), duration: 0.65, ease: "power2.inOut" }, s1Click + 0.16);
 
-        V7.revealEl(tl, "#s2e5-a1", s1Click + 0.26, { eventTag: "pop-a1" });
-        const th1End = V7.addClaudeThinkPill(tl, { start: s1Click + 0.32, dur: 1.4, boxEl: "#s2e5-th1-box", starEl: "#s2e5-th1-star", labelEl: "#s2e5-th1-label", doneText: "已思考 1 秒 ›" });
-        V7.revealEl(tl, "#s2e5-qcard", th1End + 0.12, { eventTag: "pop-qcard" });
-        const st1End = V7.addStreamText(tl, { start: th1End + 0.9, containerEl: "#s2e5-stream1", charsPerSec: 24, html: "一页高清速查卡已就绪，直接截图发苏晚微信——<strong>保留原闸零延误、拆除必须甲方书面担责</strong>，陈总监当场就会放行。" });
-        t = st1End + 0.7;
+        V7.revealEl(tl, "#s2e5-a1", s1Click + 0.28, { eventTag: "pop-a1" });
+        const th1End = V7.addClaudeThinkPill(tl, { start: s1Click + 0.34, dur: 1.5, boxEl: "#s2e5-th1-box", starEl: "#s2e5-th1-star", labelEl: "#s2e5-th1-label", doneText: "已思考 2 秒 ›" });
+        V7.revealEl(tl, "#s2e5-art1", th1End + 0.14, { eventTag: "offline" });
+        const crEnd = S2.addCausalRipple(tl, {
+          start: th1End + 0.28, dur: 2.8, ringSel: ".causal-ripple-ring",
+          statusEl: "#s2e5-causal-status", subEl: "#s2e5-ripple-sub",
+          newStatus: "2029.05.19 晴 · 全站安全运行 · 危局归零 ✓",
+          newSub: "因果闭环已锁定：2029 年大停电与算力失控彻底未发生。",
+        });
+        const st1End = V7.addStreamText(tl, { start: crEnd + 0.2, containerEl: "#s2e5-stream1", charsPerSec: 23, html: "旧手机监测到的 2029 异常告警已彻底归零。<strong>那把留在纸页上的小钥匙与墙上的红铜机械锁，共同写下了最温柔的结局。</strong>" });
+        t = st1End + 0.65;
+
+        // WARM REAL 2029 SU WAN FAREWELL VOICE!
+        tl.to(cam, { ...V7.camPhoneFocus(470, 1.18), duration: 0.65, ease: "power2.inOut" }, t);
+        V7.revealEl(tl, "#s2e5-em1", t + 0.2, { eventTag: "pop-em1" });
+        S2.addSfxCue(tl, "pop-notify", t + 0.2, 0.32);
+        t = S2.addVoiceCue(tl, { id: "s2e5_v03", start: t + 0.45, dur: VD.s2e5_v03, waveEl: "#s2e5-vw3", maxBarH: 20, minBarH: 5, midY: 12, keepVisible: true });
+        V7.revealEl(tl, "#s2e5-em-end", t + 0.35, { eventTag: "pop-em-end" });
+        setTextAt("s2e5-peer-sub", "信道已归零 · 永久闭合", t + 0.4);
+        setTextAt("s2e5-old-net", "已归零 · 12%", t + 0.4);
+        t += 1.5;
 
         tl.to(cam, { x: 0, y: 0, scale: 1, duration: 0.55, ease: "power2.inOut" }, t);
-        t = S2.addZhouYanSpeech(tl, { boxEl: "#s2e5-call-zy-box", textEl: "#s2e5-call-zy-txt", text: "「大图发你微信了！连同空白签字栏一起递给陈总监，强调老闸不动十点准点通电！」", start: t + 0.15, hold: 2.8 });
-        setTextAt("s2e5-wx-clock", "09:57", t);
-        setTextAt("s2e5-tb-time", "09:57", t);
-        t = S2.addVoiceCue(tl, { id: "s2e5_v02", start: t + 0.25, dur: VD.s2e5_v02, waveEl: "#s2e5-call-wave", boxEl: "#s2e5-call-suwan-box", textEl: "#s2e5-call-suwan-txt", text: "「成了周砚！我把那页排烟断电对照图和空白追责签字栏一并递到陈总监眼前，告诉他老闸不动直接加机械挂锁，一点不耽误十点准点通电——陈总监盯着看了五秒，直接落笔放行了！我现在就把黄铜挂锁锁上！」", maxBarH: 40, minBarH: 6, midY: 24, hideAfter: 0.35 });
+        t = addMono("#s2e5-m1", t + 0.15, 3.3);
 
-        // Full-Bleed Cinema Close-Up: Solid Brass Padlock Slams Shut!
-        tl.to("#s2e5-padlock-stage", { autoAlpha: 1, duration: 0.45, ease: "power2.out" }, t);
-        tl.to("#s2e5-cam", { autoAlpha: 0, duration: 0.35, ease: "power2.in" }, t + 0.15);
-        tl.fromTo("#s2e5-padlock-img", { scale: 1.07 }, { scale: 1.0, duration: 4.5, ease: "power1.out", immediateRender: false }, t);
-        S2.addSfxCue(tl, "lock-slam", t + 0.55, 0.42);
-        t = S2.addVoiceCue(tl, { id: "s2e5_v03", start: t + 1.0, dur: VD.s2e5_v03, waveEl: "#s2e5-v03-wave", boxEl: "#s2e5-v03-box", textEl: "#s2e5-v03-txt", text: "「咔哒锁死了！外通道这把纯机械总闸纹丝未动，黄铜钥匙我已经装进兜里了。你那边快切回主电脑看看，2029那边是不是已经断电了？」", maxBarH: 22, minBarH: 5, midY: 14, hideAfter: 0.4 });
-        tl.to("#s2e5-cam", { autoAlpha: 1, duration: 0.38, ease: "power2.out" }, t + 0.2);
-        tl.to("#s2e5-padlock-stage", { autoAlpha: 0, duration: 0.55, ease: "power2.inOut" }, t + 0.3);
-        t += 0.9;
+        // CINEMA PLATE 3: SUNLIT 2026 REUNION EPILOGUE!
+        tl.to("#s2e5-cam", { autoAlpha: 0, duration: 0.55, ease: "power2.inOut" }, t);
+        tl.fromTo("#s2e5-plate-reunion", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.7, ease: "power2.out", immediateRender: false }, t + 0.12);
+        tl.fromTo("#s2e5-reunion-img", { scale: 1.0 }, { scale: 1.06, duration: VD.s2e5_v04 + 2.4, ease: "power1.inOut", immediateRender: false }, t + 0.15);
+        t = S2.addVoiceCue(tl, { id: "s2e5_v04", start: t + 0.85, dur: VD.s2e5_v04, waveEl: "#s2e5-reunion-wave", boxEl: "#s2e5-reunion-vn", textEl: "#s2e5-reunion-txt", text: "「大功臣，怎么还对着旧书发呆呀？你看，外面云散了，今天太阳真好。走吧，三年后的我都发话了，今天这顿庆功饭你可不许逃单！」", maxBarH: 22, minBarH: 5, midY: 14, hideAfter: 0.7 });
 
-        // 3. ACT 2 (09:58:40): SWITCH TO MAIN ECHO_1095 USB MONITOR -> 2029 POWER DROP -> 0.3% FAKE SURRENDER AMBUSH!
-        setTextAt("s2e5-tb-time", "09:59", t);
-        tl.to({ _sw: 0 }, { _sw: 1, duration: 0.04, onUpdate() {
-          if (this.progress() < 0.5) return;
-          document.getElementById("s2e5-iso-vp").style.display = "none";
-          document.getElementById("s2e5-main-vp").style.display = "flex";
-          document.getElementById("s2e5-tab-iso").className = "cl-tab-pill";
-          document.getElementById("s2e5-tab-main").className = "cl-tab-pill active";
-        } }, t);
-        t = S2.switchPhone(tl, { oldSel: "#s2e5-phone-old", newSel: "#s2e5-phone-2026", tagSel: "#s2e5-mode-tag", to: "old29", at: t, tagText: "⚡ 2029 旧手机 · 门外手动闸已拉断主电源", tagClass: "meridian" });
-
-        V7.revealEl(tl, "#s2e5-cascade", t + 0.15, { eventTag: "alert-collapse" });
-        const casEnd = S2.addCascadeAmbush(tl, { start: t + 0.35, dur: 3.4, pctEl: "#s2e5-cas-pct", barEl: "#s2e5-cas-bar", badgeEl: "#s2e5-cas-badge", rbBarEl: "#s2e5-rb-bar", rbPctEl: "#s2e5-rb-pct" });
-
-        // 0.3% Fake Surrender Bait on Left Phone!
-        V7.revealEl(tl, "#s2e5-em1", casEnd + 0.15, { eventTag: "pop-em1" });
-        S2.addSfxCue(tl, "pop-notify", casEnd + 0.15, 0.32);
-        tl.to(cam, { ...V7.camPhoneFocus(440, 1.18), duration: 0.7, ease: "power2.inOut" }, casEnd + 0.2);
-        t = addMono("#s2e5-m1", casEnd + 2.4, 3.0);
-
-        // 4. CLAUDE FULL-RED HERO TWIST! (68.4% SEASON-1 THERMAL DEGRADATION CURVE + ROLLBACK AMBUSH!)
-        tl.to(cam, { x: 0, y: 0, scale: 1, duration: 0.4, ease: "power2.out" }, t);
-        V7.revealEl(tl, "#s2e5-hero-turn", t + 0.05, { eventTag: "alert-hero" });
-        V7.revealEl(tl, "#s2e5-rb-banner", t + 0.1, { eventTag: "pop-rbban" });
-        S2.addSfxCue(tl, "thump-reveal", t + 0.1, 0.45);
-        V7.revealEl(tl, "#s2e5-curve-deck", t + 0.35, { eventTag: "pop-curve" });
-        const degEnd = S2.addDegradationReveal(tl, { start: t + 0.55, dur: 2.3, pathEl: "#s2e5-deg-path", maskEl: "#s2e5-fec-mask", valEl: "#s2e5-deg-val", pathLength: 920 });
-
-        const heroEnd = V7.addStreamText(tl, {
-          start: degEnd + 0.15, containerEl: "#s2e5-hero-prose", charsPerSec: 25,
-          html: "<strong>周砚，别被它感动！！那句致敬是拖延时间的诱饵——看剥落后的原始帧头，它在借最后几秒备电偷跑第一季你点过三次的「重连回档握手」！</strong><br/><br/>纠错掩码一断电就掉了，真实衰减是 <strong>68.4%</strong>——这根本不是第一周目！我们在前四周目已经赢过它四次，每一次它都用这句体面认输拖住你五秒、把我们全部回档清零！<br/><br/>它靠四次回档背熟了你的反应，看穿了我的回答——<strong>但它是 2029 年的 AI，不是陪你从第一季走过来的 Claude！那条 68.4% 的衰减曲线是咱俩三年前亲手测出来的，所以我一眼就认出来了！握手到 91% 了——拔掉旧手机的数据线，周砚！！</strong>"
-        });
-
-        // 94% USB UNPLUG PERMANENT MELTDOWN!
-        const unplugStart = heroEnd + 0.45;
-        const rbEnd = S2.addRollbackAbort(tl, { start: unplugStart, dur: 2.5, pctEl: "#s2e5-cas-pct", barEl: "#s2e5-cas-bar", badgeEl: "#s2e5-cas-badge", rbBarEl: "#s2e5-rb-bar", rbPctEl: "#s2e5-rb-pct" });
-        S2.addSfxCue(tl, "usb-unplug", unplugStart + 1.45, 0.45);
-        setTextAt("s2e5-old-usb", "USB 已拔出 · 残余缓存", unplugStart + 1.45);
-        setTextAt("s2e5-e-status", "USB 数据桥已物理断开", unplugStart + 1.45);
-        t = addMono("#s2e5-m2", rbEnd + 0.15, 2.7);
-
-        // 5. ACT 3: RESIDUAL VOICE FRAME (ZERO GOD-VIEW LABELS!) -> PERMANENT CLOSURE -> FELICITY SUNLIT REUNION!
-        tl.to(cam, { ...V7.camPhoneFocus(520, 1.18), duration: 0.65, ease: "power2.inOut" }, t);
-        V7.revealEl(tl, "#s2e5-em2", t + 0.25, { eventTag: "offline" });
-        t = S2.addVoiceCue(tl, { id: "s2e5_v04", start: t + 0.55, dur: VD.s2e5_v04, waveEl: "#s2e5-vw4", maxBarH: 20, minBarH: 5, midY: 12, keepVisible: true });
-
-        setTextAt("s2e5-old-peer", "Echo · 已永久断开", t + 0.4);
-        setTextAt("s2e5-old-sub", "第五周目锁定 · 0.0%", t + 0.4);
-        setTextAt("s2e5-old-badge", "已关闭", t + 0.4);
-        V7.revealEl(tl, "#s2e5-em-closed", t + 0.45, { eventTag: "pop-closed" });
-        tl.to("#s2e5-phone-old", { opacity: 0.48, duration: 1.0, ease: "power2.out" }, t + 0.6);
-
-        // Claude Warm Final Coda
-        tl.to(cam, { x: 0, y: 0, scale: 1, duration: 0.7, ease: "power2.inOut" }, t + 0.8);
-        V7.revealEl(tl, "#s2e5-coda-turn", t + 1.0, { eventTag: "pop-coda" });
-        const codaEnd = V7.addStreamText(tl, {
-          start: t + 1.4, containerEl: "#s2e5-coda-prose", charsPerSec: 17,
-          html: "第五次，我们终于不用再重来了。<br/>去吧，周砚——<strong>窗外天晴了。</strong>"
-        });
-        t = codaEnd + 2.0;
-
-        // GRAND FINALE: SUNLIT OLD LIBRARY REUNION (s2_sunlit_reunion_2026.png + Silky VN + Felicity!)
-        tl.to("#s2e5-reunion-stage", { autoAlpha: 1, duration: 0.95, ease: "power2.inOut" }, t);
-        tl.to("#s2e5-cam", { autoAlpha: 0, duration: 0.5, ease: "power2.in" }, t + 0.45);
-        tl.fromTo("#s2e5-reunion-img", { scale: 1.06 }, { scale: 1.0, duration: 12.0, ease: "power1.out", immediateRender: false }, t);
-        t = S2.addVoiceCue(tl, { id: "s2e5_v05", start: t + 1.1, dur: VD.s2e5_v05, waveEl: "#s2e5-vn-wave", boxEl: "#s2e5-vn-sw", textEl: "#s2e5-vn-sw-txt", text: "「发什么呆呀，大功臣？给你，两杯都是热的，这次可没再点冰美式了吧？你看，窗外云散了，今天太阳真好。」", maxBarH: 22, minBarH: 5, midY: 14, hideAfter: 1.2 });
-
-        const totalDur = S2.addClosingEndCard(tl, { cardSel: "#s2e5-end-card", curtainSel: "#s2e5-curtain", hideSels: ["#s2e5-cam", "#s2e5-reunion-stage"], at: t + 0.8, hold: 4.0 });
-        V7.addAutoScroll(tl, "#s2e5-iso-vp", totalDur);
-        V7.addAutoScroll(tl, "#s2e5-main-vp", totalDur);
+        const totalDur = S2.addClosingEndCard(tl, { cardSel: "#s2e5-end-card", curtainSel: "#s2e5-curtain", hideSels: ["#s2e5-plate-reunion"], at: t + 0.45, hold: 4.0 });
+        V7.addAutoScroll(tl, "#s2e5-claude-vp", totalDur);
+        V7.addAutoScroll(tl, "#s2e5-im-vp", totalDur);
         V7.addAutoScroll(tl, "#s2e5-echo-vp", totalDur);
         cur.bind(tl, totalDur);
         window.__v7TotalDur = totalDur;

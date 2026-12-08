@@ -2,12 +2,12 @@
   "id": "s2-ep03-full",
   "file": "s2_ep03_full.html",
   "audio": "assets/audio/s2_ep03_master.wav",
-  "total_duration": 132.72,
-  "voice_clips": 2,
+  "total_duration": 156.79,
+  "voice_clips": 4,
   "bgm_act1": "ep03_ephemera.mp3",
   "bgm_act2": "ep01_passage_of_time.mp3",
   "bgm_act3": "ep02_solace.mp3",
-  "act2_sec": 56.43,
-  "act3_sec": 106.75,
+  "act2_sec": 87.02,
+  "act3_sec": 117.9,
   "offline_sec": null
 }

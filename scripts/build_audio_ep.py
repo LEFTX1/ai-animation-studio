@@ -327,6 +327,10 @@ def main() -> None:
                 add_clip(sfx_lock, at, gain=1.0)
             elif stag == "usb-unplug":
                 add_clip(sfx_unplug, at, gain=1.05)
+            elif stag == "day-chime":
+                add_clip(sfx_day, at, gain=1.0)
+            elif stag == "ink-pen":
+                add_clip(sfx_ink, at, gain=1.0)
         elif kind == "TYPING":
             typ_idx += 1
             dur = float(ev["dur"])
