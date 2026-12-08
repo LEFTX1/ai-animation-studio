@@ -39,21 +39,76 @@
   padding: 12px 18px !important;
 }
 
+/* --- 0b. Adaptive Zero-Occlusion Giant Inner Monologue System (52px–62px!) ---
+   Right Claude pane spans x=552..1872 (center x=1212px); left phone ends at x=498px.
+   Every monologue sits strictly clear of the left phone AND strictly below active prose/cards,
+   scaled as large & centered as the open canvas allows! */
 .mono-overlay-v4 {
-  bottom: 18px !important;
-  max-width: 1824px !important;
-  padding: 12px 32px !important;
+  left: 1212px !important;
+  bottom: 58px !important;
+  top: auto !important;
+  transform: translateX(-50%) !important;
+  width: 1240px !important;
+  max-width: 1240px !important;
+  padding: 20px 40px !important;
+  border-radius: 18px !important;
+  background: rgba(14, 13, 12, 0.99) !important;
+  border: 2px solid rgba(217, 119, 87, 0.58) !important;
+  box-shadow: 0 22px 58px rgba(0, 0, 0, 0.58) !important;
   gap: 0 !important;
   z-index: 520 !important;
 }
 
 .mono-overlay-v4 .mono-overlay-line {
-  font-size: 38px !important;
+  font-size: 52px !important;
   font-weight: 600 !important;
-  line-height: 1.32 !important;
-  letter-spacing: 0.02em !important;
-  white-space: nowrap !important;
-  text-wrap: balance;
+  line-height: 1.36 !important;
+  letter-spacing: 0.025em !important;
+  white-space: normal !important;
+  text-wrap: balance !important;
+}
+
+/* Tier C+: Content ends <= 775px -> lifted higher & 54px */
+.mono-overlay-v4.mono-mid-raised {
+  bottom: 84px !important;
+  width: 1220px !important;
+  max-width: 1220px !important;
+  padding: 22px 42px !important;
+}
+.mono-overlay-v4.mono-mid-raised .mono-overlay-line {
+  font-size: 54px !important;
+  line-height: 1.38 !important;
+}
+
+/* Tier B: Content ends <= 650px -> floating in huge lower-right open space at 58px */
+.mono-overlay-v4.mono-lower-wide {
+  bottom: 132px !important;
+  width: 1200px !important;
+  max-width: 1200px !important;
+  padding: 28px 46px !important;
+  border-radius: 20px !important;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6) !important;
+}
+.mono-overlay-v4.mono-lower-wide .mono-overlay-line {
+  font-size: 58px !important;
+  line-height: 1.4 !important;
+}
+
+/* Tier A: Wide-open empty Claude pane -> dead-center optical hero at 62px! */
+.mono-overlay-v4.mono-hero-center {
+  top: 525px !important;
+  bottom: auto !important;
+  transform: translate(-50%, -50%) !important;
+  width: 1220px !important;
+  max-width: 1220px !important;
+  padding: 36px 40px !important;
+  border-radius: 22px !important;
+  border: 2px solid rgba(217, 119, 87, 0.66) !important;
+  box-shadow: 0 28px 74px rgba(0, 0, 0, 0.64) !important;
+}
+.mono-overlay-v4.mono-hero-center .mono-overlay-line {
+  font-size: 62px !important;
+  line-height: 1.44 !important;
 }
 
 /* Smooth Episode Black-Breath Transition Curtain */
