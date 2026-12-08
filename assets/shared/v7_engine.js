@@ -292,7 +292,7 @@
 
     const endTime = opts.start + 0.04 + totalDur;
     if (imeEl) tl.to(imeEl, { opacity: 0, duration: 0.08 }, endTime);
-    return { endTime, fullText };
+    return { endTime, end: endTime, fullText };
   }
 
   // Realistic human workflow: drag-select Claude's quoted sentence -> Ctrl+C -> click Echo input -> Ctrl+V paste!
@@ -626,16 +626,48 @@
     return clickTime + 0.1;
   }
 
+  function addSendReset(tl, at, opts) {
+    const btn = getEl(opts.btnEl || opts.sendBtnEl);
+    const typed = getEl(opts.typedEl);
+    const ph = getEl(opts.placeholderEl);
+    const caret = getEl(opts.caretEl);
+    const fullText = opts.fullText !== undefined ? opts.fullText : null;
+    if (btn) {
+      tl.to(btn, { scale: 0.88, duration: 0.07, yoyo: true, repeat: 1 }, at);
+    }
+    tl.to(
+      { s: 0, _sendClick: opts.eventTag || opts.sendTag || "send" },
+      {
+        s: 1,
+        duration: 0.06,
+        onUpdate: function () {
+          const clicked = this.progress() >= 0.5;
+          if (clicked) {
+            if (typed) typed.textContent = "";
+            if (ph) ph.style.display = "inline";
+            if (caret) caret.style.opacity = "0";
+          } else if (fullText !== null) {
+            if (typed) typed.textContent = fullText;
+            if (ph) ph.style.display = "none";
+            if (caret) caret.style.opacity = "1";
+          }
+        },
+      },
+      at + 0.02
+    );
+    return at + 0.08;
+  }
+
   // Compact reference-style thinking pill ONLY ("正在思考 · 1.2s" -> "已思考 2 秒 ›")
   function addClaudeThinkPill(tl, opts) {
     const start = opts.start;
     const dur = opts.dur || 1.65;
     const finalSecs = opts.finalSecs || Math.max(2, Math.round(dur));
-    const finalLabel = opts.finalLabel || `已思考 ${finalSecs} 秒 ›`;
-    const pillNode = getEl(opts.pillEl);
-    const starEl = opts.starEl;
-    const topStarEl = opts.topStarEl;
-    const labelEl = opts.labelEl;
+    const finalLabel = opts.finalLabel || opts.doneText || `已思考 ${finalSecs} 秒 ›`;
+    const pillNode = getEl(opts.pillEl || opts.boxEl);
+    const starEl = getEl(opts.starEl);
+    const topStarEl = getEl(opts.topStarEl);
+    const labelEl = getEl(opts.labelEl);
 
     if (pillNode) {
       pillNode.style.display = "none";
@@ -1316,7 +1348,7 @@
   function addClaudeStream(tl, opts) {
     const start = opts.start;
     const html = opts.html;
-    const containerEl = opts.containerEl;
+    const containerEl = getEl(opts.containerEl);
     const cps = opts.charsPerSec || 22;
     const tokens = tokenizeHtmlChunks(html);
     const plainLen = html.replace(/<[^>]*>/g, "").length;
@@ -1538,17 +1570,22 @@
   }
 
   // Deterministic live auto-scroll pinning (dirty-checked, zero redundant layout reflow on static frames!)
-  function addAutoScroll(tl, totalDur, opts) {
-    const phoneVp = opts.phoneVp;
-    const claudeVp = opts.claudeVp;
+  function addAutoScroll(tl, arg2, arg3) {
+    const vps = [];
+    if (typeof arg2 === "string" || (arg2 && typeof arg2 === "object" && arg2.scrollTop !== undefined)) {
+      const el = getEl(arg2);
+      if (el) vps.push(el);
+    } else if (arg3 && typeof arg3 === "object") {
+      if (arg3.phoneVp) vps.push(getEl(arg3.phoneVp));
+      if (arg3.claudeVp) vps.push(getEl(arg3.claudeVp));
+    }
     const pinScroll = () => {
-      if (phoneVp && phoneVp.scrollHeight !== undefined) {
-        const targetP = Math.max(0, phoneVp.scrollHeight - phoneVp.clientHeight);
-        if (Math.abs(phoneVp.scrollTop - targetP) > 0.5) phoneVp.scrollTop = targetP;
-      }
-      if (claudeVp && claudeVp.scrollHeight !== undefined) {
-        const targetC = Math.max(0, claudeVp.scrollHeight - claudeVp.clientHeight);
-        if (Math.abs(claudeVp.scrollTop - targetC) > 0.5) claudeVp.scrollTop = targetC;
+      for (let i = 0; i < vps.length; i++) {
+        const vp = vps[i];
+        if (vp && vp.scrollHeight !== undefined) {
+          const target = Math.max(0, vp.scrollHeight - vp.clientHeight);
+          if (Math.abs(vp.scrollTop - target) > 0.5) vp.scrollTop = target;
+        }
       }
       if (tl._imeAnchors && tl._imeAnchors.length) {
         for (let i = 0; i < tl._imeAnchors.length; i++) {
@@ -2376,6 +2413,7 @@
     addPinyinTyping,
     addCopyPasteToPhone,
     addSendClick,
+    addSendReset,
     addClaudeThinkPill,
     addClaudeThinkSteps,
     addLedSuperResProcess,
@@ -2387,6 +2425,7 @@
     addPulseWindowTimer,
     addRefToolCard,
     addClaudeStream,
+    addStreamText: addClaudeStream,
     addPhotoZoom,
     addPhotoZoomOut,
     addDayCard,

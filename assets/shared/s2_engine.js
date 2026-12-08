@@ -63,20 +63,25 @@
     const s2 = getEl(opts.s2Sel);
     const s1Hold = opts.s1Hold || 3.4;
     const s2Hold = opts.s2Hold || 3.4;
+    const camEl = opts.camSel ? getEl(opts.camSel) : null;
 
-    if (curtain) gsap.set(curtain, { opacity: 1 });
-    if (proEl) gsap.set(proEl, { opacity: 1 });
+    if (camEl) gsap.set(camEl, { autoAlpha: 0 });
+    if (curtain) gsap.set(curtain, { autoAlpha: 1 });
+    if (proEl) gsap.set(proEl, { autoAlpha: 1 });
     if (s1) gsap.set(s1, { opacity: 0, y: 14 });
     if (s2) gsap.set(s2, { opacity: 0, y: 14 });
 
     let t = 0.25;
-    if (curtain) tl.to(curtain, { opacity: 0, duration: 0.72, ease: "power2.out" }, t);
+    if (curtain) tl.to(curtain, { autoAlpha: 0, duration: 0.72, ease: "power2.out" }, t);
     if (s1) tl.to(s1, { opacity: 1, y: 0, duration: 0.85, ease: "power2.out" }, t);
     t += 0.85 + s1Hold;
     if (s1) tl.to(s1, { opacity: 0, y: -10, duration: 0.55, ease: "power2.inOut" }, t);
     if (s2) tl.to(s2, { opacity: 1, y: 0, duration: 0.65, ease: "power2.out" }, t + 0.35);
     t += 0.35 + 0.65 + s2Hold;
-    if (proEl) tl.to(proEl, { opacity: 0, duration: 0.72, ease: "power2.inOut" }, t);
+    if (camEl && !opts.keepCamHidden) {
+      tl.to(camEl, { autoAlpha: 1, duration: 0.45, ease: "power2.out" }, t + 0.15);
+    }
+    if (proEl) tl.to(proEl, { autoAlpha: 0, duration: 0.72, ease: "power2.inOut" }, t);
     return t + 0.55;
   }
 
@@ -86,13 +91,18 @@
     const curtain = getEl(opts.curtainSel);
     const at = opts.at;
     const hold = opts.hold || 3.5;
+    const hideSels = opts.hideSels || [];
 
+    for (let i = 0; i < hideSels.length; i++) {
+      const hEl = getEl(hideSels[i]);
+      if (hEl) tl.to(hEl, { autoAlpha: 0, duration: 0.55, ease: "power2.inOut" }, at);
+    }
     if (card) {
       tl.to(card, { autoAlpha: 1, duration: 0.9, ease: "power2.out" }, at);
     }
     const fadeStart = at + 0.9 + hold;
     if (curtain) {
-      tl.to(curtain, { opacity: 1, duration: 0.9, ease: "power2.inOut" }, fadeStart);
+      tl.to(curtain, { autoAlpha: 1, duration: 0.9, ease: "power2.inOut" }, fadeStart);
     } else if (card) {
       tl.to(card, { autoAlpha: 0, duration: 0.9, ease: "power2.inOut" }, fadeStart);
     }
@@ -118,8 +128,32 @@
     const minH = opts.minBarH || 5;
     const midY = opts.midY || 24;
 
+    // SILKY v5.0: Pre-swap caption text cleanly while box is still invisible (opacity=0),
+    // then animate smoothly with power3.out slide+scale (ZERO height pop / ZERO stutter!)
+    const preSwapAt = Math.max(0, start - 0.34);
+    if (textEl && caption) {
+      tl.to(
+        { _sw: 0 },
+        {
+          _sw: 1,
+          duration: 0.04,
+          onUpdate: function () {
+            if (this.progress() >= 0.5 && textEl.textContent !== caption) {
+              textEl.textContent = caption;
+            }
+          },
+        },
+        preSwapAt
+      );
+    }
+
     if (boxEl && !keepVisible) {
-      tl.to(boxEl, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, Math.max(0, start - 0.16));
+      tl.fromTo(
+        boxEl,
+        { opacity: 0, y: 20, scale: 0.985 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.42, ease: "power3.out", immediateRender: false },
+        Math.max(0, start - 0.24)
+      );
     }
 
     let lastStep = -1;
@@ -131,7 +165,7 @@
         ease: "none",
         onUpdate: function () {
           const pr = this.progress();
-          if (textEl && caption && pr > 0.002 && textEl.textContent !== caption) {
+          if (textEl && caption && pr > 0.001 && textEl.textContent !== caption) {
             textEl.textContent = caption;
           }
           if (!waveEl) return;
@@ -182,9 +216,13 @@
     }
 
     if (boxEl && !keepVisible) {
-      tl.to(boxEl, { opacity: 0, duration: 0.28, ease: "power2.in" }, start + dur + hideAfter);
+      tl.to(
+        boxEl,
+        { opacity: 0, y: -8, scale: 0.99, duration: 0.32, ease: "power2.inOut" },
+        start + dur + hideAfter
+      );
     }
-    return start + dur + (keepVisible ? 0.2 : hideAfter + 0.3);
+    return start + dur + (keepVisible ? 0.24 : hideAfter + 0.36);
   }
 
   // Emit a custom SFX event for build_audio_ep.py ("call-ring", "call-pickup", "usb-unplug", "alarm-30s", "lock-slam")
@@ -231,31 +269,32 @@
     const start = opts.start;
     const hold = opts.hold || 2.8;
 
+    // SILKY v5.0: Pre-swap text at opacity=0 before smooth power3.out entrance
     tl.to(
       { _zy: 0 },
       {
         _zy: 1,
-        duration: 0.26,
+        duration: 0.04,
         onUpdate: function () {
-          if (textEl && this.progress() > 0.05 && textEl.textContent !== text) {
+          if (textEl && this.progress() >= 0.5 && textEl.textContent !== text) {
             textEl.textContent = text;
           }
         },
       },
-      start
+      Math.max(0, start - 0.08)
     );
     if (box) {
       tl.fromTo(
         box,
-        { opacity: 0, y: 12 },
-        { opacity: 1, y: 0, duration: 0.3, ease: "power2.out", immediateRender: false },
+        { opacity: 0, y: 18, scale: 0.985 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.38, ease: "power3.out", immediateRender: false },
         start
       );
       if (!opts.keepVisible) {
-        tl.to(box, { opacity: 0, y: -6, duration: 0.28, ease: "power2.in" }, start + 0.3 + hold);
+        tl.to(box, { opacity: 0, y: -8, scale: 0.99, duration: 0.3, ease: "power2.inOut" }, start + 0.38 + hold);
       }
     }
-    return start + 0.3 + hold + (opts.keepVisible ? 0.1 : 0.32);
+    return start + 0.38 + hold + (opts.keepVisible ? 0.14 : 0.34);
   }
 
   // Pure-DOM Football Live Scoreboard (S2E1: 91:55 -> 92:18 2:1 Goal!)
@@ -530,6 +569,131 @@
     return start + dur;
   }
 
+  // v5.0: 3-Layer Electrical Power Interlock Simulator (S2E2 — visually proves 2 -> 0 independent cutoffs!)
+  function addTopoInterlockAnim(tl, opts) {
+    const start = opts.start;
+    const dur = opts.dur || 3.4;
+    const countEl = getEl(opts.countEl);
+    const l1El = getEl(opts.l1El);
+    const l3El = getEl(opts.l3El);
+    const mergeLineEl = getEl(opts.mergeLineEl);
+    const warnEl = getEl(opts.warnEl);
+
+    if (mergeLineEl) {
+      gsap.set(mergeLineEl, { strokeDasharray: 280, strokeDashoffset: 280 });
+      tl.to(mergeLineEl, { strokeDashoffset: 0, duration: dur * 0.48, ease: "power2.inOut" }, start + dur * 0.34);
+    }
+    if (warnEl) {
+      gsap.set(warnEl, { opacity: 0 });
+      tl.to(warnEl, { opacity: 1, duration: 0.45, ease: "power2.out" }, start + dur * 0.78);
+    }
+    let lastStage = -1;
+    tl.to(
+      { _tp: 0 },
+      {
+        _tp: 1,
+        duration: dur,
+        ease: "none",
+        onUpdate: function () {
+          const pr = this.progress();
+          const st = pr < 0.28 ? 0 : pr < 0.72 ? 1 : 2;
+          if (st === lastStage) return;
+          lastStage = st;
+          if (countEl) {
+            countEl.textContent = st === 0 ? "独立断电冗余：2 道" : st === 1 ? "独立断电冗余：仅剩 1 道" : "独立断电冗余：0 道 ⚠";
+          }
+          if (l1El) {
+            l1El.setAttribute("stroke", st >= 1 ? "#d97706" : "#16a34a");
+            l1El.setAttribute("fill", st >= 1 ? "#fef3c7" : "#dcfce7");
+          }
+          if (l3El) {
+            l3El.setAttribute("stroke", st >= 2 ? "#dc2626" : "#16a34a");
+            l3El.setAttribute("fill", st >= 2 ? "#fee2e2" : "#dcfce7");
+          }
+        },
+      },
+      start
+    );
+    return start + dur;
+  }
+
+  // v5.0: Dark Acoustic Prosody Forensic Scanhead (S2E2 — compares 2029 σ=0.012s vs 2026 σ=0.14s)
+  function addAcousticForensicScan(tl, opts) {
+    const start = opts.start;
+    const dur = opts.dur || 3.0;
+    const scanEl = getEl(opts.scanEl);
+    const badgeEl = getEl(opts.badgeEl);
+    const markers = document.querySelectorAll(opts.markerSel || ".af-pause-mark");
+
+    if (scanEl) {
+      gsap.set(scanEl, { attr: { x1: 60, x2: 60 }, opacity: 0.95 });
+      tl.to(scanEl, { attr: { x1: 980, x2: 980 }, duration: dur, ease: "none" }, start);
+    }
+    markers.forEach((m, idx) => {
+      gsap.set(m, { opacity: 0 });
+      tl.to(m, { opacity: 1, duration: 0.22, ease: "power2.out" }, start + dur * (0.2 + idx * 0.16));
+    });
+    if (badgeEl) {
+      tl.to(
+        { _af: 0 },
+        {
+          _af: 1,
+          duration: 0.1,
+          onUpdate: function () {
+            if (this.progress() >= 0.5) {
+              badgeEl.textContent = "停顿方差 σ=0.012s · 疑似合成模型";
+              badgeEl.className = "s2-deck-badge danger";
+            }
+          },
+        },
+        start + dur * 0.88
+      );
+    }
+    return start + dur;
+  }
+
+  // v5.0: B3 3D Cutaway Coupled FMEA Thermal Runaway & QF-00 Smoke-Exhaust Animation (S2E4)
+  function addB3CutawayFMEA(tl, opts) {
+    const start = opts.start;
+    const dur = opts.dur || 3.6;
+    const tempEl = getEl(opts.tempEl);
+    const timeEl = getEl(opts.timeEl);
+    const fanPathEl = getEl(opts.fanPathEl);
+    const k0RingEl = getEl(opts.k0RingEl);
+
+    if (fanPathEl) {
+      gsap.set(fanPathEl, { strokeDasharray: 600, strokeDashoffset: 600 });
+      tl.to(fanPathEl, { strokeDashoffset: 0, duration: dur * 0.6, ease: "power2.inOut" }, start + 0.15);
+    }
+    if (k0RingEl) {
+      gsap.set(k0RingEl, { opacity: 0, scale: 0.88, transformOrigin: "center center" });
+      tl.to(k0RingEl, { opacity: 1, scale: 1, duration: 0.55, ease: "power3.out" }, start + dur * 0.68);
+    }
+    let lastK = -1;
+    tl.to(
+      { _fm: 0 },
+      {
+        _fm: 1,
+        duration: dur,
+        ease: "none",
+        onUpdate: function () {
+          const pr = this.progress();
+          const k = Math.round(pr * 48);
+          if (k === lastK) return;
+          lastK = k;
+          const secs = Math.round(pr * 252); // 0:00 -> 4:12 (252s)
+          const mm = Math.floor(secs / 60);
+          const ss = secs % 60;
+          const deg = (42 + pr * 76).toFixed(0); // 42C -> 118C
+          if (timeEl) timeEl.textContent = `${mm}分${String(ss).padStart(2, "0")}秒`;
+          if (tempEl) tempEl.textContent = `${deg}°C`;
+        },
+      },
+      start
+    );
+    return start + dur;
+  }
+
   window.S2 = {
     switchPhone,
     addOpeningPrologue,
@@ -544,5 +708,8 @@
     addCascadeAmbush,
     addRollbackAbort,
     addDegradationReveal,
+    addTopoInterlockAnim,
+    addAcousticForensicScan,
+    addB3CutawayFMEA,
   };
 })();
