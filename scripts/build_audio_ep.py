@@ -62,11 +62,11 @@ EP_BGM = {
         "act2_vol": 0.43,
         "act3_vol": 0.40,
     },
-    # Season 2 v2.1: Warm Piano & Restrained Cinema Tension (100% Zero Spooky Tracks!)
+    # Season 2 v4.0: Full-Length Warm Piano & Restrained Cinema Tension (100% Zero Spooky Tracks!)
     "s2_ep01": {
         "act1": "ep02_solace.mp3",             # Late-night 23:41 2029 voice + archive unpack + emotional call pickup
         "act2": "ep01_felicity.mp3",           # 92:18 football miracle & sunlit joy of reconnecting!
-        "act3": "ep03_ephemera.mp3",           # Morning code-review win + subtle dramatic irony before S2E2
+        "act3": "ep03_ephemera.mp3",           # Morning code-review win + warm hopeful anticipation before S2E2
         "act2_tag": "alert-match",
         "act3_tag": "bul-review",
         "act2_drop": 0.8,
@@ -76,10 +76,10 @@ EP_BGM = {
         "act3_vol": 0.38,
     },
     "s2_ep02": {
-        "act1": "ep01_felicity.mp3",           # Warm sunlit café face-to-face coffee swap & blueprint check
-        "act2": "ep02_solace.mp3",             # Code freeze merged -> iced americano & center-cat cracks
-        "act3": "ep01_passage_of_time.mp3",    # Blank endpage trap hits -> 2029 AI "子午线" unmasked!
-        "act2_tag": "bul-freeze",
+        "act1": "ep01_felicity.mp3",           # Warm sunlit café coffee swap, feasibility check, bookmark & PR-408 freeze
+        "act2": "ep02_solace.mp3",             # Gate 2 electric valve pitch -> advisor pushback -> break-glass deadlock
+        "act3": "ep01_passage_of_time.mp3",    # Covert phone test: blank endpage Tai Chi -> bookmark trap -> AI mask drop!
+        "act2_tag": "bul-gate2",
         "act3_tag": "bul-meridian",
         "act2_drop": 0.9,
         "act3_drop": 0.9,
@@ -88,33 +88,33 @@ EP_BGM = {
         "act3_vol": 0.42,
     },
     "s2_ep03": {
-        "act1": "ep03_ephemera.mp3",           # Habitual online scheming -> -1.42s pre-echo crush
-        "act2": "ep01_passage_of_time.mp3",    # 5.18 morning BOSS real-world corporate freeze strike
-        "act3": "ep02_solace.mp3",             # Claude 5s silence -> wise, quiet concession & subtle hint
+        "act1": "ep03_ephemera.mp3",           # Two-round -1.42s online pre-echo crush
+        "act2": "ep01_passage_of_time.mp3",    # 5.18 morning BOSS real-world corporate freeze strike + Su Wan call
+        "act3": "ep02_solace.mp3",             # Claude 5s silence -> wise, quiet concession
         "act2_tag": "bul-strike",
         "act3_tag": "alert-concede",
         "act2_drop": 0.8,
         "act3_drop": 1.0,
-        "act1_vol": 0.44,
-        "act2_vol": 0.48,
-        "act3_vol": 0.46,
+        "act1_vol": 0.43,
+        "act2_vol": 0.45,
+        "act3_vol": 0.44,
     },
     "s2_ep04": {
-        "act1": "ep02_solace.mp3",             # Mundane WeChat decoy
-        "act2": "ep02_crypto.mp3",             # Apartment desk face-to-face + B3-88 & cat-ears CAD decode!
+        "act1": "ep02_solace.mp3",             # Mundane WeChat decoy + apartment desk dead-end despair
+        "act2": "ep02_crypto.mp3",             # Offline original CAD forensics: J-0516/P88 & cat-ear fold stroke!
         "act3": "bgm_inochi_no_namae.mp3",     # Desensitized Cloud Claude national fire-code triumph!
-        "act2_tag": "scene-desk",
-        "act3_tag": "bul-real29",
+        "act2_tag": "bul-cad",
+        "act3_tag": "bul-desens",
         "act2_drop": 0.7,
         "act3_drop": 0.9,
         "act1_vol": 0.37,
-        "act2_vol": 0.37,
+        "act2_vol": 0.38,
         "act3_vol": 0.42,
     },
     "s2_ep05": {
-        "act1": "ep02_crypto.mp3",             # Live on-site call, director halt, liability counter, 30s fire alarm!
-        "act2": "bgm_laputa.mp3",              # Cascade ambush -> Loop #8 Claude hero twist -> USB unplug -> dignified bow!
-        "act3": "ep01_felicity.mp3",           # Full-circle Felicity: Claude farewell + sunlit sitting-cat library reunion!
+        "act1": "ep02_crypto.mp3",             # Final 15-min B3 showdown, director halt, 3-line liability counter, 30s alarm!
+        "act2": "bgm_laputa.mp3",              # Switch to Echo_1095 -> fake surrender -> 68.4% S1 curve + Claude hero twist -> USB unplug!
+        "act3": "ep01_felicity.mp3",           # Full-circle Felicity: 2029 real Su Wan farewell + Claude coda + sunlit reunion!
         "act2_tag": "alert-collapse",
         "act3_tag": "offline",
         "act2_drop": 0.7,
@@ -137,7 +137,7 @@ def align_track(track_path: Path, total_samples: int, start_sec: float, target_r
     return out
 
 
-def load_voice_stereo(wav_path: Path, target_rms: float = 0.155) -> np.ndarray:
+def load_voice_stereo(wav_path: Path, target_rms: float = 0.145) -> np.ndarray:
     """Load synthesized Su Wan voice WAV cleanly to 48kHz stereo with natural cinema headroom."""
     data, sr = sf.read(str(wav_path), dtype="float32")
     if data.ndim > 1:

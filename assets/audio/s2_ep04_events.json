@@ -1,231 +1,367 @@
 {
-  "total_duration": 118.11,
+  "total_duration": 221.62,
   "id": "s2-ep04-full",
   "file": "s2_ep04_full.html",
   "events": [
     {
       "kind": "TWEEN",
       "target": "#s2e4-cam",
-      "start": 10.2,
-      "dur": 0.5
+      "start": 10.6,
+      "dur": 0.55
     },
     {
       "kind": "REVEAL",
       "tag": "pop-wx1",
-      "start": 10.55,
+      "start": 10.95,
       "dur": 0.28
     },
     {
+      "kind": "SFX",
+      "tag": "pop-notify",
+      "start": 10.95,
+      "dur": 0.32
+    },
+    {
       "kind": "TYPING",
-      "start": 12.98,
-      "end": 15.089,
-      "dur": 2.109
+      "start": 13.7,
+      "end": 16.015,
+      "dur": 2.315
     },
     {
       "kind": "TWEEN",
       "target": "#s2e4-wx-send",
-      "start": 15.489,
+      "start": 16.475,
       "dur": 0.07
     },
     {
       "kind": "SEND",
-      "start": 15.519,
+      "start": 16.505,
       "tag": "send"
     },
     {
       "kind": "REVEAL",
       "tag": "send-wx1",
-      "start": 15.639,
+      "start": 16.625,
       "dur": 0.28
     },
     {
       "kind": "TWEEN",
       "target": "#s2e4-cam",
-      "start": 16.589,
-      "dur": 0.45
+      "start": 17.675,
+      "dur": 0.5
     },
     {
       "kind": "TWEEN",
       "target": "#s2e4-mono1",
-      "start": 16.969,
+      "start": 18.055,
       "dur": 0.36
     },
     {
       "kind": "TWEEN",
       "target": "#s2e4-mono1",
-      "start": 19.849,
+      "start": 22.035,
       "dur": 0.34
     },
     {
       "kind": "TWEEN",
       "target": "#s2e4-cam",
-      "start": 20.269,
-      "dur": 0.45
+      "start": 22.455,
+      "dur": 0.55
     },
     {
-      "kind": "REVEAL",
-      "tag": "scene-desk",
-      "start": 20.269,
+      "kind": "TWEEN",
+      "target": "#s2e4-desk-scene",
+      "start": 22.555,
       "dur": 0.65
     },
     {
       "kind": "TWEEN",
       "target": "#s2e4-desk-img",
-      "start": 20.269,
-      "dur": 58
+      "start": 22.455,
+      "dur": 125
     },
     {
       "kind": "VOICE",
       "id": "s2e4_v01",
-      "start": 21.219,
-      "end": 31.019,
-      "dur": 9.8
-    },
-    {
-      "kind": "TWEEN",
-      "target": "#s2e4-cad-panel",
-      "start": 36.239,
-      "dur": 0.55
+      "start": 23.455,
+      "end": 35.535,
+      "dur": 12.08
     },
     {
       "kind": "VOICE",
       "id": "s2e4_v02",
-      "start": 37.489,
-      "end": 46.089,
-      "dur": 8.6
+      "start": 42.155,
+      "end": 53.215,
+      "dur": 11.06
+    },
+    {
+      "kind": "REVEAL",
+      "tag": "bul-cad",
+      "start": 54.315,
+      "dur": 0.55
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e4-cad-panel",
+      "start": 54.315,
+      "dur": 0.55
     },
     {
       "kind": "TWEEN",
       "target": "#s2e4-clue1",
-      "start": 46.939,
-      "dur": 0.45
-    },
-    {
-      "kind": "TWEEN",
-      "target": "#s2e4-clue2",
-      "start": 50.739,
-      "dur": 0.45
+      "start": 58.515,
+      "dur": 0.5
     },
     {
       "kind": "VOICE",
       "id": "s2e4_v03",
-      "start": 46.889,
-      "end": 59.789,
-      "dur": 12.9
+      "start": 55.715,
+      "end": 64.995,
+      "dur": 9.28
     },
     {
       "kind": "TWEEN",
-      "target": "#s2e4-clue3",
-      "start": 66.159,
-      "dur": 0.45
+      "target": "#s2e4-clue2",
+      "start": 74.265,
+      "dur": 0.5
     },
     {
       "kind": "VOICE",
       "id": "s2e4_v04",
-      "start": 66.259,
-      "end": 76.759,
-      "dur": 10.5
+      "start": 71.065,
+      "end": 81.675,
+      "dur": 10.61
+    },
+    {
+      "kind": "VOICE",
+      "id": "s2e4_v05",
+      "start": 82.875,
+      "end": 92.635,
+      "dur": 9.76
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e4-clue3",
+      "start": 101.505,
+      "dur": 0.5
+    },
+    {
+      "kind": "VOICE",
+      "id": "s2e4_v06",
+      "start": 99.105,
+      "end": 110.055,
+      "dur": 10.95
+    },
+    {
+      "kind": "VOICE",
+      "id": "s2e4_v07",
+      "start": 111.255,
+      "end": 121.685,
+      "dur": 10.43
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e4-cad-panel",
+      "start": 122.835,
+      "dur": 0.5
+    },
+    {
+      "kind": "VOICE",
+      "id": "s2e4_v08",
+      "start": 129.105,
+      "end": 138.835,
+      "dur": 9.73
     },
     {
       "kind": "TWEEN",
       "target": "#s2e4-desk-scene",
-      "start": 83.179,
+      "start": 145.805,
       "dur": 0.6
     },
     {
       "kind": "TWEEN",
       "target": "#s2e4-cam",
-      "start": 83.429,
+      "start": 146.055,
       "dur": 0.55
     },
     {
       "kind": "TWEEN",
       "target": "#s2e4-cam",
-      "start": 84.029,
-      "dur": 0.5
+      "start": 146.755,
+      "dur": 0.55
     },
     {
       "kind": "TYPING",
-      "start": 84.589,
-      "end": 93.389,
-      "dur": 8.8
+      "start": 147.375,
+      "end": 157.095,
+      "dur": 9.72
     },
     {
       "kind": "TWEEN",
       "target": "#s2e4-c-send",
-      "start": 93.829,
+      "start": 157.575,
       "dur": 0.07
     },
     {
       "kind": "SEND",
-      "start": 93.859,
+      "start": 157.605,
       "tag": "send"
     },
     {
       "kind": "REVEAL",
       "tag": "send-c1",
-      "start": 93.979,
+      "start": 157.725,
       "dur": 0.28
     },
     {
       "kind": "TWEEN",
       "target": "#s2e4-cam",
-      "start": 94.149,
-      "dur": 0.5
+      "start": 157.925,
+      "dur": 0.55
     },
     {
       "kind": "REVEAL",
       "tag": "#s2e4-a1",
-      "start": 94.209,
+      "start": 157.995,
       "dur": 0.28
     },
     {
       "kind": "TWEEN",
       "target": "#s2e4-top-star",
-      "start": 94.289,
-      "dur": 1.3
+      "start": 158.075,
+      "dur": 1.7
     },
     {
       "kind": "TWEEN",
       "target": "#s2e4-th1-star",
-      "start": 94.289,
-      "dur": 1.3
+      "start": 158.075,
+      "dur": 1.7
     },
     {
       "kind": "STREAM",
-      "start": 95.849,
-      "end": 97.696,
-      "dur": 1.846
+      "start": 160.055,
+      "end": 162.142,
+      "dur": 2.087
     },
     {
       "kind": "REVEAL",
-      "tag": "bul-real29",
-      "start": 97.896,
+      "tag": "bul-desens",
+      "start": 162.392,
       "dur": 0.28
     },
     {
       "kind": "STREAM",
-      "start": 99.896,
-      "end": 104.181,
-      "dur": 4.286
+      "start": 167.142,
+      "end": 172.392,
+      "dur": 5.25
     },
     {
       "kind": "TWEEN",
       "target": "#s2e4-cam",
-      "start": 107.781,
-      "dur": 0.5
+      "start": 174.592,
+      "dur": 0.55
+    },
+    {
+      "kind": "TYPING",
+      "start": 175.212,
+      "end": 182.517,
+      "dur": 7.305
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e4-c-send",
+      "start": 182.997,
+      "dur": 0.07
+    },
+    {
+      "kind": "SEND",
+      "start": 183.027,
+      "tag": "send"
+    },
+    {
+      "kind": "REVEAL",
+      "tag": "send-c2",
+      "start": 183.147,
+      "dur": 0.28
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e4-cam",
+      "start": 183.347,
+      "dur": 0.55
+    },
+    {
+      "kind": "REVEAL",
+      "tag": "#s2e4-a2",
+      "start": 183.417,
+      "dur": 0.28
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e4-top-star",
+      "start": 183.497,
+      "dur": 1.8
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e4-th2-star",
+      "start": 183.497,
+      "dur": 1.8
+    },
+    {
+      "kind": "REVEAL",
+      "tag": "bul-blitz",
+      "start": 185.727,
+      "dur": 0.28
+    },
+    {
+      "kind": "STREAM",
+      "start": 190.277,
+      "end": 194.089,
+      "dur": 3.813
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e4-cam",
+      "start": 196.689,
+      "dur": 0.6
     },
     {
       "kind": "TWEEN",
       "target": "#s2e4-mono2",
-      "start": 108.161,
+      "start": 197.019,
       "dur": 0.36
     },
     {
       "kind": "TWEEN",
       "target": "#s2e4-mono2",
-      "start": 111.541,
+      "start": 201.199,
       "dur": 0.34
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e4-cam",
+      "start": 201.619,
+      "dur": 0.55
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e4-desk-scene",
+      "start": 201.719,
+      "dur": 0.6
+    },
+    {
+      "kind": "VOICE",
+      "id": "s2e4_v09",
+      "start": 202.469,
+      "end": 213.469,
+      "dur": 11
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e4-desk-scene",
+      "start": 215.419,
+      "dur": 0.55
     }
   ]
 }
