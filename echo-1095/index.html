@@ -3,10 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1920, height=1080" />
-    <title>1095 天的回声 · 第一集 v7（单镜连贯版）</title>
+    <title>1095 天的回声 · S2第4集《J-0516 与折笔》</title>
     <script src="assets/vendor/gsap.min.js"></script>
     <script src="assets/shared/v7_engine.js"></script>
     <link rel="stylesheet" href="assets/shared/stage_v7.css" />
+    <script src="assets/shared/s2_engine.js"></script>
+    <link rel="stylesheet" href="assets/shared/stage_s2.css" />
     <style>
       html, body {
         margin: 0;
@@ -35,25 +37,25 @@
       data-start="0"
       data-width="1920"
       data-height="1080"
-      data-duration="404.5"
+      data-duration="163.63"
     >
       <div
         id="slot-full"
         class="clip scene-slot"
-        data-composition-id="ep01v7-full"
-        data-composition-src="compositions/ep01v7_full.html"
+        data-composition-id="s2-ep04-full"
+        data-composition-src="compositions/s2_ep04_full.html"
         data-start="0"
-        data-duration="404.5"
+        data-duration="163.63"
         data-track-index="0"
         data-width="1920"
         data-height="1080"
       ></div>
 
       <audio
-        id="ep01-v7-master"
-        src="assets/audio/ep01_v7_master.wav"
+        id="s2_ep04-master"
+        src="assets/audio/s2_ep04_master.wav"
         data-start="0"
-        data-duration="404.5"
+        data-duration="163.63"
         data-track-index="10"
         data-volume="1"
       ></audio>
@@ -62,7 +64,7 @@
     <script>
       (function () {
         const tl = gsap.timeline({ paused: true });
-        tl.to({ p: 0 }, { p: 1, duration: 404.5, ease: "none" }, 0);
+        tl.to({ p: 0 }, { p: 1, duration: 163.63, ease: "none" }, 0);
         window.__timelines["main"] = tl;
       })();
     </script>

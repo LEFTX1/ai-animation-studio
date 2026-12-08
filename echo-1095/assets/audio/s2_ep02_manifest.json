@@ -2,12 +2,12 @@
   "id": "s2-ep02-full",
   "file": "s2_ep02_full.html",
   "audio": "assets/audio/s2_ep02_master.wav",
-  "total_duration": 318.87,
-  "voice_clips": 13,
+  "total_duration": 291.48,
+  "voice_clips": 9,
   "bgm_act1": "ep01_felicity.mp3",
   "bgm_act2": "ep02_solace.mp3",
   "bgm_act3": "ep01_passage_of_time.mp3",
-  "act2_sec": 99.26,
-  "act3_sec": 283.84,
+  "act2_sec": 61.21,
+  "act3_sec": 258.53,
   "offline_sec": null
 }

@@ -92,7 +92,7 @@ else:
     print("LOCKED_FULL -> SAVED AS:", alt_full.name)
     locked.append((full_dst.name, alt_full.name))
 
-print("=== SEASON 2 v4.0 FINAL VERIFICATION ===")
+print("=== SEASON 2 v5.0 FINAL VERIFICATION ===")
 verify_names = final_eps + [full_dst.name if full_dst.exists() else alt_full.name]
 for name in verify_names:
     p = out / name

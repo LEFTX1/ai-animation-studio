@@ -112,6 +112,10 @@ def audit_one(ep: str) -> set[str]:
         "OTP", "220kV", "AES-256", "MERIDIAN", "ep03_symmetry",
         "不能光听单方面说法", "7 条空白断连", "搞恶作剧吧", "深信不疑",
         "暴雨夜你救我的样子", "点两杯冰美式等你", "第八周目", "B3-88",
+        # v5.0 Ironclad Gates (permanently banning all 19 v4.x flaws!)
+        "真 2029 苏晚", "真正的苏晚", "匿名合规举报", "冻结周砚", "收回权限",
+        "开免提", "免提念", "断网核查", "断着网看", "未来没放弃", "GB 50174",
+        "自我校正完毕", "软件刚封版，2029 又提出",
     ]
     for tok in forbidden:
         assert tok not in txt, f"[{ep}] Forbidden token/jargon {tok!r} found!"
@@ -160,7 +164,7 @@ def main() -> None:
         assert not missing, f"Unused synthesized voice clips not placed in Season 2: {missing}"
         print(f"  [PASS] 100% voice coverage: all {len(all_manifest)}/{len(all_manifest)} Su Wan voice clips placed!")
 
-    print(f"ALL SEASON 2 v4.0 AUDITS PASS ({len(targets)}/{len(targets)} episodes)")
+    print(f"ALL SEASON 2 v5.0 AUDITS PASS ({len(targets)}/{len(targets)} episodes)")
 
 
 if __name__ == "__main__":

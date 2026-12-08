@@ -876,22 +876,25 @@
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
 }
 
-/* Su Wan Face-to-Face Voiced Dialogue Box (Bottom Safe Zone) */
+/* Su Wan Face-to-Face Voiced Dialogue Box (Silky Stable-Height Safe Zone!) */
 .vn-suwan-box {
   position: absolute;
   left: 96px;
   right: 96px;
-  bottom: 44px;
+  bottom: 42px;
+  min-height: 168px;
   z-index: 18;
-  background: rgba(16, 13, 11, 0.92);
-  border: 1.5px solid rgba(242, 164, 132, 0.65);
-  border-radius: 18px;
-  padding: 20px 30px;
-  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65);
+  background: rgba(16, 13, 11, 0.94);
+  border: 1.5px solid rgba(242, 164, 132, 0.72);
+  border-radius: 20px;
+  padding: 22px 32px;
+  box-shadow: 0 20px 54px rgba(0, 0, 0, 0.68);
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: 10px;
   opacity: 0;
+  will-change: transform, opacity;
 }
 
 .vn-suwan-hdr {
@@ -918,23 +921,26 @@
   text-wrap: balance;
 }
 
-/* Zhou Yan Face-to-Face Unvoiced 1st-Person POV Speech Bubble */
+/* Zhou Yan Face-to-Face Unvoiced 1st-Person POV Speech Bubble (Silky Stable-Height!) */
 .vn-zhouyan-box {
   position: absolute;
   right: 96px;
-  bottom: 52px;
+  bottom: 48px;
   max-width: 1280px;
+  min-height: 118px;
   z-index: 19;
-  background: rgba(250, 248, 243, 0.96);
+  background: rgba(250, 248, 243, 0.97);
   border: 2px solid #d97757;
   border-radius: 20px;
   border-bottom-right-radius: 5px;
-  padding: 20px 30px;
-  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.56);
+  padding: 20px 32px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.58);
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: 8px;
   opacity: 0;
+  will-change: transform, opacity;
 }
 
 .vn-zhouyan-tag {
@@ -1179,6 +1185,19 @@
 }
 
 /* S2E5 Session Tab Switcher Strip */
+.claude-topbar-v3 {
+  min-height: 48px !important;
+  height: auto !important;
+  padding-top: 7px !important;
+  padding-bottom: 7px !important;
+  align-items: center !important;
+}
+.claude-topbar-left {
+  display: flex !important;
+  align-items: center !important;
+  line-height: 1.25 !important;
+  white-space: nowrap !important;
+}
 .cl-tab-strip {
   display: flex;
   align-items: center;
@@ -1186,14 +1205,15 @@
   margin-left: 14px;
 }
 .cl-tab-pill {
-  padding: 3px 12px;
+  padding: 4px 13px;
   border-radius: 999px;
   font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-size: 14px;
   font-weight: 700;
-  color: #6b6661;
-  background: rgba(28, 25, 23, 0.06);
-  border: 1px solid rgba(28, 25, 23, 0.12);
+  color: #3f3a36;
+  background: #edeae2;
+  border: 1px solid rgba(28, 25, 23, 0.22);
+  white-space: nowrap;
 }
 .cl-tab-pill.active {
   color: #9a3412;
@@ -1272,4 +1292,358 @@
 
 .s2-end-card.warm {
   background: radial-gradient(circle at 50% 42%, #1e1915 0%, #060507 80%);
+}
+
+/* =========================================================================
+   SEASON 2 v5.0 BESPOKE VISUAL MEDIUMS (ZERO REPETITIVE CHEAP PINK CARDS!)
+   ========================================================================= */
+
+/* 1. Enterprise Project Delivery Group Chat (Feishu / WeCom Authentic Style) */
+.im-group-card {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+}
+.im-group-hdr {
+  background: #f1f5f9;
+  border-bottom: 1.5px solid #cbd5e1;
+  padding: 13px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.im-group-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20.5px;
+  font-weight: 800;
+  color: #0f172a;
+}
+.im-group-tag {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 700;
+  padding: 3px 11px;
+  border-radius: 6px;
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+.im-group-members {
+  font-family: var(--font-mono);
+  font-size: 16.5px;
+  font-weight: 600;
+  color: #475569;
+}
+.im-group-body {
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #f8fafc;
+}
+.im-msg {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.im-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 800;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+.im-avatar.xu { background: #1d4ed8; }
+.im-avatar.chen { background: #b91c1c; }
+.im-avatar.wang { background: #0f766e; }
+.im-avatar.lin { background: #6d28d9; }
+.im-avatar.suwan { background: #c2410c; }
+.im-avatar.zy { background: #15803d; }
+.im-msg-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.im-msg-meta {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 17px;
+  font-weight: 700;
+  color: #334155;
+}
+.im-role-chip {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  padding: 1px 8px;
+  border-radius: 4px;
+  background: #e2e8f0;
+  color: #1e293b;
+}
+.im-role-chip.client { background: #fee2e2; color: #991b1b; }
+.im-role-chip.lead { background: #dbeafe; color: #1e40af; }
+.im-role-chip.arch { background: #ffedd5; color: #9a3412; }
+.im-msg-bubble {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  border-top-left-radius: 3px;
+  padding: 11px 15px;
+  font-size: 19.5px;
+  line-height: 1.5;
+  color: #0f172a;
+}
+.im-msg-bubble.urgent {
+  background: #fef2f2;
+  border-color: #fca5a5;
+  color: #7f1d1d;
+}
+.im-msg-bubble.mine {
+  background: #ecfdf5;
+  border-color: #86efac;
+  color: #14532d;
+}
+
+/* 2. IDE Code Diff + Connection Pool Stability View (S2E1) */
+.ide-diff-card {
+  display: flex;
+  flex-direction: column;
+  background: #0d1117;
+  border: 1.5px solid #30363d;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+}
+.ide-diff-top {
+  background: #161b22;
+  border-bottom: 1px solid #30363d;
+  padding: 11px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  color: #e6edf3;
+}
+.ide-diff-lines {
+  padding: 12px 0;
+  font-family: var(--font-mono);
+  font-size: 18.5px;
+  line-height: 1.55;
+}
+.ide-line {
+  display: grid;
+  grid-template-columns: 62px 1fr;
+  padding: 5px 16px;
+}
+.ide-line .ln { color: #8b949e; user-select: none; }
+.ide-line.del { background: rgba(248, 81, 73, 0.18); color: #fecaca; border-left: 4px solid #f85149; }
+.ide-line.add { background: rgba(46, 160, 67, 0.22); color: #bbf7d0; border-left: 4px solid #3fb950; }
+.ide-line.ctx { color: #c9d1d9; border-left: 4px solid transparent; }
+
+/* 3. CI/CD Horizontal Release Freeze Pipeline (S2E2) */
+.cicd-pipe-card {
+  background: #0f172a;
+  border: 1.5px solid #334155;
+  border-radius: 14px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: #f8fafc;
+}
+.cicd-steps-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.cicd-node {
+  background: rgba(30, 41, 59, 0.8);
+  border: 1.5px solid #475569;
+  border-radius: 10px;
+  padding: 12px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.cicd-node.pass { background: rgba(20, 83, 45, 0.55); border-color: #4ade80; }
+.cicd-node.locked { background: rgba(120, 53, 15, 0.55); border-color: #fbbf24; }
+.cicd-node.fail { background: rgba(127, 29, 29, 0.55); border-color: #f87171; }
+.cicd-step-lbl { font-family: var(--font-mono); font-size: 16.5px; font-weight: 700; color: #cbd5e1; }
+.cicd-step-val { font-size: 19px; font-weight: 800; color: #ffffff; }
+
+/* 4. Engineering Graph-Paper 3-Layer Electrical Topology Schematic (S2E2 — S1E3 Craft!) */
+.topo-draft-card {
+  background-color: #faf8f3;
+  background-image:
+    linear-gradient(to right, rgba(168, 158, 142, 0.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(168, 158, 142, 0.16) 1px, transparent 1px);
+  background-size: 24px 24px;
+  border: 2px solid #c6bca9;
+  border-radius: 14px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+.topo-draft-hdr {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 10px;
+  border-bottom: 1.5px solid #d5cdc0;
+  font-size: 20.5px;
+  font-weight: 800;
+  color: #1c1917;
+}
+.topo-counter-pill {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  font-weight: 800;
+  padding: 5px 15px;
+  border-radius: 999px;
+  background: #fee2e2;
+  border: 1.5px solid #dc2626;
+  color: #991b1b;
+}
+
+/* 5. Dark Acoustic Spectrogram & Prosody Forensic Workbench (S2E2) */
+.forensic-audio-card {
+  background: #080d16;
+  border: 1.5px solid #1e3a5f;
+  border-radius: 14px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: #e2e8f0;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.32);
+}
+
+/* 6. Photorealistic Blueprint + Optical Magnifying Loupe & 3D Cutaway Stages (S2E4 / S2E5) */
+.photo-evidence-stage {
+  position: relative;
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid rgba(242, 164, 132, 0.55);
+  background: #0b111b;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.72);
+}
+.photo-evidence-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.photo-evidence-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Full-screen Cinematic Photo Inspector Overlay (Brass Cat Bookmark / Padlock / Blueprint) */
+.cinema-plate-overlay {
+  position: absolute;
+  top: 94px;
+  left: 72px;
+  right: 72px;
+  bottom: 236px;
+  z-index: 24;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 2px solid rgba(242, 164, 132, 0.72);
+  background: #0b111b;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.82);
+  opacity: 0;
+  pointer-events: none;
+}
+.cinema-plate-overlay img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 7. Explicit Isolated Browser Bar (New Account + 5G Hotspot New IP — S2E4/S2E5!) */
+.isolated-browser-bar {
+  background: #111827;
+  border-bottom: 1.5px solid #334155;
+  padding: 9px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #f8fafc;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.iso-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 15.5px;
+  font-weight: 700;
+}
+.iso-pill.acct { background: rgba(34, 197, 94, 0.2); border: 1px solid #4ade80; color: #bbf7d0; }
+.iso-pill.ip { background: rgba(56, 189, 248, 0.2); border: 1px solid #38bdf8; color: #bae6fd; }
+.iso-pill.incog { background: rgba(168, 85, 247, 0.22); border: 1px solid #c084fc; color: #e9d5ff; }
+
+/* 8. High-Contrast Mobile Field Quick-Card (S2E5 WeChat Visual Proof!) */
+.field-quick-card {
+  background: #fffdf9;
+  border: 2.5px solid #b91c1c;
+  border-radius: 14px;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: #1c1917;
+  box-shadow: 0 12px 30px rgba(185, 28, 28, 0.14);
+}
+.field-compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.field-col {
+  border-radius: 10px;
+  padding: 13px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.field-col.bad { background: #fef2f2; border: 2px solid #dc2626; color: #7f1d1d; }
+.field-col.good { background: #f0fdf4; border: 2px solid #16a34a; color: #14532d; }
+.field-col-title { font-size: 20px; font-weight: 800; }
+.field-col-body { font-size: 18.5px; line-height: 1.48; font-weight: 600; }
+.field-sign-box {
+  background: #fefce8;
+  border: 2px dashed #b45309;
+  border-radius: 10px;
+  padding: 11px 15px;
+  font-size: 19px;
+  font-weight: 700;
+  color: #78350f;
 }
