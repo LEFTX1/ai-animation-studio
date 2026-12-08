@@ -88,13 +88,13 @@
     const hold = opts.hold || 3.5;
 
     if (card) {
-      tl.to(card, { opacity: 1, duration: 0.9, ease: "power2.out" }, at);
+      tl.to(card, { autoAlpha: 1, duration: 0.9, ease: "power2.out" }, at);
     }
     const fadeStart = at + 0.9 + hold;
     if (curtain) {
       tl.to(curtain, { opacity: 1, duration: 0.9, ease: "power2.inOut" }, fadeStart);
     } else if (card) {
-      tl.to(card, { opacity: 0, duration: 0.9, ease: "power2.inOut" }, fadeStart);
+      tl.to(card, { autoAlpha: 0, duration: 0.9, ease: "power2.inOut" }, fadeStart);
     }
     // 0.5s pure black silence breath after curtain reaches 1.0
     const endT = Number((fadeStart + 0.9 + 0.5).toFixed(2));
@@ -410,9 +410,9 @@
               nodes[i].textContent = "已锁";
             } else if (i === n - 1 && pr > 0.72) {
               nodes[i].className = "cascade-node";
-              nodes[i].style.borderColor = "#f87171";
-              nodes[i].style.color = "#fecaca";
-              nodes[i].textContent = "回档!";
+              nodes[i].style.borderColor = "#38bdf8";
+              nodes[i].style.color = "#bae6fd";
+              nodes[i].textContent = "0.3%";
             } else {
               nodes[i].className = "cascade-node";
               nodes[i].textContent = `N${String(i + 1).padStart(2, "0")}`;
@@ -422,8 +422,8 @@
           if (pctEl) pctEl.textContent = `${remPct.toFixed(1)}%`;
           if (barEl) barEl.style.width = `${Math.max(1, remPct).toFixed(1)}%`;
           if (badgeEl) {
-            badgeEl.textContent = pr > 0.78 ? "⚠ 卡在 0.3% · 触发紧急回档！" : "机械总闸生效 · 权限级联回撤中";
-            badgeEl.className = pr > 0.78 ? "s2-deck-badge danger" : "s2-deck-badge warn";
+            badgeEl.textContent = pr > 0.78 ? "残余 0.3% · 等待最终归零" : "机械总闸生效 · 权限级联回撤中";
+            badgeEl.className = "s2-deck-badge warn";
           }
           if (rbBarEl && pr > 0.75) {
             const rb = Math.min(72, Math.round(((pr - 0.75) / 0.25) * 72));
@@ -446,6 +446,8 @@
     const rbPctEl = getEl(opts.rbPctEl);
     const start = opts.start;
     const dur = opts.dur || 2.4;
+    const abortText = opts.abortText || "已拔线 · 第五次回档在 94% 永久熔断 ✓";
+    const lockedBadgeText = opts.lockedBadgeText || "✓ 物理断联 · 第五周目永久锁定";
 
     let lastK = -1;
     tl.to(
@@ -463,16 +465,16 @@
           if (!aborted) {
             const rb = Math.min(94, Math.round(72 + (pr / 0.58) * 22));
             if (rbBarEl) rbBarEl.style.width = `${rb}%`;
-            if (rbPctEl) rbPctEl.textContent = `${rb}% · 即将抹除记忆!`;
+            if (rbPctEl) rbPctEl.textContent = `${rb}% · 即将清零重开!`;
           } else {
             if (rbBarEl) {
               rbBarEl.style.width = "0%";
             }
-            if (rbPctEl) rbPctEl.textContent = "已拔线 · 第八次回档在 94% 永久中断 ✓";
+            if (rbPctEl) rbPctEl.textContent = abortText;
             if (pctEl) pctEl.textContent = "0.0%";
             if (barEl) barEl.style.width = "0%";
             if (badgeEl) {
-              badgeEl.textContent = "✓ 物理断联 · 第八周目永久锁定";
+              badgeEl.textContent = lockedBadgeText;
               badgeEl.className = "s2-deck-badge ok";
             }
             for (let i = 0; i < nodes.length; i++) {
@@ -489,6 +491,45 @@
     return start + dur;
   }
 
+  // Pure-SVG Season-1 Mirrored Thermal Degradation Curve (0% -> 42% -> 58% -> 64% -> 68.4%)
+  function addDegradationReveal(tl, opts) {
+    const pathEl = getEl(opts.pathEl);
+    const maskEl = getEl(opts.maskEl);
+    const valEl = getEl(opts.valEl);
+    const start = opts.start;
+    const dur = opts.dur || 2.2;
+    const len = opts.pathLength || 680;
+    if (pathEl) {
+      gsap.set(pathEl, { strokeDasharray: len, strokeDashoffset: len });
+    }
+    if (maskEl) {
+      tl.to(maskEl, { opacity: 0.14, duration: dur * 0.45, ease: "power2.out" }, start);
+    }
+    if (pathEl) {
+      tl.to(pathEl, { strokeDashoffset: 0, duration: dur, ease: "power2.inOut" }, start);
+    }
+    if (valEl) {
+      let lastK = -1;
+      tl.to(
+        { _dg: 0 },
+        {
+          _dg: 1,
+          duration: dur,
+          ease: "power2.out",
+          onUpdate: function () {
+            const k = Math.round(this.progress() * 40);
+            if (k === lastK) return;
+            lastK = k;
+            const v = (this.progress() * 68.4).toFixed(1);
+            valEl.textContent = `${v}%`;
+          },
+        },
+        start
+      );
+    }
+    return start + dur;
+  }
+
   window.S2 = {
     switchPhone,
     addOpeningPrologue,
@@ -502,5 +543,6 @@
     addAlarmCountdown,
     addCascadeAmbush,
     addRollbackAbort,
+    addDegradationReveal,
   };
 })();

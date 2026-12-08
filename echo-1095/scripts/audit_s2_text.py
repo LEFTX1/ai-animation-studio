@@ -88,9 +88,9 @@ def audit_one(ep: str) -> set[str]:
     assert old_think == 0, f"[{ep}] Found {old_think} legacy addClaudeThinkSteps calls!"
     assert pill_think >= 1, f"[{ep}] Expected >=1 compact addClaudeThinkPill calls, found {pill_think}"
 
-    # 3) Zero raster <canvas> & Zero forbidden jargon/tokens!
+    # 3) Zero raster <canvas> & Zero forbidden jargon/tokens/telegraphed v2.1 lines!
     canvases = re.findall(r"<canvas\b[^>]*>", txt)
-    assert len(canvases) == 0, f"[{ep}] Season 2 v2.1 bans raster <canvas> text/charts! Found {len(canvases)}"
+    assert len(canvases) == 0, f"[{ep}] Season 2 v4.0 bans raster <canvas> text/charts! Found {len(canvases)}"
 
     forbidden = [
         "Opus", "4.6 ∨", "5.5 ∨", "Sonnet", "Haiku",
@@ -98,6 +98,8 @@ def audit_one(ep: str) -> set[str]:
         "timer-chip", "00:00 / 60s", "chrome-window", 'preserveAspectRatio="none"',
         "ROOT-ANCHOR", "共振腔", "副瓣", "主瓣", "dBZ", "转置卷积", "香农熵",
         "OTP", "220kV", "AES-256", "MERIDIAN", "ep03_symmetry",
+        "不能光听单方面说法", "7 条空白断连", "搞恶作剧吧", "深信不疑",
+        "暴雨夜你救我的样子", "点两杯冰美式等你", "第八周目", "B3-88",
     ]
     for tok in forbidden:
         assert tok not in txt, f"[{ep}] Forbidden token/jargon {tok!r} found!"
@@ -146,7 +148,7 @@ def main() -> None:
         assert not missing, f"Unused synthesized voice clips not placed in Season 2: {missing}"
         print(f"  [PASS] 100% voice coverage: all {len(all_manifest)}/{len(all_manifest)} Su Wan voice clips placed!")
 
-    print(f"ALL SEASON 2 v2.1 AUDITS PASS ({len(targets)}/{len(targets)} episodes)")
+    print(f"ALL SEASON 2 v4.0 AUDITS PASS ({len(targets)}/{len(targets)} episodes)")
 
 
 if __name__ == "__main__":

@@ -1045,23 +1045,52 @@
   color: #bbf7d0;
 }
 
-/* S2E5 Loop #8 Rollback History Strip */
+/* S2E5 Loop Rollback History Strip (5-Round Canonical Season-1 Mirror!) */
 .loop-strip {
   display: grid;
   grid-template-columns: repeat(8, 1fr);
   gap: 6px;
 }
 
+.loop-strip.five {
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
 .loop-chip {
-  padding: 7px 6px;
+  padding: 8px 8px;
   border-radius: 8px;
   background: rgba(30, 41, 59, 0.65);
   border: 1px solid rgba(148, 163, 184, 0.3);
   text-align: center;
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 13.5px;
+  line-height: 1.4;
   font-weight: 700;
   color: #cbd5e1;
+}
+
+/* S2E5 Session Tab Switcher Strip */
+.cl-tab-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 14px;
+}
+.cl-tab-pill {
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #6b6661;
+  background: rgba(28, 25, 23, 0.06);
+  border: 1px solid rgba(28, 25, 23, 0.12);
+}
+.cl-tab-pill.active {
+  color: #9a3412;
+  background: #fdf2ee;
+  border-color: #f2b7a2;
 }
 
 .loop-chip.wiped {

@@ -5,16 +5,18 @@ from pathlib import Path
 out = Path(r"e:\temp\echo-1095\out")
 mapping = [
     ("_new_s2_ep01.mp4", "1095天的回声_S2第1集_138-0517-7942.mp4"),
-    ("_new_s2_ep02.mp4", "1095天的回声_S2第2集_第一道锁.mp4"),
+    ("_new_s2_ep02.mp4", "1095天的回声_S2第2集_第二道门.mp4"),
     ("_new_s2_ep03.mp4", "1095天的回声_S2第3集_提前一秒的答案.mp4"),
-    ("_new_s2_ep04.mp4", "1095天的回声_S2第4集_B3-88与小猫拐弯.mp4"),
+    ("_new_s2_ep04.mp4", "1095天的回声_S2第4集_J-0516与折笔.mp4"),
     ("_new_s2_ep05.mp4", "1095天的回声_S2第5集_上游的锚点.mp4"),
 ]
-# Clean up superseded v1 Season 2 episode filenames so only latest final MP4s stay in out/
+# Clean up superseded v1/v2.1 Season 2 episode filenames so only latest final MP4s stay in out/
 obsolete_v1 = [
     "1095天的回声_S2第2集_过拟合的回声.mp4",
+    "1095天的回声_S2第2集_第一道锁.mp4",
     "1095天的回声_S2第3集_降维碾压.mp4",
     "1095天的回声_S2第4集_离线盲区.mp4",
+    "1095天的回声_S2第4集_B3-88与小猫拐弯.mp4",
 ]
 locked = []
 final_eps = []
@@ -90,7 +92,7 @@ else:
     print("LOCKED_FULL -> SAVED AS:", alt_full.name)
     locked.append((full_dst.name, alt_full.name))
 
-print("=== SEASON 2 v2.1 FINAL VERIFICATION ===")
+print("=== SEASON 2 v4.0 FINAL VERIFICATION ===")
 verify_names = final_eps + [full_dst.name if full_dst.exists() else alt_full.name]
 for name in verify_names:
     p = out / name
