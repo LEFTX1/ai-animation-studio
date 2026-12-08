@@ -20,6 +20,11 @@ for _w in [
     "木马", "落库", "云端库", "热点", "无痕窗口", "新账号", "蓝图",
     "排烟风机", "热失控", "签收单", "引燃点", "机械锁", "挂锁", "拔线",
     "数据线", "回档", "第五周目", "图集索引", "双折收笔", "老图书馆",
+    "烧录", "只读芯片", "防篡改", "熔丝", "定时器", "堆内存", "返潮",
+    "渗水", "拉弧", "企联", "小程序", "干区", "猫头", "应急包",
+    "小钥匙", "向日葵", "金丝雀", "触点", "回弹", "桥架", "套管",
+    "钢印", "夹层", "热力", "仿真", "母线", "红铜", "断线钳", "光纤",
+    "云端日志", "假备忘", "防潮开关", "特批令", "三周年", "庆功饭",
 ]:
     jieba.add_word(_w)
 
@@ -157,18 +162,85 @@ CURSOR_SVG = """<svg width="30" height="34" viewBox="0 0 30 34" fill="none">
               <path d="M4 3 L4 27 L10.5 21.2 L15.2 31 L18.8 29.3 L14.1 19.6 L23.5 19.6 Z" fill="#ffffff" stroke="#0f172a" stroke-width="2" stroke-linejoin="round" />
             </svg>"""
 
+# 100% PIXEL-CONSISTENT SEASON 1 EP1 BLUE-BLACK CAT HEAD SVG (exact path from ep01v7_full.html!)
+S1_CAT_HEAD_SVG = """<svg viewBox="0 0 380 280" fill="none" style="position:absolute;left:53%;top:22%;width:33%;height:50%;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(15,37,77,0.18));">
+                <path d="M125 148 C108 136, 104 98, 128 82 L123 48 L152 67 C165 62, 188 62, 200 67 L228 48 L223 82 C248 98, 244 136, 226 148 C215 168, 136 168, 125 148 Z" stroke="#26406b" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="155" cy="108" r="4.8" fill="#26406b" />
+                <circle cx="196" cy="108" r="4.8" fill="#26406b" />
+                <path d="M168 122 Q175 130 182 122" stroke="#26406b" stroke-width="3.0" stroke-linecap="round" />
+                <text x="62" y="218" fill="#26406b" font-size="25" font-weight="600" font-family="NotoSerifSC, serif">2023.5.17 你好，未来</text>
+              </svg>"""
 
-def taskbar_html(prefix: str, weather: str, time_str: str, date_str: str, net_html: str = "<span>📶</span>") -> str:
+
+def im_desktop_window_html(prefix: str, win_id: str, subtitle: str, members_txt: str, messages_html: str, active_preview: str = "新消息同步") -> str:
+    return f"""<div class="im-app-window" id="{win_id}">
+            <div class="im-app-titlebar">
+              <div class="im-app-title-left">
+                <span class="im-app-logo">企</span>
+                <span>企联桌面端 · 项目协作群</span>
+              </div>
+              <div class="win-controls" style="color:#cbd5e1;"><span>—</span><span>□</span><span>×</span></div>
+            </div>
+            <div class="im-app-main">
+              <div class="im-sidebar">
+                <div class="im-sidebar-search">🔍 搜索群组或联系人</div>
+                <div class="im-chan-item active">
+                  <div class="im-chan-icon">519</div>
+                  <div class="im-chan-meta">
+                    <div class="im-chan-name">519 交付攻坚群</div>
+                    <div class="im-chan-sub">{active_preview}</div>
+                  </div>
+                  <span class="im-unread-pill" id="{prefix}-im-badge">3</span>
+                </div>
+                <div class="im-chan-item">
+                  <div class="im-chan-icon muted">电</div>
+                  <div class="im-chan-meta">
+                    <div class="im-chan-name">芯片研发组</div>
+                    <div class="im-chan-sub">徐组长：日志已归档</div>
+                  </div>
+                </div>
+                <div class="im-chan-item">
+                  <div class="im-chan-icon arch">建</div>
+                  <div class="im-chan-meta">
+                    <div class="im-chan-name">B3 建筑暖通组</div>
+                    <div class="im-chan-sub">苏晚：排风表已核对</div>
+                  </div>
+                </div>
+              </div>
+              <div class="im-chat-pane">
+                <div class="im-chat-topbar">
+                  <div class="im-group-title">
+                    <span>🏢 南区智算中心 · 519 交付攻坚群</span>
+                    <span class="im-group-tag">{subtitle}</span>
+                  </div>
+                  <span class="im-group-members">{members_txt}</span>
+                </div>
+                <div class="im-chat-vp" id="{prefix}-im-vp" data-layout-allow-overflow="true">
+                  {messages_html}
+                </div>
+                <div class="im-chat-composer">
+                  <span>发消息到「519 交付攻坚群」…</span>
+                  <span style="font-family:var(--font-mono);font-size:14px;color:#64748b;">Enter 发送</span>
+                </div>
+              </div>
+            </div>
+          </div>"""
+
+
+def taskbar_html(prefix: str, weather: str, time_str: str, date_str: str, net_html: str = "<span>📶</span>", im_active: bool = False) -> str:
+    cl_cls = "tb-icon" if im_active else "tb-icon active"
+    im_cls = "tb-icon tb-im-wrap active" if im_active else "tb-icon tb-im-wrap"
     return f"""<div class="win11-taskbar" id="{prefix}-tb">
             <div class="tb-weather" id="{prefix}-tb-weather">{weather}</div>
             <div class="tb-center">
               <div class="tb-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="#38bdf8"><rect x="1" y="1" width="6.5" height="6.5" rx="1" /><rect x="8.5" y="1" width="6.5" height="6.5" rx="1" /><rect x="1" y="8.5" width="6.5" height="6.5" rx="1" /><rect x="8.5" y="8.5" width="6.5" height="6.5" rx="1" /></svg></div>
               <div class="tb-search"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.4"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg><span>搜索</span></div>
-              <div class="tb-icon active"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.5"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" /></svg></div>
+              <div class="{cl_cls}" id="{prefix}-tb-claude"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.5"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" /></svg></div>
+              <div class="{im_cls}" id="{prefix}-tb-im" title="企联 · 项目群"><svg width="17" height="17" viewBox="0 0 24 24" fill="#3b82f6"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg><span class="tb-im-dot" id="{prefix}-tb-im-dot"></span></div>
             </div>
             <div class="tb-tray">
               <span>⌃</span>{net_html}<span>🔊</span><span>中</span>
-              <div class="tb-clock"><span id="{prefix}-tb-time">{time_str}</span><span>{date_str}</span></div>
+              <div class="tb-clock"><span id="{prefix}-tb-time">{time_str}</span><span id="{prefix}-tb-date">{date_str}</span></div>
             </div>
           </div>"""
 

@@ -112,10 +112,13 @@ def audit_one(ep: str) -> set[str]:
         "OTP", "220kV", "AES-256", "MERIDIAN", "ep03_symmetry",
         "不能光听单方面说法", "7 条空白断连", "搞恶作剧吧", "深信不疑",
         "暴雨夜你救我的样子", "点两杯冰美式等你", "第八周目", "B3-88",
-        # v5.0 Ironclad Gates (permanently banning all 19 v4.x flaws!)
+        # v5.0 & v6.0 Ironclad Gates (permanently banning all v4/v5 flaws & recycled tropes!)
         "真 2029 苏晚", "真正的苏晚", "匿名合规举报", "冻结周砚", "收回权限",
         "开免提", "免提念", "断网核查", "断着网看", "未来没放弃", "GB 50174",
         "自我校正完毕", "软件刚封版，2029 又提出",
+        "冰美式", "热拿铁", "黄铜小猫书签", "银杏徽章", "银杏叶",
+        "双轨声纹与句间停顿", "停顿方差", "异常机械", "值班员误触", "误触手动闸", "误碰停机",
+        "s2_suwan_library_2026.png", "s2_brass_cat_bookmark.png",
     ]
     for tok in forbidden:
         assert tok not in txt, f"[{ep}] Forbidden token/jargon {tok!r} found!"

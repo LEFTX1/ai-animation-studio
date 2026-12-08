@@ -694,10 +694,224 @@
     return start + dur;
   }
 
+  // v6.0: Full-Bleed Cinematic Dawn Day Transition Card (zero abrupt jump cuts!)
+  function addDayTransition(tl, opts) {
+    const cardEl = getEl(opts.cardSel);
+    const camEl = opts.camSel ? getEl(opts.camSel) : null;
+    const at = opts.at;
+    const hold = opts.hold || 2.1;
+
+    if (cardEl) {
+      tl.fromTo(cardEl, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.55, ease: "power2.inOut", immediateRender: false }, at);
+    }
+    if (camEl) {
+      tl.to(camEl, { autoAlpha: 0, duration: 0.35, ease: "power2.in" }, at + 0.18);
+    }
+    addSfxCue(tl, "day-chime", at + 0.35, 1.2);
+    if (typeof opts.onMid === "function") {
+      tl.to({ _dm: 0 }, { _dm: 1, duration: 0.04, onUpdate: function () { if (this.progress() >= 0.5) opts.onMid(); } }, at + 0.65);
+    }
+    const outAt = at + 0.55 + hold;
+    if (camEl) {
+      tl.to(camEl, { autoAlpha: 1, duration: 0.45, ease: "power2.out" }, outAt);
+    }
+    if (cardEl) {
+      tl.to(cardEl, { autoAlpha: 0, duration: 0.65, ease: "power2.inOut" }, outAt + 0.08);
+    }
+    return outAt + 0.78;
+  }
+
+  // v6.0: Smooth Windows Desktop App Switcher (Claude Workbench <-> Standalone 企联 Enterprise IM Window!)
+  function switchDesktopApp(tl, opts) {
+    const claudeEl = getEl(opts.claudeSel);
+    const imEl = getEl(opts.imSel);
+    const tbClaude = getEl(opts.tbClaudeSel);
+    const tbIm = getEl(opts.tbImSel);
+    const toIm = opts.to === "im";
+    const at = opts.at;
+
+    if (toIm) {
+      if (claudeEl) tl.to(claudeEl, { autoAlpha: 0, scale: 0.985, duration: 0.34, ease: "power2.in" }, at);
+      if (imEl) tl.fromTo(imEl, { autoAlpha: 0, scale: 0.985 }, { autoAlpha: 1, scale: 1, duration: 0.42, ease: "power3.out", immediateRender: false }, at + 0.14);
+    } else {
+      if (imEl) tl.to(imEl, { autoAlpha: 0, scale: 0.985, duration: 0.34, ease: "power2.in" }, at);
+      if (claudeEl) tl.fromTo(claudeEl, { autoAlpha: 0, scale: 0.985 }, { autoAlpha: 1, scale: 1, duration: 0.42, ease: "power3.out", immediateRender: false }, at + 0.14);
+    }
+    tl.to({ _sw: 0 }, {
+      _sw: 1, duration: 0.04,
+      onUpdate: function () {
+        if (this.progress() < 0.5) return;
+        if (tbClaude) tbClaude.className = toIm ? "tb-icon" : "tb-icon active";
+        if (tbIm) tbIm.className = toIm ? "tb-icon tb-im-wrap active" : "tb-icon tb-im-wrap";
+      },
+    }, at + 0.14);
+    return at + 0.62;
+  }
+
+  // v6.0: 1ms Transient Oscilloscope Forensic Scan (S2E2 — exposes 4.2ms mechanical contact bounce + 99.8% load!)
+  function addBounceOscilloscope(tl, opts) {
+    const start = opts.start;
+    const dur = opts.dur || 3.4;
+    const scanEl = getEl(opts.scanEl);
+    const badgeEl = getEl(opts.badgeEl);
+    const calloutEl = getEl(opts.calloutEl);
+    const loadPath = getEl(opts.loadPathEl);
+    const loadPct = getEl(opts.loadPctEl);
+
+    if (scanEl) {
+      gsap.set(scanEl, { attr: { x1: 72, x2: 72 }, opacity: 0.95 });
+      tl.to(scanEl, { attr: { x1: 960, x2: 960 }, duration: dur, ease: "none" }, start);
+    }
+    if (calloutEl) {
+      gsap.set(calloutEl, { opacity: 0, scale: 0.92, transformOrigin: "center center" });
+      tl.to(calloutEl, { opacity: 1, scale: 1, duration: 0.42, ease: "power3.out" }, start + dur * 0.56);
+    }
+    if (loadPath) {
+      const plen = opts.loadLen || 840;
+      gsap.set(loadPath, { strokeDasharray: plen, strokeDashoffset: plen });
+      tl.to(loadPath, { strokeDashoffset: 0, duration: dur * 0.85, ease: "power2.inOut" }, start + 0.12);
+    }
+    if (loadPct) {
+      let lastK = -1;
+      tl.to({ _lp: 0 }, {
+        _lp: 1, duration: dur * 0.85, ease: "power2.out",
+        onUpdate: function () {
+          const k = Math.round(this.progress() * 40);
+          if (k === lastK) return;
+          lastK = k;
+          const v = (54.2 + this.progress() * 45.6).toFixed(1);
+          loadPct.textContent = `${v}% 满载`;
+        },
+      }, start + 0.12);
+    }
+    if (badgeEl) {
+      tl.to({ _ob: 0 }, {
+        _ob: 1, duration: 0.08,
+        onUpdate: function () {
+          if (this.progress() >= 0.5) {
+            badgeEl.textContent = "4.2ms 机械触点回弹 · 非进水拉弧 ⚠";
+            badgeEl.className = "s2-deck-badge danger";
+          }
+        },
+      }, start + dur * 0.82);
+    }
+    return start + dur;
+  }
+
+  // v6.0: Season-1 Ink-Materialization Callback — Live Blue-Black Fountain Pen Drawing Key + 7-4-9 on Page 88 (S2E3!)
+  function addPage88KeyDraw(tl, opts) {
+    const start = opts.start;
+    const dur = opts.dur || 3.4;
+    const keyPaths = Array.from(document.querySelectorAll(opts.keyPathSel || ".p88-key-stroke"));
+    const codeEl = getEl(opts.codeEl);
+    const noteEl = getEl(opts.noteEl);
+
+    addSfxCue(tl, "ink-pen", start + 0.15, 1.8);
+    keyPaths.forEach((p, idx) => {
+      const len = Number(p.getAttribute("data-len") || 160);
+      gsap.set(p, { strokeDasharray: len, strokeDashoffset: len, opacity: 1 });
+      tl.to(p, { strokeDashoffset: 0, duration: dur * 0.42, ease: "power2.inOut" }, start + idx * 0.24);
+    });
+    if (codeEl) {
+      gsap.set(codeEl, { opacity: 0, y: 4 });
+      tl.to(codeEl, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, start + dur * 0.48);
+    }
+    if (noteEl) {
+      gsap.set(noteEl, { opacity: 0, y: 6 });
+      tl.to(noteEl, { opacity: 1, y: 0, duration: 0.65, ease: "power2.out" }, start + dur * 0.68);
+    }
+    return start + dur;
+  }
+
+  // v6.0: B3 3D Cutaway Coupled Thermal Deadlock (Phase A: 184s @ 125°C; Phase B: Collapse to 41s @ 85°C YJ-2604-B!)
+  function addThermalDeadlock(tl, opts) {
+    const start = opts.start;
+    const dur = opts.dur || 3.4;
+    const tempEl = getEl(opts.tempEl);
+    const secEl = getEl(opts.secEl);
+    const busPathEl = getEl(opts.busPathEl);
+    const badgeEl = getEl(opts.badgeEl);
+    const targetSec = opts.targetSec !== undefined ? opts.targetSec : 184;
+    const startSec = opts.startSec !== undefined ? opts.startSec : 0;
+    const startDeg = opts.startDeg !== undefined ? opts.startDeg : 42;
+    const targetDeg = opts.targetDeg !== undefined ? opts.targetDeg : 115;
+    const collapseMode = Boolean(opts.collapseMode);
+
+    if (busPathEl && !collapseMode) {
+      gsap.set(busPathEl, { strokeDasharray: 620, strokeDashoffset: 620 });
+      tl.to(busPathEl, { strokeDashoffset: 0, duration: dur * 0.62, ease: "power2.inOut" }, start + 0.12);
+    }
+    let lastK = -1;
+    tl.to({ _td: 0 }, {
+      _td: 1, duration: dur, ease: collapseMode ? "power3.inOut" : "none",
+      onUpdate: function () {
+        const pr = this.progress();
+        const k = Math.round(pr * 48);
+        if (k === lastK) return;
+        lastK = k;
+        const sec = Math.round(startSec + (targetSec - startSec) * pr);
+        const deg = Math.round(startDeg + (targetDeg - startDeg) * pr);
+        if (secEl) secEl.textContent = `${sec} 秒`;
+        if (tempEl) tempEl.textContent = `${deg}°C`;
+      },
+    }, start);
+    if (badgeEl && opts.endBadge) {
+      tl.to({ _tb: 0 }, {
+        _tb: 1, duration: 0.06,
+        onUpdate: function () {
+          if (this.progress() >= 0.5) {
+            badgeEl.textContent = opts.endBadge;
+            badgeEl.className = "s2-deck-badge danger";
+          }
+        },
+      }, start + dur * 0.84);
+    }
+    return start + dur;
+  }
+
+  // v6.0: Golden Causal Rewrite Ripple (S2E5 — physical padlock slam instantaneously rewrites 2029!)
+  function addCausalRipple(tl, opts) {
+    const start = opts.start;
+    const dur = opts.dur || 2.8;
+    const rings = Array.from(document.querySelectorAll(opts.ringSel || ".causal-ripple-ring"));
+    const statusEl = getEl(opts.statusEl);
+    const subEl = getEl(opts.subEl);
+
+    rings.forEach((r, idx) => {
+      gsap.set(r, { attr: { r: 22 }, opacity: 0 });
+      tl.to(r, { opacity: 0.9, duration: 0.18, ease: "power2.out" }, start + idx * 0.34);
+      const endOp = idx === rings.length - 1 ? 0.35 : 0;
+      const endR = idx === rings.length - 1 ? 132 : 260;
+      tl.to(r, { attr: { r: endR }, opacity: endOp, duration: 1.55, ease: "power2.out" }, start + idx * 0.34 + 0.08);
+    });
+    if (statusEl) {
+      tl.to({ _cr: 0 }, {
+        _cr: 1, duration: 0.08,
+        onUpdate: function () {
+          if (this.progress() >= 0.5) {
+            statusEl.textContent = opts.newStatus || "2029.05.19 · 全站运行正常 · 危局归零 ✓";
+            statusEl.style.color = "#4ade80";
+          }
+        },
+      }, start + dur * 0.52);
+    }
+    if (subEl && opts.newSub) {
+      tl.to({ _cs: 0 }, {
+        _cs: 1, duration: 0.08,
+        onUpdate: function () {
+          if (this.progress() >= 0.5) subEl.textContent = opts.newSub;
+        },
+      }, start + dur * 0.56);
+    }
+    return start + dur;
+  }
+
   window.S2 = {
     switchPhone,
     addOpeningPrologue,
     addClosingEndCard,
+    addDayTransition,
+    switchDesktopApp,
     addVoiceCue,
     addSfxCue,
     addLiveCallTimer,
@@ -711,5 +925,9 @@
     addTopoInterlockAnim,
     addAcousticForensicScan,
     addB3CutawayFMEA,
+    addBounceOscilloscope,
+    addPage88KeyDraw,
+    addThermalDeadlock,
+    addCausalRipple,
   };
 })();

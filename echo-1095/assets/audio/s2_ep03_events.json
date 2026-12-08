@@ -1,233 +1,231 @@
 {
-  "total_duration": 132.72,
+  "total_duration": 156.79,
   "id": "s2-ep03-full",
   "file": "s2_ep03_full.html",
   "events": [
     {
-      "kind": "TYPING",
-      "start": 9.71,
-      "end": 15.652,
-      "dur": 5.942
+      "kind": "VOICE",
+      "id": "s2e3_v01",
+      "start": 9.35,
+      "end": 33.28,
+      "dur": 23.93
     },
     {
-      "kind": "REVEAL",
-      "tag": "alert-preecho1",
-      "start": 15.052,
-      "dur": 0.28
+      "kind": "TWEEN",
+      "target": "#s2e3-p88-viewer",
+      "start": 34.54,
+      "dur": 0.45
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e3-p88-wrap",
+      "start": 34.69,
+      "dur": 4.8
     },
     {
       "kind": "SFX",
-      "tag": "thump-reveal",
-      "start": 15.052,
+      "tag": "ink-pen",
+      "start": 35.24,
+      "dur": 1.8
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e3-p88-viewer",
+      "start": 39.89,
       "dur": 0.4
     },
     {
+      "kind": "TYPING",
+      "start": 44.54,
+      "end": 52.706,
+      "dur": 8.166
+    },
+    {
       "kind": "SEND",
-      "start": 16.832,
+      "start": 53.106,
       "tag": "send-u1"
     },
     {
       "kind": "REVEAL",
       "tag": "pop-u1",
-      "start": 16.872,
+      "start": 53.146,
       "dur": 0.28
+    },
+    {
+      "kind": "REVEAL",
+      "tag": "pop-a1",
+      "start": 53.366,
+      "dur": 0.28
+    },
+    {
+      "kind": "STREAM",
+      "start": 55.046,
+      "end": 57.239,
+      "dur": 2.192
     },
     {
       "kind": "TYPING",
-      "start": 19.532,
-      "end": 25.094,
-      "dur": 5.562
+      "start": 59.209,
+      "end": 68.19,
+      "dur": 8.981
     },
     {
       "kind": "SEND",
-      "start": 25.474,
-      "tag": "send-u2"
+      "start": 68.57,
+      "tag": "send-e1"
     },
     {
       "kind": "REVEAL",
-      "tag": "pop-u2",
-      "start": 25.514,
+      "tag": "pop-em1",
+      "start": 68.61,
       "dur": 0.28
     },
     {
       "kind": "REVEAL",
-      "tag": "pop-a2",
-      "start": 25.734,
+      "tag": "pop-em2",
+      "start": 69.5,
       "dur": 0.28
-    },
-    {
-      "kind": "STREAM",
-      "start": 27.994,
-      "end": 30.689,
-      "dur": 2.696
-    },
-    {
-      "kind": "REVEAL",
-      "tag": "pop-lab",
-      "start": 30.849,
-      "dur": 0.28
-    },
-    {
-      "kind": "STREAM",
-      "start": 32.089,
-      "end": 37.135,
-      "dur": 5.045
     },
     {
       "kind": "SFX",
       "tag": "pop-notify",
-      "start": 40.585,
+      "start": 69.5,
       "dur": 0.32
     },
     {
-      "kind": "TYPING",
-      "start": 41.755,
-      "end": 42.281,
-      "dur": 0.526
+      "kind": "VOICE",
+      "id": "s2e3_v02",
+      "start": 69.75,
+      "end": 86.33,
+      "dur": 16.58
     },
     {
       "kind": "REVEAL",
-      "tag": "alert-canary",
-      "start": 42.381,
+      "tag": "bul-strike",
+      "start": 87.17,
+      "dur": 0.28
+    },
+    {
+      "kind": "VOICE",
+      "id": "s2e3_v03",
+      "start": 87.88,
+      "end": 101.12,
+      "dur": 13.24
+    },
+    {
+      "kind": "REVEAL",
+      "tag": "pop-em3",
+      "start": 106.73,
       "dur": 0.28
     },
     {
       "kind": "SFX",
       "tag": "thump-reveal",
-      "start": 42.381,
+      "start": 106.73,
       "dur": 0.4
     },
     {
-      "kind": "SEND",
-      "start": 44.071,
-      "tag": "send-u3"
-    },
-    {
       "kind": "REVEAL",
-      "tag": "pop-u3",
-      "start": 44.111,
+      "tag": "pop-em4",
+      "start": 108.83,
       "dur": 0.28
     },
     {
-      "kind": "REVEAL",
-      "tag": "pop-a3",
-      "start": 46.651,
-      "dur": 0.28
+      "kind": "SFX",
+      "tag": "thump-reveal",
+      "start": 108.83,
+      "dur": 0.4
     },
     {
-      "kind": "STREAM",
-      "start": 48.531,
-      "end": 51.985,
-      "dur": 3.455
+      "kind": "SFX",
+      "tag": "usb-unplug",
+      "start": 111.88,
+      "dur": 0.45
+    },
+    {
+      "kind": "SFX",
+      "tag": "day-chime",
+      "start": 113.48,
+      "dur": 1.2
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e3-tb-im-dot",
+      "start": 116.66,
+      "dur": 0.2
+    },
+    {
+      "kind": "SFX",
+      "tag": "pop-notify",
+      "start": 116.66,
+      "dur": 0.32
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e3-tb-im-dot",
+      "start": 117.28,
+      "dur": 0.15
     },
     {
       "kind": "REVEAL",
-      "tag": "bul-strike",
-      "start": 56.575,
-      "dur": 0.28
-    },
-    {
-      "kind": "REVEAL",
-      "tag": "pop-gm1",
-      "start": 56.825,
+      "tag": "alert-concede",
+      "start": 118.05,
       "dur": 0.28
     },
     {
       "kind": "SFX",
       "tag": "pop-notify",
-      "start": 56.825,
+      "start": 118.05,
       "dur": 0.32
     },
     {
       "kind": "REVEAL",
       "tag": "pop-gm2",
-      "start": 58.775,
+      "start": 120.3,
       "dur": 0.28
     },
     {
       "kind": "SFX",
       "tag": "pop-notify",
-      "start": 58.775,
+      "start": 120.3,
       "dur": 0.32
     },
     {
       "kind": "REVEAL",
       "tag": "pop-gm3",
-      "start": 61.275,
+      "start": 122.4,
+      "dur": 0.28
+    },
+    {
+      "kind": "SFX",
+      "tag": "pop-notify",
+      "start": 122.4,
+      "dur": 0.32
+    },
+    {
+      "kind": "REVEAL",
+      "tag": "pop-gm4",
+      "start": 124.3,
       "dur": 0.28
     },
     {
       "kind": "SFX",
       "tag": "thump-reveal",
-      "start": 61.275,
-      "dur": 0.4
-    },
-    {
-      "kind": "REVEAL",
-      "tag": "day-0518",
-      "start": 63.275,
-      "dur": 0.28
-    },
-    {
-      "kind": "REVEAL",
-      "tag": "pop-em3",
-      "start": 63.675,
-      "dur": 0.28
-    },
-    {
-      "kind": "SFX",
-      "tag": "thump-reveal",
-      "start": 63.675,
+      "start": 124.3,
       "dur": 0.4
     },
     {
       "kind": "SFX",
       "tag": "call-pickup",
-      "start": 68.135,
+      "start": 126.96,
       "dur": 0.16
     },
     {
       "kind": "VOICE",
-      "id": "s2e3_v01",
-      "start": 68.485,
-      "end": 82.895,
-      "dur": 14.41
-    },
-    {
-      "kind": "VOICE",
-      "id": "s2e3_v02",
-      "start": 83.905,
-      "end": 98.645,
-      "dur": 14.74
-    },
-    {
-      "kind": "TYPING",
-      "start": 100.315,
-      "end": 106.236,
-      "dur": 5.92
-    },
-    {
-      "kind": "SEND",
-      "start": 106.616,
-      "tag": "send-u4"
-    },
-    {
-      "kind": "REVEAL",
-      "tag": "pop-u4",
-      "start": 106.656,
-      "dur": 0.28
-    },
-    {
-      "kind": "REVEAL",
-      "tag": "alert-concede",
-      "start": 106.896,
-      "dur": 0.28
-    },
-    {
-      "kind": "STREAM",
-      "start": 112.386,
-      "end": 120.83,
-      "dur": 8.444
+      "id": "s2e3_v04",
+      "start": 127.16,
+      "end": 145.04,
+      "dur": 17.88
     }
   ]
 }
