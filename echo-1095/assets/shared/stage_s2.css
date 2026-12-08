@@ -13,8 +13,30 @@
 
 /* --- 0. Global Geometry & Zero-Occlusion Monologue Lock --- */
 .claude-thread-inner {
-  padding: 20px 40px 92px !important;
+  padding: 20px 36px 96px !important;
   gap: 16px !important;
+}
+
+/* Mobile-First High-Legibility Card & Alert Scale */
+.ep-card {
+  padding: 16px 20px !important;
+  gap: 13px !important;
+}
+.ep-card-head {
+  font-size: 21px !important;
+  line-height: 1.35 !important;
+  padding-bottom: 10px !important;
+}
+.ep-pill {
+  font-size: 18px !important;
+  padding: 5px 14px !important;
+  line-height: 1.25 !important;
+  white-space: nowrap !important;
+}
+.cl-live-alert {
+  font-size: 20.5px !important;
+  line-height: 1.45 !important;
+  padding: 12px 18px !important;
 }
 
 .mono-overlay-v4 {
@@ -854,13 +876,13 @@
 /* Floating Blueprint / Evidence Inspector Card over Real Scene (e.g. S2E4 B3-88 CAD) */
 .scene-inspect-panel {
   position: absolute;
-  top: 108px;
-  left: 96px;
-  right: 96px;
-  bottom: 236px;
+  top: 102px;
+  left: 72px;
+  right: 72px;
+  bottom: 242px;
   z-index: 16;
-  background: rgba(11, 17, 27, 0.95);
-  border: 2px solid rgba(56, 189, 248, 0.55);
+  background: rgba(11, 17, 27, 0.96);
+  border: 2px solid rgba(56, 189, 248, 0.58);
   border-radius: 18px;
   padding: 20px 26px;
   box-shadow: 0 28px 80px rgba(0, 0, 0, 0.78);
@@ -875,11 +897,11 @@
   background: #0b111b;
   border: 1.5px solid #1e293b;
   border-radius: 12px;
-  padding: 16px 18px;
+  padding: 18px 20px;
   color: #e2e8f0;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
@@ -889,22 +911,26 @@
   align-items: center;
   gap: 12px;
   font-family: var(--font-mono);
-  font-size: 16.5px;
+  font-size: 20.5px;
+  line-height: 1.35;
   font-weight: 700;
   color: #f8fafc;
-  padding-bottom: 8px;
+  padding-bottom: 10px;
   border-bottom: 1px solid #1e293b;
 }
 
 .s2-deck-badge {
   font-family: var(--font-mono);
-  font-size: 15px;
+  font-size: 18px;
+  line-height: 1.25;
   font-weight: 700;
-  padding: 3px 12px;
+  padding: 5px 14px;
   border-radius: 999px;
   background: rgba(56, 189, 248, 0.16);
   border: 1px solid rgba(56, 189, 248, 0.55);
   color: #7dd3fc;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .s2-deck-badge.ok {
@@ -959,20 +985,21 @@
 
 /* Pure-DOM Race Bar Rows (S2E3 -1.42s Prediction Race) */
 .race-row {
-  background: rgba(30, 41, 59, 0.52);
-  border: 1px solid rgba(148, 163, 184, 0.18);
-  border-radius: 9px;
-  padding: 11px 14px;
+  background: rgba(30, 41, 59, 0.54);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 10px;
+  padding: 14px 16px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
 .race-row-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 17px;
+  gap: 12px;
+  font-size: 20.5px;
   font-weight: 700;
   color: #f1f5f9;
 }
@@ -980,24 +1007,25 @@
 .race-tracks {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 8px;
 }
 
 .race-track-line {
   display: grid;
-  grid-template-columns: 166px 1fr 92px;
+  grid-template-columns: 170px 1fr 136px;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   font-family: var(--font-mono);
-  font-size: 14.5px;
+  font-size: 18.5px;
+  font-weight: 600;
 }
 
 .race-bar-bg {
-  height: 12px;
+  height: 15px;
   background: rgba(15, 23, 42, 0.85);
   border-radius: 999px;
   overflow: hidden;
-  border: 1px solid rgba(148, 163, 184, 0.18);
+  border: 1px solid rgba(148, 163, 184, 0.2);
 }
 
 .race-bar-fill {
@@ -1016,21 +1044,22 @@
 .cascade-grid {
   display: grid;
   grid-template-columns: repeat(8, 1fr);
-  gap: 7px;
+  gap: 8px;
 }
 
 .cascade-node {
-  height: 36px;
-  border-radius: 7px;
+  height: 44px;
+  border-radius: 8px;
   background: rgba(14, 165, 233, 0.18);
   border: 1px solid rgba(56, 189, 248, 0.52);
   color: #7dd3fc;
   font-family: var(--font-mono);
-  font-size: 13.5px;
+  font-size: 18px;
   font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
+  white-space: nowrap;
 }
 
 .cascade-node.locked {
@@ -1054,18 +1083,18 @@
 
 .loop-strip.five {
   grid-template-columns: repeat(5, 1fr);
-  gap: 8px;
+  gap: 9px;
 }
 
 .loop-chip {
-  padding: 8px 8px;
-  border-radius: 8px;
+  padding: 10px 8px;
+  border-radius: 9px;
   background: rgba(30, 41, 59, 0.65);
   border: 1px solid rgba(148, 163, 184, 0.3);
   text-align: center;
   font-family: var(--font-mono);
-  font-size: 13.5px;
-  line-height: 1.4;
+  font-size: 18px;
+  line-height: 1.38;
   font-weight: 700;
   color: #cbd5e1;
 }
@@ -1111,11 +1140,11 @@
   background: #fffdf9;
   border: 2px solid #b91c1c;
   border-radius: 12px;
-  padding: 15px 18px;
+  padding: 18px 22px;
   color: #1c1917;
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 12px;
   box-shadow: 0 6px 20px rgba(185, 28, 28, 0.12);
 }
 
@@ -1124,16 +1153,16 @@
   justify-content: space-between;
   align-items: center;
   border-bottom: 2px solid #dc2626;
-  padding-bottom: 7px;
-  font-size: 18px;
+  padding-bottom: 10px;
+  font-size: 22px;
   font-weight: 800;
   color: #991b1b;
 }
 
 .official-notice-body {
-  font-size: 17.5px;
-  line-height: 1.6;
-  color: #292524;
+  font-size: 21.5px;
+  line-height: 1.62;
+  color: #1c1917;
 }
 
 /* Taskbar Offline Mode Pill */

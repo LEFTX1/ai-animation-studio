@@ -28,6 +28,7 @@ description: "《1095 天的回声》（echo-1095）系列级专属制作规范�
    - 第一季共享样式与引擎：`assets/shared/stage_v7.css`（继承 `stage_v6.css`）、`assets/shared/v7_engine.js`（`V7.createCursor`、`V7.addAutoScroll`、`V7.addClaudeThinkPill` 等）。
    - 第二季共享样式与引擎：`assets/shared/stage_s2.css`（继承 `stage_v7.css`，纯矢量 DOM/SVG 零 `<canvas>`，含 2029 旧手机、2026 微信手机、VoLTE 全屏通话、全幅面对面视觉小说舞台）与 `assets/shared/s2_engine.js`（`S2.switchPhone`、`S2.addVoiceCue`、`S2.addDegradationReveal`、`S2.addCascadeAmbush`、`S2.addRollbackAbort` 等）。
    - `.mono-overlay-v4` 独白锚定底部安全带（`bottom: 18px`、`38px`、`max-width: 1824px`、单行 `≤ 34 字`、`text-wrap: balance`，严格 `y ≥ 986px` 零遮挡）。
+   - **手机端图表卡片大字极简红线**：所有卡片/图表/通报/SVG 内文字号严格 `≥ 20px`（角标/芯片/坐标轴 `≥ 18px`、SVG 大图标签 `22–29px`）；严禁在图表卡片内堆砌多行大段落文字，每张卡片仅保留「大号标题 + 1–2 行极简关键锚点」，完整推演与消化统一交给下方大字 Claude 回复（`22.5px`）或底部内心独白（`38px`）梳理。
 5. **系列禁词与界面红线**：无 Echo 倒计时器；无 CLI 代码语法（`Bash(`/`WebSearch(`/`SnapshotDiff(`/`IF target_alive_at`）；无 Chrome 手动搜索窗；无虚假失物通告/馆员伏笔/毒药/危化仓横梁等狗血桥段。
 
 ## 三、系列专属配乐、审计与构建命令

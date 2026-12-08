@@ -81,44 +81,45 @@
           align-items: flex-end;
         }
         .score-name {
-          font-size: 20px;
+          font-size: 24px;
           font-weight: 700;
           color: #f8fafc;
         }
         .score-sub {
           font-family: var(--font-mono);
-          font-size: 14px;
-          color: #94a3b8;
+          font-size: 18px;
+          color: #cbd5e1;
         }
         .score-center {
           display: flex;
           flex-direction: column;
           align-items: center;
-          gap: 4px;
+          gap: 6px;
         }
         .score-num {
           font-family: var(--font-mono);
-          font-size: 46px;
+          font-size: 52px;
           font-weight: 800;
           color: #f8fafc;
           letter-spacing: 0.06em;
         }
         .score-clock {
           font-family: var(--font-mono);
-          font-size: 18px;
+          font-size: 21px;
           font-weight: 700;
           color: #fde68a;
           background: rgba(245, 158, 11, 0.18);
           border: 1px solid rgba(251, 191, 36, 0.5);
-          padding: 2px 12px;
+          padding: 4px 16px;
           border-radius: 999px;
         }
         .diff-code-row {
           font-family: var(--font-mono);
-          font-size: 16px;
-          line-height: 1.56;
-          padding: 7px 12px;
-          border-radius: 6px;
+          font-size: 21px;
+          font-weight: 600;
+          line-height: 1.5;
+          padding: 12px 16px;
+          border-radius: 8px;
         }
         .diff-code-row.del {
           background: rgba(239, 68, 68, 0.16);
@@ -163,19 +164,19 @@
                     <span id="s2e1-th1-label">正在思考…</span>
                   </div>
                   <div class="claude-pre-prose" id="s2e1-pre1"></div>
-                  <div class="ep-card" id="s2e1-art1" style="gap:10px;">
+                  <div class="ep-card" id="s2e1-art1">
                     <div class="ep-card-head">
-                      <span>南区机房_2029应急包.zip · 工程清单与影响核对</span>
-                      <span class="ep-pill terra">封版倒计时 · 5 月 19 日</span>
+                      <span>南区机房_2029应急包.zip · 清单摘要</span>
+                      <span class="ep-pill terra">封版 · 5 月 19 日</span>
                     </div>
                     <div class="ep-grid-2">
-                      <div style="background:#fdf6f3;border:1px solid #f2cfc2;border-radius:8px;padding:12px 14px;font-size:17px;line-height:1.58;color:#7c2d12;">
-                        <strong>① 阶梯平滑限流补丁（指向周砚）</strong><br/>
-                        2026–2028 年机房仅跑常规低负荷任务，未触及老门槛；2029 年首次全功率上线医疗预测，瞬时峰值会触发硬断电锁死。补丁改用阶梯平滑限流，逻辑清晰规范。
+                      <div style="background:#fdf6f3;border:1.5px solid #f2cfc2;border-radius:10px;padding:15px 18px;font-size:21px;line-height:1.52;color:#7c2d12;">
+                        <strong style="font-size:22px;">① 平滑限流补丁（周砚）</strong><br/>
+                        改硬断电为阶梯限流 · 2029 全功率防锁死
                       </div>
-                      <div style="background:#f0f7f2;border:1px solid #b7ddc4;border-radius:8px;padding:12px 14px;font-size:17px;line-height:1.58;color:#14532d;">
-                        <strong>② 地下机房排风图纸（指向苏晚）</strong><br/>
-                        改用平滑限流的前提是地下室散热扛得住。2026 年的苏晚如今在建筑系读研一，她导师课题组正好负责南区地下机房排风验收，可当面核对散热余量。
+                      <div style="background:#f0f7f2;border:1.5px solid #b7ddc4;border-radius:10px;padding:15px 18px;font-size:21px;line-height:1.52;color:#14532d;">
+                        <strong style="font-size:22px;">② 地下排风图纸（苏晚）</strong><br/>
+                        建筑系导师组负责验收 · 当面核散热余量
                       </div>
                     </div>
                   </div>
@@ -210,9 +211,9 @@
                           <span class="score-sub">客场 · 全线退守</span>
                         </div>
                       </div>
-                      <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:14.5px;color:#cbd5e1;">
-                        <span>2029 体育新闻记录：补时 92'18" 主队禁区绝杀 · 2:1</span>
-                        <span style="color:#4ade80;font-weight:700;">误差 0.0 秒</span>
+                      <div style="display:flex;justify-content:space-between;align-items:center;font-family:var(--font-mono);font-size:19.5px;font-weight:600;color:#e2e8f0;">
+                        <span>2029 体育记录：补时 92'18" 主队绝杀 2:1</span>
+                        <span style="color:#4ade80;font-weight:800;">误差 0.0 秒</span>
                       </div>
                       <div class="race-bar-bg"><div class="race-bar-fill cyan" id="s2e1-fb-bar" style="width:0%;"></div></div>
                     </div>
@@ -228,18 +229,17 @@
                     <svg class="cl-star-inline" id="s2e1-th3-star" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.4"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" /></svg>
                     <span id="s2e1-th3-label">正在思考…</span>
                   </div>
-                  <div class="ep-card" id="s2e1-art3" style="gap:10px;">
+                  <div class="ep-card" id="s2e1-art3">
                     <div class="ep-card-head">
-                      <span>2026.05.17 09:42 · 机房重试队列本地压力测试对比</span>
-                      <span class="s2-deck-badge ok">隐藏死锁已提前排除 ✓</span>
+                      <span>05.17 09:42 · 重试队列本地压测对比</span>
+                      <span class="s2-deck-badge ok">隐藏死锁已排除 ✓</span>
                     </div>
-                    <div class="s2-vector-deck" style="gap:8px;">
-                      <div class="diff-code-row del">- 原代码 第 142 行：超时重试分支未归还连接句柄（高并发 12 秒内触发假死）</div>
-                      <div class="diff-code-row add">+ 修复补丁：异常退出统一释放句柄，连续压测 10 万次零卡顿 ✓</div>
+                    <div class="s2-vector-deck" style="gap:10px;">
+                      <div class="diff-code-row del">- 第 142 行：超时未释放句柄 · 高并发 12 秒假死</div>
+                      <div class="diff-code-row add">+ 修复补丁：异常统一释放 · 10 万次压测零卡顿 ✓</div>
                     </div>
-                    <div style="background:#f0f7f2;border:1px solid #b7ddc4;border-radius:8px;padding:9px 13px;font-size:16px;color:#14532d;display:flex;align-items:center;gap:10px;">
-                      <span style="font-weight:800;">💬 项目组长（内部评审群）：</span>
-                      <span>@周砚 这个藏这么深的超时死锁都被你提前揪出来了？今天评审直接过，干得漂亮！</span>
+                    <div style="background:#f0f7f2;border:1.5px solid #b7ddc4;border-radius:10px;padding:12px 16px;font-size:20.5px;line-height:1.5;color:#14532d;">
+                      <strong style="font-weight:800;">💬 项目组长（评审群）：</strong>@周砚 这么深的死锁都被你揪出来了？今天评审直接过！
                     </div>
                   </div>
                   <div class="claude-prose-v3" id="s2e1-stream3"></div>
@@ -538,7 +538,7 @@
         </div>
 
         <!-- ============== DIGEST SINGLE-LINE MONOLOGUES (<=34 chars, y>=986px) ============== -->
-        <div class="mono-overlay-v4" id="s2e1-m1" data-layout-allow-overlap="true"><div class="mono-overlay-line">三年后的她平安无事，要我在封版前改掉机房限流，先让 Claude 拆包。</div></div>
+        <div class="mono-overlay-v4" id="s2e1-m1" data-layout-allow-overlap="true"><div class="mono-overlay-line">三年后的她平安无事，想让我在封版前改限流，先叫 Claude 拆包。</div></div>
         <div class="mono-overlay-v4" id="s2e1-m2" data-layout-allow-overlap="true"><div class="mono-overlay-line">Claude 核过限流补丁本身没问题，第一步先拨通书末页那个号码。</div></div>
         <div class="mono-overlay-v4" id="s2e1-m3" data-layout-allow-overlap="true"><div class="mono-overlay-line">声音和想象里一模一样，只是半夜蹦出三年后，谁听都像在做梦。</div></div>
         <div class="mono-overlay-v4" id="s2e1-m4" data-layout-allow-overlap="true"><div class="mono-overlay-line">她顺手搜了今晚球赛记录，两分钟后补时绝杀——刚好当场验证！</div></div>
@@ -749,7 +749,7 @@
             start: pre1End + 4.4,
             containerEl: document.getElementById("s2e1-stream1"),
             charsPerSec: 17,
-            html: "平滑限流补丁写得很干净，不过放宽断电门槛必须先确认地下室排风扛得住。<strong>先拨通书末页那个号码，找 2026 年的苏晚核对排风实测余量吧。</strong>",
+            html: "平滑限流补丁写得很干净，但放宽门槛必须先确认地下室散热扛得住。2026 年的苏晚如今在建筑系研一，她导师组正好负责南区机房排风验收——<strong>先拨通书末页那个号码，找她核对实测余量吧。</strong>",
           });
 
           t = st1End + 2.8;
@@ -1077,7 +1077,7 @@
             start: th3End + 4.8,
             containerEl: document.getElementById("s2e1-stream3"),
             charsPerSec: 17,
-            html: "复现结果实锤——这处隐藏死锁确实会在上午评审时爆雷，提前改完帮你省了一整个通宵返工。下午去咖啡馆见 2026 年的苏晚，把排风实测表核对完就能稳妥交差了。",
+            html: "复现结果实锤——原代码第 142 行超时重试忘释放连接句柄，高并发 12 秒就会假死，提前补完后连续压测十万次零卡顿，上午评审直接过了。下午去咖啡馆见 2026 年的苏晚，把排风表核对完就能稳妥交差。",
           });
           t = st3End + 2.4;
 

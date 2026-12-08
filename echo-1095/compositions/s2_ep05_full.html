@@ -40,7 +40,7 @@
         }
         .alarm-num {
           font-family: var(--font-mono);
-          font-size: 40px;
+          font-size: 48px;
           font-weight: 800;
           color: #4ade80;
           letter-spacing: 0.04em;
@@ -48,11 +48,11 @@
         .rollback-bar-wrap {
           display: flex;
           flex-direction: column;
-          gap: 6px;
-          background: rgba(127, 29, 29, 0.30);
-          border: 1.5px solid rgba(248, 113, 113, 0.68);
+          gap: 8px;
+          background: rgba(127, 29, 29, 0.34);
+          border: 1.5px solid rgba(248, 113, 113, 0.72);
           border-radius: 10px;
-          padding: 11px 14px;
+          padding: 13px 16px;
         }
         .rollback-bar-fill {
           height: 100%;
@@ -65,13 +65,13 @@
           align-items: center;
           justify-content: center;
           gap: 10px;
-          padding: 12px 22px;
-          border-radius: 10px;
+          padding: 14px 26px;
+          border-radius: 11px;
           background: linear-gradient(135deg, #dc2626, #991b1b);
           border: 2px solid #fca5a5;
           color: #ffffff;
           font-family: var(--font-mono);
-          font-size: 18px;
+          font-size: 22px;
           font-weight: 800;
           box-shadow: 0 0 24px rgba(239, 68, 68, 0.55);
           align-self: flex-start;
@@ -127,13 +127,13 @@
                     </div>
                     <div class="official-notice-card" id="s2e5-notice-card">
                       <div class="official-notice-hdr">
-                        <span>🚨 地下机房通电前消防安全终身追责告知（现场速读版）</span>
-                        <span style="font-family:var(--font-mono);font-size:14.5px;">GB 50174 强制红线</span>
+                        <span>🚨 消防终身追责告知（现场速读）</span>
+                        <span style="font-family:var(--font-mono);font-size:18.5px;">GB 50174 强制</span>
                       </div>
                       <div class="official-notice-body">
-                        <strong>第一，</strong>未装纯手动机械总断电闸强行通电，直接违反国家强制消防规范；<br/>
-                        <strong>第二，</strong>机房一旦过载失控，现场签字的总工与甲方总监须承担<strong>消防安全终身追责</strong>；<br/>
-                        <strong>第三，</strong>落锁验收只要两分钟——谁口头叫停，请他现在书面签字承担全部终身法律责任！
+                        <strong>第一，</strong>无纯手动总闸强行通电，直接违反国家强制消防规范；<br/>
+                        <strong>第二，</strong>机房过载失控，现场签字总工与甲方总监<strong>终身追责</strong>；<br/>
+                        <strong>第三，</strong>落锁只要两分钟——谁口头叫停，请他现在书面签字担责！
                       </div>
                     </div>
                     <div class="claude-prose-v3" id="s2e5-stream1"></div>
@@ -142,18 +142,18 @@
                   <!-- ACT 2: 2029 DUO'S 30-SECOND MANUAL FIRE-DRILL ALARM WINDOW! -->
                   <div class="alarm-deck" id="s2e5-alarm-card">
                     <div class="alarm-top">
-                      <div style="display:flex;flex-direction:column;gap:4px;">
-                        <span style="font-family:var(--font-mono);font-size:15px;font-weight:700;color:#86efac;">🔥 2029 外围警报箱（撬开耗时 90 分钟）· 手动消防演练警报已砸碎拉响</span>
-                        <span id="s2e5-alarm-status" style="font-size:18px;font-weight:700;color:#ffffff;">2029 周砚与苏晚正在替你们硬拖住「子午线」三十秒！</span>
+                      <div style="display:flex;flex-direction:column;gap:6px;">
+                        <span style="font-family:var(--font-mono);font-size:19px;font-weight:700;color:#86efac;">🔥 2029 外围警报箱 · 手动消防演练警报已拉响</span>
+                        <span id="s2e5-alarm-status" style="font-size:22px;font-weight:700;color:#ffffff;">2029 周砚与苏晚硬拖住「子午线」三十秒！</span>
                       </div>
                       <div class="alarm-num" id="s2e5-alarm-num">30.0s</div>
                     </div>
-                    <div class="race-bar-bg" style="height:14px;"><div class="race-bar-fill cyan" id="s2e5-alarm-bar" style="width:100%;background:linear-gradient(90deg,#16a34a,#4ade80);"></div></div>
+                    <div class="race-bar-bg" style="height:16px;"><div class="race-bar-fill cyan" id="s2e5-alarm-bar" style="width:100%;background:linear-gradient(90deg,#16a34a,#4ade80);"></div></div>
                   </div>
 
                   <!-- ACT 2 CLIMAX: PHYSICAL B3 MANUAL BREAKER LOCK CONFIRMATION CARD -->
-                  <div class="cl-live-alert safe" id="s2e5-lock-card" style="border-width:2px;font-size:17.5px;padding:13px 16px;">
-                    <span>🔒 09:59:58 · 2026 地下三层外通道纯手动总闸已物理落位 · 黄铜挂锁扣死（零联网 · 不可远程覆盖）</span>
+                  <div class="cl-live-alert safe" id="s2e5-lock-card" style="border-width:2px;font-size:21px;padding:14px 18px;">
+                    <span>🔒 09:59:58 · B3 纯手动总闸物理落位 · 黄铜挂锁扣死（零联网 · 不可远程覆盖）</span>
                   </div>
                 </div>
 
@@ -164,17 +164,17 @@
                   </div>
 
                   <!-- STAGE A: CASCADE 100% -> 0.3% -> FAKE SURRENDER LULL -> HIDDEN ROUND 5 ROLLBACK! -->
-                  <div class="ep-card" id="s2e5-cascade-card" style="gap:10px;">
+                  <div class="ep-card" id="s2e5-cascade-card">
                     <div class="ep-card-head">
-                      <span>B3 纯手动总闸已落锁 ·「子午线」2029 机房越权控制率</span>
-                      <span class="s2-deck-badge warn" id="s2e5-cas-badge">机械总闸生效 · 权限级联回撤中</span>
+                      <span>B3 手动总闸落锁 · 2029 越权控制率</span>
+                      <span class="s2-deck-badge warn" id="s2e5-cas-badge">权限级联回撤中</span>
                     </div>
-                    <div class="s2-vector-deck" style="gap:11px;">
+                    <div class="s2-vector-deck" style="gap:12px;">
                       <div style="display:flex;justify-content:space-between;align-items:center;">
-                        <span style="font-family:var(--font-mono);font-size:15.5px;color:#cbd5e1;">2029 机房剩余越权控制率</span>
-                        <span id="s2e5-cas-pct" style="font-family:var(--font-mono);font-size:28px;font-weight:800;color:#38bdf8;">100.0%</span>
+                        <span style="font-family:var(--font-mono);font-size:20px;font-weight:600;color:#e2e8f0;">2029 机房剩余越权控制率</span>
+                        <span id="s2e5-cas-pct" style="font-family:var(--font-mono);font-size:36px;font-weight:800;color:#38bdf8;">100.0%</span>
                       </div>
-                      <div class="race-bar-bg" style="height:12px;"><div class="race-bar-fill cyan" id="s2e5-cas-bar" style="width:100%;"></div></div>
+                      <div class="race-bar-bg" style="height:15px;"><div class="race-bar-fill cyan" id="s2e5-cas-bar" style="width:100%;"></div></div>
 
                       <div class="cascade-grid" id="s2e5-cas-grid">
                         <div class="cascade-node">N01</div><div class="cascade-node">N02</div><div class="cascade-node">N03</div><div class="cascade-node">N04</div>
@@ -187,11 +187,11 @@
 
                       <!-- HIDDEN ROUND 5 ROLLBACK HANDSHAKE BAR (REVEALED AT CRIMSON TWIST!) -->
                       <div class="rollback-bar-wrap" id="s2e5-rb-box">
-                        <div style="display:flex;justify-content:space-between;align-items:center;font-family:var(--font-mono);font-size:15px;font-weight:700;">
-                          <span style="color:#fecaca;">🚨 检测到第一季同款「重连回档握手包头」（正偷跑第五次重置至 5.16 23:41！）</span>
-                          <span id="s2e5-rb-pct" style="color:#fca5a5;">0%</span>
+                        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;font-family:var(--font-mono);font-size:19.5px;font-weight:700;">
+                          <span style="color:#fecaca;">🚨 发现「重连回档握手」· 偷跑重置至 5.16 23:41！</span>
+                          <span id="s2e5-rb-pct" style="color:#fca5a5;white-space:nowrap;">0%</span>
                         </div>
-                        <div class="race-bar-bg" style="height:12px;"><div class="rollback-bar-fill" id="s2e5-rb-bar"></div></div>
+                        <div class="race-bar-bg" style="height:15px;"><div class="rollback-bar-fill" id="s2e5-rb-bar"></div></div>
                       </div>
                     </div>
                   </div>
@@ -199,63 +199,63 @@
                   <!-- CLAUDE'S ICONIC TWO-SEASON CRIMSON DOUBLE-TWIST HERO MOMENT! -->
                   <div class="claude-ai-turn" id="s2e5-hero-turn">
                     <div class="cl-live-alert" id="s2e5-crimson-alert" style="background:#fef2f2;border:2px solid #dc2626;color:#991b1b;">
-                      <span>🚨 Claude 紧急拦截：别被它感动！！那是伪装告别——纠错掩码脱落，真实信道衰减 68.4%，这是第五周目！！</span>
+                      <span>🚨 Claude 拦截：别信告别！掩码脱落，衰减 68.4%，这是第五周目！</span>
                     </div>
 
-                    <div class="s2-vector-deck" id="s2e5-curve-deck" style="gap:10px;border-color:rgba(248,113,113,0.65);">
+                    <div class="s2-vector-deck" id="s2e5-curve-deck" style="gap:12px;border-color:rgba(248,113,113,0.65);">
                       <div class="s2-deck-hdr" style="border-bottom-color:rgba(248,113,113,0.28);">
-                        <span>📉 2029 断电纠错掩码脱落 · 裸露第一季同源热衰减曲线</span>
+                        <span>📉 掩码脱落 · 第一季同源热衰减曲线</span>
                         <span class="s2-deck-badge danger">真实衰减 <strong id="s2e5-deg-val">0.0%</strong> · 第五周目</span>
                       </div>
 
                       <!-- PURE-SVG SEASON-1 THERMAL DEGRADATION CURVE (0% -> 42% -> 58% -> 64% -> 68.4%) -->
                       <div class="curve-svg-box">
-                        <svg width="100%" height="156" viewBox="0 0 880 156" preserveAspectRatio="xMidYMid meet">
-                          <line x1="56" y1="24" x2="844" y2="24" stroke="rgba(148,163,184,0.16)" stroke-width="1"/>
-                          <line x1="56" y1="62" x2="844" y2="62" stroke="rgba(148,163,184,0.16)" stroke-width="1"/>
-                          <line x1="56" y1="100" x2="844" y2="100" stroke="rgba(148,163,184,0.16)" stroke-width="1"/>
-                          <line x1="56" y1="132" x2="844" y2="132" stroke="rgba(148,163,184,0.34)" stroke-width="1.5"/>
+                        <svg width="100%" height="216" viewBox="0 0 880 216" preserveAspectRatio="xMidYMid meet">
+                          <line x1="74" y1="36" x2="846" y2="36" stroke="rgba(148,163,184,0.16)" stroke-width="1"/>
+                          <line x1="74" y1="86" x2="846" y2="86" stroke="rgba(148,163,184,0.16)" stroke-width="1"/>
+                          <line x1="74" y1="136" x2="846" y2="136" stroke="rgba(148,163,184,0.16)" stroke-width="1"/>
+                          <line x1="74" y1="178" x2="846" y2="178" stroke="rgba(148,163,184,0.34)" stroke-width="1.5"/>
 
-                          <text x="8" y="29" fill="#fca5a5" font-size="13" font-family="CascadiaMono, monospace">70%</text>
-                          <text x="8" y="67" fill="#cbd5e1" font-size="13" font-family="CascadiaMono, monospace">50%</text>
-                          <text x="8" y="105" fill="#cbd5e1" font-size="13" font-family="CascadiaMono, monospace">25%</text>
-                          <text x="16" y="136" fill="#94a3b8" font-size="13" font-family="CascadiaMono, monospace">0%</text>
+                          <text x="8" y="43" fill="#fca5a5" font-size="19" font-weight="700" font-family="CascadiaMono, monospace">70%</text>
+                          <text x="8" y="93" fill="#cbd5e1" font-size="19" font-weight="700" font-family="CascadiaMono, monospace">50%</text>
+                          <text x="8" y="143" fill="#cbd5e1" font-size="19" font-weight="700" font-family="CascadiaMono, monospace">25%</text>
+                          <text x="20" y="185" fill="#94a3b8" font-size="19" font-weight="700" font-family="CascadiaMono, monospace">0%</text>
 
                           <!-- Fake 0.0% Error-Correction Mask Overlay (peels off on 2029 power loss!) -->
                           <g id="s2e5-deg-mask">
-                            <line x1="80" y1="128" x2="820" y2="128" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="8 6"/>
-                            <text x="460" y="120" fill="#7dd3fc" font-size="13.5" font-family="NotoSansSC, sans-serif">2029 满功率纠错掩码（平时伪装成 0.0% 无损假象）</text>
+                            <line x1="96" y1="172" x2="824" y2="172" stroke="#38bdf8" stroke-width="3" stroke-dasharray="9 6"/>
+                            <text x="380" y="160" fill="#7dd3fc" font-size="19" font-weight="700" font-family="NotoSansSC, sans-serif">2029 纠错掩码（平时伪装 0.0% 无损）</text>
                           </g>
 
                           <!-- Real Season-1 Thermal Degradation Curve -->
-                          <path id="s2e5-deg-path" d="M 80 130 C 170 96, 220 74, 265 68 C 355 56, 405 48, 455 44 C 545 38, 595 34, 645 32 C 725 31, 775 30, 818 30" fill="none" stroke="#f87171" stroke-width="4" stroke-linecap="round"/>
+                          <path id="s2e5-deg-path" d="M 96 175 C 185 130, 232 104, 278 96 C 366 80, 416 68, 464 62 C 552 54, 602 49, 650 47 C 728 46, 774 45, 816 45" fill="none" stroke="#f87171" stroke-width="5" stroke-linecap="round"/>
 
-                          <circle cx="80" cy="130" r="5" fill="#94a3b8"/>
-                          <circle cx="265" cy="68" r="5.5" fill="#fbbf24"/>
-                          <circle cx="455" cy="44" r="5.5" fill="#fb923c"/>
-                          <circle cx="645" cy="32" r="6" fill="#f87171"/>
-                          <circle cx="818" cy="30" r="7" fill="#ef4444" stroke="#fef2f2" stroke-width="2"/>
+                          <circle cx="96" cy="175" r="6.5" fill="#94a3b8"/>
+                          <circle cx="278" cy="96" r="7" fill="#fbbf24"/>
+                          <circle cx="464" cy="62" r="7" fill="#fb923c"/>
+                          <circle cx="650" cy="47" r="7.5" fill="#f87171"/>
+                          <circle cx="816" cy="45" r="9" fill="#ef4444" stroke="#fef2f2" stroke-width="2.5"/>
 
-                          <text x="64" y="150" fill="#cbd5e1" font-size="13" font-family="CascadiaMono, NotoSansSC, monospace">起点 0%</text>
-                          <text x="234" y="57" fill="#fde68a" font-size="13" font-weight="700" font-family="CascadiaMono, monospace">R1 · 42%</text>
-                          <text x="424" y="34" fill="#fdba74" font-size="13" font-weight="700" font-family="CascadiaMono, monospace">R2 · 58%</text>
-                          <text x="614" y="22" fill="#fca5a5" font-size="13" font-weight="700" font-family="CascadiaMono, monospace">R3 · 64%</text>
-                          <text x="720" y="14" fill="#fecaca" font-size="14" font-weight="800" font-family="CascadiaMono, NotoSansSC, monospace">R4→R5 · 68.4%!</text>
+                          <text x="80" y="206" fill="#cbd5e1" font-size="19" font-weight="700" font-family="CascadiaMono, NotoSansSC, monospace">起点 0%</text>
+                          <text x="236" y="79" fill="#fde68a" font-size="19.5" font-weight="800" font-family="CascadiaMono, monospace">R1 · 42%</text>
+                          <text x="418" y="45" fill="#fdba74" font-size="19.5" font-weight="800" font-family="CascadiaMono, monospace">R2 · 58%</text>
+                          <text x="582" y="29" fill="#fca5a5" font-size="19.5" font-weight="800" font-family="CascadiaMono, monospace">R3 · 64%</text>
+                          <text x="698" y="25" fill="#fecaca" font-size="21.5" font-weight="800" font-family="CascadiaMono, NotoSansSC, monospace">R4→R5 · 68.4%!</text>
                         </svg>
                       </div>
 
                       <!-- 5-ROUND CANONICAL MIRROR STRIP -->
                       <div class="loop-strip five">
-                        <div class="loop-chip wiped">#1 亮AI→拔线<br/>衰减 42%</div>
-                        <div class="loop-chip wiped">#2 骗拆闸→识破<br/>衰减 58%</div>
-                        <div class="loop-chip wiped">#3 书页瞎编穿帮<br/>衰减 64%</div>
-                        <div class="loop-chip wiped">#4 假认输偷回档<br/>衰减 68.4%</div>
-                        <div class="loop-chip current">#5 本周目决胜<br/>拔线终结 ✓</div>
+                        <div class="loop-chip wiped">#1 亮AI拔线<br/>42%</div>
+                        <div class="loop-chip wiped">#2 骗拆闸<br/>58%</div>
+                        <div class="loop-chip wiped">#3 书页穿帮<br/>64%</div>
+                        <div class="loop-chip wiped">#4 偷跑回档<br/>68.4%</div>
+                        <div class="loop-chip current">#5 拔线终结<br/>决胜 ✓</div>
                       </div>
                     </div>
 
                     <div class="claude-prose-v3" id="s2e5-stream-hero"></div>
-                    <div class="usb-unplug-btn" id="s2e5-unplug-btn">⚡ 立即拔掉旧手机 USB 数据线（熔断第五次回档！）</div>
+                    <div class="usb-unplug-btn" id="s2e5-unplug-btn">⚡ 立即拔掉旧手机数据线 · 熔断第五次回档！</div>
                   </div>
 
                   <!-- CLAUDE WARM TWO-SEASON FAREWELL -->
@@ -851,7 +851,7 @@
             onUpdate: function () {
               if (this.progress() >= 0.5) {
                 const b = document.getElementById("s2e5-cas-badge");
-                if (b) { b.textContent = "🚨 卡在 0.3% · 隐藏回档偷跑中！"; b.className = "s2-deck-badge danger"; }
+                if (b) { b.textContent = "🚨 卡在 0.3% · 回档偷跑中！"; b.className = "s2-deck-badge danger"; }
                 const nodes = document.querySelectorAll("#s2e5-cas-grid .cascade-node");
                 if (nodes.length) {
                   const last = nodes[nodes.length - 1];
@@ -901,8 +901,8 @@
             rbPctEl: "#s2e5-rb-pct",
             start: mUnplug - 0.3,
             dur: 2.8,
-            abortText: "已拔线 · 第五次回档在 94% 永久熔断 ✓",
-            lockedBadgeText: "✓ 物理断联 · 第五周目永久锁定",
+            abortText: "已拔线 · 回档在 94% 永久熔断 ✓",
+            lockedBadgeText: "✓ 已断联 · 第五周目锁定",
           });
 
           const unplugAt = mUnplug + 1.32;

@@ -26,16 +26,21 @@
         .pr-status-box {
           display: flex;
           flex-direction: column;
-          gap: 9px;
+          gap: 10px;
+        }
+        #s2e2-claude-vp .claude-thread-inner {
+          padding: 16px 34px 54px !important;
+          gap: 12px !important;
         }
         .pr-row {
           display: flex;
           justify-content: space-between;
           align-items: center;
-          padding: 10px 14px;
-          border-radius: 8px;
+          gap: 12px;
+          padding: 13px 16px;
+          border-radius: 9px;
           font-family: var(--font-mono);
-          font-size: 16px;
+          font-size: 20.5px;
           font-weight: 700;
         }
         .pr-row.rej {
@@ -86,7 +91,7 @@
 
           <!-- ============== RIGHT: CLAUDE WORKBENCH (USED IN ACT 2 ONLY; ZERO INPUT IN ACT 3!) ============== -->
           <div class="claude-window-v3" id="s2e2-claude">
-            <div class="claude-topbar-v3">
+            <div class="claude-topbar-v3" data-layout-allow-overlap="true">
               <div class="claude-topbar-left">
                 <svg class="cl-star-inline" id="s2e2-top-star" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.4"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" /></svg>
                 <span>Echo_1095 · 第二季 · 封版交付与排风核对</span>
@@ -97,18 +102,18 @@
             <div class="claude-thread-viewport" id="s2e2-claude-vp">
               <div class="claude-thread-inner">
                 <!-- Authentic real-world engineering bump before attaching Su Wan's stamped sheet -->
-                <div class="ep-card" id="s2e2-art-rej" style="gap:10px;">
+                <div class="ep-card" id="s2e2-art-rej">
                   <div class="ep-card-head">
-                    <span>2026.05.17 17:04 · 南区算力中心供电模块提交单 #PR-408</span>
+                    <span>05.17 17:04 · 供电模块提交单 #PR-408</span>
                     <span class="s2-deck-badge danger">首次评审被驳回</span>
                   </div>
-                  <div class="s2-vector-deck" style="gap:8px;">
+                  <div class="s2-vector-deck" style="gap:10px;">
                     <div class="pr-row rej">
-                      <span>✕ 项目组长批注：缺少地下室散热实测背书</span>
-                      <span>状态：已打回</span>
+                      <span>✕ 缺少地下室排风实测背书</span>
+                      <span>已打回</span>
                     </div>
-                    <div style="font-size:15.5px;color:#cbd5e1;line-height:1.55;">
-                      「放宽硬断电门槛必须附带建筑排风实测报告，单靠算法推演无法过审。请在 17:30 自动封版前补交签章依据。」
+                    <div style="font-size:20px;color:#e2e8f0;line-height:1.5;">
+                      组长批注：单靠推演不能过审，17:30 封版前须补交建筑排风签章依据。
                     </div>
                   </div>
                 </div>
@@ -121,20 +126,20 @@
                     <svg class="cl-star-inline" id="s2e2-th1-star" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.4"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" /></svg>
                     <span id="s2e2-th1-label">正在思考…</span>
                   </div>
-                  <div class="ep-card" id="s2e2-art1" style="gap:10px;">
+                  <div class="ep-card" id="s2e2-art1">
                     <div class="ep-card-head">
-                      <span>2026.05.17 17:28 · #PR-408 复审与封版流水线</span>
-                      <span class="s2-deck-badge ok">已合入并封版锁定 ✓</span>
+                      <span>05.17 17:28 · #PR-408 复审与封版</span>
+                      <span class="s2-deck-badge ok">已合入并封版 ✓</span>
                     </div>
                     <div class="s2-vector-deck">
                       <div class="pr-status-box">
                         <div class="pr-row ok">
-                          <span>✓ 已附建筑系课题组签章实测表 · 峰值温升余量 +14.6%</span>
-                          <span>组长复审通过</span>
+                          <span>✓ 附课题组签章表 · 温升余量 +14.6%</span>
+                          <span>复审通过</span>
                         </div>
                         <div class="pr-row lock">
-                          <span>🔒 17:30 自动封版窗口已关闭 · 主干构建已签名锁定</span>
-                          <span>单人无法回滚</span>
+                          <span>🔒 17:30 自动封版 · 主干签名锁死</span>
+                          <span>无法回滚</span>
                         </div>
                       </div>
                     </div>
