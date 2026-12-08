@@ -1,5 +1,5 @@
 {
-  "total_duration": 278.33,
+  "total_duration": 284.46,
   "id": "s2-ep01-full",
   "file": "s2_ep01_full.html",
   "events": [
@@ -87,537 +87,537 @@
     {
       "kind": "TYPING",
       "start": 46.18,
-      "end": 55.341,
-      "dur": 9.161
+      "end": 56.215,
+      "dur": 10.035
     },
     {
       "kind": "TWEEN",
       "target": "#s2e1-c-send",
-      "start": 55.861,
+      "start": 56.735,
       "dur": 0.07
     },
     {
       "kind": "SEND",
-      "start": 55.891,
+      "start": 56.765,
       "tag": "send"
     },
     {
       "kind": "REVEAL",
       "tag": "send-u1",
-      "start": 56.011,
+      "start": 56.885,
       "dur": 0.28
     },
     {
       "kind": "TWEEN",
       "target": "#s2e1-cam",
-      "start": 56.211,
+      "start": 57.085,
       "dur": 0.65
     },
     {
       "kind": "REVEAL",
       "tag": "#s2e1-a1",
-      "start": 56.281,
+      "start": 57.155,
       "dur": 0.28
     },
     {
       "kind": "TWEEN",
       "target": "#s2e1-top-star",
-      "start": 56.361,
+      "start": 57.235,
       "dur": 1.9
     },
     {
       "kind": "TWEEN",
       "target": "#s2e1-th1-star",
-      "start": 56.361,
+      "start": 57.235,
       "dur": 1.9
     },
     {
       "kind": "STREAM",
-      "start": 58.541,
-      "end": 61.819,
+      "start": 59.415,
+      "end": 62.693,
       "dur": 3.278
     },
     {
       "kind": "REVEAL",
       "tag": "bul-unpack",
-      "start": 62.069,
+      "start": 62.943,
       "dur": 0.28
     },
     {
       "kind": "STREAM",
-      "start": 66.219,
-      "end": 70.101,
-      "dur": 3.882
+      "start": 67.093,
+      "end": 72.269,
+      "dur": 5.176
     },
     {
       "kind": "TWEEN",
       "target": "#s2e1-cam",
-      "start": 72.901,
+      "start": 75.069,
       "dur": 0.65
     },
     {
       "kind": "TWEEN",
       "target": "#s2e1-m2",
-      "start": 73.231,
+      "start": 75.399,
       "dur": 0.36
     },
     {
       "kind": "TWEEN",
       "target": "#s2e1-m2",
-      "start": 77.411,
+      "start": 79.579,
       "dur": 0.34
     },
     {
       "kind": "TWEEN",
       "target": "#s2e1-cam",
-      "start": 78.291,
+      "start": 80.459,
       "dur": 0.85
     },
     {
       "kind": "SFX",
       "tag": "call-ring",
-      "start": 78.741,
+      "start": 80.909,
       "dur": 2.3
     },
     {
       "kind": "SFX",
       "tag": "call-pickup",
-      "start": 81.041,
+      "start": 83.209,
       "dur": 0.16
     },
     {
       "kind": "VOICE",
       "id": "s2e1_v04",
-      "start": 81.591,
-      "end": 89.731,
+      "start": 83.759,
+      "end": 91.899,
       "dur": 8.14
     },
     {
       "kind": "VOICE",
       "id": "s2e1_v05",
-      "start": 95.751,
-      "end": 103.771,
+      "start": 97.919,
+      "end": 105.939,
       "dur": 8.02
     },
     {
       "kind": "TWEEN",
       "target": "#s2e1-call-screen",
-      "start": 105.351,
+      "start": 107.519,
       "dur": 0.32
     },
     {
       "kind": "TWEEN",
       "target": "#s2e1-wx-pane",
-      "start": 105.411,
+      "start": 107.579,
       "dur": 0.32
     },
     {
       "kind": "REVEAL",
       "tag": "pop-wx-photo",
-      "start": 105.971,
+      "start": 108.139,
       "dur": 0.28
     },
     {
       "kind": "SFX",
       "tag": "pop-notify",
-      "start": 105.971,
+      "start": 108.139,
       "dur": 0.32
     },
     {
       "kind": "TWEEN",
       "target": "#s2e1-cam",
-      "start": 107.221,
+      "start": 109.389,
       "dur": 0.65
     },
     {
       "kind": "TWEEN",
       "target": "#s2e1-pv1",
-      "start": 107.781,
+      "start": 109.949,
       "dur": 0.42
     },
     {
       "kind": "TWEEN",
       "target": "#s2e1-pv1-img",
-      "start": 108.101,
+      "start": 110.269,
       "dur": 10.37
     },
     {
       "kind": "VOICE",
       "id": "s2e1_v06",
-      "start": 108.101,
-      "end": 117.671,
+      "start": 110.269,
+      "end": 119.839,
       "dur": 9.57
     },
     {
       "kind": "TWEEN",
       "target": "#s2e1-pv1",
-      "start": 118.521,
+      "start": 120.689,
       "dur": 0.4
     },
     {
       "kind": "TWEEN",
       "target": "#s2e1-call-screen",
-      "start": 118.901,
+      "start": 121.069,
       "dur": 0.36
     },
     {
       "kind": "TWEEN",
       "target": "#s2e1-cam",
-      "start": 118.901,
+      "start": 121.069,
       "dur": 0.7
     },
     {
       "kind": "VOICE",
       "id": "s2e1_v07",
-      "start": 124.941,
-      "end": 136.331,
+      "start": 127.109,
+      "end": 138.499,
       "dur": 11.39
     },
     {
       "kind": "TWEEN",
       "target": "#s2e1-cam",
-      "start": 137.581,
+      "start": 139.749,
       "dur": 0.7
     },
     {
       "kind": "TWEEN",
       "target": "#s2e1-m3",
-      "start": 137.911,
+      "start": 140.079,
       "dur": 0.36
     },
     {
       "kind": "TWEEN",
       "target": "#s2e1-m3",
-      "start": 142.091,
+      "start": 144.259,
       "dur": 0.34
     },
     {
       "kind": "REVEAL",
       "tag": "pop-em4",
-      "start": 143.321,
+      "start": 145.489,
       "dur": 0.28
     },
     {
       "kind": "VOICE",
       "id": "s2e1_v08",
-      "start": 143.621,
-      "end": 155.431,
+      "start": 145.789,
+      "end": 157.599,
       "dur": 11.81
     },
     {
       "kind": "TWEEN",
       "target": "#s2e1-m4",
-      "start": 156.311,
+      "start": 158.479,
       "dur": 0.36
     },
     {
       "kind": "TWEEN",
       "target": "#s2e1-m4",
-      "start": 160.491,
+      "start": 162.659,
       "dur": 0.34
     },
     {
       "kind": "TWEEN",
       "target": "#s2e1-cam",
-      "start": 160.911,
+      "start": 163.079,
       "dur": 0.6
     },
     {
       "kind": "TYPING",
-      "start": 161.551,
-      "end": 169.129,
-      "dur": 7.578
+      "start": 163.719,
+      "end": 171.723,
+      "dur": 8.004
     },
     {
       "kind": "TWEEN",
       "target": "#s2e1-c-send",
-      "start": 169.609,
+      "start": 172.203,
       "dur": 0.07
     },
     {
       "kind": "SEND",
-      "start": 169.639,
+      "start": 172.233,
       "tag": "send"
     },
     {
       "kind": "REVEAL",
       "tag": "send-u2",
-      "start": 169.759,
+      "start": 172.353,
       "dur": 0.28
     },
     {
       "kind": "TWEEN",
       "target": "#s2e1-cam",
-      "start": 169.959,
+      "start": 172.553,
       "dur": 0.65
     },
     {
       "kind": "REVEAL",
       "tag": "#s2e1-a2",
-      "start": 170.029,
+      "start": 172.623,
       "dur": 0.28
     },
     {
       "kind": "TWEEN",
       "target": "#s2e1-top-star",
-      "start": 170.109,
+      "start": 172.703,
       "dur": 1.7
     },
     {
       "kind": "TWEEN",
       "target": "#s2e1-th2-star",
-      "start": 170.109,
+      "start": 172.703,
       "dur": 1.7
     },
     {
       "kind": "REVEAL",
       "tag": "bul-scoreboard",
-      "start": 172.239,
+      "start": 174.833,
       "dur": 0.28
     },
     {
       "kind": "REVEAL",
       "tag": "alert-match",
-      "start": 177.619,
+      "start": 180.213,
       "dur": 0.28
     },
     {
       "kind": "TWEEN",
       "target": "#s2e1-push-goal",
-      "start": 177.619,
+      "start": 180.213,
       "dur": 0.4
     },
     {
       "kind": "SFX",
       "tag": "pop-notify",
-      "start": 177.619,
+      "start": 180.213,
       "dur": 0.32
     },
     {
       "kind": "TWEEN",
       "target": "#s2e1-push-goal",
-      "start": 182.419,
+      "start": 185.013,
       "dur": 0.4
     },
     {
       "kind": "STREAM",
-      "start": 180.239,
-      "end": 184.592,
+      "start": 182.833,
+      "end": 187.186,
       "dur": 4.353
     },
     {
       "kind": "VOICE",
       "id": "s2e1_v09",
-      "start": 186.592,
-      "end": 196.522,
+      "start": 189.186,
+      "end": 199.116,
       "dur": 9.93
     },
     {
       "kind": "TWEEN",
       "target": "#s2e1-day2",
-      "start": 202.692,
+      "start": 205.286,
       "dur": 0.45
     },
     {
       "kind": "TWEEN",
       "target": "#s2e1-day2",
-      "start": 205.642,
+      "start": 208.236,
       "dur": 0.45
     },
     {
       "kind": "REVEAL",
       "tag": "pop-day2",
-      "start": 206.692,
+      "start": 209.286,
       "dur": 0.28
     },
     {
       "kind": "REVEAL",
       "tag": "pop-em5",
-      "start": 206.992,
+      "start": 209.586,
       "dur": 0.28
     },
     {
       "kind": "VOICE",
       "id": "s2e1_v10",
-      "start": 207.192,
-      "end": 218.132,
+      "start": 209.786,
+      "end": 220.726,
       "dur": 10.94
     },
     {
       "kind": "TWEEN",
       "target": "#s2e1-cam",
-      "start": 219.032,
+      "start": 221.626,
       "dur": 0.6
     },
     {
       "kind": "TYPING",
-      "start": 219.672,
-      "end": 226.986,
-      "dur": 7.314
+      "start": 222.266,
+      "end": 230.336,
+      "dur": 8.07
     },
     {
       "kind": "TWEEN",
       "target": "#s2e1-c-send",
-      "start": 227.466,
+      "start": 230.816,
       "dur": 0.07
     },
     {
       "kind": "SEND",
-      "start": 227.496,
+      "start": 230.846,
       "tag": "send"
     },
     {
       "kind": "REVEAL",
       "tag": "send-u3",
-      "start": 227.616,
+      "start": 230.966,
       "dur": 0.28
     },
     {
       "kind": "TWEEN",
       "target": "#s2e1-cam",
-      "start": 227.816,
+      "start": 231.166,
       "dur": 0.6
     },
     {
       "kind": "REVEAL",
       "tag": "#s2e1-a3",
-      "start": 227.886,
+      "start": 231.236,
       "dur": 0.28
     },
     {
       "kind": "TWEEN",
       "target": "#s2e1-top-star",
-      "start": 227.966,
+      "start": 231.316,
       "dur": 1.8
     },
     {
       "kind": "TWEEN",
       "target": "#s2e1-th3-star",
-      "start": 227.966,
+      "start": 231.316,
       "dur": 1.8
     },
     {
       "kind": "REVEAL",
       "tag": "bul-review",
-      "start": 230.196,
+      "start": 233.546,
       "dur": 0.28
     },
     {
       "kind": "STREAM",
-      "start": 234.746,
-      "end": 239.275,
-      "dur": 4.529
+      "start": 238.096,
+      "end": 243.978,
+      "dur": 5.882
     },
     {
       "kind": "TWEEN",
       "target": "#s2e1-cam",
-      "start": 241.675,
+      "start": 246.378,
       "dur": 0.65
     },
     {
       "kind": "TYPING",
-      "start": 242.435,
-      "end": 248.252,
-      "dur": 5.817
+      "start": 247.138,
+      "end": 253.714,
+      "dur": 6.575
     },
     {
       "kind": "TWEEN",
       "target": "#s2e1-e-send",
-      "start": 248.732,
+      "start": 254.194,
       "dur": 0.07
     },
     {
       "kind": "SEND",
-      "start": 248.762,
+      "start": 254.224,
       "tag": "send"
     },
     {
       "kind": "REVEAL",
       "tag": "send-em6",
-      "start": 248.882,
+      "start": 254.344,
       "dur": 0.28
     },
     {
       "kind": "REVEAL",
       "tag": "pop-em7",
-      "start": 250.832,
+      "start": 256.294,
       "dur": 0.28
     },
     {
       "kind": "SFX",
       "tag": "pop-notify",
-      "start": 250.832,
+      "start": 256.294,
       "dur": 0.32
     },
     {
       "kind": "TWEEN",
       "target": "#s2e1-cam",
-      "start": 254.632,
+      "start": 260.094,
       "dur": 0.65
     },
     {
       "kind": "REVEAL",
       "tag": "pop-wx-d2",
-      "start": 255.292,
+      "start": 260.754,
       "dur": 0.28
     },
     {
       "kind": "TWEEN",
       "target": "#s2e1-cam",
-      "start": 255.292,
+      "start": 260.754,
       "dur": 0.6
     },
     {
       "kind": "TYPING",
-      "start": 256.032,
-      "end": 261.894,
-      "dur": 5.862
+      "start": 261.494,
+      "end": 268.025,
+      "dur": 6.531
     },
     {
       "kind": "TWEEN",
       "target": "#s2e1-wx-send",
-      "start": 262.354,
+      "start": 268.485,
       "dur": 0.07
     },
     {
       "kind": "SEND",
-      "start": 262.384,
+      "start": 268.515,
       "tag": "send"
     },
     {
       "kind": "REVEAL",
       "tag": "send-wx1",
-      "start": 262.504,
+      "start": 268.635,
       "dur": 0.28
     },
     {
       "kind": "REVEAL",
       "tag": "pop-wx2",
-      "start": 264.254,
+      "start": 270.385,
       "dur": 0.28
     },
     {
       "kind": "SFX",
       "tag": "pop-notify",
-      "start": 264.254,
+      "start": 270.385,
       "dur": 0.32
     },
     {
       "kind": "TWEEN",
       "target": "#s2e1-cam",
-      "start": 266.854,
+      "start": 272.985,
       "dur": 0.65
     },
     {
       "kind": "TWEEN",
       "target": "#s2e1-m5",
-      "start": 267.234,
+      "start": 273.365,
       "dur": 0.36
     },
     {
       "kind": "TWEEN",
       "target": "#s2e1-m5",
-      "start": 271.614,
+      "start": 277.745,
       "dur": 0.34
     }
   ]
