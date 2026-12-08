@@ -39,6 +39,26 @@
   padding: 12px 18px !important;
 }
 
+/* Crisp Compact Word-by-Word Sogou IME Popup */
+.sogou-ime-v4 {
+  min-width: 224px !important;
+  padding: 7px 14px !important;
+  border-radius: 9px !important;
+  border: 1.5px solid #3b82f6 !important;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.34) !important;
+  white-space: nowrap !important;
+}
+.sogou-pinyin {
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  padding-bottom: 4px !important;
+  margin-bottom: 5px !important;
+}
+.sogou-cands {
+  font-size: 16px !important;
+  gap: 14px !important;
+}
+
 /* --- 0b. Adaptive Zero-Occlusion Giant Inner Monologue System (52px–62px!) ---
    Right Claude pane spans x=552..1872 (center x=1212px); left phone ends at x=498px.
    Every monologue sits strictly clear of the left phone AND strictly below active prose/cards,
@@ -144,6 +164,10 @@
 .ep-stat-lbl,
 .ep-card-head {
   color: #3f3a36 !important;
+}
+.composer-tools-left,
+.composer-tools-right {
+  color: #1c1917 !important;
 }
 
 .echo-badge {

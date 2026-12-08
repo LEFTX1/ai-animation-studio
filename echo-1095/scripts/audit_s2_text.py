@@ -82,6 +82,18 @@ def audit_one(ep: str) -> set[str]:
             mismatches += 1
     assert mismatches == 0, f"[{ep}] Found {mismatches} typing/bubble mismatches!"
 
+    # 1b) Realistic Word-by-Word Sogou Pinyin Chunking Audit (1-4 chars/commit + exact syllable parity!)
+    for m in re.finditer(r"const\s+(\w+)\s*=\s*V7\.addPinyinTyping\(tl,\s*\{([\s\S]*?)\}\);", txt):
+        var, body = m.group(1), m.group(2)
+        for py, commit in re.findall(r'py:\s*"([^"]+)"[^}]*?commit:\s*"([^"]+)"', body):
+            assert 1 <= len(commit) <= 4, (
+                f"[{ep}.{var}] Oversized Sogou IME commit ({len(commit)} chars > 4): {commit!r}"
+            )
+            sylls = py.split("'")
+            assert len(sylls) == len(commit), (
+                f"[{ep}.{var}] Pinyin syllable mismatch: {py!r} ({len(sylls)}) vs {commit!r} ({len(commit)})"
+            )
+
     # 2) Compact thinking pill check
     old_think = len(re.findall(r"V7\.addClaudeThinkSteps\(", txt))
     pill_think = len(re.findall(r"V7\.addClaudeThinkPill\(", txt))
