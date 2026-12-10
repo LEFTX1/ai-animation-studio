@@ -5,6 +5,7 @@ description: "《1095 天的回声》（echo-1095）系列级专属制作规范�
 # 《1095 天的回声》（`echo-1095`）系列级 Rule
 
 > **继承关系**：本文件为本系列专属规范，与全局通用规范 `C:\Users\Administrator\.gemini\config\rules\ai-animation-studio.md` 配套生效。开展复杂改版或制作续季前，须先读取本目录 `docs/PRODUCTION_BIBLE.md`、`docs/SCRIPT_VAULT_3_CORE.md`、`docs/SEASON2_SCREENPLAY_EP01_EP05.md`、`docs/SEASON2_VISUAL_ASSET_BIBLE.md` 及 `docs/SEASON2_EXECUTION_MASTER_PLAN.md`。
+> **制作真值源与读者版分工**：`docs/SEASON2_SCREENPLAY_EP01_EP05.md` 为唯一「制作真值源」（逐场台词/分镜/输入法分词，一切红队补丁只改它）；`docs/SEASON2_COMPLETE_SCREENPLAY.md` 为其派生的「读者友好完整剧本」（含故事主线、人物关系、场景顺序、关键冲突四块结构性梳理 + 标准剧本格式正文），仅供通读与对外交付，**不承担制作真值源职能，二者冲突一律以分集台词定稿为准**。
 > **持续持久化铁律**：凡涉及剧本大纲、逐场台词、时间/带宽算术或红队补丁的任何修改，**必须当轮立即同步写入本地 `docs/*.md` 文件**，严禁仅停留在聊天上下文里，彻底防止上下文压缩导致细节丢失。
 
 ## 一、系列世界观、人物与剧情逻辑红线
