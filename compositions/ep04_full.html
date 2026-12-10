@@ -68,12 +68,21 @@
           object-fit: cover;
           display: block;
         }
+        #ep4-book-wrap {
+          position: relative;
+          width: 100%;
+          height: 100%;
+          transform-origin: 66.5% 50%;
+          will-change: transform, filter;
+        }
         #ep4-ink-svg {
           position: absolute;
-          left: 28%;
-          top: 13%;
-          width: 56%;
-          height: 76%;
+          left: 52.3%;
+          top: 17.2%;
+          width: 28.6%;
+          height: 61.8%;
+          pointer-events: none;
+          filter: drop-shadow(0 0.6px 0.8px rgba(16, 41, 84, 0.14));
         }
         #ep4-end-card {
           position: absolute;
@@ -159,7 +168,7 @@
                 <div class="claude-ai-turn">
                   <div class="cl-live-alert terra">
                     <span>⚡</span>
-                    <span>第 3 轮重连已接通（2023.05.16 22:40）· 当前丢包 67% · 图片通道瘫痪 · 剩余窗口 06:00</span>
+                    <span>第 3 轮重连已接通（2023.05.16 23:01）· 当前丢包 67% · 图片通道瘫痪 · 剩余窗口 06:00</span>
                   </div>
                 </div>
 
@@ -409,7 +418,7 @@
                 <div class="phone-earpiece"></div>
                 <div class="phone-punch-hole"></div>
                 <div class="phone-notch-row">
-                  <span id="ep4-ptime">22:40</span>
+                  <span id="ep4-ptime">23:01</span>
                   <span id="ep4-pstat">无服务 · Wi-Fi · 28%</span>
                 </div>
 
@@ -426,7 +435,7 @@
                       <div class="echo-date-pill" data-layout-allow-occlusion="true">── 第 3 轮重连 · 2023年5月16日 ──</div>
                       <div class="msg-row them" id="ep4-m1" data-layout-allow-occlusion="true">
                         <div class="msg-bubble" data-layout-allow-occlusion="true">外面雷<span class="msg-corrupt-byte">[□□]</span>停电了，<span class="msg-corrupt-byte">[□□□]</span>下好黑……刚才群里说有暴雨<span class="msg-corrupt-byte">[□]</span>警？<div class="msg-err-tag">CRC 受损 67% · 图片通道已瘫痪</div></div>
-                        <div class="msg-time">22:40</div>
+                        <div class="msg-time">23:01</div>
                       </div>
                       <div class="msg-row me" id="ep4-m2" data-layout-allow-occlusion="true">
                         <div class="msg-bubble" style="background:#334155;color:#cbd5e1;" data-layout-allow-occlusion="true">我是三年后的周砚，程峰在5月15日用强酸蚀破了北侧通道2号箱主缆，而且他伪造了2022年立交桥数据…</div>
@@ -466,22 +475,22 @@
                       <div class="echo-date-pill" id="ep4-p29-pill" style="color:#f59e0b;border-color:rgba(245,158,11,0.4);">── 新接入：2029年5月16日 (+1095 天) ──</div>
                       <div class="msg-row them" id="ep4-m9">
                         <div class="msg-bubble">周砚，是我，苏晚。准确地说，是三年后——<strong>2029 年的我</strong>。</div>
-                        <div class="msg-time">22:41 · +1095 DAYS</div>
+                        <div class="msg-time">23:10 · +1095 DAYS</div>
                       </div>
                       <div class="msg-row them" id="ep4-m10">
                         <div class="msg-bubble">2026 年的你，刚在旧手机上救完 2023 年的我，对吧？别挂断——立刻把我传过去的加密压缩包在电脑上解开。</div>
-                        <div class="msg-time">22:41</div>
+                        <div class="msg-time">23:10</div>
                       </div>
                       <div class="msg-row them" id="ep4-m11">
                         <div class="msg-bubble">2029 年出大事了。这一次，换我从三年后向你求救——只有 2026 年能拦住它。</div>
-                        <div class="msg-time">22:42</div>
+                        <div class="msg-time">23:11</div>
                       </div>
                       <div class="msg-row them" id="ep4-m12">
                         <div class="ep4-file-bubble">
                           <div style="font-family:var(--font-mono);font-size:15px;font-weight:700;color:#fed7aa;">📦 ARCHIVE_2029_URGENT.7z</div>
                           <div style="font-family:var(--font-mono);font-size:13.5px;color:#94a3b8;">48.2 MB · 传输完整率 100% · 来信 #9014</div>
                         </div>
-                        <div class="msg-time">22:42</div>
+                        <div class="msg-time">23:11</div>
                       </div>
                     </div>
                   </div>
@@ -523,23 +532,34 @@
             </svg>
           </div>
 
-          <!-- Desktop Camera App: Book Endpage Blue-Black Ink Miracle -->
+          <!-- Desktop Camera App: Page 88 Blue-Black Cat + Fountain-Pen Phone Number Miracle -->
           <div id="ep4-webcam">
             <div class="wc-bar">
-              <span>📷 《城市管网图志》TU99-041 · 末页扉页 · 2023.05.18 蓝黑钢笔手写</span>
+              <span>📷 桌面俯拍相机 · 《城市管网图志》TU99-041 第 88 页</span>
               <div class="w11-caption-btns dark" id="ep4-wc-close"><span>—</span><span>□</span><span>×</span></div>
             </div>
             <div class="wc-stage">
-              <img id="ep4-endpage-img" src="assets/images/book_endpage_phone.png" alt="末页手写" style="filter: brightness(1.68) contrast(1.06) saturate(1.08);" />
-              <svg id="ep4-ink-svg" viewBox="0 0 640 520" fill="none">
-                <text x="36" y="88" fill="#132e5e" font-size="22" font-family="NotoSerifSC, serif" font-weight="600">2023.05.18 · 钢笔手写</text>
-                <text x="36" y="148" fill="#102954" font-size="28" font-family="NotoSerifSC, serif" font-weight="700">周砚，事办完了，一切平安。</text>
-                <text x="36" y="204" fill="#132e5e" font-size="22.5" font-family="NotoSerifSC, serif" font-weight="600">那天发完最后一条你就断联了，所以写进书里回你。</text>
-                <text x="36" y="254" fill="#132e5e" font-size="22.5" font-family="NotoSerifSC, serif" font-weight="600">小猫画在第 88 页了，如果三年后的你正看着这行字——</text>
-                <text x="36" y="304" fill="#132e5e" font-size="23.5" font-family="NotoSerifSC, serif" font-weight="600">留给 2026 年的你：</text>
-                <text x="64" y="388" fill="#0f254d" font-size="44" font-family="CascadiaMono, monospace" font-weight="700" letter-spacing="2">138 - 0517 - 7942</text>
-                <text x="372" y="454" fill="#102954" font-size="28" font-family="NotoSerifSC, serif" font-weight="700">—— 苏晚</text>
-              </svg>
+              <div id="ep4-book-wrap">
+                <img id="ep4-endpage-img" src="assets/images/book_blank_p88.png" alt="第88页蓝黑小猫与手写联系方式" />
+                <svg id="ep4-ink-svg" viewBox="0 0 464 500" fill="none">
+                  <!-- Season 1 Ep1 Pixel-Consistent Smiling Blue-Black Cat Head on Page 88 -->
+                  <g transform="translate(56, -24) scale(0.96)">
+                    <path d="M125 148 C108 136, 104 98, 128 82 L123 48 L152 67 C165 62, 188 62, 200 67 L228 48 L223 82 C248 98, 244 136, 226 148 C215 168, 136 168, 125 148 Z" stroke="#223e6a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+                    <circle cx="155" cy="108" r="4.6" fill="#223e6a" />
+                    <circle cx="196" cy="108" r="4.6" fill="#223e6a" />
+                    <path d="M168 122 Q175 130 182 122" stroke="#223e6a" stroke-width="2.9" stroke-linecap="round" />
+                  </g>
+                  <!-- Natural Blue-Black Fountain-Pen Handwritten Peace Reply & Phone Number -->
+                  <g transform="rotate(-0.7 210 310)" style="font-family: 'KaiTi', 'STKaiti', '楷体', NotoSerifSC, serif;">
+                    <text x="16" y="196" fill="#18325c" font-size="25.5" font-weight="700">周砚，两件事都办妥了，一切平安。</text>
+                    <text x="16" y="244" fill="#1e3a68" font-size="21.5" font-weight="600">发完最后一条你就断联了，写在 88 页回你。</text>
+                    <text x="16" y="288" fill="#1e3a68" font-size="21.5" font-weight="600">如果 2026 年的你正看着这一页——</text>
+                    <text x="26" y="362" fill="#132b52" font-size="37" font-weight="700" letter-spacing="1.5">138 - 0517 - 7942</text>
+                    <path d="M26 375 C118 372, 256 373, 358 371" stroke="#223e6a" stroke-width="1.8" stroke-linecap="round" opacity="0.68" />
+                    <text x="192" y="432" fill="#18325c" font-size="23" font-weight="700">—— 苏晚  2023.5.18</text>
+                  </g>
+                </svg>
+              </div>
             </div>
           </div>
 
@@ -558,7 +578,7 @@
             </div>
             <div class="w11-tb-right">
               <span>^</span><span>📶</span><span>🔊</span><span>中</span>
-              <div class="w11-clock"><span id="ep4-tb-time">23:32</span><span id="ep4-tb-date">2026/5/16</span></div>
+              <div class="w11-clock"><span id="ep4-tb-time">23:01</span><span id="ep4-tb-date">2026/5/16</span></div>
             </div>
           </div>
 
@@ -577,7 +597,7 @@
             <div class="prologue-sub">为了拦住对面南口喊不住的我，她情急之下用湿伞柄强挑 2 号箱急停闸引发短路断电——救了我一命，自己却在市一院老院区昏迷整整三年。</div>
           </div>
           <div class="prologue-slide" id="ep4-pro-s2">
-            <div class="prologue-meta">2026.05.16 · 晚 23:32</div>
+            <div class="prologue-meta">2026.05.16 · 晚 23:01</div>
             <div class="prologue-title">Claude 用 3D 实景和 10kV 电路图拦住了我拉总闸的冲动，主动找出合法零伤亡双通道。</div>
             <div class="prologue-rule"></div>
             <div class="prologue-sub">我按下了成功率只有 <span class="prologue-accent">4.7%</span> 的最后一次重新匹配。</div>
@@ -656,7 +676,7 @@
           }
 
           const worldStates = [
-            { at: 0, ptime: "22:40", pstat: "无服务 · Wi-Fi · 28%", peer: "已匹配：#7942", sub: "第 3 轮 · 仅限超短纯文本 · 06:00", badge: "67% LOSS", led: "#f59e0b", tbTime: "23:32", weather: "26°C 晴 · 第 3 轮窗口 06:00", offline: false },
+            { at: 0, ptime: "23:01", pstat: "无服务 · Wi-Fi · 28%", peer: "已匹配：#7942", sub: "第 3 轮 · 仅限超短纯文本 · 06:00", badge: "67% LOSS", led: "#f59e0b", tbTime: "23:01", weather: "26°C 晴 · 第 3 轮窗口 06:00", offline: false },
           ];
           function pushState(at, patch) {
             const prev = worldStates[worldStates.length - 1];
@@ -698,7 +718,8 @@
             maxLeft: 185,
             charWidth: 11,
             segments: [
-              { py: "wo'shi'san'nian'hou'de", cands: ["1.我是三年后的", "2.窝是三", "3.握是"], commit: "我是三年后的" },
+              { py: "wo'shi", cands: ["1.我是", "2.窝是", "3.握是"], commit: "我是" },
+              { py: "san'nian'hou'de", cands: ["1.三年后的", "2.散年后", "3.伞年"], commit: "三年后的" },
               { py: "zhou'yan", cands: ["1.周砚", "2.周燕", "3.周炎"], commit: "周砚" },
               { raw: "，" },
               { py: "cheng'feng'zai", cands: ["1.程峰在", "2.成风在", "3.城风"], commit: "程峰在" },
@@ -706,12 +727,13 @@
               { py: "yue", cands: ["1.月", "2.越", "3.约"], commit: "月" },
               { raw: "15" },
               { py: "ri'yong'qiang'suan", cands: ["1.日用强酸", "2.日永强", "3.日拥"], commit: "日用强酸" },
-              { py: "shi'po'le'bei'ce", cands: ["1.蚀破了北侧", "2.时破了", "3.是破"], commit: "蚀破了北侧" },
-              { py: "tong'dao", cands: ["1.通道", "2.同道", "3.通到"], commit: "通道" },
+              { py: "shi'po'le", cands: ["1.蚀破了", "2.时破了", "3.是破"], commit: "蚀破了" },
+              { py: "bei'ce'tong'dao", cands: ["1.北侧通道", "2.背侧通", "3.杯侧"], commit: "北侧通道" },
               { raw: "2" },
               { py: "hao'xiang'zhu'lan", cands: ["1.号箱主缆", "2.好箱主", "3.耗箱"], commit: "号箱主缆" },
               { raw: "，" },
-              { py: "er'qie'ta'wei'zao'le", cands: ["1.而且他伪造了", "2.而切他", "3.儿且"], commit: "而且他伪造了" },
+              { py: "er'qie", cands: ["1.而且", "2.而切", "3.儿且"], commit: "而且" },
+              { py: "ta'wei'zao'le", cands: ["1.他伪造了", "2.她伪造", "3.它伪"], commit: "他伪造了" },
               { raw: "2022" },
               { py: "nian'li'jiao'qiao", cands: ["1.年立交桥", "2.年理交", "3.念立"], commit: "年立交桥" },
               { py: "shu'ju", cands: ["1.数据", "2.数句", "3.输据"], commit: "数据" },
@@ -753,16 +775,21 @@
             charWidth: 16,
             segments: [
               { py: "chang'xiao'xi", cands: ["1.长消息", "2.常消息", "3.场消"], commit: "长消息" },
-              { py: "zhi'jie'fa'bu'chu'qu", cands: ["1.直接发不出去", "2.直接法", "3.直结"], commit: "直接发不出去" },
+              { py: "zhi'jie", cands: ["1.直接", "2.直结", "3.知觉"], commit: "直接" },
+              { py: "fa'bu'chu'qu", cands: ["1.发不出去", "2.法不出", "3.罚不"], commit: "发不出去" },
               { raw: "！" },
-              { py: "wo'chai'cheng'yi'ge'ci", cands: ["1.我拆成一个词", "2.窝拆成", "3.握拆"], commit: "我拆成一个词" },
+              { py: "wo'chai'cheng", cands: ["1.我拆成", "2.窝拆成", "3.握拆"], commit: "我拆成" },
+              { py: "yi'ge'ci", cands: ["1.一个词", "2.一个次", "3.一格"], commit: "一个词" },
               { py: "yi'ge'ci'fa", cands: ["1.一个词发", "2.一个次", "3.一格"], commit: "一个词发" },
               { py: "ye'bu'xing'ma", cands: ["1.也不行吗", "2.也不星", "3.夜不"], commit: "也不行吗" },
               { raw: "？" },
-              { py: "zhi'sheng'liu'fen'zhong'le", cands: ["1.只剩六分钟了", "2.直声六", "3.纸绳"], commit: "只剩六分钟了" },
+              { py: "zhi'sheng", cands: ["1.只剩", "2.直声", "3.纸绳"], commit: "只剩" },
+              { py: "liu'fen'zhong'le", cands: ["1.六分钟了", "2.流分钟", "3.留分"], commit: "六分钟了" },
               { raw: "，" },
-              { py: "zen'me'ba'zheng'tao", cands: ["1.怎么把整套", "2.怎没把", "3.增么"], commit: "怎么把整套" },
-              { py: "fang'an'quan'chuan'guo'qu", cands: ["1.方案全传过去", "2.放案全", "3.方安"], commit: "方案全传过去" },
+              { py: "zen'me", cands: ["1.怎么", "2.怎没", "3.增么"], commit: "怎么" },
+              { py: "ba'zheng'tao", cands: ["1.把整套", "2.吧整套", "3.拔整"], commit: "把整套" },
+              { py: "fang'an", cands: ["1.方案", "2.放案", "3.方安"], commit: "方案" },
+              { py: "quan'chuan'guo'qu", cands: ["1.全传过去", "2.泉传过", "3.拳传"], commit: "全传过去" },
               { raw: "？" },
             ],
           });
@@ -907,7 +934,7 @@
           setFrameState(p2Send + 0.06, 1, "sent", "已送达 ✓");
 
           const flashAt = p2Send + 0.85;
-          pushState(flashAt, { ptime: "23:05", tbTime: "23:35" });
+          pushState(flashAt, { ptime: "23:05", tbTime: "23:05" });
           tl.to("#ep4-flash", { opacity: 1, duration: 0.09, yoyo: true, repeat: 5 }, flashAt);
           tl.to("#ep4-flash", { opacity: 0, duration: 0.06 }, flashAt + 0.58);
           V7.revealEl(tl, "#ep4-m4", flashAt + 0.65, { eventTag: "pop-m4" });
@@ -980,7 +1007,7 @@
           V7.revealEl(tl, "#ep4-m6", p2cSend + 0.04, { eventTag: "send-m6" });
           setFrameState(p2cSend + 0.06, 3, "sent", "已送达 ✓");
 
-          pushState(p2cSend + 1.35, { ptime: "23:06", badge: "89% LOSS", sub: "最终脉冲窗 · 发后永久熔断", led: "#dc2626" });
+          pushState(p2cSend + 1.35, { ptime: "23:06", tbTime: "23:06", badge: "89% LOSS", sub: "最终脉冲窗 · 发后永久熔断", led: "#dc2626" });
           V7.revealEl(tl, "#ep4-m7", p2cSend + 1.4, { eventTag: "pop-m7" });
 
           // Clear book-reply logic monologue: she CANNOT reply on Echo after WIN #4, so the desk book IS her reply box!
@@ -1006,11 +1033,13 @@
             segments: [
               { py: "wo'jiao'zhou'yan", cands: ["1.我叫周砚", "2.窝叫周", "3.握叫"], commit: "我叫周砚" },
               { raw: "！" },
-              { py: "fa'wan'jiu'duan'lian", cands: ["1.发完就断联", "2.法完就", "3.罚完"], commit: "发完就断联" },
+              { py: "fa'wan", cands: ["1.发完", "2.法完", "3.罚完"], commit: "发完" },
+              { py: "jiu'duan'lian", cands: ["1.就断联", "2.旧断联", "3.救断"], commit: "就断联" },
               { raw: "，" },
               { py: "jie", cands: ["1.借", "2.接", "3.结"], commit: "借" },
               { raw: "《" },
-              { py: "cheng'shi'guan'wang'tu'zhi", cands: ["1.城市管网图志", "2.成事管", "3.呈示"], commit: "城市管网图志" },
+              { py: "cheng'shi'guan'wang", cands: ["1.城市管网", "2.成事管", "3.呈示"], commit: "城市管网" },
+              { py: "tu'zhi", cands: ["1.图志", "2.图纸", "3.涂志"], commit: "图志" },
               { raw: "》88" },
               { py: "ye'hua'mao", cands: ["1.页画猫", "2.夜画猫", "3.业画"], commit: "页画猫" },
               { py: "liu'lian'xi", cands: ["1.留联系", "2.流联系", "3.刘联"], commit: "留联系" },
@@ -1050,7 +1079,7 @@
           setFrameState(p3Send + 0.1, 4, "sent", "压哨送达 ✓");
 
           const offAt = win4Close + 0.55;
-          pushState(offAt, { badge: "CLOSED", sub: "历史信道已永久闭合 · 等待拔线", led: "#64748b", tbTime: "23:39", weather: "26°C 晴 · 2026 时间线已闭合", offline: true });
+          pushState(offAt, { ptime: "23:07", badge: "CLOSED", sub: "历史信道已永久闭合 · 等待拔线", led: "#64748b", tbTime: "23:07", weather: "26°C 晴 · 2026 时间线已闭合", offline: true });
           V7.revealEl(tl, "#ep4-offline", offAt, { display: "block", eventTag: "offline" });
 
           // Bind Live Real-Time Millisecond Countdown & Waveform Scan Cursor across all 4 windows!
@@ -1087,24 +1116,25 @@
             start: mClosureEnd + 0.25,
             containerEl: document.getElementById("ep4-stream2"),
             charsPerSec: 20,
-            html: "全部风险节点已闭合，零伤亡，全程合规：5 月 17 日上午电力 95598 只拉下 0.4kV 开关 QF-02 安全换箱，彻底拔除了 5.15 酸蚀暗线与黑盒，市一院 10kV 母线零影响；当晚省督查组联合公安刑拘程峰，5 月 19 日暴雨夜北侧通道平安通行。<br/>顺便一提——你显示器底下那本《城市管网图志》的末页墨迹刚刚更新了。<strong>后面的内容属于你的私人通信，我就不调取摄像头看了。自己翻吧，周砚。</strong>",
+            html: "全部风险节点已闭合，零伤亡，全程合规：5 月 17 日上午电力 95598 只拉下 0.4kV 开关 QF-02 安全换箱，彻底拔除了 5.15 酸蚀暗线与黑盒，市一院 10kV 母线零影响；当晚省督查组联合公安刑拘程峰，5 月 19 日暴雨夜北侧通道平安通行。<br/>既然 2023 年 5 月 17 日那天一切都已平安解决——你显示器底下一直摊开在第 88 页的那本《城市管网图志》，现在应该已经有她留给你的回信了。<strong>后面的内容属于你的私人通信，我就不调取摄像头了。自己打开相机看看吧，周砚。</strong>",
           });
 
-          // Open Book Endpage Camera -> Bright Sunlit Blue-Black Ink Phone Number Reveal!
+          // Open Book Page 88 Camera -> Blue-Black Cat + Fountain-Pen Phone Number Reveal!
           const bookOpenAt = st2End + 1.6;
+          pushState(bookOpenAt, { ptime: "23:08", tbTime: "23:08" });
           tl.to(cam, { x: 0, y: 0, scale: 1, duration: 0.45, ease: "power2.out" }, bookOpenAt);
           const camHit = cur.moveTo(tl, 1022, 1054, bookOpenAt + 0.12, { duration: 0.56 });
           tl.to("#ep4-cam-icon", { scale: 0.88, duration: 0.08, yoyo: true, repeat: 1 }, camHit);
           tl.to(["#ep4-phone-rig", "#ep4-claude"], { opacity: 0, duration: 0.22 }, camHit + 0.08);
           tl.to("#ep4-webcam", { opacity: 1, scale: 1, duration: 0.42, ease: "power2.out" }, camHit + 0.14);
-          tl.fromTo("#ep4-endpage-img", { scale: 1.0 }, { scale: 1.045, duration: 4.3, ease: "power1.inOut" }, camHit + 0.2);
-          tl.to("#ep4-ink-svg", { opacity: 0.94, duration: 2.5, ease: "power1.inOut" }, camHit + 0.65);
+          tl.fromTo("#ep4-book-wrap", { scale: 1.0 }, { scale: 1.32, duration: 3.8, ease: "power1.inOut" }, camHit + 0.25);
+          tl.to("#ep4-ink-svg", { opacity: 0.94, duration: 2.2, ease: "power1.inOut" }, camHit + 0.55);
 
           const warmAt = camHit + 4.8;
-          tl.to("#ep4-endpage-img", { filter: "brightness(1.42) contrast(1.05) saturate(1.06)", duration: 0.42 }, warmAt);
+          tl.to("#ep4-book-wrap", { filter: "brightness(0.76)", duration: 0.42 }, warmAt);
           tl.to("#ep4-mono-warm", { opacity: 1, duration: 0.45 }, warmAt + 0.1);
           tl.to("#ep4-mono-warm", { opacity: 0, duration: 0.35 }, warmAt + 3.5);
-          tl.to("#ep4-endpage-img", { filter: "brightness(1.68) contrast(1.06) saturate(1.08)", scale: 1.0, duration: 0.42, ease: "power2.inOut" }, warmAt + 3.55);
+          tl.to("#ep4-book-wrap", { filter: "brightness(1)", scale: 1.0, duration: 0.48, ease: "power2.inOut" }, warmAt + 3.55);
 
           const wcCloseHit = cur.moveTo(tl, 1694, 66, warmAt + 3.85, { duration: 0.54 });
           tl.to("#ep4-wc-close", { scale: 0.9, duration: 0.07, yoyo: true, repeat: 1 }, wcCloseHit);
@@ -1116,8 +1146,9 @@
           // =========================================================================
           const ledBlinkAt = wcCloseHit + 1.35;
           pushState(ledBlinkAt, {
+            ptime: "23:10",
             led: "#d97757",
-            tbTime: "23:41",
+            tbTime: "23:10",
             weather: "26°C 晴 · 检测到未知 USB 逆向握手",
           });
           const mLedEnd = addMono("#ep4-mono-led29", ledBlinkAt + 0.4, 3.1);
@@ -1181,8 +1212,8 @@
           // Pan to Phone -> 2029 Su Wan messages + ARCHIVE_2029_URGENT.7z!
           const twistAt = st3aEnd + 1.1;
           pushState(twistAt, {
-            ptime: "22:41",
-            tbTime: "23:41",
+            ptime: "23:10",
+            tbTime: "23:10",
             peer: "已匹配：#9014 (苏晚 · 2029)",
             sub: "逆向握手成功 · +1095 DAYS",
             badge: "+1095d",
@@ -1196,6 +1227,7 @@
           V7.revealEl(tl, "#ep4-m9", p29At + 0.35, { eventTag: "pop-m9" });
           V7.revealEl(tl, "#ep4-m10", p29At + 2.45, { eventTag: "pop-m10" });
           V7.revealEl(tl, "#ep4-m11", p29At + 4.65, { eventTag: "pop-m11" });
+          pushState(p29At + 4.65, { ptime: "23:11", tbTime: "23:11" });
           V7.revealEl(tl, "#ep4-m12", p29At + 6.4, { eventTag: "pop-m12" });
 
           // Pull back to FULL DESKTOP -> Claude's iconic final line!
@@ -1211,6 +1243,7 @@
           const endAt = st3bEnd + 3.0;
           tl.to(["#ep4-phone-rig", "#ep4-claude", "#ep4-tb"], { opacity: 0, duration: 0.45 }, endAt);
           tl.to("#ep4-end-card", { opacity: 1, duration: 0.65 }, endAt + 0.3);
+          tl.to("#ep4-end-card", { opacity: 0, duration: 0.9, ease: "power2.inOut" }, endAt + 4.2);
 
           const totalDur = Math.ceil((endAt + 5.6) * 2) / 2;
 

@@ -948,14 +948,22 @@
             maxLeft: 540,
             charWidth: 16,
             segments: [
-              { py: "ru'guo'bu'gao'su'ta", cands: ["1.如果不告诉她", "2.入国不", "3.如过"], commit: "如果不告诉她" },
+              { py: "ru'guo", cands: ["1.如果", "2.入国", "3.如过"], commit: "如果" },
+
+              { py: "bu'gao'su'ta", cands: ["1.不告诉她", "2.不告诉", "3.步告"], commit: "不告诉她" },
               { py: "tong'dao'de'shi", cands: ["1.通道的事", "2.同道的", "3.通到"], commit: "通道的事" },
               { raw: "，" },
-              { py: "wo'xian'zai'zhi'jie", cands: ["1.我现在直接", "2.窝现在", "3.握现"], commit: "我现在直接" },
-              { py: "dian'chong'xin'pi'pei", cands: ["1.点重新匹配", "2.店重新", "3.电重"], commit: "点重新匹配" },
+              { py: "wo'xian'zai", cands: ["1.我现在", "2.窝现在", "3.握现"], commit: "我现在" },
+
+              { py: "zhi'jie", cands: ["1.直接", "2.直结", "3.知觉"], commit: "直接" },
+              { py: "dian", cands: ["1.点", "2.店", "3.电"], commit: "点" },
+
+              { py: "chong'xin'pi'pei", cands: ["1.重新匹配", "2.从新匹", "3.重信"], commit: "重新匹配" },
               { raw: "……" },
               { py: "neng'jie'tong'de", cands: ["1.能接通的", "2.能结通", "3.能借"], commit: "能接通的" },
-              { py: "gai'lv'dao'di'shi", cands: ["1.概率到底是", "2.改率倒", "3.盖率"], commit: "概率到底是" },
+              { py: "gai'lv", cands: ["1.概率", "2.改率", "3.盖率"], commit: "概率" },
+
+              { py: "dao'di'shi", cands: ["1.到底是", "2.倒地是", "3.道地"], commit: "到底是" },
               { py: "duo'shao", cands: ["1.多少", "2.多烧", "3.夺少"], commit: "多少" },
               { raw: "？" },
             ],
@@ -1049,13 +1057,19 @@
               { py: "chen'zui'hou", cands: ["1.趁最后", "2.陈最后", "3.沉最"], commit: "趁最后" },
               { py: "ji'fen'zhong", cands: ["1.几分钟", "2.积分中", "3.几分"], commit: "几分钟" },
               { raw: "……" },
-              { py: "bang'wo'cha'yi'xia", cands: ["1.帮我查一下", "2.邦我查", "3.绑我"], commit: "帮我查一下" },
+              { py: "bang'wo", cands: ["1.帮我", "2.邦我", "3.绑我"], commit: "帮我" },
+
+              { py: "cha'yi'xia", cands: ["1.查一下", "2.差一下", "3.插一"], commit: "查一下" },
               { raw: " 2026 " },
               { py: "nian'de'gong'kai", cands: ["1.年的公开", "2.念的公", "3.年得"], commit: "年的公开" },
               { py: "dang'an", cands: ["1.档案", "2.当案", "3.党案"], commit: "档案" },
               { raw: "，" },
-              { py: "ta'ming'nian'kao'yan", cands: ["1.她明年考研", "2.他明年", "3.它明"], commit: "她明年考研" },
-              { py: "kao'de'zen'me'yang", cands: ["1.考得怎么样", "2.靠得怎", "3.烤得"], commit: "考得怎么样" },
+              { py: "ta'ming'nian", cands: ["1.她明年", "2.他明年", "3.它明"], commit: "她明年" },
+
+              { py: "kao'yan", cands: ["1.考研", "2.考验", "3.烤烟"], commit: "考研" },
+              { py: "kao'de", cands: ["1.考得", "2.靠得", "3.烤得"], commit: "考得" },
+
+              { py: "zen'me'yang", cands: ["1.怎么样", "2.怎没样", "3.增么"], commit: "怎么样" },
               { raw: "？" },
             ],
           });
@@ -1127,34 +1141,56 @@
             maxLeft: 185,
             charWidth: 11,
             segments: [
-              { py: "cheng'feng'zhua'zhu'le", cands: ["1.程峰抓住了", "2.成风抓", "3.城风"], commit: "程峰抓住了" },
+              { py: "cheng'feng", cands: ["1.程峰", "2.成风", "3.城风"], commit: "程峰" },
+
+              { py: "zhua'zhu'le", cands: ["1.抓住了", "2.爪住了", "3.抓主"], commit: "抓住了" },
               { raw: "，" },
               { py: "yi'hou'mei'ren", cands: ["1.以后没人", "2.以候没", "3.已后"], commit: "以后没人" },
-              { py: "neng'shang'hai'ni'le", cands: ["1.能伤害你了", "2.能商海", "3.能上"], commit: "能伤害你了" },
+              { py: "neng", cands: ["1.能", "2.嫩", "3.弄"], commit: "能" },
+
+              { py: "shang'hai'ni'le", cands: ["1.伤害你了", "2.上海你", "3.商海"], commit: "伤害你了" },
               { raw: "。" },
               { py: "dui'le", cands: ["1.对了", "2.队了", "3.堆了"], commit: "对了" },
               { raw: "，" },
               { py: "shun'shou'bang'ni", cands: ["1.顺手帮你", "2.顺受帮", "3.瞬手"], commit: "顺手帮你" },
-              { py: "tou'kan'le'yi'yan", cands: ["1.偷看了一眼", "2.头看了", "3.投看"], commit: "偷看了一眼" },
+              { py: "tou'kan'le", cands: ["1.偷看了", "2.头看了", "3.投看"], commit: "偷看了" },
+
+              { py: "yi'yan", cands: ["1.一眼", "2.一言", "3.医院"], commit: "一眼" },
               { raw: "——" },
-              { py: "zhi'yao'ni'jie'xia'lai", cands: ["1.只要你接下来", "2.直要你", "3.指要"], commit: "只要你接下来" },
+              { py: "zhi'yao'ni", cands: ["1.只要你", "2.直要你", "3.指要"], commit: "只要你" },
+
+              { py: "jie'xia'lai", cands: ["1.接下来", "2.接下莱", "3.结下"], commit: "接下来" },
               { py: "hao'hao'fu'xi", cands: ["1.好好复习", "2.号好复", "3.耗好"], commit: "好好复习" },
               { raw: "，" },
               { py: "ming'nian'kao'yan", cands: ["1.明年考研", "2.名年考", "3.鸣年"], commit: "明年考研" },
-              { py: "neng'shang'an'yi'suo", cands: ["1.能上岸一所", "2.能尚安", "3.能商"], commit: "能上岸一所" },
-              { py: "xiang'dang'bu'cuo'de", cands: ["1.相当不错的", "2.向当不", "3.香当"], commit: "相当不错的" },
+              { py: "neng'shang'an", cands: ["1.能上岸", "2.能尚安", "3.能商"], commit: "能上岸" },
+
+              { py: "yi'suo", cands: ["1.一所", "2.一索", "3.医所"], commit: "一所" },
+              { py: "xiang'dang", cands: ["1.相当", "2.向当", "3.香当"], commit: "相当" },
+
+              { py: "bu'cuo'de", cands: ["1.不错的", "2.不措的", "3.步错"], commit: "不错的" },
               { py: "jian'zhu'ming'xiao", cands: ["1.建筑名校", "2.建住名", "3.简筑"], commit: "建筑名校" },
               { raw: "！" },
-              { py: "ju'ti'na'yi'suo'ma", cands: ["1.具体哪一所嘛", "2.句体哪", "3.聚体"], commit: "具体哪一所嘛" },
+              { py: "ju'ti", cands: ["1.具体", "2.句体", "3.聚体"], commit: "具体" },
+
+              { py: "na'yi'suo'ma", cands: ["1.哪一所嘛", "2.那一所", "3.拿一"], commit: "哪一所嘛" },
               { raw: "，" },
-              { py: "mai'ge'guan'zi'lo", cands: ["1.卖个关子咯", "2.买个关", "3.迈个"], commit: "卖个关子咯" },
+              { py: "mai'ge", cands: ["1.卖个", "2.买个", "3.迈个"], commit: "卖个" },
+
+              { py: "guan'zi'lo", cands: ["1.关子咯", "2.管子咯", "3.馆子"], commit: "关子咯" },
               { raw: "。" },
-              { py: "wo'zhe'bian'po'shou'ji", cands: ["1.我这边破手机", "2.窝这边", "3.握这"], commit: "我这边破手机" },
+              { py: "wo'zhe'bian", cands: ["1.我这边", "2.窝这边", "3.握这"], commit: "我这边" },
+
+              { py: "po'shou'ji", cands: ["1.破手机", "2.坡手机", "3.迫手"], commit: "破手机" },
               { py: "cheng'bu'zhu'le", cands: ["1.撑不住了", "2.成不住", "3.城不"], commit: "撑不住了" },
               { raw: "，" },
-              { py: "xin'hao'ma'shang'duan", cands: ["1.信号马上断", "2.新号马", "3.心好"], commit: "信号马上断" },
+              { py: "xin'hao", cands: ["1.信号", "2.新号", "3.心好"], commit: "信号" },
+
+              { py: "ma'shang'duan", cands: ["1.马上断", "2.码上断", "3.骂上"], commit: "马上断" },
               { raw: "，" },
-              { py: "ping'ping'an'an'de", cands: ["1.平平安安的", "2.评平安", "3.瓶平"], commit: "平平安安的" },
+              { py: "ping'ping", cands: ["1.平平", "2.评评", "3.瓶瓶"], commit: "平平" },
+
+              { py: "an'an'de", cands: ["1.安安的", "2.暗暗的", "3.岸岸"], commit: "安安的" },
               { raw: "，" },
               { py: "bai'bai", cands: ["1.拜拜", "2.白白", "3.百百"], commit: "拜拜" },
               { raw: "～" },
@@ -1254,7 +1290,9 @@
               { py: "bei'ce'tong'dao", cands: ["1.北侧通道", "2.背侧通", "3.杯侧"], commit: "北侧通道" },
               { raw: "，" },
               { py: "ta'ye'yi'zhi", cands: ["1.她也一直", "2.他也一", "3.它也"], commit: "她也一直" },
-              { py: "dai'zai'su'she'li", cands: ["1.待在宿舍里", "2.带在宿", "3.代在"], commit: "待在宿舍里" },
+              { py: "dai'zai", cands: ["1.待在", "2.带在", "3.代在"], commit: "待在" },
+
+              { py: "su'she'li", cands: ["1.宿舍里", "2.素舍里", "3.速设"], commit: "宿舍里" },
               { py: "mei'chu'men", cands: ["1.没出门", "2.美出门", "3.每出"], commit: "没出门" },
               { raw: "，" },
               { py: "hai'neng'cha'jue", cands: ["1.还能察觉", "2.海能察", "3.孩能"], commit: "还能察觉" },
@@ -1434,17 +1472,29 @@
               { py: "chong'xin'pi'pei", cands: ["1.重新匹配", "2.从新匹", "3.重信"], commit: "重新匹配" },
               { raw: "！" },
               { py: "chong'lian'hou", cands: ["1.重连后", "2.从连后", "3.崇连"], commit: "重连后" },
-              { py: "ni'li'ke'xie'jiao'ben", cands: ["1.你立刻写脚本", "2.你理课", "3.拟立"], commit: "你立刻写脚本" },
+              { py: "ni'li'ke", cands: ["1.你立刻", "2.你理课", "3.拟立"], commit: "你立刻" },
+
+              { py: "xie'jiao'ben", cands: ["1.写脚本", "2.谢脚本", "3.卸脚"], commit: "写脚本" },
               { py: "hei'jin", cands: ["1.黑进", "2.黑金", "3.黑紧"], commit: "黑进" },
               { raw: " 2023 " },
-              { py: "nian'shi'zheng'dian'wang", cands: ["1.年市政电网", "2.年时政", "3.念市"], commit: "年市政电网" },
-              { py: "ba'zheng'ge'nan'qu", cands: ["1.把整个南区", "2.吧整个", "3.拔整"], commit: "把整个南区" },
+              { py: "nian", cands: ["1.年", "2.念", "3.粘"], commit: "年" },
+
+              { py: "shi'zheng'dian'wang", cands: ["1.市政电网", "2.时政电", "3.市正"], commit: "市政电网" },
+              { py: "ba'zheng'ge", cands: ["1.把整个", "2.吧整个", "3.拔整"], commit: "把整个" },
+
+              { py: "nan'qu", cands: ["1.南区", "2.南去", "3.难取"], commit: "南区" },
               { py: "quan'duan'dian", cands: ["1.全断电", "2.全段点", "3.泉断"], commit: "全断电" },
               { raw: "——" },
-              { py: "zhi'yao'neng'jiu'xia", cands: ["1.只要能救下", "2.只要能就", "3.直要"], commit: "只要能救下" },
-              { py: "wo'men'liang'ge'ren", cands: ["1.我们两个人", "2.卧们两", "3.握们"], commit: "我们两个人" },
+              { py: "zhi'yao", cands: ["1.只要", "2.直要", "3.指要"], commit: "只要" },
+
+              { py: "neng'jiu'xia", cands: ["1.能救下", "2.能就下", "3.能旧"], commit: "能救下" },
+              { py: "wo'men", cands: ["1.我们", "2.卧们", "3.握们"], commit: "我们" },
+
+              { py: "liang'ge'ren", cands: ["1.两个人", "2.量个人", "3.亮个"], commit: "两个人" },
               { raw: "，" },
-              { py: "guan'ta'wei'bu'wei'gui", cands: ["1.管它违不违规", "2.关他违", "3.馆它"], commit: "管它违不违规" },
+              { py: "guan'ta", cands: ["1.管它", "2.关他", "3.馆它"], commit: "管它" },
+
+              { py: "wei'bu'wei'gui", cands: ["1.违不违规", "2.为不为", "3.围不"], commit: "违不违规" },
               { raw: "！" },
             ],
           });
@@ -1557,6 +1607,7 @@
           tl.to("#ep3-reconn-btn", { scale: 0.93, duration: 0.08, yoyo: true, repeat: 1 }, clickGamble);
           tl.to(["#ep3-phone-rig", "#ep3-claude", "#ep3-tb"], { opacity: 0, duration: 0.35 }, clickGamble + 0.22);
           tl.to("#ep3-end-card", { opacity: 1, duration: 0.55 }, clickGamble + 0.45);
+          tl.to("#ep3-end-card", { opacity: 0, duration: 0.9, ease: "power2.inOut" }, clickGamble + 3.0);
 
           const totalDur = Math.ceil((clickGamble + 4.4) * 2) / 2;
 
