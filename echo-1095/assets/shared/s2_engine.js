@@ -906,6 +906,403 @@
     return start + dur;
   }
 
+  // ==================== v7.0 HIGH-TECH REUSABLE VISUAL MODULES (M1 - M4 + PC WECHAT + 7Z UNLOCK) ====================
+
+  // Live Desk Lighting Backdrop Switcher (BG-01 .. BG-06 smooth color-temp crossfade)
+  function switchBgLighting(tl, opts) {
+    const fromEl = getEl(opts.fromSel);
+    const toEl = getEl(opts.toSel);
+    const at = opts.at;
+    const dur = opts.dur || 1.1;
+    if (toEl) {
+      tl.fromTo(toEl, { opacity: 0 }, { opacity: opts.toOpacity !== undefined ? opts.toOpacity : 1, duration: dur, ease: "power2.inOut", immediateRender: false }, at);
+    }
+    if (fromEl) {
+      tl.to(fromEl, { opacity: 0, duration: dur, ease: "power2.inOut" }, at);
+    }
+    return at + dur;
+  }
+
+  // Module M1: Same-Angle Locked Image Sequence Evolution (crossfade / clip-path wipe / rapid flash + micro parallax + blur focus)
+  function addImageSequence(tl, opts) {
+    const stageEl = getEl(opts.stageSel);
+    const frameSels = opts.frameSels || [];
+    const captionSels = opts.captionSels || [];
+    const frameDurs = opts.frameDurs || [];
+    const defaultDur = opts.frameDur || 2.8;
+    const xfade = opts.crossfade !== undefined ? opts.crossfade : 0.55;
+    const mode = opts.mode || "crossfade"; // "crossfade" | "wipe" | "flash"
+    const parallax = opts.parallax !== undefined ? opts.parallax : 0.045;
+    const at = opts.at;
+    const fadeIn = opts.fadeIn !== undefined ? opts.fadeIn : 0.45;
+    const fadeOut = opts.fadeOut !== undefined ? opts.fadeOut : 0.5;
+    const keepOpen = Boolean(opts.keepOpen);
+
+    const frames = frameSels.map(getEl).filter(Boolean);
+    const caps = captionSels.map(getEl);
+
+    if (stageEl) {
+      tl.fromTo(stageEl, { autoAlpha: 0 }, { autoAlpha: 1, duration: fadeIn, ease: "power2.out", immediateRender: false }, at);
+    }
+
+    let cur = at + (mode === "flash" ? 0.05 : fadeIn * 0.35);
+    for (let i = 0; i < frames.length; i++) {
+      const f = frames[i];
+      const fDur = Number(frameDurs[i] !== undefined ? frameDurs[i] : defaultDur);
+      const cap = caps[i] || null;
+      const dxStart = i % 2 === 0 ? -12 : 12;
+      const dxEnd = i % 2 === 0 ? 12 : -12;
+      const sStart = 1.02;
+      const sEnd = 1.02 + parallax;
+
+      if (mode === "flash") {
+        addSfxCue(tl, "shutter-flash", cur, 0.14);
+        tl.fromTo(
+          f,
+          { opacity: 0, scale: 1.06 },
+          { opacity: 1, scale: 1.01, duration: 0.12, ease: "power2.out", immediateRender: false },
+          cur
+        );
+        if (i < frames.length - 1) {
+          tl.to(f, { opacity: 0, duration: 0.1, ease: "power2.in" }, cur + Math.max(0.16, fDur - 0.1));
+        }
+        cur += fDur;
+      } else if (mode === "wipe" && i > 0) {
+        tl.fromTo(
+          f,
+          { opacity: 1, clipPath: "inset(0 100% 0 0)", scale: sStart },
+          { clipPath: "inset(0 0% 0 0)", duration: xfade, ease: "power2.inOut", immediateRender: false },
+          cur
+        );
+        tl.to(f, { scale: sEnd, duration: fDur + xfade, ease: "none" }, cur);
+        if (cap) {
+          tl.fromTo(cap, { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.42, ease: "power3.out", immediateRender: false }, cur + 0.15);
+          if (i < frames.length - 1) {
+            tl.to(cap, { autoAlpha: 0, y: -8, duration: 0.32, ease: "power2.inOut" }, cur + fDur - 0.18);
+          }
+        }
+        cur += fDur;
+      } else {
+        const enterDur = i === 0 ? Math.min(0.42, xfade) : xfade;
+        tl.fromTo(
+          f,
+          { opacity: i === 0 ? 1 : 0, scale: sStart, x: dxStart },
+          { opacity: 1, duration: enterDur, ease: "power2.inOut", immediateRender: false },
+          cur
+        );
+        tl.fromTo(
+          f,
+          { scale: sStart, x: dxStart },
+          { scale: sEnd, x: dxEnd, duration: fDur + xfade, ease: "none", immediateRender: false },
+          cur
+        );
+        if (cap) {
+          tl.fromTo(cap, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.42, ease: "power3.out", immediateRender: false }, cur + 0.16);
+          if (i < frames.length - 1) {
+            tl.to(cap, { autoAlpha: 0, y: -8, duration: 0.32, ease: "power2.inOut" }, cur + fDur - 0.22);
+          }
+        }
+        if (i < frames.length - 1) {
+          tl.to(f, { opacity: 0, duration: xfade, ease: "power2.inOut" }, cur + fDur);
+        }
+        cur += fDur;
+      }
+    }
+
+    if (opts.onEndCapHide && caps[frames.length - 1]) {
+      tl.to(caps[frames.length - 1], { autoAlpha: 0, duration: 0.32 }, cur - 0.15);
+    }
+
+    if (stageEl && !keepOpen) {
+      tl.to(stageEl, { autoAlpha: 0, duration: fadeOut, ease: "power2.inOut" }, cur);
+      return cur + fadeOut;
+    }
+    return cur;
+  }
+
+  // Module M2: Isometric Route Map + Deterministic SVG stroke-dashoffset Route Drawing + Waypoint Pulse Rings
+  function addIsometricRouteMap(tl, opts) {
+    const start = opts.start;
+    const routes = opts.routes || []; // [{ pathSel, len, delay, dur }]
+    const waypoints = opts.waypoints || []; // [{ elSel, pulseSel, delay }]
+    let maxEnd = start;
+
+    for (let i = 0; i < routes.length; i++) {
+      const r = routes[i];
+      const pEl = getEl(r.pathSel);
+      const len = Number(r.len || (pEl && pEl.dataset ? pEl.dataset.len : 480) || 480);
+      const t0 = start + (r.delay || 0);
+      const dur = r.dur || 2.0;
+      if (pEl) {
+        gsap.set(pEl, { strokeDasharray: len, strokeDashoffset: len });
+        tl.to(pEl, { strokeDashoffset: 0, duration: dur, ease: "power2.inOut" }, t0);
+      }
+      if (t0 + dur > maxEnd) maxEnd = t0 + dur;
+    }
+
+    for (let i = 0; i < waypoints.length; i++) {
+      const wp = waypoints[i];
+      const el = getEl(wp.elSel);
+      const pulse = getEl(wp.pulseSel);
+      const t0 = start + (wp.delay || 0);
+      if (el) {
+        tl.fromTo(el, { autoAlpha: 0, scale: 0.85 }, { autoAlpha: 1, scale: 1, duration: 0.38, ease: "power3.out", immediateRender: false }, t0);
+      }
+      if (pulse) {
+        tl.fromTo(pulse, { attr: { r: 8 }, opacity: 0.9 }, { attr: { r: 26 }, opacity: 0, duration: 1.15, ease: "power2.out", immediateRender: false }, t0 + 0.06);
+      }
+      if (t0 + 0.6 > maxEnd) maxEnd = t0 + 0.6;
+    }
+    return maxEnd;
+  }
+
+  // Module M3: 2.5D UI Sandwich Compositor (Base Nano-3 Plate + Mid Crisp HTML/SVG or Vector Ink + Top Glare/Hand + Rack-Focus)
+  function addUiSandwich(tl, opts) {
+    const start = opts.start;
+    const container = getEl(opts.containerSel);
+    const midEl = getEl(opts.midSel);
+    const inkSels = opts.inkPathSels || [];
+    const focusShifts = opts.focusShifts || []; // [{ elSel, fromBlur, toBlur, delay, dur }]
+    let maxEnd = start;
+
+    if (container) {
+      tl.fromTo(container, { autoAlpha: 0 }, { autoAlpha: 1, duration: opts.fadeIn || 0.45, ease: "power2.out", immediateRender: false }, start);
+    }
+    if (midEl && opts.revealMid) {
+      const mAt = start + (opts.midDelay || 0.35);
+      tl.fromTo(midEl, { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: "power3.out", immediateRender: false }, mAt);
+      if (mAt + 0.5 > maxEnd) maxEnd = mAt + 0.5;
+    }
+    if (inkSels.length) {
+      addSfxCue(tl, "ink-pen", start + (opts.inkDelay || 0.25), opts.inkDur || 1.8);
+      for (let i = 0; i < inkSels.length; i++) {
+        const item = inkSels[i];
+        const sel = typeof item === "string" ? item : item.sel;
+        const pEl = getEl(sel);
+        const len = typeof item === "object" && item.len ? item.len : 180;
+        const d0 = start + (opts.inkDelay || 0.25) + i * (opts.inkStagger || 0.28);
+        const dDur = typeof item === "object" && item.dur ? item.dur : 0.95;
+        if (pEl) {
+          gsap.set(pEl, { strokeDasharray: len, strokeDashoffset: len, opacity: 1 });
+          tl.to(pEl, { strokeDashoffset: 0, duration: dDur, ease: "power2.inOut" }, d0);
+        }
+        if (d0 + dDur > maxEnd) maxEnd = d0 + dDur;
+      }
+    }
+    for (let i = 0; i < focusShifts.length; i++) {
+      const fs = focusShifts[i];
+      const fEl = getEl(fs.elSel);
+      const t0 = start + (fs.delay || 0);
+      const d = fs.dur || 1.2;
+      if (fEl) {
+        tl.fromTo(
+          fEl,
+          { filter: `blur(${fs.fromBlur || 0}px)` },
+          { filter: `blur(${fs.toBlur || 0}px)`, duration: d, ease: "power2.inOut", immediateRender: false },
+          t0
+        );
+      }
+      if (t0 + d > maxEnd) maxEnd = t0 + d;
+    }
+    return maxEnd;
+  }
+
+  // Module M4a: Forensic Laser Wipe Comparison & Target Lock HUD (for Ep5 core matching / general comparisons)
+  function addForensicWipeHud(tl, opts) {
+    const start = opts.start;
+    const dur = opts.dur || 3.4;
+    const topLayer = getEl(opts.topLayerSel);
+    const barEl = getEl(opts.barSel);
+    const targets = (opts.targetSels || []).map(getEl).filter(Boolean);
+    const verdictEl = getEl(opts.verdictSel);
+
+    let lastK = -1;
+    tl.to(
+      { _fw: 0 },
+      {
+        _fw: 1,
+        duration: dur,
+        ease: "power1.inOut",
+        onUpdate: function () {
+          const pr = this.progress();
+          const k = Math.round(pr * 72);
+          if (k === lastK) return;
+          lastK = k;
+          // Sweep left->right->center smoothly
+          const pct = pr < 0.65 ? (pr / 0.65) * 92 + 4 : 96 - ((pr - 0.65) / 0.35) * 46;
+          if (topLayer) topLayer.style.clipPath = `inset(0 ${(100 - pct).toFixed(1)}% 0 0)`;
+          if (barEl) barEl.style.left = `${pct.toFixed(1)}%`;
+        },
+      },
+      start
+    );
+
+    for (let i = 0; i < targets.length; i++) {
+      const tAt = start + dur * (0.14 + (i / Math.max(1, targets.length)) * 0.62);
+      tl.fromTo(targets[i], { autoAlpha: 0, scale: 1.45 }, { autoAlpha: 1, scale: 1, duration: 0.24, ease: "power3.out", immediateRender: false }, tAt);
+    }
+    if (verdictEl) {
+      tl.fromTo(verdictEl, { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: "power3.out", immediateRender: false }, start + dur * 0.85);
+    }
+    return start + dur;
+  }
+
+  // Module M4b: Photo-Anchored Node Graph (Graph + Micro-Photo Evidence Fusion, zero dry PPT boxes!)
+  function addPhotoNodeGraph(tl, opts) {
+    const start = opts.start;
+    const nodes = (opts.nodeSels || []).map(getEl).filter(Boolean);
+    const links = opts.links || []; // [{ sel, len, delay, dur }]
+    const verdict = getEl(opts.verdictSel);
+    let maxEnd = start;
+
+    for (let i = 0; i < nodes.length; i++) {
+      const t0 = start + i * (opts.stagger || 0.52);
+      tl.fromTo(nodes[i], { autoAlpha: 0, y: 14, scale: 0.96 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.46, ease: "power3.out", immediateRender: false }, t0);
+      if (t0 + 0.46 > maxEnd) maxEnd = t0 + 0.46;
+    }
+    for (let i = 0; i < links.length; i++) {
+      const l = links[i];
+      const pEl = getEl(l.sel);
+      const len = Number(l.len || 180);
+      const t0 = start + (l.delay !== undefined ? l.delay : 0.35 + i * 0.5);
+      const dur = l.dur || 0.55;
+      if (pEl) {
+        gsap.set(pEl, { strokeDasharray: len, strokeDashoffset: len });
+        tl.to(pEl, { strokeDashoffset: 0, duration: dur, ease: "power2.inOut" }, t0);
+      }
+      if (t0 + dur > maxEnd) maxEnd = t0 + dur;
+    }
+    if (verdict) {
+      const vAt = maxEnd + 0.18;
+      tl.fromTo(verdict, { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: "power3.out", immediateRender: false }, vAt);
+      maxEnd = vAt + 0.45;
+    }
+    return maxEnd;
+  }
+
+  // Desktop 7z Archive Password Typing & Unlock Progress Bar (deterministic, non-chat)
+  function addPasswordUnlock(tl, opts) {
+    const start = opts.start;
+    const pwd = String(opts.password || "13805177942");
+    const modalEl = getEl(opts.modalSel);
+    const inputEl = getEl(opts.inputSel);
+    const barEl = getEl(opts.barSel);
+    const statusEl = getEl(opts.statusSel);
+    const typeDur = opts.typeDur || 1.65;
+    const unpackDur = opts.unpackDur || 1.15;
+
+    if (modalEl) {
+      tl.fromTo(modalEl, { autoAlpha: 0, scale: 0.96, y: 10 }, { autoAlpha: 1, scale: 1, y: 0, duration: 0.36, ease: "power3.out", immediateRender: false }, start);
+    }
+    const typeStart = start + 0.42;
+    addSfxCue(tl, "shutter-flash", typeStart, 0.08);
+    let lastN = -1;
+    tl.to(
+      { _pw: 0 },
+      {
+        _pw: 1,
+        duration: typeDur,
+        ease: "none",
+        onUpdate: function () {
+          const n = Math.min(pwd.length, Math.floor(this.progress() * (pwd.length + 0.25)));
+          if (n === lastN) return;
+          lastN = n;
+          if (inputEl) inputEl.textContent = pwd.slice(0, n);
+        },
+      },
+      typeStart
+    );
+    const unpackStart = typeStart + typeDur + 0.26;
+    if (barEl) {
+      tl.fromTo(barEl, { width: "0%" }, { width: "100%", duration: unpackDur, ease: "power2.inOut", immediateRender: false }, unpackStart);
+    }
+    if (statusEl) {
+      tl.to(
+        { _st: 0 },
+        {
+          _st: 1,
+          duration: 0.06,
+          onUpdate: function () {
+            if (this.progress() >= 0.5) {
+              statusEl.textContent = opts.verifiedText || "校验通过 · 已解压 2 份归档文件 ✓";
+              statusEl.className = "s2-unlock-status ok";
+            }
+          },
+        },
+        unpackStart + unpackDur * 0.92
+      );
+    }
+    addSfxCue(tl, "zip-unlock", unpackStart + unpackDur * 0.92, 0.42);
+    const doneAt = unpackStart + unpackDur + 0.55;
+    if (modalEl && opts.autoClose !== false) {
+      tl.to(modalEl, { autoAlpha: 0, scale: 0.97, duration: 0.32, ease: "power2.in" }, doneAt);
+      return doneAt + 0.36;
+    }
+    return doneAt;
+  }
+
+  // WeChat PC Merged-Forward Chat History Independent Sub-Window (silky spring open + sequential group reveals)
+  function addWxForwardModal(tl, opts) {
+    const start = opts.start;
+    const modalEl = getEl(opts.modalSel);
+    const itemSels = opts.itemSels || [];
+    const stagger = opts.stagger || 1.15;
+    const holdAfter = opts.holdAfter !== undefined ? opts.holdAfter : 2.2;
+    const closeAfter = opts.closeAfter !== false;
+
+    if (modalEl) {
+      tl.fromTo(
+        modalEl,
+        { autoAlpha: 0, scale: 0.94, y: 18 },
+        { autoAlpha: 1, scale: 1, y: 0, duration: 0.42, ease: "power3.out", immediateRender: false },
+        start
+      );
+    }
+    let t = start + 0.48;
+    for (let i = 0; i < itemSels.length; i++) {
+      const it = getEl(itemSels[i]);
+      if (it) {
+        tl.fromTo(it, { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.34, ease: "power2.out", immediateRender: false }, t);
+      }
+      t += stagger;
+    }
+    const endHold = t + holdAfter;
+    if (modalEl && closeAfter) {
+      tl.to(modalEl, { autoAlpha: 0, scale: 0.96, y: 10, duration: 0.34, ease: "power2.in" }, endHold);
+      return endHold + 0.38;
+    }
+    return endHold;
+  }
+
+  // Seek-Safe Deterministic Phone Viewport Auto-Scroll + Timed Manual Scroll-Back to Anchor Bubble!
+  function addEchoScrollBack(tl, opts) {
+    const vp = getEl(opts.vpSel);
+    const anchorSel = opts.anchorSel;
+    const scrollBackStart = opts.scrollBackStart;
+    const scrollBackDur = opts.scrollBackDur || 1.6;
+    const offsetPad = opts.offsetPad !== undefined ? opts.offsetPad : 165;
+    const fallbackDelta = opts.fallbackDelta !== undefined ? opts.fallbackDelta : 340;
+    const prevOnUp = tl.eventCallback("onUpdate");
+
+    tl.eventCallback("onUpdate", function () {
+      if (typeof prevOnUp === "function") prevOnUp.apply(this, arguments);
+      if (!vp || vp.scrollHeight === undefined) return;
+      const curT = tl.time ? tl.time() : 0;
+      const maxScroll = Math.max(0, vp.scrollHeight - vp.clientHeight);
+      if (curT < scrollBackStart) {
+        if (Math.abs(vp.scrollTop - maxScroll) > 0.5) vp.scrollTop = maxScroll;
+      } else {
+        const anchorEl = getEl(anchorSel);
+        const anchorTop = anchorEl && anchorEl.offsetTop !== undefined ? Math.max(0, anchorEl.offsetTop - offsetPad) : Math.max(0, maxScroll - fallbackDelta);
+        const targetTop = Math.min(maxScroll, anchorTop);
+        const u = Math.max(0, Math.min(1, (curT - scrollBackStart) / scrollBackDur));
+        const ease = u < 0.5 ? 2 * u * u : 1 - 2 * (1 - u) * (1 - u);
+        const desired = maxScroll + (targetTop - maxScroll) * ease;
+        if (Math.abs(vp.scrollTop - desired) > 0.5) vp.scrollTop = desired;
+      }
+    });
+  }
+
   window.S2 = {
     switchPhone,
     addOpeningPrologue,
@@ -929,5 +1326,15 @@
     addPage88KeyDraw,
     addThermalDeadlock,
     addCausalRipple,
+    // v7.0 High-Tech Modules
+    switchBgLighting,
+    addImageSequence,
+    addIsometricRouteMap,
+    addUiSandwich,
+    addForensicWipeHud,
+    addPhotoNodeGraph,
+    addPasswordUnlock,
+    addWxForwardModal,
+    addEchoScrollBack,
   };
 })();

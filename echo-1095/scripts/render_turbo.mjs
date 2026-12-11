@@ -30,6 +30,20 @@ const ROOT = path.resolve(
 const NPX_MOD = "C:\\Users\\Administrator\\AppData\\Local\\npm-cache\\_npx\\702923228c2ce1e6\\node_modules";
 const puppeteer = require(path.join(NPX_MOD, "puppeteer-core"));
 
+async function spawnFfmpeg(ffArgs, opts) {
+  for (let attempt = 0; attempt < 8; attempt++) {
+    try {
+      return spawn("ffmpeg", ffArgs, opts);
+    } catch (err) {
+      if ((err.code === "EBUSY" || err.code === "EPERM" || err.code === "EACCES") && attempt < 7) {
+        await new Promise((r) => setTimeout(r, 180 * (attempt + 1)));
+        continue;
+      }
+      throw err;
+    }
+  }
+}
+
 function findChromeShell() {
   const candidates = [
     "C:\\Users\\Administrator\\.cache\\hyperframes\\chrome\\chrome-headless-shell\\win64-158.0.8127.88\\chrome-headless-shell-win64\\chrome-headless-shell.exe",
@@ -355,8 +369,8 @@ async function encodePartitionBuffers(unitEntriesArray, outPath, args) {
   const tmpOut = outPath + `.${process.pid}.tmp.mp4`;
   ffArgs.push(tmpOut);
 
+  const ff = await spawnFfmpeg(ffArgs, { stdio: ["pipe", "ignore", "pipe"] });
   await new Promise((resolve, reject) => {
-    const ff = spawn("ffmpeg", ffArgs, { stdio: ["pipe", "ignore", "pipe"] });
     let err = "";
     ff.stdin.on("error", () => {});
     ff.stderr.on("data", (d) => (err += d.toString()));
@@ -409,8 +423,9 @@ async function getCachedAacPath(audioPath, startSec, cacheDir) {
   const ffArgs = ["-y", "-v", "error"];
   if (startSec > 0) ffArgs.push("-ss", String(startSec));
   ffArgs.push("-i", audioPath, "-vn", "-c:a", "aac", "-b:a", "192k", tmpM4a);
+  const pAac = await spawnFfmpeg(ffArgs, { stdio: ["ignore", "ignore", "pipe"] });
   await new Promise((resolve, reject) => {
-    const p = spawn("ffmpeg", ffArgs, { stdio: ["ignore", "ignore", "pipe"] });
+    const p = pAac;
     let err = "";
     p.stderr.on("data", (d) => (err += d.toString()));
     p.on("exit", (code) => {
@@ -450,8 +465,9 @@ async function concatPartsWithAudio(partFiles, cachedAacPromise, audioPath, star
   ffArgs.push(outPath);
 
   try {
+    const pConcat = await spawnFfmpeg(ffArgs, { stdio: ["ignore", "ignore", "pipe"] });
     await new Promise((resolve, reject) => {
-      const p = spawn("ffmpeg", ffArgs, { stdio: ["ignore", "ignore", "pipe"] });
+      const p = pConcat;
       let err = "";
       p.stderr.on("data", (d) => (err += d.toString()));
       p.on("exit", (code) => (code === 0 ? resolve() : reject(new Error(`concat ffmpeg exited ${code}: ${err}`))));
@@ -468,8 +484,9 @@ async function stitchEpisodes(epOutPaths, stitchOut, faststart) {
   if (faststart) ffArgs.push("-movflags", "+faststart");
   ffArgs.push(stitchOut);
   try {
+    const pStitch = await spawnFfmpeg(ffArgs, { stdio: ["ignore", "ignore", "pipe"] });
     await new Promise((resolve, reject) => {
-      const p = spawn("ffmpeg", ffArgs, { stdio: ["ignore", "ignore", "pipe"] });
+      const p = pStitch;
       let err = "";
       p.stderr.on("data", (d) => (err += d.toString()));
       p.on("exit", (code) => (code === 0 ? resolve() : reject(new Error(`stitch ffmpeg exited ${code}: ${err}`))));

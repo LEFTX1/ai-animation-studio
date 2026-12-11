@@ -2,12 +2,12 @@
   "id": "s2-ep05-full",
   "file": "s2_ep05_full.html",
   "audio": "assets/audio/s2_ep05_master.wav",
-  "total_duration": 124.93,
-  "voice_clips": 4,
+  "total_duration": 286.15,
+  "voice_clips": 2,
   "bgm_act1": "ep02_crypto.mp3",
-  "bgm_act2": "bgm_laputa.mp3",
+  "bgm_act2": "bgm_inochi_no_namae.mp3",
   "bgm_act3": "ep01_felicity.mp3",
-  "act2_sec": 28.54,
-  "act3_sec": 71.44,
-  "offline_sec": 69.79
+  "act2_sec": 165.93,
+  "act3_sec": 232.61,
+  "offline_sec": 230.96
 }

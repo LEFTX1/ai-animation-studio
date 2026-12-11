@@ -1,5 +1,5 @@
 {
-  "total_duration": 245,
+  "total_duration": 246.5,
   "id": "ep03-full",
   "file": "ep03_full.html",
   "events": [
@@ -60,711 +60,633 @@
     {
       "kind": "TYPING",
       "start": 15.17,
-      "end": 18.896,
-      "dur": 3.726
+      "end": 19.133,
+      "dur": 3.963
     },
     {
       "kind": "TWEEN",
       "target": "#ep3-c-send",
-      "start": 19.416,
+      "start": 19.653,
       "dur": 0.07
     },
     {
       "kind": "SEND",
-      "start": 19.446,
+      "start": 19.683,
       "tag": "send"
     },
     {
       "kind": "REVEAL",
       "tag": "#ep3-u1",
-      "start": 19.556,
+      "start": 19.793,
       "dur": 0.28
     },
     {
       "kind": "TWEEN",
       "target": "#ep3-cam",
-      "start": 19.596,
+      "start": 19.833,
       "dur": 0.52
     },
     {
       "kind": "REVEAL",
       "tag": "#ep3-a1",
-      "start": 19.756,
+      "start": 19.993,
       "dur": 0.28
     },
     {
-      "kind": "TWEEN",
-      "target": "#ep3-top-star",
-      "start": 19.856,
-      "dur": 1.5
-    },
-    {
-      "kind": "TWEEN",
-      "target": "#ep3-th1-star",
-      "start": 19.856,
-      "dur": 1.5
-    },
-    {
       "kind": "STREAM",
-      "start": 21.616,
-      "end": 23.736,
-      "dur": 2.12
+      "start": 21.853,
+      "end": 23.97,
+      "dur": 2.118
     },
     {
       "kind": "REVEAL",
       "tag": "#ep3-art1",
-      "start": 23.956,
+      "start": 24.19,
       "dur": 0.28
     },
     {
       "kind": "STREAM",
-      "start": 27.636,
-      "end": 36.445,
-      "dur": 8.81
+      "start": 27.87,
+      "end": 36.713,
+      "dur": 8.843
     },
     {
       "kind": "TWEEN",
       "target": "#ep3-mono-choice",
-      "start": 38.025,
+      "start": 38.293,
       "dur": 0.38
     },
     {
       "kind": "TWEEN",
       "target": "#ep3-mono-choice",
-      "start": 41.605,
+      "start": 41.873,
       "dur": 0.34
     },
     {
       "kind": "TWEEN",
       "target": "#ep3-cam",
-      "start": 42.275,
+      "start": 42.543,
       "dur": 0.5
     },
     {
       "kind": "TYPING",
-      "start": 43.065,
-      "end": 47.38,
-      "dur": 4.315
+      "start": 43.333,
+      "end": 47.818,
+      "dur": 4.485
     },
     {
       "kind": "TWEEN",
       "target": "#ep3-c-send",
-      "start": 47.88,
+      "start": 48.318,
       "dur": 0.07
     },
     {
       "kind": "SEND",
-      "start": 47.91,
+      "start": 48.348,
       "tag": "send"
     },
     {
       "kind": "REVEAL",
       "tag": "#ep3-u1k",
-      "start": 48.02,
+      "start": 48.458,
       "dur": 0.28
     },
     {
       "kind": "TWEEN",
       "target": "#ep3-cam",
-      "start": 48.06,
+      "start": 48.498,
       "dur": 0.5
     },
     {
       "kind": "REVEAL",
       "tag": "#ep3-a1k",
-      "start": 48.22,
+      "start": 48.658,
       "dur": 0.28
     },
     {
-      "kind": "TWEEN",
-      "target": "#ep3-top-star",
-      "start": 48.32,
-      "dur": 1.3
-    },
-    {
-      "kind": "TWEEN",
-      "target": "#ep3-th1k-star",
-      "start": 48.32,
-      "dur": 1.3
-    },
-    {
       "kind": "STREAM",
-      "start": 49.88,
-      "end": 51.48,
+      "start": 50.318,
+      "end": 51.918,
       "dur": 1.6
     },
     {
       "kind": "REVEAL",
       "tag": "#ep3-art1k",
-      "start": 51.7,
+      "start": 52.138,
       "dur": 0.28
     },
     {
       "kind": "STREAM",
-      "start": 53.74,
-      "end": 57.695,
+      "start": 54.178,
+      "end": 58.133,
       "dur": 3.955
     },
     {
       "kind": "TWEEN",
       "target": "#ep3-mono-kaoyan",
-      "start": 59.175,
+      "start": 59.613,
       "dur": 0.38
     },
     {
       "kind": "TWEEN",
       "target": "#ep3-mono-kaoyan",
-      "start": 62.855,
+      "start": 63.293,
       "dur": 0.34
     },
     {
       "kind": "TWEEN",
       "target": "#ep3-cam",
-      "start": 63.525,
+      "start": 63.963,
       "dur": 0.52
     },
     {
       "kind": "TYPING",
-      "start": 64.345,
-      "end": 71.855,
-      "dur": 7.511
+      "start": 64.783,
+      "end": 72.753,
+      "dur": 7.97
     },
     {
       "kind": "TWEEN",
       "target": "#ep3-p-send",
-      "start": 72.295,
+      "start": 73.193,
       "dur": 0.07
     },
     {
       "kind": "SEND",
-      "start": 72.325,
+      "start": 73.223,
       "tag": "send"
     },
     {
       "kind": "REVEAL",
       "tag": "send-m2",
-      "start": 72.445,
+      "start": 73.343,
       "dur": 0.28
     },
     {
       "kind": "REVEAL",
       "tag": "pop-m3",
-      "start": 77.245,
+      "start": 78.143,
       "dur": 0.28
     },
     {
       "kind": "TWEEN",
       "target": "#ep3-mono-relief3",
-      "start": 79.675,
+      "start": 80.573,
       "dur": 0.38
     },
     {
       "kind": "TWEEN",
       "target": "#ep3-mono-relief3",
-      "start": 83.055,
+      "start": 83.953,
       "dur": 0.34
     },
     {
       "kind": "TWEEN",
       "target": "#ep3-cam",
-      "start": 84.875,
+      "start": 85.773,
       "dur": 0.55
     },
     {
       "kind": "REVEAL",
       "tag": "alert-lie",
-      "start": 84.975,
+      "start": 85.873,
       "dur": 0.28
     },
     {
-      "kind": "TWEEN",
-      "target": "#ep3-top-star",
-      "start": 85.345,
-      "dur": 1.45
-    },
-    {
-      "kind": "TWEEN",
-      "target": "#ep3-th2a-star",
-      "start": 85.345,
-      "dur": 1.45
-    },
-    {
       "kind": "STREAM",
-      "start": 87.055,
-      "end": 89.847,
+      "start": 87.953,
+      "end": 90.744,
       "dur": 2.792
     },
     {
       "kind": "REVEAL",
       "tag": "#ep3-art2a",
-      "start": 90.087,
+      "start": 90.984,
       "dur": 0.28
     },
     {
       "kind": "TWEEN",
       "target": "#ep3-cb1",
-      "start": 90.297,
+      "start": 91.194,
       "dur": 0.55
     },
     {
       "kind": "TWEEN",
       "target": "#ep3-cb2",
-      "start": 90.797,
+      "start": 91.694,
       "dur": 0.5
     },
     {
       "kind": "TWEEN",
       "target": "#ep3-cb3",
-      "start": 91.247,
+      "start": 92.144,
       "dur": 0.6
     },
     {
       "kind": "TWEEN",
       "target": "#ep3-cb4",
-      "start": 91.797,
+      "start": 92.694,
       "dur": 0.45
     },
     {
       "kind": "STREAM",
-      "start": 92.687,
-      "end": 98.596,
+      "start": 93.584,
+      "end": 99.493,
       "dur": 5.909
     },
     {
       "kind": "TWEEN",
       "target": "#ep3-cam",
-      "start": 100.046,
+      "start": 100.943,
       "dur": 0.5
     },
     {
       "kind": "TYPING",
-      "start": 100.836,
-      "end": 104.461,
-      "dur": 3.625
+      "start": 101.733,
+      "end": 105.415,
+      "dur": 3.681
     },
     {
       "kind": "TWEEN",
       "target": "#ep3-c-send",
-      "start": 104.961,
+      "start": 105.915,
       "dur": 0.07
     },
     {
       "kind": "SEND",
-      "start": 104.991,
+      "start": 105.945,
       "tag": "send"
     },
     {
       "kind": "REVEAL",
       "tag": "#ep3-u1b",
-      "start": 105.101,
+      "start": 106.055,
       "dur": 0.28
     },
     {
       "kind": "TWEEN",
       "target": "#ep3-cam",
-      "start": 105.141,
+      "start": 106.095,
       "dur": 0.5
     },
     {
       "kind": "REVEAL",
       "tag": "#ep3-a2b",
-      "start": 105.301,
+      "start": 106.255,
       "dur": 0.28
     },
     {
-      "kind": "TWEEN",
-      "target": "#ep3-top-star",
-      "start": 105.401,
-      "dur": 1.65
-    },
-    {
-      "kind": "TWEEN",
-      "target": "#ep3-th2b-star",
-      "start": 105.401,
-      "dur": 1.65
-    },
-    {
       "kind": "STREAM",
-      "start": 107.311,
-      "end": 110.394,
+      "start": 108.265,
+      "end": 111.348,
       "dur": 3.083
     },
     {
       "kind": "REVEAL",
       "tag": "#ep3-art2b",
-      "start": 110.634,
+      "start": 111.588,
       "dur": 0.28
     },
     {
       "kind": "TWEEN",
       "target": "#ep3-anc1",
-      "start": 111.094,
+      "start": 112.048,
       "dur": 0.35
     },
     {
       "kind": "TWEEN",
       "target": "#ep3-anc2",
-      "start": 111.744,
+      "start": 112.698,
       "dur": 0.35
     },
     {
       "kind": "TWEEN",
       "target": "#ep3-anc3",
-      "start": 112.394,
+      "start": 113.348,
       "dur": 0.35
     },
     {
       "kind": "STREAM",
-      "start": 113.234,
-      "end": 120.234,
+      "start": 114.188,
+      "end": 121.188,
       "dur": 7
     },
     {
       "kind": "TWEEN",
       "target": "#ep3-mono-shock3",
-      "start": 121.714,
+      "start": 122.668,
       "dur": 0.38
     },
     {
       "kind": "TWEEN",
       "target": "#ep3-mono-shock3",
-      "start": 125.294,
+      "start": 126.248,
       "dur": 0.34
     },
     {
       "kind": "TWEEN",
       "target": "#ep3-cam",
-      "start": 126.064,
+      "start": 127.018,
       "dur": 1.3
     },
     {
       "kind": "REVEAL",
       "tag": "#ep3-a3a",
-      "start": 126.314,
+      "start": 127.268,
       "dur": 0.28
     },
     {
       "kind": "REVEAL",
       "tag": "bul-saved",
-      "start": 126.564,
+      "start": 127.518,
       "dur": 0.42
     },
     {
       "kind": "STREAM",
-      "start": 127.414,
-      "end": 131.614,
+      "start": 128.368,
+      "end": 132.568,
       "dur": 4.2
     },
     {
       "kind": "TWEEN",
       "target": "#ep3-mono-how",
-      "start": 133.094,
+      "start": 134.048,
       "dur": 0.38
     },
     {
       "kind": "TWEEN",
       "target": "#ep3-mono-how",
-      "start": 136.474,
+      "start": 137.428,
       "dur": 0.34
     },
     {
       "kind": "REVEAL",
       "tag": "#ep3-a3b",
-      "start": 137.244,
+      "start": 138.198,
       "dur": 0.28
     },
     {
       "kind": "REVEAL",
       "tag": "bul-warehouse",
-      "start": 137.344,
+      "start": 138.298,
       "dur": 0.42
     },
     {
       "kind": "TWEEN",
       "target": "#ep3-bul-shim",
-      "start": 137.404,
+      "start": 138.358,
       "dur": 0.1
     },
     {
       "kind": "TWEEN",
       "target": "#ep3-bul-shim",
-      "start": 137.844,
+      "start": 138.798,
       "dur": 0.08
     },
     {
       "kind": "TWEEN",
       "target": "#ep3-mono-coma-read",
-      "start": 138.174,
+      "start": 139.128,
       "dur": 0.38
     },
     {
       "kind": "TWEEN",
       "target": "#ep3-mono-coma-read",
-      "start": 141.354,
+      "start": 142.308,
       "dur": 0.34
     },
     {
       "kind": "STREAM",
-      "start": 142.024,
-      "end": 149.624,
+      "start": 142.978,
+      "end": 150.578,
       "dur": 7.6
     },
     {
       "kind": "TWEEN",
       "target": "#ep3-mono-saved",
-      "start": 151.204,
+      "start": 152.158,
       "dur": 0.38
     },
     {
       "kind": "TWEEN",
       "target": "#ep3-mono-saved",
-      "start": 154.984,
+      "start": 155.938,
       "dur": 0.34
     },
     {
       "kind": "TWEEN",
       "target": "#ep3-cam",
-      "start": 155.754,
+      "start": 156.708,
       "dur": 0.52
     },
     {
       "kind": "REVEAL",
       "tag": "#ep3-d20-pill",
-      "start": 155.904,
+      "start": 156.858,
       "dur": 0.28
     },
     {
       "kind": "REVEAL",
       "tag": "pop-c1",
-      "start": 156.134,
+      "start": 157.088,
       "dur": 0.28
     },
     {
       "kind": "REVEAL",
       "tag": "pop-c2",
-      "start": 156.604,
+      "start": 157.558,
       "dur": 0.28
     },
     {
       "kind": "REVEAL",
       "tag": "pop-c3",
-      "start": 157.074,
+      "start": 158.028,
       "dur": 0.28
     },
     {
       "kind": "REVEAL",
       "tag": "pop-c4",
-      "start": 157.554,
+      "start": 158.508,
       "dur": 0.28
     },
     {
       "kind": "REVEAL",
       "tag": "offline",
-      "start": 158.204,
+      "start": 159.158,
       "dur": 0.28
     },
     {
       "kind": "TWEEN",
       "target": "#ep3-cam",
-      "start": 159.854,
+      "start": 160.808,
       "dur": 0.55
     },
     {
-      "kind": "TWEEN",
-      "target": "#ep3-top-star",
-      "start": 160.204,
-      "dur": 1.45
-    },
-    {
-      "kind": "TWEEN",
-      "target": "#ep3-th3-star",
-      "start": 160.204,
-      "dur": 1.45
-    },
-    {
       "kind": "STREAM",
-      "start": 161.914,
-      "end": 165.998,
+      "start": 162.868,
+      "end": 166.951,
       "dur": 4.083
     },
     {
       "kind": "TWEEN",
       "target": "#ep3-mono-vow",
-      "start": 178.828,
+      "start": 179.781,
       "dur": 0.38
     },
     {
       "kind": "TWEEN",
       "target": "#ep3-mono-vow",
-      "start": 182.608,
+      "start": 183.561,
       "dur": 0.34
     },
     {
       "kind": "TWEEN",
       "target": "#ep3-cam",
-      "start": 183.328,
+      "start": 184.281,
       "dur": 0.52
     },
     {
       "kind": "TYPING",
-      "start": 184.148,
-      "end": 190.672,
-      "dur": 6.524
+      "start": 185.101,
+      "end": 191.947,
+      "dur": 6.846
     },
     {
       "kind": "TWEEN",
       "target": "#ep3-c-send",
-      "start": 191.192,
+      "start": 192.467,
       "dur": 0.07
     },
     {
       "kind": "SEND",
-      "start": 191.222,
+      "start": 192.497,
       "tag": "send"
     },
     {
       "kind": "REVEAL",
       "tag": "#ep3-u2",
-      "start": 191.332,
+      "start": 192.607,
       "dur": 0.28
     },
     {
       "kind": "TWEEN",
       "target": "#ep3-cam",
-      "start": 191.372,
+      "start": 192.647,
       "dur": 0.52
     },
     {
       "kind": "REVEAL",
       "tag": "#ep3-a4a",
-      "start": 191.532,
+      "start": 192.807,
       "dur": 0.28
     },
     {
-      "kind": "TWEEN",
-      "target": "#ep3-top-star",
-      "start": 191.632,
-      "dur": 1.5
-    },
-    {
-      "kind": "TWEEN",
-      "target": "#ep3-th4a-star",
-      "start": 191.632,
-      "dur": 1.5
-    },
-    {
       "kind": "STREAM",
-      "start": 193.392,
-      "end": 196.517,
+      "start": 194.667,
+      "end": 197.792,
       "dur": 3.125
     },
     {
       "kind": "REVEAL",
       "tag": "#ep3-art4a",
-      "start": 196.757,
+      "start": 198.032,
       "dur": 0.28
     },
     {
       "kind": "TWEEN",
       "target": "#ep3-pin-sub",
-      "start": 196.937,
+      "start": 198.212,
       "dur": 0.32
     },
     {
       "kind": "TWEEN",
       "target": "#ep3-pin-box",
-      "start": 197.717,
+      "start": 198.992,
       "dur": 0.32
     },
     {
       "kind": "TWEEN",
       "target": "#ep3-pin-mat",
-      "start": 198.417,
+      "start": 199.692,
       "dur": 0.32
     },
     {
       "kind": "TWEEN",
       "target": "#ep3-pin-icu",
-      "start": 199.267,
+      "start": 200.542,
       "dur": 0.35
     },
     {
       "kind": "STREAM",
-      "start": 199.817,
-      "end": 205.367,
+      "start": 201.092,
+      "end": 206.642,
       "dur": 5.55
     },
     {
-      "kind": "TWEEN",
-      "target": "#ep3-top-star",
-      "start": 206.217,
-      "dur": 1.5
-    },
-    {
-      "kind": "TWEEN",
-      "target": "#ep3-th4b-star",
-      "start": 206.217,
-      "dur": 1.5
-    },
-    {
       "kind": "STREAM",
-      "start": 207.977,
-      "end": 213.064,
+      "start": 209.252,
+      "end": 214.339,
       "dur": 5.087
     },
     {
       "kind": "REVEAL",
       "tag": "alert-legal1",
-      "start": 216.674,
+      "start": 217.949,
       "dur": 0.28
     },
     {
       "kind": "STREAM",
-      "start": 217.274,
-      "end": 222.374,
+      "start": 218.549,
+      "end": 223.649,
       "dur": 5.1
     },
     {
       "kind": "REVEAL",
       "tag": "#ep3-legal2",
-      "start": 223.774,
+      "start": 225.049,
       "dur": 0.28
     },
     {
       "kind": "STREAM",
-      "start": 224.424,
-      "end": 233.424,
+      "start": 225.699,
+      "end": 234.699,
       "dur": 9
     },
     {
       "kind": "TWEEN",
       "target": "#ep3-mono-gamble",
-      "start": 235.104,
+      "start": 236.379,
       "dur": 0.38
     },
     {
       "kind": "TWEEN",
       "target": "#ep3-mono-gamble",
-      "start": 238.684,
+      "start": 239.959,
       "dur": 0.34
     },
     {
       "kind": "TWEEN",
       "target": "#ep3-cam",
-      "start": 239.304,
+      "start": 240.579,
       "dur": 0.55
     },
     {
       "kind": "TWEEN",
       "target": "#ep3-reconn-btn",
-      "start": 240.434,
+      "start": 241.709,
       "dur": 0.08
     },
     {
       "kind": "TWEEN",
       "target": "#ep3-end-card",
-      "start": 240.884,
+      "start": 242.159,
       "dur": 0.55
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#ep3-end-card",
+      "start": 244.709,
+      "dur": 0.9
     }
   ]
 }

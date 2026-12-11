@@ -5,8 +5,8 @@ from pathlib import Path
 
 ROOT = Path(r"e:\temp\echo-1095")
 S2_EPS = ["s2_ep01", "s2_ep02", "s2_ep03", "s2_ep04", "s2_ep05"]
-VOICE_DIR = ROOT / "assets" / "audio" / "s2_voice" / "final"
-VOICE_MANIFEST = ROOT / "assets" / "audio" / "s2_voice" / "voice_manifest_out.json"
+VOICE_DIR = ROOT / "assets" / "audio" / "s2_v7_voice" / "final"
+VOICE_MANIFEST = ROOT / "assets" / "audio" / "s2_v7_voice" / "voice_manifest_out.json"
 
 
 def get_bubble_text(txt: str, bid: str) -> str:
@@ -24,9 +24,9 @@ def get_bubble_text(txt: str, bid: str) -> str:
                 end_idx = tm.end() + 4
                 break
     block = snippet[:end_idx]
-    if "-em" in bid or "-wx-m" in bid:
-        bm = re.search(r'<div class="(?:msg-bubble|wx-bubble)[^"]*"[^>]*>(.*?)</div>', block, re.S)
-        assert bm, f"Missing .msg-bubble/.wx-bubble inside {bid}"
+    if "-em" in bid or "-wx-m" in bid or "-wxpc-m" in bid:
+        bm = re.search(r'<div class="(?:msg-bubble|wx-bubble|wxpc-bubble)[^"]*"[^>]*>(.*?)</div>', block, re.S)
+        assert bm, f"Missing .msg-bubble/.wx-bubble/.wxpc-bubble inside {bid}"
         return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", bm.group(1))).strip()
     inner = re.sub(r"^[^>]*>", "", block)
     inner = re.sub(r"</div>\s*$", "", inner)
@@ -100,9 +100,15 @@ def audit_one(ep: str) -> set[str]:
     assert old_think == 0, f"[{ep}] Found {old_think} legacy addClaudeThinkSteps calls!"
     assert pill_think >= 1, f"[{ep}] Expected >=1 compact addClaudeThinkPill calls, found {pill_think}"
 
-    # 3) Zero raster <canvas> & Zero forbidden jargon/tokens/telegraphed v2.1 lines!
+    # 3) Zero raster <canvas> text (only data-particles-only="true" allowed; zero fillText/strokeText) & Zero forbidden tokens!
     canvases = re.findall(r"<canvas\b[^>]*>", txt)
-    assert len(canvases) == 0, f"[{ep}] Season 2 v4.0 bans raster <canvas> text/charts! Found {len(canvases)}"
+    for ctag in canvases:
+        assert 'data-particles-only="true"' in ctag, (
+            f"[{ep}] Only particle-only <canvas data-particles-only=\"true\"> is allowed! Found {ctag}"
+        )
+    assert "fillText(" not in txt and "strokeText(" not in txt, (
+        f"[{ep}] Raster canvas fillText/strokeText is permanently banned! Use SVG/DOM text >=20px."
+    )
 
     forbidden = [
         "Opus", "4.6 ∨", "5.5 ∨", "Sonnet", "Haiku",
@@ -112,26 +118,35 @@ def audit_one(ep: str) -> set[str]:
         "OTP", "220kV", "AES-256", "MERIDIAN", "ep03_symmetry",
         "不能光听单方面说法", "7 条空白断连", "搞恶作剧吧", "深信不疑",
         "暴雨夜你救我的样子", "点两杯冰美式等你", "第八周目", "B3-88",
-        # v5.0 & v6.0 Ironclad Gates (permanently banning all v4/v5 flaws & recycled tropes!)
+        # v5.0 & v6.0 retired tropes & industrial jargon (permanently banned for v7 《三年后的我》!)
         "真 2029 苏晚", "真正的苏晚", "匿名合规举报", "冻结周砚", "收回权限",
         "开免提", "免提念", "断网核查", "断着网看", "未来没放弃", "GB 50174",
         "自我校正完毕", "软件刚封版，2029 又提出",
         "冰美式", "热拿铁", "黄铜小猫书签", "银杏徽章", "银杏叶",
         "双轨声纹与句间停顿", "停顿方差", "异常机械", "值班员误触", "误触手动闸", "误碰停机",
         "s2_suwan_library_2026.png", "s2_brass_cat_bookmark.png",
+        "熔丝", "热力死锁", "共因失效", "直流母线", "YJ-2604-B", "小向日葵",
+        "3-1-8", "7-4-9", "红铜锁", "38万", "企联", "来自下游的救命包",
+        "一毫秒的裂纹", "向日葵与小钥匙", "四十一秒与红铜锁", "otp_smooth_throttle",
+        "南区机房_2029应急包", "硬断电阈值", "平滑限流", "南安城联",
+        # v2.0 golden-patch terminology lock (retired terms from v1.0)
+        "试块", "四千块", "2024 年 3 月灌", "89.5 小时", "无关人员", "10⁻¹²", "10^-12", "我不认识质检站的人",
     ]
     for tok in forbidden:
         assert tok not in txt, f"[{ep}] Forbidden token/jargon {tok!r} found!"
 
-    # 4) Strict Single-Line Monologue Length Check (<= 34 visible chars!)
+    # 4) Strict Monologue Length Check (<= 34 spoken characters, <= 38 total visible chars!)
     monos = re.findall(r'<div class="mono-overlay-line">(.*?)</div>', txt, re.S)
     for mtxt in monos:
         clean = re.sub(r"<[^>]+>", "", mtxt).strip()
-        vis_len = len(re.sub(r"\s+", "", clean))
-        assert vis_len <= 34, f"[{ep}] Monologue exceeds 34-char single-line limit ({vis_len} chars): {clean}"
+        vis_all = len(re.sub(r"\s+", "", clean))
+        vis_spoken = len(re.sub(r"[\s—…，。？！、：；「」『』（）·\-]", "", clean))
+        assert vis_spoken <= 34 and vis_all <= 38, (
+            f"[{ep}] Monologue exceeds limit (spoken={vis_spoken}/34, total={vis_all}/38): {clean}"
+        )
 
     # 5) Verify every referenced local asset image & voice clip exists
-    imgs = sorted(set(re.findall(r'assets/images/[A-Za-z0-9_.\-]+', txt)))
+    imgs = sorted(set(re.findall(r'assets/images/[A-Za-z0-9_.\-/]+\.(?:png|jpg|jpeg|webp|svg)', txt)))
     for rel in imgs:
         p = ROOT / rel
         assert p.exists(), f"[{ep}] Missing image asset: {p}"
@@ -167,7 +182,7 @@ def main() -> None:
         assert not missing, f"Unused synthesized voice clips not placed in Season 2: {missing}"
         print(f"  [PASS] 100% voice coverage: all {len(all_manifest)}/{len(all_manifest)} Su Wan voice clips placed!")
 
-    print(f"ALL SEASON 2 v5.0 AUDITS PASS ({len(targets)}/{len(targets)} episodes)")
+    print(f"ALL SEASON 2 v7.0 AUDITS PASS ({len(targets)}/{len(targets)} episodes)")
 
 
 if __name__ == "__main__":

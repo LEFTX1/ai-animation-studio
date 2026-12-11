@@ -22,7 +22,7 @@ from build_audio_ep01_v6 import (
 )
 from build_audio_ep01_v7 import BGM_DIR, env_from_keyframes, load_bgm_stereo, loop_crossfade
 
-VOICE_DIR = AUDIO_DIR / "s2_voice" / "final"
+VOICE_DIR = AUDIO_DIR / "s2_v7_voice" / "final"
 
 # True 3-Act Emotion-Aligned BGM Architecture (ZERO spooky ep03_symmetry.mp3!)
 EP_BGM = {
@@ -62,65 +62,65 @@ EP_BGM = {
         "act2_vol": 0.43,
         "act3_vol": 0.40,
     },
-    # Season 2 v4.0: Full-Length Warm Piano & Restrained Cinema Tension (100% Zero Spooky Tracks!)
+    # Season 2 v7.0 《三年后的我》: Full-Length Warm Piano & Restrained Cinema Tension (100% Zero Spooky Tracks!)
     "s2_ep01": {
-        "act1": "ep02_solace.mp3",             # Late-night 23:41 2029 voice + archive unpack + emotional call pickup
-        "act2": "ep01_felicity.mp3",           # 92:18 football miracle & sunlit joy of reconnecting!
-        "act3": "ep03_ephemera.mp3",           # Morning code-review win + warm hopeful anticipation before S2E2
-        "act2_tag": "alert-match",
-        "act3_tag": "bul-review",
-        "act2_drop": 0.8,
-        "act3_drop": 0.9,
-        "act1_vol": 0.38,
-        "act2_vol": 0.40,
-        "act3_vol": 0.38,
+        "act1": "ep02_solace.mp3",             # Late-night 23:11 7z unlock + dossier inspection + equity confirmation bias
+        "act2": "ep01_felicity.mp3",           # Next-day campus reunion sequence + WeChat merged-forward relief
+        "act3": "ep01_passage_of_time.mp3",    # 16:54 Su Wan chilling question + 17h 30m ghost scroll-back cliffhanger
+        "act2_tag": "scene-day2",
+        "act3_tag": "bul-ghost17h",
+        "act2_drop": 0.9,
+        "act3_drop": 0.7,
+        "act1_vol": 0.36,
+        "act2_vol": 0.39,
+        "act3_vol": 0.41,
     },
     "s2_ep02": {
-        "act1": "ep01_felicity.mp3",           # Warm sunlit café coffee swap, feasibility check, bookmark & PR-408 freeze
-        "act2": "ep02_solace.mp3",             # Gate 2 electric valve pitch -> advisor pushback -> break-glass deadlock
-        "act3": "ep01_passage_of_time.mp3",    # Covert phone test: blank endpage Tai Chi -> bookmark trap -> AI mask drop!
-        "act2_tag": "bul-gate2",
-        "act3_tag": "bul-meridian",
-        "act2_drop": 0.9,
-        "act3_drop": 0.9,
-        "act1_vol": 0.39,
-        "act2_vol": 0.38,
-        "act3_vol": 0.42,
-    },
-    "s2_ep03": {
-        "act1": "ep03_ephemera.mp3",           # Two-round -1.42s online pre-echo crush
-        "act2": "ep01_passage_of_time.mp3",    # 5.18 morning BOSS real-world corporate freeze strike + Su Wan call
-        "act3": "ep02_solace.mp3",             # Claude 5s silence -> wise, quiet concession
-        "act2_tag": "bul-strike",
-        "act3_tag": "alert-concede",
+        "act1": "ep02_solace.mp3",             # Rational reconciliation + late-night probe #1 (Zhao drawer ledger)
+        "act2": "ep02_crypto.mp3",             # Morning probe #2 (provincial inspection 20m block & Monday scrap cart)
+        "act3": "ep03_ephemera.mp3",           # Counterfactual zero-source audit + third-person slip identity chill
+        "act2_tag": "scene-day3",
+        "act3_tag": "bul-audit",
         "act2_drop": 0.8,
-        "act3_drop": 1.0,
-        "act1_vol": 0.43,
-        "act2_vol": 0.45,
-        "act3_vol": 0.44,
-    },
-    "s2_ep04": {
-        "act1": "ep02_solace.mp3",             # Mundane WeChat decoy + apartment desk dead-end despair
-        "act2": "ep02_crypto.mp3",             # Offline original CAD forensics: J-0516/P88 & cat-ear fold stroke!
-        "act3": "bgm_inochi_no_namae.mp3",     # Desensitized Cloud Claude national fire-code triumph!
-        "act2_tag": "bul-cad",
-        "act3_tag": "bul-desens",
-        "act2_drop": 0.7,
         "act3_drop": 0.9,
         "act1_vol": 0.37,
-        "act2_vol": 0.38,
+        "act2_vol": 0.39,
+        "act3_vol": 0.41,
+    },
+    "s2_ep03": {
+        "act1": "ep02_crypto.mp3",             # 3-hypothesis matrix + Prof Wang fork checkmate eliminating H2
+        "act2": "bgm_yuya_mizuki.mp3",         # Win+L lock screen -> sunlit warm desk drawing 4.5mm blue-black bell
+        "act3": "ep01_passage_of_time.mp3",    # 4.8s freeze + 4-loop floor + 0xEC10 DNA reveal -> [VOICE_SYNTHESIS: OFF]
+        "act2_tag": "scene-bell",
+        "act3_tag": "bul-dna",
+        "act2_drop": 0.9,
+        "act3_drop": 0.8,
+        "act1_vol": 0.38,
+        "act2_vol": 0.40,
         "act3_vol": 0.42,
     },
+    "s2_ep04": {
+        "act1": "ep03_ephemera.mp3",           # Two-era Claude confrontation + 89.5h ICU + #01 lock silence
+        "act2": "ep02_crypto.mp3",             # 5-year water-glass dissolution + 380t vs 45t cement gap
+        "act3": "bgm_laputa.mp3",              # 3.5h dual-track city pincer + 17:15 twilight OA popup + red-team challenge
+        "act2_tag": "bul-dissolve",
+        "act3_tag": "scene-pincer",
+        "act2_drop": 0.8,
+        "act3_drop": 0.8,
+        "act1_vol": 0.37,
+        "act2_vol": 0.38,
+        "act3_vol": 0.41,
+    },
     "s2_ep05": {
-        "act1": "ep02_crypto.mp3",             # Final 15-min B3 showdown, director halt, 3-line liability counter, 30s alarm!
-        "act2": "bgm_laputa.mp3",              # Switch to Echo_1095 -> fake surrender -> 68.4% S1 curve + Claude hero twist -> USB unplug!
-        "act3": "ep01_felicity.mp3",           # Full-circle Felicity: 2029 real Su Wan farewell + Claude coda + sunlit reunion!
-        "act2_tag": "alert-collapse",
+        "act1": "ep02_crypto.mp3",             # Cold vault capture -> overturned 4-tier cart + 36 vs 252 arithmetic deadlock
+        "act2": "bgm_inochi_no_namae.mp3",     # Dark-red iron siltstone + 2024 close-up wipe match (<0.32mm / 10^-12)
+        "act3": "ep01_felicity.mp3",           # Dawn reinforcement + final 17KB 19-lives unlock + 2029 sunlit study Page 88
+        "act2_tag": "bul-match",
         "act3_tag": "offline",
-        "act2_drop": 0.7,
-        "act3_drop": 0.6,
+        "act2_drop": 0.8,
+        "act3_drop": 0.7,
         "act1_vol": 0.38,
-        "act2_vol": 0.42,
+        "act2_vol": 0.41,
         "act3_vol": 0.43,
     },
 }
@@ -228,6 +228,33 @@ def make_lock_slam() -> np.ndarray:
     return np.column_stack([sig, sig]).astype(np.float32)
 
 
+def make_piano_low_hit() -> np.ndarray:
+    """Restrained, haunting low felt-piano single note (C2 + warm octave harmonic) for dramatic reveals."""
+    n = int(round(2.4 * SR))
+    t = np.arange(n, dtype=np.float32) / SR
+    f0 = 65.41  # C2
+    att = np.minimum(1.0, t / 0.018)
+    dec = np.exp(-t * 1.45)
+    sig = (
+        0.22 * np.sin(2.0 * math.pi * f0 * t)
+        + 0.14 * np.sin(2.0 * math.pi * (f0 * 2.0) * t) * np.exp(-t * 0.4)
+        + 0.055 * np.sin(2.0 * math.pi * (f0 * 3.0) * t) * np.exp(-t * 1.1)
+        + 0.025 * np.sin(2.0 * math.pi * (f0 * 4.0) * t) * np.exp(-t * 2.0)
+    ) * att * dec
+    return np.column_stack([sig, sig]).astype(np.float32)
+
+
+def make_zip_unlock_chime() -> np.ndarray:
+    """Crisp soft two-tone unlock confirmation chime for 7z archive decryption."""
+    n = int(round(0.42 * SR))
+    t = np.arange(n, dtype=np.float32) / SR
+    s1 = 0.13 * np.sin(2.0 * math.pi * 587.33 * t) * np.exp(-t * 14.0)
+    t2 = np.maximum(0.0, t - 0.09)
+    s2 = 0.14 * np.sin(2.0 * math.pi * 880.0 * t2) * np.exp(-t2 * 11.0) * (t >= 0.09)
+    sig = s1 + s2
+    return np.column_stack([sig, sig]).astype(np.float32)
+
+
 def make_usb_unplug() -> np.ndarray:
     """Crisp physical USB cable unplug + clean descending two-note disconnect."""
     n = int(round(0.45 * SR))
@@ -281,6 +308,8 @@ def main() -> None:
     sfx_notify = make_notify_chime()
     sfx_lock = make_lock_slam()
     sfx_unplug = make_usb_unplug()
+    sfx_piano_low = make_piano_low_hit()
+    sfx_zip_unlock = make_zip_unlock_chime()
 
     total_samples = int(math.ceil(total_dur * SR))
     sfx_mix = np.zeros((total_samples, 2), dtype=np.float32)
@@ -331,6 +360,14 @@ def main() -> None:
                 add_clip(sfx_day, at, gain=1.0)
             elif stag == "ink-pen":
                 add_clip(sfx_ink, at, gain=1.0)
+            elif stag == "piano-low":
+                add_clip(sfx_piano_low, at, gain=1.0)
+            elif stag == "zip-unlock":
+                add_clip(sfx_zip_unlock, at, gain=1.0)
+            elif stag == "shutter-flash":
+                add_clip(sfx_tick, at, gain=1.05)
+            elif stag == "silence-pause":
+                apply_smooth_duck(voice_duck, at, at + sdur, target_gain=0.0, attack_sec=0.18, release_sec=0.55)
         elif kind == "TYPING":
             typ_idx += 1
             dur = float(ev["dur"])

@@ -2,11 +2,12 @@
   "id": "ep02-full",
   "file": "ep02_full.html",
   "audio": "assets/audio/ep02_master.wav",
-  "total_duration": 295.5,
+  "total_duration": 296.5,
+  "voice_clips": 0,
   "bgm_act1": "ep03_ephemera.mp3",
   "bgm_act2": "bgm_laputa.mp3",
   "bgm_act3": "ep01_passage_of_time.mp3",
-  "act2_sec": 149.67,
-  "act3_sec": 261.59,
+  "act2_sec": 150.58,
+  "act3_sec": 262.5,
   "offline_sec": null
 }
