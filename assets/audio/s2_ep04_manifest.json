@@ -2,12 +2,12 @@
   "id": "s2-ep04-full",
   "file": "s2_ep04_full.html",
   "audio": "assets/audio/s2_ep04_master.wav",
-  "total_duration": 158.69,
-  "voice_clips": 4,
-  "bgm_act1": "ep02_solace.mp3",
+  "total_duration": 290.18,
+  "voice_clips": 2,
+  "bgm_act1": "ep03_ephemera.mp3",
   "bgm_act2": "ep02_crypto.mp3",
-  "bgm_act3": "bgm_inochi_no_namae.mp3",
-  "act2_sec": 42.65,
-  "act3_sec": 95.58,
+  "bgm_act3": "bgm_laputa.mp3",
+  "act2_sec": 153.05,
+  "act3_sec": 196.11,
   "offline_sec": null
 }
