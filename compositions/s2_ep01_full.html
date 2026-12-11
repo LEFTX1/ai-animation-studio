@@ -11,262 +11,653 @@
       <style>
         #root { position: absolute; inset: 0; overflow: hidden; background: #000000; }
         #s2e1-echo-app { position: absolute; inset: 32px 0 16px 0; display: flex; flex-direction: column; background: #0b0e15; z-index: 10; }
-        #s2e1-pv1 {
-          position: absolute; top: 44px; left: 210px; width: 1500px; height: 856px;
-          background: #141821; border: 1.5px solid rgba(255,255,255,0.24); border-radius: 14px;
-          box-shadow: 0 34px 96px rgba(0,0,0,0.88); overflow: hidden; display: flex; flex-direction: column; z-index: 54;
+        .ep4-file-bubble {
+          background: linear-gradient(135deg, rgba(154, 52, 18, 0.42), rgba(15, 23, 42, 0.92));
+          border: 1.5px solid rgba(251, 146, 60, 0.58);
+          border-radius: 12px;
+          padding: 11px 14px;
+          display: flex;
+          flex-direction: column;
+          gap: 4px;
         }
-        .pv-bar {
-          height: 46px; background: #151d2c; border-bottom: 1px solid rgba(255,255,255,0.12); padding: 0 20px;
-          display: flex; align-items: center; justify-content: space-between; font-family: var(--font-mono); font-size: 16px; color: #cbd5e1;
+        .echo-typing-row {
+          align-self: flex-start;
+          background: rgba(30, 41, 59, 0.82);
+          border: 1px solid rgba(148, 163, 184, 0.34);
+          border-radius: 12px;
+          border-top-left-radius: 3px;
+          padding: 9px 14px;
+          font-family: var(--font-mono);
+          font-size: 15px;
+          color: #cbd5e1;
+          display: none;
+          align-items: center;
+          gap: 8px;
         }
-        .pv-stage { position: relative; flex: 1; background: #05070b; overflow: hidden; }
-        .pv-stage img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .zip-manifest-box {
-          background: #0d1320; border: 1.5px solid #26354d; border-radius: 12px; padding: 14px 18px;
-          display: flex; flex-direction: column; gap: 10px; font-family: var(--font-mono); color: #e2e8f0;
+        .echo-typing-dots { display: inline-flex; gap: 4px; }
+        .echo-typing-dots span { width: 6px; height: 6px; border-radius: 999px; background: #94a3b8; display: inline-block; }
+
+        /* Subtle 0.5s Loop-4 baseline edge frame-drop snow glitch on 23:25 message */
+        .phone-edge-snow {
+          position: absolute;
+          inset: 0;
+          z-index: 26;
+          pointer-events: none;
+          opacity: 0;
+          border-radius: 30px;
+          box-shadow: inset 0 0 28px rgba(148, 163, 184, 0.65), inset 0 0 8px rgba(248, 250, 252, 0.45);
+          background-image:
+            repeating-linear-gradient(0deg, rgba(226, 232, 240, 0.14) 0px, rgba(226, 232, 240, 0.14) 2px, transparent 2px, transparent 7px),
+            radial-gradient(ellipse at 50% 50%, transparent 58%, rgba(203, 213, 225, 0.28) 100%);
         }
-        .zip-file-row {
-          display: flex; align-items: center; justify-content: space-between; gap: 12px;
-          background: rgba(30,41,59,0.72); border: 1px solid rgba(148,163,184,0.28); border-radius: 9px; padding: 11px 15px;
+
+        /* Drag attachment chip in Claude composer */
+        .cl-attach-chip {
+          display: none;
+          align-items: center;
+          gap: 8px;
+          background: #f5efe6;
+          border: 1.5px solid #d97757;
+          color: #7c2d12;
+          border-radius: 8px;
+          padding: 5px 12px;
+          font-family: var(--font-mono);
+          font-size: 16px;
+          font-weight: 700;
+          margin-bottom: 6px;
+          width: fit-content;
         }
-        .zip-file-row.crit {
-          background: rgba(127,29,29,0.42); border-color: rgba(248,113,113,0.55);
+        .drag-ghost-chip {
+          position: absolute;
+          top: 0;
+          left: 0;
+          z-index: 480;
+          pointer-events: none;
+          opacity: 0;
+          background: rgba(15, 23, 42, 0.94);
+          border: 1.5px solid #f59e0b;
+          color: #fde68a;
+          border-radius: 10px;
+          padding: 8px 14px;
+          font-family: var(--font-mono);
+          font-size: 16px;
+          font-weight: 700;
+          box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+          white-space: nowrap;
         }
-        .zip-file-name { font-size: 19.5px; font-weight: 700; color: #f8fafc; }
-        .zip-file-desc { font-family: var(--font-sans); font-size: 18.5px; color: #cbd5e1; margin-top: 3px; }
-        .score-stage {
-          display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px;
-          background: rgba(15,23,42,0.8); border: 1px solid rgba(148,163,184,0.26); border-radius: 10px; padding: 16px 22px;
+
+        /* Prologue subtle Page-88 backdrop */
+        .pro-p88-bg {
+          position: absolute;
+          inset: 0;
+          z-index: 0;
+          opacity: 0.22;
+          pointer-events: none;
+          overflow: hidden;
         }
-        .score-team { display: flex; flex-direction: column; gap: 4px; }
-        .score-team.right { align-items: flex-end; }
-        .score-name { font-size: 24px; font-weight: 700; color: #f8fafc; }
-        .score-sub { font-family: var(--font-mono); font-size: 18px; color: #cbd5e1; }
-        .score-center { display: flex; flex-direction: column; align-items: center; gap: 6px; }
-        .score-num { font-family: var(--font-mono); font-size: 52px; font-weight: 800; color: #f8fafc; letter-spacing: 0.06em; }
-        .score-clock {
-          font-family: var(--font-mono); font-size: 21px; font-weight: 700; color: #fde68a;
-          background: rgba(245,158,11,0.18); border: 1px solid rgba(251,191,36,0.5); padding: 4px 16px; border-radius: 999px;
+        .pro-p88-bg img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          filter: blur(4px) brightness(0.62);
+        }
+        .prologue-slide { z-index: 4; }
+
+        /* 7z 3-flash cold-cyan archive vignette */
+        .flash-caption-pill {
+          position: absolute;
+          left: 50%;
+          bottom: 72px;
+          margin-left: -420px;
+          width: 840px;
+          z-index: 20;
+          text-align: center;
+          white-space: nowrap;
+          font-family: var(--font-mono);
+          font-size: 24px;
+          font-weight: 800;
+          color: #e0f2fe;
+          background: rgba(8, 15, 28, 0.88);
+          border: 1.5px solid rgba(56, 189, 248, 0.62);
+          border-radius: 12px;
+          padding: 12px 24px;
+          letter-spacing: 0.04em;
+        }
+        .flash-redacted-bar {
+          position: absolute;
+          left: 50%;
+          top: 44%;
+          margin-left: -290px;
+          width: 580px;
+          z-index: 20;
+          text-align: center;
+          font-family: var(--font-mono);
+          font-size: 26px;
+          font-weight: 800;
+          color: #f8fafc;
+          background: #1e293b;
+          border: 2px solid #94a3b8;
+          border-radius: 8px;
+          padding: 14px 22px;
+          box-shadow: 0 16px 48px rgba(0, 0, 0, 0.72);
+        }
+
+        /* Visual Component A: Dossier + 3D Cutaway refinements */
+        .s2-doc-title {
+          font-size: 21px;
+          font-weight: 800;
+          color: #ffffff;
+          line-height: 1.32;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 10px;
+        }
+        .s2-doc-tag {
+          font-family: var(--font-mono);
+          font-size: 16px;
+          font-weight: 700;
+          padding: 3px 10px;
+          border-radius: 6px;
+          background: rgba(239, 68, 68, 0.22);
+          border: 1px solid rgba(248, 113, 113, 0.6);
+          color: #fecaca;
+          white-space: nowrap;
+        }
+        .s2-doc-tag.amber {
+          background: rgba(245, 158, 11, 0.2);
+          border-color: rgba(251, 191, 36, 0.6);
+          color: #fde68a;
+        }
+        .s2-doc-mini {
+          background: rgba(15, 23, 42, 0.85);
+          border: 1px solid #334155;
+          border-radius: 10px;
+          padding: 11px 14px;
+          display: flex;
+          flex-direction: column;
+          gap: 6px;
+        }
+        .s2-cutaway-svg {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          pointer-events: none;
+        }
+
+        /* SEQ-E1-03 Visual-Novel Reunion Subtitles */
+        .s2-vn-quote-card {
+          margin-top: 4px;
+          background: rgba(11, 17, 27, 0.86);
+          border-left: 5px solid #d97757;
+          border-radius: 0 14px 14px 0;
+          padding: 16px 26px;
+          max-width: 1460px;
+          box-shadow: 0 14px 36px rgba(0, 0, 0, 0.56);
+        }
+        .s2-vn-quote-card.suwan {
+          border-left-color: #4ade80;
+        }
+        .s2-vn-speaker {
+          font-family: var(--font-mono);
+          font-size: 20px;
+          font-weight: 700;
+          color: #fed7aa;
+          margin-bottom: 6px;
+        }
+        .s2-vn-quote-card.suwan .s2-vn-speaker { color: #86efac; }
+        .s2-vn-quote-txt {
+          font-family: var(--font-serif);
+          font-size: 36px;
+          font-weight: 700;
+          color: #ffffff;
+          line-height: 1.42;
+          text-wrap: balance;
+        }
+
+        /* WeChat PC Photo & Rebound Hammer Visual Aid Card */
+        .wxpc-photo-box {
+          width: 340px;
+          border-radius: 10px;
+          overflow: hidden;
+          border: 1.5px solid #d4d4d8;
+          background: #ffffff;
+          box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+        }
+        .wxpc-photo-box img {
+          width: 100%;
+          height: 192px;
+          object-fit: cover;
+          display: block;
+        }
+        .wxpc-photo-cap {
+          padding: 7px 12px;
+          font-family: var(--font-mono);
+          font-size: 15px;
+          font-weight: 600;
+          color: #3f3f46;
+          background: #fafafa;
+        }
+        .wxpc-rebound-aid {
+          position: absolute;
+          left: 76px;
+          top: 310px;
+          width: 234px;
+          z-index: 36;
+          background: #0b111b;
+          border: 1.5px solid rgba(251, 191, 36, 0.72);
+          border-radius: 12px;
+          overflow: hidden;
+          box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45);
+          opacity: 0;
+          visibility: hidden;
+          pointer-events: none;
+        }
+        .wxpc-rebound-aid img {
+          width: 100%;
+          height: 154px;
+          object-fit: cover;
+          display: block;
+        }
+        .wxpc-rebound-cap {
+          padding: 10px 12px;
+          display: flex;
+          flex-direction: column;
+          gap: 3px;
+        }
+        .wxpc-rebound-title {
+          font-size: 18px;
+          font-weight: 800;
+          color: #fde68a;
+        }
+        .wxpc-rebound-sub {
+          font-size: 15.5px;
+          color: #cbd5e1;
+          line-height: 1.38;
+        }
+
+        /* Taskbar WeChat green icon */
+        .tb-wx-wrap { position: relative; }
+        .tb-wx-dot {
+          position: absolute;
+          top: 2px;
+          right: 2px;
+          width: 10px;
+          height: 10px;
+          border-radius: 999px;
+          background: #ef4444;
+          border: 1.5px solid #0f172a;
+          opacity: 0;
+        }
+
+        /* Override right-pane lower-wide monologue to avoid CSS transform vs GSAP y conflict */
+        .mono-overlay-v4.mono-right-open {
+          left: 600px !important;
+          right: 88px !important;
+          bottom: 120px !important;
+          top: auto !important;
+          transform: none !important;
+          width: auto !important;
+          max-width: 1232px !important;
+          padding: 26px 44px !important;
+          border-radius: 20px !important;
+          text-align: center !important;
+        }
+        .mono-overlay-v4.mono-right-open .mono-overlay-line {
+          font-size: 54px !important;
+          font-weight: 700 !important;
+          line-height: 1.38 !important;
+          text-wrap: balance !important;
         }
       </style>
 
       <div id="root" data-composition-id="s2-ep01-full" data-width="1920" data-height="1080">
         <div id="s2e1-cam" class="win11-stage">
-          <svg class="win11-bloom-svg" viewBox="0 0 1920 1080" fill="none">
-            <path d="M980 540 C1080 310, 1460 280, 1540 520 C1610 740, 1280 910, 1020 760 C820 645, 890 360, 1140 240" stroke="rgba(96,165,250,0.22)" stroke-width="48" stroke-linecap="round" />
+          <!-- LIVE DESK LIGHTING BACKDROP LAYER (BG-01 Night -> BG-02 Sunlit Afternoon) -->
+          <div class="s2-live-bg-layer" data-layout-ignore="true">
+            <img id="s2e1-bg-night" class="s2-live-bg-img" src="assets/images/s2_v7/s2_bg_study_2026_night.jpg" alt="2026深夜胡桃木书房" style="opacity:1;" />
+            <img id="s2e1-bg-afternoon" class="s2-live-bg-img" src="assets/images/s2_v7/s2_bg_study_2026_afternoon.jpg" alt="2026次日晴朗午后书房" />
+            <div class="s2-live-bg-veil" data-layout-ignore="true"></div>
+          </div>
+
+          <svg class="win11-bloom-svg" viewBox="0 0 1920 1080" fill="none" style="z-index:2;opacity:0.42;">
+            <path d="M980 540 C1080 310, 1460 280, 1540 520 C1610 740, 1280 910, 1020 760 C820 645, 890 360, 1140 240" stroke="rgba(217,119,87,0.22)" stroke-width="44" stroke-linecap="round" />
           </svg>
 
           <!-- ============== RIGHT A: CLAUDE DESKTOP WORKBENCH ============== -->
-          <div class="claude-window-v3" id="s2e1-claude">
+          <div class="claude-window-v3" id="s2e1-claude" style="z-index:24;">
             <div class="claude-topbar-v3">
               <div class="claude-topbar-left">
                 <svg class="cl-star-inline" id="s2e1-top-star" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.4"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" /></svg>
-                <span>Echo_1095 · 第二季 · 2029 紧急应急包核验</span>
+                <span>Echo_1095 · 第二季 · 2029 紧急档案核验</span>
               </div>
               <div class="win-controls"><span>—</span><span>□</span><span>×</span></div>
             </div>
 
             <div class="claude-thread-viewport" id="s2e1-claude-vp" data-layout-allow-overflow="true">
               <div class="claude-thread-inner" data-layout-allow-occlusion="true">
-                <div class="cl-live-alert" id="s2e1-init-alert">
-                  <span>⚡ 已同步第一季结尾来信：2029.05.16 紧急求救包「ARCHIVE_2029_URGENT.7z · 48.2 MB」</span>
+                <!-- S1E4 23:11 Seamless Tail Continuity -->
+                <div class="cl-live-alert terra" id="s2e1-init-alert">
+                  <span>📦 已接收 2029.05.16 23:11 加密包「ARCHIVE_2029_URGENT.7z · 48.2 MB」 · 点击输入密码解包</span>
+                </div>
+                <div class="claude-ai-turn" id="s2e1-s1-tail" style="display:flex;opacity:1;">
+                  <div class="claude-prose-v3">本地只读快照已重新就绪。<strong>准备好了，周砚。</strong></div>
                 </div>
 
-                <!-- TURN 1: Direct S1E4 Continuation + Read-Only Fuse Chip Explanation -->
-                <div class="claude-user-turn" id="s2e1-u1">旧手机连上 2029 后立刻传来了加密应急包 ARCHIVE_2029_URGENT.7z，说三年后暴雨夜机房硬断电误触发致市一院急救断联 47 分钟！那块安全芯片明天五点半就要一次性烧死锁住了，快帮我拆包核对里面是什么。</div>
+                <!-- VISUAL COMPONENT A: OBSIDIAN FORENSIC DOSSIER + PLATE-E1-02 3D CUTAWAY -->
+                <div class="s2-dossier-deck" id="s2e1-dossier-card" data-layout-allow-occlusion="true">
+                  <div class="s2-deck-hdr">
+                    <span>🗂 ARCHIVE_2029_URGENT.7z · 已解压 2 份归档文件（落款 2029.05.16）</span>
+                    <span class="s2-deck-badge danger">2026.05.19 质保清库倒计时</span>
+                  </div>
+                  <div class="s2-dossier-grid">
+                    <div style="display:flex;flex-direction:column;gap:10px;">
+                      <div class="s2-doc-paper">
+                        <div class="s2-doc-title">
+                          <span>文件 01 · 市重大工程责任倒查听证与停职协查通知书</span>
+                          <span class="s2-doc-tag">2029.05.16</span>
+                        </div>
+                        <div class="s2-doc-redacted">██████ [主卷审理中 · 5.14 现场卷宗另册封存]</div>
+                        <div class="s2-doc-kv"><strong>涉案标段：</strong>市一院北侧地下过街连廊地基止水帷幕注浆分包（众诚岩土 · 2024.02 注浆 / 2024.03.19 见证钻芯封存）</div>
+                        <div class="s2-doc-kv"><strong>追责依据：</strong>2026 年 5 月 19 日《两年质保期满留样核销会签单》</div>
+                        <div class="s2-doc-kv"><strong>连带追责人：</strong><span class="crit">签字专家：林怀远 ｜ 核验记录人：苏晚</span>（拟撤销专家库资格、行业失信禁入并移送司法调查）</div>
+                      </div>
+                      <div class="s2-doc-mini">
+                        <div class="s2-doc-title" style="font-size:19.5px;">
+                          <span>文件 02 · 2026 年 3 月专项审计底稿摘录页</span>
+                          <span class="s2-doc-tag amber">折角残缺</span>
+                        </div>
+                        <div class="s2-doc-kv" style="font-size:18.5px;">付款方：<strong>[遮挡]……建工集团</strong> → 收款方：<strong>南区大学教育基金会（建筑学院青年学者专项）</strong></div>
+                        <div class="s2-doc-kv" style="font-size:18px;color:#cbd5e1;">审计批注：核查该笔资助出资方与众诚岩土母子控股关系，及受资助人参与 5.19 留样核销之评审回避情况。</div>
+                      </div>
+                    </div>
+
+                    <!-- PLATE-E1-02: 3D Hospital Underground Passage Cutaway + Crisp Vector Callouts >=20px -->
+                    <div class="s2-cutaway-box">
+                      <img src="assets/images/s2_v7/s2_hospital_passage_cutaway_base.jpg" alt="市一院北侧地下过街连廊3D半剖空间底图" />
+                      <svg class="s2-cutaway-svg" viewBox="0 0 540 420" fill="none">
+                        <rect x="0" y="0" width="540" height="420" fill="url(#cutScrim)" />
+                        <defs>
+                          <linearGradient id="cutScrim" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#060910" stop-opacity="0.58" />
+                            <stop offset="40%" stop-color="#060910" stop-opacity="0.08" />
+                            <stop offset="100%" stop-color="#060910" stop-opacity="0.78" />
+                          </linearGradient>
+                        </defs>
+                        <!-- Top callout: Hospital entrance -->
+                        <g id="s2e1-cut-c1" opacity="0">
+                          <rect x="16" y="14" width="234" height="36" rx="8" fill="rgba(11,17,27,0.9)" stroke="#60a5fa" stroke-width="1.5" />
+                          <text x="32" y="39" fill="#f8fafc" font-size="20" font-weight="800" font-family="NotoSansSC, sans-serif">市一院门诊主出入口</text>
+                        </g>
+                        <!-- Mid callout: Underground passage -->
+                        <g id="s2e1-cut-c2" opacity="0">
+                          <rect x="296" y="176" width="222" height="36" rx="8" fill="rgba(11,17,27,0.9)" stroke="#f8fafc" stroke-width="1.5" />
+                          <text x="314" y="201" fill="#ffffff" font-size="20" font-weight="800" font-family="NotoSansSC, sans-serif">北侧地下过街连廊</text>
+                        </g>
+                        <!-- Bottom callout: Grouting curtain -->
+                        <g id="s2e1-cut-c3" opacity="0">
+                          <rect x="16" y="314" width="388" height="38" rx="8" fill="rgba(120,53,15,0.92)" stroke="#fbbf24" stroke-width="1.8" />
+                          <text x="30" y="340" fill="#fef3c7" font-size="20" font-weight="800" font-family="NotoSansSC, sans-serif">2024.02 注浆 · 03.19 见证钻芯区</text>
+                        </g>
+                        <!-- Bottom badge: Warranty date -->
+                        <g id="s2e1-cut-c4" opacity="0">
+                          <rect x="16" y="364" width="286" height="38" rx="8" fill="rgba(127,29,29,0.92)" stroke="#f87171" stroke-width="1.6" />
+                          <text x="30" y="390" fill="#fecaca" font-size="20" font-weight="800" font-family="CascadiaMono, NotoSansSC, monospace">2026.05.19 质保期满</text>
+                        </g>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- TURN 1: Equity Penetration & Foundation Verification -->
+                <div class="claude-user-turn" id="s2e1-u1">帮我穿透一下这家「众诚岩土」的母公司股权，核对今年三月咱们学校教育基金会建筑学院专项的捐赠与获奖名单！</div>
                 <div class="claude-ai-turn" id="s2e1-a1">
                   <div class="cl-think-pill" id="s2e1-th1-box">
                     <svg class="cl-star-inline" id="s2e1-th1-star" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.4"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" /></svg>
                     <span id="s2e1-th1-label">正在思考…</span>
                   </div>
-                  <div class="claude-pre-prose" id="s2e1-pre1"></div>
-                  <div class="zip-manifest-box" id="s2e1-art1" data-layout-allow-occlusion="true">
-                    <div class="s2-deck-hdr" data-layout-allow-occlusion="true">
-                      <span data-layout-allow-occlusion="true">📦 ARCHIVE_2029_URGENT.7z · 解包清单（48.2 MB）</span>
-                      <span class="s2-deck-badge warn" data-layout-allow-occlusion="true">只读芯片烧录倒计时 &lt; 18h</span>
+                  <div class="cl-live-alert safe" id="s2e1-tool1" style="font-size:19px;">
+                    <span>✓ 已穿透工商股权并核对南区大学教育基金会 2026.03 公示名录</span>
+                  </div>
+
+                  <!-- VISUAL COMPONENT B: THREE-NODE PHOTO-ANCHORED EQUITY GRAPH -->
+                  <div class="s2-photo-graph" id="s2e1-pg-card" data-layout-allow-occlusion="true">
+                    <div class="s2-deck-hdr">
+                      <span>🔗 众诚岩土股权穿透 × 建筑学院专项奖学金资金链</span>
+                      <span class="s2-deck-badge warn">利益关联核实 · 100% 吻合</span>
                     </div>
-                    <div class="zip-file-row crit" data-layout-allow-occlusion="true">
-                      <div data-layout-allow-occlusion="true">
-                        <div class="zip-file-name" data-layout-allow-occlusion="true">🚨 2029_0519_市一院急救算力断联事故简报.pdf</div>
-                        <div class="zip-file-desc" data-layout-allow-occlusion="true">暴雨夜硬断电芯片误触发，全市医院急救与手术导航算力拉黑 47 分钟</div>
+                    <div class="s2-pg-row">
+                      <!-- Node 1: Zhongcheng Grouting -->
+                      <div class="s2-pg-node risk" id="s2e1-pg-n1">
+                        <div class="s2-pg-thumb">
+                          <img src="assets/images/s2_v7/e1_node_01_grouting_plate.jpg" alt="市一院连廊注浆施工铭牌" />
+                          <div class="s2-pg-thumb-scrim"></div>
+                          <span class="s2-pg-badge">2024 连廊分包</span>
+                        </div>
+                        <div class="s2-pg-body">
+                          <div class="s2-pg-title">众诚岩土工程有限公司</div>
+                          <div class="s2-pg-sub">市一院北侧连廊注浆施工方</div>
+                        </div>
                       </div>
-                      <span class="s2-deck-badge danger" data-layout-allow-occlusion="true">2029 危机</span>
+
+                      <!-- Link 1: 100% Holding -->
+                      <div class="s2-pg-link-cell">
+                        <svg width="74" height="32" viewBox="0 0 74 32" fill="none">
+                          <path id="s2e1-pg-l1" d="M70 16 L8 16" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" />
+                          <path d="M18 8 L6 16 L18 24" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <div class="s2-pg-link-lbl">100%<br/>全资控股</div>
+                      </div>
+
+                      <!-- Node 2: Hongyuan HQ -->
+                      <div class="s2-pg-node hub" id="s2e1-pg-n2">
+                        <div class="s2-pg-thumb">
+                          <img src="assets/images/s2_v7/e1_node_02_hongyuan_hq.jpg" alt="宏源建工集团总部大厦" />
+                          <div class="s2-pg-thumb-scrim"></div>
+                          <span class="s2-pg-badge" style="color:#fde68a;">底稿遮挡前两字</span>
+                        </div>
+                        <div class="s2-pg-body">
+                          <div class="s2-pg-title" style="color:#fde68a;">宏源建工集团</div>
+                          <div class="s2-pg-sub">母公司 · 2026.03 捐资主体</div>
+                        </div>
+                      </div>
+
+                      <!-- Link 2: 2026.03 Donation -->
+                      <div class="s2-pg-link-cell">
+                        <svg width="74" height="32" viewBox="0 0 74 32" fill="none">
+                          <path id="s2e1-pg-l2" d="M4 16 L66 16" stroke="#60a5fa" stroke-width="4" stroke-linecap="round" />
+                          <path d="M56 8 L68 16 L56 24" stroke="#60a5fa" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <div class="s2-pg-link-lbl" style="color:#93c5fd;">2026.03<br/>捐资设立</div>
+                      </div>
+
+                      <!-- Node 3: Architecture College Scholarship -->
+                      <div class="s2-pg-node acad" id="s2e1-pg-n3">
+                        <div class="s2-pg-thumb">
+                          <img src="assets/images/s2_v7/e1_node_03_arch_college.jpg" alt="建筑学院红砖门楼与公示栏" />
+                          <div class="s2-pg-thumb-scrim"></div>
+                          <span class="s2-pg-badge" style="color:#bfdbfe;">南区大学基金会</span>
+                        </div>
+                        <div class="s2-pg-body">
+                          <div class="s2-pg-title">宏源青年学者奖学金</div>
+                          <div class="s2-pg-sub">建筑学院 2026 春季专项</div>
+                        </div>
+                      </div>
                     </div>
-                    <div class="zip-file-row" data-layout-allow-occlusion="true">
-                      <div data-layout-allow-occlusion="true">
-                        <div class="zip-file-name" data-layout-allow-occlusion="true">💾 otp_smooth_throttle.go</div>
-                        <div class="zip-file-desc" data-layout-allow-occlusion="true">平滑限流补丁 · 5.17 17:30 一次性烧死进防篡改只读芯片后十年不可改写</div>
-                      </div>
-                      <span class="s2-deck-badge" data-layout-allow-occlusion="true">只读芯片</span>
-                    </div>
-                    <div class="zip-file-row" data-layout-allow-occlusion="true">
-                      <div data-layout-allow-occlusion="true">
-                        <div class="zip-file-name" data-layout-allow-occlusion="true">📈 power_trace_20290519.csv · 原始电压采样与防潮升级建议</div>
-                        <div class="zip-file-desc" data-layout-allow-occlusion="true">100kHz 原始采样流、B3 排风现状图及防潮开关优化建议，须与建筑系苏晚核对余量</div>
-                      </div>
-                      <span class="s2-deck-badge ok" data-layout-allow-occlusion="true">原始采样</span>
+                    <div class="s2-pg-verdict" id="s2e1-pg-verdict">
+                      <span>院系评审委员：林怀远教授</span>
+                      <span style="color:#fde68a;">2026 春季获评研究生（第 3 位）：苏晚</span>
                     </div>
                   </div>
-                  <div class="claude-prose-v3" id="s2e1-stream1"></div>
+
+                  <div class="claude-prose-v3" id="s2e1-stream1a"></div>
+                  <div class="claude-prose-v3" id="s2e1-stream1b"></div>
                 </div>
 
-                <!-- TURN 2: Live Sports Scoreboard Verification -->
-                <div class="claude-user-turn" id="s2e1-u2">2029 那边顺手查了今晚的公开赛果，说两分钟后 92 分 18 秒主队会 2:1 绝杀，帮我挂个实时比分窗口盯着验证一下！</div>
+                <!-- TURN 2 (Next Day 16:24): Relief Sync after Avoidance Approved -->
+                <div class="claude-user-turn" id="s2e1-u2">太顺了！林教授已经办妥院办回避备案，后天换隔壁王建民老师代签，苏晚的名字彻底摘干净了！</div>
                 <div class="claude-ai-turn" id="s2e1-a2">
                   <div class="cl-think-pill" id="s2e1-th2-box">
                     <svg class="cl-star-inline" id="s2e1-th2-star" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.4"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" /></svg>
                     <span id="s2e1-th2-label">正在思考…</span>
                   </div>
-                  <div class="s2-vector-deck" id="s2e1-art2" style="gap:12px;">
-                    <div class="s2-deck-hdr">
-                      <span>⚽ 2026.05.16 23:48 · 实况比分核验</span>
-                      <span class="s2-deck-badge warn" id="s2e1-fb-badge">补时实时同步中…</span>
-                    </div>
-                    <div class="score-stage">
-                      <div class="score-team">
-                        <span class="score-name">南安城联（主）</span>
-                        <span class="score-sub">主场 · 补时压上</span>
-                      </div>
-                      <div class="score-center">
-                        <span class="score-num" id="s2e1-fb-score">1 : 1</span>
-                        <span class="score-clock" id="s2e1-fb-clock">91'55"</span>
-                      </div>
-                      <div class="score-team right">
-                        <span class="score-name">海港竞技（客）</span>
-                        <span class="score-sub">客场 · 全线退守</span>
-                      </div>
-                    </div>
-                    <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:19.5px;font-weight:600;color:#e2e8f0;">
-                      <span>2029 记录：补时 92'18" 主队 2:1 绝杀</span>
-                      <span style="color:#4ade80;font-weight:800;">时间误差 0.0 秒</span>
-                    </div>
-                    <div class="race-bar-bg"><div class="race-bar-fill cyan" id="s2e1-fb-bar" style="width:0%;"></div></div>
-                  </div>
                   <div class="claude-prose-v3" id="s2e1-stream2"></div>
-                </div>
-
-                <!-- TURN 3: Authentic Senior Go Production Bug (for-select time.After Timer Leak!) -->
-                <div class="claude-user-turn" id="s2e1-u3">一早刚到工位，2029 顺手提醒我查重试循环第 142 行，说高并发循环里直接调定时等待会导致十万级压测堆内存暴涨假死，帮我本地压测复现并改成复用定时器！</div>
-                <div class="claude-ai-turn" id="s2e1-a3">
-                  <div class="cl-think-pill" id="s2e1-th3-box">
-                    <svg class="cl-star-inline" id="s2e1-th3-star" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.4"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" /></svg>
-                    <span id="s2e1-th3-label">正在思考…</span>
-                  </div>
-                  <div class="ide-diff-card" id="s2e1-art3">
-                    <div class="ide-diff-top">
-                      <span>💻 power_retry.go · 第 140–147 行高并发压测复现</span>
-                      <span class="s2-deck-badge ok">10 万 QPS 堆内存 4.2GB → 18MB ✓</span>
-                    </div>
-                    <div class="ide-diff-lines">
-                      <div class="ide-line ctx"><span class="ln">141</span><span>for { select { case req := &lt;-ch: handle(req)</span></div>
-                      <div class="ide-line del"><span class="ln">142</span><span>- case &lt;-time.After(30 * time.Second): // 单测全绿，10万QPS下Timer堆积4.2GB OOM</span></div>
-                      <div class="ide-line add"><span class="ln">142</span><span>+ case &lt;-timer.C: // 复用单一定时器 + Stop/Drain/Reset，内存恒定 18MB</span></div>
-                    </div>
-                  </div>
-                  <div class="claude-prose-v3" id="s2e1-stream3"></div>
                 </div>
               </div>
             </div>
 
             <div class="claude-input-area-v3">
               <div class="claude-composer-v3">
+                <div class="cl-attach-chip" id="s2e1-attach-chip"><span>📎</span><span>听证通知书 + 2026.03 审计底稿摘录（2 份）</span></div>
                 <div class="claude-composer-text"><span id="s2e1-c-ph" style="color:#1c1917;">回复 Claude…</span><span id="s2e1-c-typed"></span><span class="caret" id="s2e1-c-caret"></span></div>
                 <div class="claude-composer-footer-v3">
                   <div class="composer-tools-left"><span>+</span><span>☷</span><span>◷</span></div>
                   <div class="composer-tools-right"><span>Claude</span><div class="claude-send-btn" id="s2e1-c-send">↑</div></div>
                 </div>
                 <div class="sogou-ime-v4" id="s2e1-c-sogou" data-layout-allow-overlap="true" style="bottom:86px;left:18px;">
-                  <div class="sogou-pinyin" id="s2e1-c-py">j</div>
-                  <div class="sogou-cands" id="s2e1-c-cands"><span class="sel">1.旧</span></div>
+                  <div class="sogou-pinyin" id="s2e1-c-py">b</div>
+                  <div class="sogou-cands" id="s2e1-c-cands"><span class="sel">1.帮</span></div>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- ============== RIGHT B: STANDALONE WINDOWS DESKTOP ENTERPRISE IM APP (企联) ============== -->
-          <div class="im-app-window" id="s2e1-im-win">
-            <div class="im-app-titlebar">
-              <div class="im-app-title-left">
-                <span class="im-app-logo">企</span>
-                <span>企联桌面端 · 项目协作群</span>
-              </div>
-              <div class="win-controls" style="color:#cbd5e1;"><span>—</span><span>□</span><span>×</span></div>
+          <!-- ============== RIGHT B: STANDALONE WECHAT PC DESKTOP APP (苏晚 + 合并转发子窗口) ============== -->
+          <div class="wxpc-window" id="s2e1-wxpc-win" style="z-index:26;">
+            <div class="wxpc-nav-rail">
+              <div class="wxpc-avatar">砚</div>
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="#22c55e"><path d="M12 3C6.5 3 2 6.8 2 11.4c0 2.6 1.4 4.9 3.6 6.4l-.9 3.1 3.3-1.6c1.2.4 2.6.6 4 .6 5.5 0 10-3.8 10-8.5S17.5 3 12 3z"/></svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="#9ca3af"><path d="M16 11c1.7 0 3-1.3 3-3s-1.3-3-3-3-3 1.3-3 3 1.3 3 3 3zm-8 0c1.7 0 3-1.3 3-3S9.7 5 8 5 5 6.3 5 8s1.3 3 3 3zm0 2c-2.3 0-7 1.2-7 3.5V19h14v-2.5c0-2.3-4.7-3.5-7-3.5z"/></svg>
             </div>
-            <div class="im-app-main">
-              <div class="im-sidebar">
-                <div class="im-sidebar-search">🔍 搜索群组或联系人</div>
-                <div class="im-chan-item active">
-                  <div class="im-chan-icon">519</div>
-                  <div class="im-chan-meta">
-                    <div class="im-chan-name">519 交付攻坚群</div>
-                    <div class="im-chan-sub">评审群 3 条新消息</div>
-                  </div>
-                  <span class="im-unread-pill" id="s2e1-im-badge">3</span>
-                </div>
-                <div class="im-chan-item">
-                  <div class="im-chan-icon muted">电</div>
-                  <div class="im-chan-meta">
-                    <div class="im-chan-name">芯片研发组</div>
-                    <div class="im-chan-sub">徐组长：日志已归档</div>
-                  </div>
-                </div>
-                <div class="im-chan-item">
-                  <div class="im-chan-icon arch">建</div>
-                  <div class="im-chan-meta">
-                    <div class="im-chan-name">B3 建筑暖通组</div>
-                    <div class="im-chan-sub">苏晚：排风表已核对</div>
-                  </div>
+            <div class="wxpc-list-col">
+              <div style="background:#d9d9d9;border-radius:6px;padding:7px 12px;font-size:15px;color:#52525b;">🔍 搜索</div>
+              <div class="wxpc-chat-item active">
+                <div class="wxpc-chat-ava">晚</div>
+                <div style="min-width:0;">
+                  <div style="font-size:18px;font-weight:800;color:#111827;">苏晚</div>
+                  <div style="font-size:14.5px;color:#3f3f46;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="s2e1-wxpc-sub">我进林老师办公室啦…</div>
                 </div>
               </div>
-              <div class="im-chat-pane">
-                <div class="im-chat-topbar">
-                  <div class="im-group-title">
-                    <span>🏢 南区智算中心 · 519 交付攻坚群</span>
-                    <span class="im-group-tag">项目群</span>
-                  </div>
-                  <span class="im-group-members">14 人在线 · 09:58</span>
+              <div class="wxpc-chat-item">
+                <div class="wxpc-chat-ava muted">助</div>
+                <div style="min-width:0;">
+                  <div style="font-size:17.5px;font-weight:700;color:#18181b;">毕业论文答辩通知</div>
+                  <div style="font-size:14px;color:#3f3f46;">教务办：周三提交盲审</div>
                 </div>
-                <div class="im-chat-vp" id="s2e1-im-vp" data-layout-allow-overflow="true">
-                  <div class="im-msg" id="s2e1-gm1">
-                    <div class="im-avatar xu">徐</div>
-                    <div class="im-msg-content">
-                      <div class="im-msg-meta"><span>徐组长</span><span class="im-role-chip lead">软件发布组</span><span>09:58</span></div>
-                      <div class="im-msg-bubble">@周砚 高并发循环里 time.After 导致的定时堆内存暴涨平时单测根本看不出来，竟被你提前揪出来了？今天代码评审直接过！</div>
-                    </div>
-                  </div>
-                  <div class="im-msg" id="s2e1-gm2">
-                    <div class="im-avatar chen">陈</div>
-                    <div class="im-msg-content">
-                      <div class="im-msg-meta"><span>陈总监</span><span class="im-role-chip client">甲方工程总监</span><span>10:02</span></div>
-                      <div class="im-msg-bubble">同步全体：5 月 19 日上午 10:00 市里剪彩通电节点锁死，各组今天 17:30 前必须完成底层只读安全芯片一次性烧录封装！</div>
-                    </div>
-                  </div>
-                  <div class="im-msg" id="s2e1-gm3">
-                    <div class="im-avatar suwan">晚</div>
-                    <div class="im-msg-content">
-                      <div class="im-msg-meta"><span>苏晚</span><span class="im-role-chip arch">建筑系 · 林教授组</span><span>10:05</span></div>
-                      <div class="im-msg-bubble">收到陈总监，林教授带我们刚测完 B3 排风散热余量，下午两点跟 @周砚 当面核完就盖章上传，赶五点半前烧录。</div>
-                    </div>
+              </div>
+            </div>
+
+            <!-- Floating visual aid for PLATE-E1-04 (Rebound Hammer) over inactive lower-left sidebar -->
+            <div class="wxpc-rebound-aid" id="s2e1-rebound-aid" data-layout-allow-overlap="true">
+              <img src="assets/images/s2_v7/e1_plate_rebound_hammer.jpg" alt="便携混凝土回弹仪微距" />
+              <div class="wxpc-rebound-cap">
+                <div class="wxpc-rebound-title">便携混凝土回弹仪</div>
+                <div class="wxpc-rebound-sub">土木器材室常用无损测强工具 · 直接压抵连廊侧墙读数</div>
+              </div>
+            </div>
+
+            <div class="wxpc-main">
+              <div class="wxpc-topbar">
+                <span>苏晚（2026 · 建筑学院研二）</span>
+                <div class="win-controls" style="color:#52525b;"><span>—</span><span>□</span><span>×</span></div>
+              </div>
+              <div class="wxpc-thread-vp" id="s2e1-wxpc-vp" data-layout-allow-overflow="true">
+                <!-- Pre-existing 13:30 reunion photo + 14:40 check-in -->
+                <div class="wx-date-pill" style="font-size:14.5px;">今天 13:30</div>
+                <div class="wxpc-row them" style="display:flex;opacity:1;">
+                  <div class="wxpc-photo-box">
+                    <div style="width:100%;height:192px;background:url('assets/images/s2_v7/e1_seq03_f3_lemonade_book.jpg') center/cover no-repeat;" aria-label="图书馆木桌柠檬水与暗红书及白胶布蓝黑钢笔合照"></div>
+                    <div class="wxpc-photo-cap">老图书馆木桌 · 第 88 页、柠檬水与缠白胶布钢笔</div>
                   </div>
                 </div>
-                <div class="im-chat-composer">
-                  <span>发消息到「519 交付攻坚群」…</span>
-                  <span style="font-family:var(--font-mono);font-size:14px;color:#64748b;">Enter 发送</span>
+                <div class="wx-date-pill" style="font-size:14.5px;">14:40</div>
+                <div class="wxpc-row them" style="display:flex;opacity:1;">
+                  <div class="wxpc-bubble">我进林老师办公室啦，等我好消息！</div>
+                </div>
+
+                <!-- 16:21 Avoidance Approved + Merged Forward Card -->
+                <div class="wx-date-pill" id="s2e1-wxpc-t1621" style="font-size:14.5px;">16:21</div>
+                <div class="wxpc-row them" id="s2e1-wxpc-g1">
+                  <div class="wxpc-bubble">搞定啦！林老师核完股权当场报院办批了回避，刚在课题组群里发话换人代签了，你点开看——</div>
+                </div>
+                <div class="wxpc-row them" id="s2e1-wxpc-fwdcard">
+                  <div class="wxpc-fwd-card" id="s2e1-wxpc-fwd-btn">
+                    <div class="wxpc-fwd-body">
+                      <div class="wxpc-fwd-title">林怀远课题组·地下空间组(6) 的聊天记录</div>
+                      <div class="wxpc-fwd-preview">陈宇：[文件] 5.19(周二)17:00_市一院北侧连廊质保期满留样销毁会签表.pdf<br/>林怀远：@所有人 《评审利益冲突回避说明》已签字报院办备案，改由隔壁组王建民老师代签。</div>
+                    </div>
+                    <div class="wxpc-fwd-foot" style="color:#475569;">聊天记录 · 共 5 条消息 · 点击查看</div>
+                  </div>
+                </div>
+
+                <!-- Act 4 (16:54 - 16:55): Chilling Rebound Hammer Realization -->
+                <div class="wx-date-pill" id="s2e1-wxpc-t1654" style="font-size:14.5px;">16:54</div>
+                <div class="wxpc-row them" id="s2e1-wxpc-m1">
+                  <div class="wxpc-bubble">周砚，我刚帮林老师交完院办回执出来，在走廊上越想越觉得脊背发凉。</div>
+                </div>
+                <div class="wxpc-row them" id="s2e1-wxpc-v1">
+                  <div class="wxpc-voice-card">
+                    <div class="wxpc-voice-hdr">
+                      <span>🎙 苏晚（2026 高清原声）· 0:08</span>
+                      <svg id="s2e1-vw4" width="128" height="24" viewBox="0 0 128 24">
+                        <rect x="4" y="9.5" width="4" height="5" rx="2" fill="#86efac" /><rect x="14" y="9.5" width="4" height="5" rx="2" fill="#86efac" /><rect x="24" y="9.5" width="4" height="5" rx="2" fill="#4ade80" /><rect x="34" y="9.5" width="4" height="5" rx="2" fill="#4ade80" /><rect x="44" y="9.5" width="4" height="5" rx="2" fill="#22c55e" /><rect x="54" y="9.5" width="4" height="5" rx="2" fill="#22c55e" /><rect x="64" y="9.5" width="4" height="5" rx="2" fill="#22c55e" /><rect x="74" y="9.5" width="4" height="5" rx="2" fill="#22c55e" /><rect x="84" y="9.5" width="4" height="5" rx="2" fill="#4ade80" /><rect x="94" y="9.5" width="4" height="5" rx="2" fill="#4ade80" /><rect x="104" y="9.5" width="4" height="5" rx="2" fill="#86efac" /><rect x="114" y="9.5" width="4" height="5" rx="2" fill="#86efac" />
+                      </svg>
+                    </div>
+                    <div class="wxpc-voice-txt">「如果众诚岩土只是财务行贿爆雷，纪检直接查合同账本就够了，三年后干嘛非要去翻一张『工程留样销毁单』？」</div>
+                  </div>
+                </div>
+                <div class="wxpc-row them" id="s2e1-wxpc-m3">
+                  <div class="wxpc-bubble">只有地下工程实体在三年后真的塌了、出了大事，才会倒查当年是谁签字把原始留样销毁的！</div>
+                </div>
+                <div class="wxpc-row them" id="s2e1-wxpc-m4">
+                  <div class="wxpc-bubble" id="s2e1-wxpc-m4-bub">我们一纸回避躲开了，后天换王老师去签字毁样，万一医院底下真有隐患怎么办？我够不着质检站的门，但<strong style="color:#9a3412;">隔壁土木系老周工跟我们组熟，他柜子里有台便携回弹仪</strong>——今晚你陪我借出来，去连廊墙上悄悄测几个点好不好？</div>
+                </div>
+              </div>
+
+              <!-- WeChat Merged-Forward Independent Sub-Window -->
+              <div class="wxpc-fwd-modal-wrap" id="s2e1-wx-fwd-wrap" data-layout-allow-overlap="true">
+                <div class="wxpc-fwd-modal" id="s2e1-wx-fwd-modal">
+                  <div class="wxpc-fwd-modal-hdr">
+                    <span>💬 林怀远课题组·地下空间组(6) 的聊天记录</span>
+                    <span id="s2e1-wx-fwd-close" style="font-size:22px;color:#64748b;padding:2px 8px;">×</span>
+                  </div>
+                  <div class="wxpc-fwd-modal-list">
+                    <div class="wxpc-fwd-item" id="s2e1-fwd-1">
+                      <div class="wxpc-fwd-meta"><span>陈宇</span><span>16:16</span></div>
+                      <div class="wxpc-fwd-msg" style="font-family:var(--font-mono);font-size:18px;color:#0f172a;background:#f1f5f9;padding:8px 12px;border-radius:7px;">📄 [文件] 5.19(周二)17:00_市一院北侧连廊质保期满留样销毁会签表.pdf</div>
+                    </div>
+                    <div class="wxpc-fwd-item" id="s2e1-fwd-2">
+                      <div class="wxpc-fwd-meta"><span>陈宇</span><span>16:16</span></div>
+                      <div class="wxpc-fwd-msg">@林怀远 @苏晚 林老师、师妹，市质检站刚把后天下午五点清库销毁的会签表发过来了，还是咱们组去签吗？</div>
+                    </div>
+                    <div class="wxpc-fwd-item hl" id="s2e1-fwd-3">
+                      <div class="wxpc-fwd-meta"><span style="color:#166534;">林怀远</span><span>16:18</span></div>
+                      <div class="wxpc-fwd-msg">@所有人 刚与院办核实，连廊分包商众诚岩土系本院宏源奖学金捐赠方全资子公司，我与苏晚均应依规主动避嫌。</div>
+                    </div>
+                    <div class="wxpc-fwd-item hl" id="s2e1-fwd-4">
+                      <div class="wxpc-fwd-meta"><span style="color:#166534;">林怀远</span><span>16:19</span></div>
+                      <div class="wxpc-fwd-msg"><strong>《评审利益冲突回避说明》已签字报院办备案，后天 19 号的连廊留样核销改由隔壁组王建民老师代签。</strong>@苏晚 这单你不用跟了。</div>
+                    </div>
+                    <div class="wxpc-fwd-item" id="s2e1-fwd-5">
+                      <div class="wxpc-fwd-meta"><span>小赵</span><span>16:20</span></div>
+                      <div class="wxpc-fwd-msg">收到！师姐逃过一趟跑市质检站冷库的苦差事哈哈</div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="phone-mode-tag" id="s2e1-mode-tag">📱 2029 旧手机 · +1095d 紧急求救</div>
+          <div class="phone-mode-tag" id="s2e1-mode-tag" style="z-index:34;">📱 2029 旧手机 · +1095d 逆向接通</div>
 
-          <!-- LEFT RIG A: 2029 CRACKED OLD PHONE -->
-          <div class="phone-rig" id="s2e1-phone-old">
+          <!-- ============== LEFT RIG: 2029 CRACKED OLD PHONE (#9014 · +1095d) ============== -->
+          <div class="phone-rig" id="s2e1-phone-old" style="z-index:32;">
             <div class="phone-chassis">
               <div class="phone-btn-vol"></div><div class="phone-btn-pwr"></div>
               <div class="phone-oled">
                 <div class="phone-status-bar">
-                  <span id="s2e1-old-clock">23:41</span>
+                  <span id="s2e1-old-clock">23:11</span>
                   <div class="phone-punch-hole"></div>
                   <span>无服务 · Wi-Fi · 26%</span>
                 </div>
@@ -274,55 +665,115 @@
                   <path d="M430 105 L368 158 L392 214 L322 288" stroke="rgba(255,255,255,0.22)" stroke-width="1.35" />
                   <path d="M368 158 L314 148" stroke="rgba(255,255,255,0.14)" stroke-width="0.9" />
                 </svg>
+                <!-- Subtle 0.5s Loop-4 frame-drop edge snow glitch at 23:25 -->
+                <div class="phone-edge-snow" id="s2e1-phone-snow"></div>
+
                 <div id="s2e1-echo-app">
                   <div class="echo-topbar">
-                    <div class="echo-peer-name">已匹配：#9014 (+1095 天)</div>
-                    <div class="echo-peer-sub">2029 年 5 月 16 日 · 信号稳定</div>
+                    <div class="echo-peer-name">已匹配：#9014 (苏晚 · 2029)</div>
+                    <div class="echo-peer-sub" id="s2e1-peer-sub">2029 年 5 月 16 日 · 逆向握手 +1095d</div>
                     <div class="echo-badge">+1095d</div>
                   </div>
-                  <div class="echo-chat-body" id="s2e1-echo-vp" data-layout-allow-overflow="true">
+                  <div class="echo-chat-body" id="s2e1-echo-vp" data-layout-allow-overflow="true" data-layout-allow-occlusion="true">
                     <div class="echo-chat-scroll" data-layout-allow-occlusion="true">
-                      <div class="chat-date-pill">— 2029 年 5 月 16 日 (+1095 天) —</div>
-                      <div class="msg-row them" id="s2e1-em0">
-                        <div class="msg-bubble">2029 年出大事了——只有 2026 年能拦住它。立刻解开我刚传过去的 ARCHIVE_2029_URGENT.7z！</div>
-                        <div class="msg-time">23:41</div>
+                      <!-- S1E4 23:10 - 23:11 EXACT SEAMLESS CONTINUATION (3 initial texts + 1 file card) -->
+                      <div class="chat-date-pill" style="color:#fbbf24;border-color:rgba(251,191,36,0.35);" data-layout-allow-occlusion="true">── 新接入：2029年5月16日 (+1095 天) ──</div>
+                      <div class="msg-row them" style="display:flex;opacity:1;" data-layout-allow-occlusion="true">
+                        <div class="msg-bubble" data-layout-allow-occlusion="true">周砚，是我，苏晚。准确地说，是三年后——<strong>2029 年的我</strong>。</div>
+                        <div class="msg-time" data-layout-allow-occlusion="true">23:10 · +1095 DAYS</div>
                       </div>
-                      <div class="msg-row them" id="s2e1-em1">
-                        <div class="msg-bubble echo-voice-bubble">
-                          <div class="echo-voice-hdr"><span>🎙 2029 跨时空语音 · 0:17</span><svg id="s2e1-vw1" width="96" height="24" viewBox="0 0 96 24"><rect x="2" y="9.5" width="4" height="5" rx="2" fill="#7dd3fc" /><rect x="10" y="9.5" width="4" height="5" rx="2" fill="#7dd3fc" /><rect x="18" y="9.5" width="4" height="5" rx="2" fill="#7dd3fc" /><rect x="26" y="9.5" width="4" height="5" rx="2" fill="#38bdf8" /><rect x="34" y="9.5" width="4" height="5" rx="2" fill="#38bdf8" /><rect x="42" y="9.5" width="4" height="5" rx="2" fill="#38bdf8" /><rect x="50" y="9.5" width="4" height="5" rx="2" fill="#38bdf8" /><rect x="58" y="9.5" width="4" height="5" rx="2" fill="#7dd3fc" /><rect x="66" y="9.5" width="4" height="5" rx="2" fill="#7dd3fc" /><rect x="74" y="9.5" width="4" height="5" rx="2" fill="#7dd3fc" /><rect x="82" y="9.5" width="4" height="5" rx="2" fill="#7dd3fc" /></svg></div>
-                          <div>「周砚，是我，2029年的苏晚。你别慌，三年后的你我都平安，但2029年5月19日南区算力中心出了大事。暴雨夜电网波动，你们在2026年烧死进只读安全芯片的硬断电阈值误触发全站死锁，导致全市三家三甲医院急救算力中断了整整47分钟。」</div>
+                      <div class="msg-row them" style="display:flex;opacity:1;" data-layout-allow-occlusion="true">
+                        <div class="msg-bubble" data-layout-allow-occlusion="true">2026 年的你，刚在旧手机上救完 2023 年的我，对吧？别挂断——立刻把我传过去的加密压缩包在电脑上解开。</div>
+                        <div class="msg-time" data-layout-allow-occlusion="true">23:10</div>
+                      </div>
+                      <div class="msg-row them" style="display:flex;opacity:1;" data-layout-allow-occlusion="true">
+                        <div class="msg-bubble" data-layout-allow-occlusion="true">2029 年出大事了。这一次，换我从三年后向你求救——只有 2026 年能拦住它。</div>
+                        <div class="msg-time" data-layout-allow-occlusion="true">23:11</div>
+                      </div>
+                      <div class="msg-row them" style="display:flex;opacity:1;" data-layout-allow-occlusion="true">
+                        <div class="ep4-file-bubble" data-layout-allow-occlusion="true">
+                          <div style="font-family:var(--font-mono);font-size:15.5px;font-weight:700;color:#fed7aa;" data-layout-allow-occlusion="true">📦 ARCHIVE_2029_URGENT.7z</div>
+                          <div style="font-family:var(--font-mono);font-size:13.5px;color:#e2e8f0;" data-layout-allow-occlusion="true">48.2 MB · 传输完整率 100% · 来信 #9014</div>
                         </div>
-                        <div class="msg-time">23:41</div>
+                        <div class="msg-time" style="color:#cbd5e1;" data-layout-allow-occlusion="true">23:11</div>
                       </div>
-                      <div class="msg-row them" id="s2e1-em2">
-                        <div class="msg-bubble echo-voice-bubble">
-                          <div class="echo-voice-hdr"><span>🎙 2029 跨时空语音 · 0:18</span><svg id="s2e1-vw2" width="96" height="24" viewBox="0 0 96 24"><rect x="2" y="9.5" width="4" height="5" rx="2" fill="#7dd3fc" /><rect x="10" y="9.5" width="4" height="5" rx="2" fill="#7dd3fc" /><rect x="18" y="9.5" width="4" height="5" rx="2" fill="#7dd3fc" /><rect x="26" y="9.5" width="4" height="5" rx="2" fill="#38bdf8" /><rect x="34" y="9.5" width="4" height="5" rx="2" fill="#38bdf8" /><rect x="42" y="9.5" width="4" height="5" rx="2" fill="#38bdf8" /><rect x="50" y="9.5" width="4" height="5" rx="2" fill="#38bdf8" /><rect x="58" y="9.5" width="4" height="5" rx="2" fill="#7dd3fc" /><rect x="66" y="9.5" width="4" height="5" rx="2" fill="#7dd3fc" /><rect x="74" y="9.5" width="4" height="5" rx="2" fill="#7dd3fc" /><rect x="82" y="9.5" width="4" height="5" rx="2" fill="#7dd3fc" /></svg></div>
-                          <div>「那颗安全保护芯片明天下午五点半出厂时采用一次性物理熔丝烧录，熔丝一烧断就是十年只读死芯片，2029年谁都改不动。只有2026年赶在烧录锁死前换上平滑限流补丁，才能拦住这场停电。应急包我已经传过去了，记得找今年的我一起核对下地下室排风余量。」</div>
+
+                      <!-- Act 1 Interactive Exchange -->
+                      <div class="msg-row me" id="s2e1-em-u1" data-layout-allow-occlusion="true">
+                        <div class="msg-bubble" data-layout-allow-occlusion="true">包收到了，要密码！2029 年到底出什么事了？</div>
+                        <div class="msg-time" data-layout-allow-occlusion="true">23:11</div>
+                      </div>
+
+                      <!-- #9014 Interactive Text #1 (23:12) -->
+                      <div class="msg-row them" id="s2e1-em-t1" data-layout-allow-occlusion="true">
+                        <div class="msg-bubble" data-layout-allow-occlusion="true">密码就是我在第 88 页留给你的那个 11 位手机号。</div>
+                        <div class="msg-time" data-layout-allow-occlusion="true">23:12</div>
+                      </div>
+                      <!-- #9014 Voice #1 (s2e1_v01 · 5.68s) -->
+                      <div class="msg-row them" id="s2e1-em-v1" data-layout-allow-occlusion="true">
+                        <div class="msg-bubble echo-voice-bubble" data-layout-allow-occlusion="true">
+                          <div class="echo-voice-hdr"><span>🎙 2029 跨时空语音 · 0:06</span><svg id="s2e1-vw1" width="96" height="24" viewBox="0 0 96 24"><rect x="2" y="9.5" width="4" height="5" rx="2" fill="#7dd3fc" /><rect x="10" y="9.5" width="4" height="5" rx="2" fill="#7dd3fc" /><rect x="18" y="9.5" width="4" height="5" rx="2" fill="#7dd3fc" /><rect x="26" y="9.5" width="4" height="5" rx="2" fill="#38bdf8" /><rect x="34" y="9.5" width="4" height="5" rx="2" fill="#38bdf8" /><rect x="42" y="9.5" width="4" height="5" rx="2" fill="#38bdf8" /><rect x="50" y="9.5" width="4" height="5" rx="2" fill="#38bdf8" /><rect x="58" y="9.5" width="4" height="5" rx="2" fill="#7dd3fc" /><rect x="66" y="9.5" width="4" height="5" rx="2" fill="#7dd3fc" /><rect x="74" y="9.5" width="4" height="5" rx="2" fill="#7dd3fc" /><rect x="82" y="9.5" width="4" height="5" rx="2" fill="#7dd3fc" /></svg></div>
+                          <div>「先在电脑上解开看第一份文件，周砚，我们只剩不到三天时间。」</div>
                         </div>
-                        <div class="msg-time">23:42</div>
+                        <div class="msg-time" data-layout-allow-occlusion="true">23:12</div>
                       </div>
-                      <div class="msg-row them" id="s2e1-em3">
-                        <div class="msg-bubble echo-voice-bubble">
-                          <div class="echo-voice-hdr"><span>🎙 2029 跨时空语音 · 0:11</span><svg id="s2e1-vw5" width="96" height="24" viewBox="0 0 96 24"><rect x="2" y="9.5" width="4" height="5" rx="2" fill="#7dd3fc" /><rect x="10" y="9.5" width="4" height="5" rx="2" fill="#7dd3fc" /><rect x="18" y="9.5" width="4" height="5" rx="2" fill="#7dd3fc" /><rect x="26" y="9.5" width="4" height="5" rx="2" fill="#38bdf8" /><rect x="34" y="9.5" width="4" height="5" rx="2" fill="#38bdf8" /><rect x="42" y="9.5" width="4" height="5" rx="2" fill="#38bdf8" /><rect x="50" y="9.5" width="4" height="5" rx="2" fill="#38bdf8" /><rect x="58" y="9.5" width="4" height="5" rx="2" fill="#7dd3fc" /><rect x="66" y="9.5" width="4" height="5" rx="2" fill="#7dd3fc" /><rect x="74" y="9.5" width="4" height="5" rx="2" fill="#7dd3fc" /><rect x="82" y="9.5" width="4" height="5" rx="2" fill="#7dd3fc" /></svg></div>
-                          <div>「理解，换作2026年的我肯定也要先核实真伪。我刚查了今晚这场球赛的赛果记录，两分钟后，92分18秒主队会以2比1绝杀，就当给今年的我定个心吧。」</div>
+
+                      <!-- #9014 Interactive Text #2 (23:14) -->
+                      <div class="msg-row them" id="s2e1-em-t2" data-layout-allow-occlusion="true">
+                        <div class="msg-bubble" data-layout-allow-occlusion="true">2029 年众诚岩土的旧账爆雷了，他们把脏水泼到后天——2026 年 5 月 19 号下午五点那张质保清库签字单上，今天下午林老师已经被带走协查了。</div>
+                        <div class="msg-time" data-layout-allow-occlusion="true">23:14</div>
+                      </div>
+                      <!-- #9014 Voice #2 (s2e1_v02 · 7.51s) -->
+                      <div class="msg-row them" id="s2e1-em-v2" data-layout-allow-occlusion="true">
+                        <div class="msg-bubble echo-voice-bubble" data-layout-allow-occlusion="true">
+                          <div class="echo-voice-hdr"><span>🎙 2029 跨时空语音 · 0:08</span><svg id="s2e1-vw2" width="96" height="24" viewBox="0 0 96 24"><rect x="2" y="9.5" width="4" height="5" rx="2" fill="#7dd3fc" /><rect x="10" y="9.5" width="4" height="5" rx="2" fill="#7dd3fc" /><rect x="18" y="9.5" width="4" height="5" rx="2" fill="#7dd3fc" /><rect x="26" y="9.5" width="4" height="5" rx="2" fill="#38bdf8" /><rect x="34" y="9.5" width="4" height="5" rx="2" fill="#38bdf8" /><rect x="42" y="9.5" width="4" height="5" rx="2" fill="#38bdf8" /><rect x="50" y="9.5" width="4" height="5" rx="2" fill="#38bdf8" /><rect x="58" y="9.5" width="4" height="5" rx="2" fill="#7dd3fc" /><rect x="66" y="9.5" width="4" height="5" rx="2" fill="#7dd3fc" /><rect x="74" y="9.5" width="4" height="5" rx="2" fill="#7dd3fc" /><rect x="82" y="9.5" width="4" height="5" rx="2" fill="#7dd3fc" /></svg></div>
+                          <div>「三年后这张单子早进了终身追责铁档，谁也改不掉；只有在 19 号签字前把我和林老师摘出来，才能拦住它。」</div>
                         </div>
-                        <div class="msg-time">23:46</div>
+                        <div class="msg-time" data-layout-allow-occlusion="true">23:14</div>
                       </div>
-                      <div class="chat-date-pill" id="s2e1-em-day2">— 次日 · 2026 年 5 月 17 日 09:40 —</div>
-                      <div class="msg-row them" id="s2e1-em4">
-                        <div class="msg-bubble echo-voice-bubble">
-                          <div class="echo-voice-hdr"><span>🎙 2029 跨时空语音 · 0:23</span><svg id="s2e1-vw7" width="96" height="24" viewBox="0 0 96 24"><rect x="2" y="9.5" width="4" height="5" rx="2" fill="#7dd3fc" /><rect x="10" y="9.5" width="4" height="5" rx="2" fill="#7dd3fc" /><rect x="18" y="9.5" width="4" height="5" rx="2" fill="#7dd3fc" /><rect x="26" y="9.5" width="4" height="5" rx="2" fill="#38bdf8" /><rect x="34" y="9.5" width="4" height="5" rx="2" fill="#38bdf8" /><rect x="42" y="9.5" width="4" height="5" rx="2" fill="#38bdf8" /><rect x="50" y="9.5" width="4" height="5" rx="2" fill="#38bdf8" /><rect x="58" y="9.5" width="4" height="5" rx="2" fill="#7dd3fc" /><rect x="66" y="9.5" width="4" height="5" rx="2" fill="#7dd3fc" /><rect x="74" y="9.5" width="4" height="5" rx="2" fill="#7dd3fc" /><rect x="82" y="9.5" width="4" height="5" rx="2" fill="#7dd3fc" /></svg></div>
-                          <div>「早上好周砚，今天上午你不是要做代码评审嘛。先查一下重试循环第142行，高并发循环里直接调了定时等待，平时单测全绿，一上十万并发压测堆内存12秒就能涨爆。改成复用定时器，正好把评审稳稳拿下。对了，包里我还附了份地下室防潮开关升级建议，你评审时顺手一起归档吧。」</div>
+
+                      <!-- #9014 Interactive Text #3 (23:16) -->
+                      <div class="msg-row them" id="s2e1-em-t3" data-layout-allow-occlusion="true">
+                        <div class="msg-bubble" data-layout-allow-occlusion="true">审计咬死林老师课题组拿过关联企业资助却没回避才签字放行。我这边内网权限停了查不到全称——周砚，你让 Claude 穿透一下众诚岩土背后的建工集团，核实 2026 年 3 月那笔基金会捐赠名单！</div>
+                        <div class="msg-time" data-layout-allow-occlusion="true">23:16</div>
+                      </div>
+
+                      <!-- Zhou Yan Report Back (23:22) -->
+                      <div class="msg-row me" id="s2e1-em-u2" data-layout-allow-occlusion="true">
+                        <div class="msg-bubble" data-layout-allow-occlusion="true">全对上了！众诚母公司就是三月给建筑学院捐奖学金的宏源建工，林教授是评委、获奖名单里真有你！那只要明天联系上你和林教授，赶在 19 号前按利益冲突递交回避申请不签字，不就彻底破局了？</div>
+                        <div class="msg-time" data-layout-allow-occlusion="true">23:22</div>
+                      </div>
+
+                      <!-- #9014 Voice #3 (s2e1_v03 · 6.55s) -->
+                      <div class="msg-row them" id="s2e1-em-v3" data-layout-allow-occlusion="true">
+                        <div class="msg-bubble echo-voice-bubble" data-layout-allow-occlusion="true">
+                          <div class="echo-voice-hdr"><span>🎙 2029 跨时空语音 · 0:07</span><svg id="s2e1-vw3" width="96" height="24" viewBox="0 0 96 24"><rect x="2" y="9.5" width="4" height="5" rx="2" fill="#7dd3fc" /><rect x="10" y="9.5" width="4" height="5" rx="2" fill="#7dd3fc" /><rect x="18" y="9.5" width="4" height="5" rx="2" fill="#7dd3fc" /><rect x="26" y="9.5" width="4" height="5" rx="2" fill="#38bdf8" /><rect x="34" y="9.5" width="4" height="5" rx="2" fill="#38bdf8" /><rect x="42" y="9.5" width="4" height="5" rx="2" fill="#38bdf8" /><rect x="50" y="9.5" width="4" height="5" rx="2" fill="#38bdf8" /><rect x="58" y="9.5" width="4" height="5" rx="2" fill="#7dd3fc" /><rect x="66" y="9.5" width="4" height="5" rx="2" fill="#7dd3fc" /><rect x="74" y="9.5" width="4" height="5" rx="2" fill="#7dd3fc" /><rect x="82" y="9.5" width="4" height="5" rx="2" fill="#7dd3fc" /></svg></div>
+                          <div>「对！只要 19 号那张单子上没有林老师和我的名字，2029 这场无妄之灾就彻底断根了。」</div>
                         </div>
-                        <div class="msg-time">09:40</div>
+                        <div class="msg-time" data-layout-allow-occlusion="true">23:22</div>
                       </div>
-                      <div class="msg-row me" id="s2e1-em5">
-                        <div class="msg-bubble">太及时了！刚修完十万级压测堆内存从 4.2GB 降到了 18MB，防潮开关升级建议也顺手归档进企联评审群了。下午核完排风表就送芯片烧录。</div>
-                        <div class="msg-time">10:12</div>
+
+                      <!-- #9014 Interactive Text #4 (23:25 · CRITICAL 17h30m ANCHOR!) -->
+                      <div class="msg-row them" id="s2e1-em-t4" data-layout-allow-occlusion="true">
+                        <div class="msg-bubble" id="s2e1-em-t4-bub" data-layout-allow-occlusion="true">对了周砚，明天见到 24 岁的我，一定替我按住她那股较真脾气——递完回避单就离那个标段远远的，<strong style="color:#fde68a;">千万别让她一时兴起去借土木系老周工柜子里那台便携回弹仪</strong>去连廊墙上私测。</div>
+                        <div class="msg-time" data-layout-allow-occlusion="true">23:25</div>
                       </div>
-                      <div class="msg-row them" id="s2e1-em6">
-                        <div class="msg-bubble">太好了，省得你今天通宵排查。下午跟 2026 的我核完排风表，务必赶在五点半前把平滑限流烧死进芯片。</div>
-                        <div class="msg-time">10:13</div>
+                      <!-- #9014 Interactive Text #5 (23:25 续) -->
+                      <div class="msg-row them" id="s2e1-em-t5" data-layout-allow-occlusion="true">
+                        <div class="msg-bubble" data-layout-allow-occlusion="true">那条连廊本身压根没病，纯属企业账目烂账拔出萝卜带出泥；真去设备室留下借用登记，回头审计反而咬死你们早知情才去暗查，听见没？</div>
+                        <div class="msg-time" data-layout-allow-occlusion="true">23:25</div>
+                      </div>
+
+                      <!-- Zhou Yan Final Reply (23:26) -->
+                      <div class="msg-row me" id="s2e1-em-u3" data-layout-allow-occlusion="true">
+                        <div class="msg-bubble" data-layout-allow-occlusion="true">记死了，绝不让她乱碰。明天一早我就打 88 页那个号码找她。</div>
+                        <div class="msg-time" data-layout-allow-occlusion="true">23:26</div>
+                      </div>
+
+                      <!-- Live Typing Indicator Row -->
+                      <div class="echo-typing-row" id="s2e1-typing-row">
+                        <span>对方正在输入</span>
+                        <span class="echo-typing-dots"><span></span><span></span><span></span></span>
                       </div>
                     </div>
                   </div>
@@ -330,8 +781,8 @@
                     <div class="echo-input-box"><span id="s2e1-e-ph" style="color:#94a3b8;">发消息给 2029…</span><span id="s2e1-e-typed"></span><span class="caret" id="s2e1-e-caret"></span></div>
                     <div class="echo-send-btn" id="s2e1-e-send">发送</div>
                     <div class="sogou-ime-v4" id="s2e1-e-sogou" data-layout-allow-overlap="true" style="bottom:64px;left:12px;">
-                      <div class="sogou-pinyin" id="s2e1-e-py">t</div>
-                      <div class="sogou-cands" id="s2e1-e-cands"><span class="sel">1.太</span></div>
+                      <div class="sogou-pinyin" id="s2e1-e-py">b</div>
+                      <div class="sogou-cands" id="s2e1-e-cands"><span class="sel">1.包</span></div>
                     </div>
                   </div>
                 </div>
@@ -339,184 +790,198 @@
             </div>
           </div>
 
-          <!-- LEFT RIG B: 2026 REALITY PHONE -->
-          <div class="phone-rig-2026" id="s2e1-phone-2026">
-            <div class="phone-chassis-2026">
-              <div class="phone-btn-vol"></div><div class="phone-btn-pwr"></div>
-              <div class="phone-oled-wx">
-                <div class="wx-status-bar">
-                  <span id="s2e1-wx-clock">23:44</span>
-                  <div class="phone-punch-hole"></div>
-                  <span>5G · Wi-Fi · 94%</span>
-                </div>
-                <div class="wx-push-toast" id="s2e1-push-goal" data-layout-allow-overlap="true">
-                  <div class="wx-push-hdr"><span>⚽ 体育快讯 · 刚刚</span><span>23:48:18</span></div>
-                  <div class="wx-push-body">补时 92 分 18 秒绝杀！南安城联 2:1 绝杀海港竞技！</div>
-                </div>
-                <div id="s2e1-wx-pane" style="display:flex;flex-direction:column;flex:1;min-height:0;">
-                  <div class="wx-active-call-pill" id="s2e1-wx-call-pill" style="display:none;">
-                    <div class="wx-active-call-left"><span class="wx-call-dot"></span><span>正在与 苏晚 通话中</span></div>
-                    <span id="s2e1-wx-pill-timer">00:22</span>
-                  </div>
-                  <div class="wx-topbar">
-                    <div class="wx-peer-wrap">
-                      <span class="wx-peer-name">苏晚（2026 · 现实）</span>
-                      <span class="wx-peer-sub">138-0517-7942 · 建筑系研一</span>
-                    </div>
-                    <span class="wx-badge-live">现实连线</span>
-                  </div>
-                  <div class="wx-chat-body" id="s2e1-wx-vp" data-layout-allow-overflow="true">
-                    <div class="wx-chat-scroll" data-layout-allow-occlusion="true">
-                      <div class="wx-date-pill">2026 年 5 月 16 日 · 23:45</div>
-                      <div class="wx-row me" id="s2e1-wx-photo">
-                        <div class="wx-photo-card" id="s2e1-wx-photo-card" style="position:relative;">
-                          <img src="assets/images/book_blank_p88.png" alt="第一季原版第 88 页空白页" />
-                          <svg viewBox="0 0 380 280" fill="none" style="position:absolute;left:53%;top:22%;width:33%;height:50%;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(15,37,77,0.18));">
-                <path d="M125 148 C108 136, 104 98, 128 82 L123 48 L152 67 C165 62, 188 62, 200 67 L228 48 L223 82 C248 98, 244 136, 226 148 C215 168, 136 168, 125 148 Z" stroke="#26406b" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
-                <circle cx="155" cy="108" r="4.8" fill="#26406b" />
-                <circle cx="196" cy="108" r="4.8" fill="#26406b" />
-                <path d="M168 122 Q175 130 182 122" stroke="#26406b" stroke-width="3.0" stroke-linecap="round" />
-                <text x="62" y="218" fill="#26406b" font-size="25" font-weight="600" font-family="NotoSerifSC, serif">2023.5.17 你好，未来</text>
-              </svg>
-                          <div class="wx-photo-cap">周砚桌面实拍 · 第 88 页蓝黑猫头</div>
-                        </div>
-                        <div class="wx-time">23:45</div>
-                      </div>
-                      <div class="wx-date-pill" id="s2e1-wx-day2">2026 年 5 月 17 日 · 10:15</div>
-                      <div class="wx-row me" id="s2e1-wx-m1">
-                        <div class="wx-bubble">刚被三年后的你顺手救了一次高并发代码评审！下午两点建筑系实验室门口见，咱俩当面核对排风实测表。</div>
-                        <div class="wx-time">10:15</div>
-                      </div>
-                      <div class="wx-row them" id="s2e1-wx-m2">
-                        <div class="wx-bubble">哇太稳了！林教授刚在 B3 排风实测表上签完字，下午两点实验室门口见，咱俩一定赶五点半前把芯片送去烧录！</div>
-                        <div class="wx-time">10:16</div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="wx-input-bar">
-                    <div class="wx-input-box"><span id="s2e1-wx-ph" style="color:#52525b;">发消息给苏晚…</span><span id="s2e1-wx-typed"></span><span class="caret" id="s2e1-wx-caret"></span></div>
-                    <div class="wx-send-btn" id="s2e1-wx-send">发送</div>
-                    <div class="sogou-ime-v4" id="s2e1-wx-sogou" data-layout-allow-overlap="true" style="bottom:64px;left:12px;">
-                      <div class="sogou-pinyin" id="s2e1-wx-py">g</div>
-                      <div class="sogou-cands" id="s2e1-wx-cands"><span class="sel">1.刚</span></div>
-                    </div>
-                  </div>
-                </div>
+          <!-- DRAG ATTACHMENT GHOST CHIP -->
+          <div class="drag-ghost-chip" id="s2e1-drag-ghost">📎 听证通知书 + 审计底稿.pdf (2)</div>
 
-                <!-- VoLTE Call Screen -->
-                <div class="call-screen-overlay" id="s2e1-call-screen">
-                  <div class="call-top-meta">
-                    <div class="call-avatar-ring">晚</div>
-                    <div class="call-peer-name">苏晚</div>
-                    <div class="call-peer-num">138-0517-7942 · 2026 高清语音</div>
-                    <div class="call-status-timer" id="s2e1-call-timer">正在呼叫…</div>
-                  </div>
-                  <div class="call-wave-wrap"><svg id="s2e1-call-wave" width="268" height="48" viewBox="0 0 268 48"><rect x="6" y="21" width="5" height="6" rx="2.5" fill="#86efac" /><rect x="17" y="21" width="5" height="6" rx="2.5" fill="#86efac" /><rect x="28" y="21" width="5" height="6" rx="2.5" fill="#86efac" /><rect x="39" y="21" width="5" height="6" rx="2.5" fill="#86efac" /><rect x="50" y="21" width="5" height="6" rx="2.5" fill="#86efac" /><rect x="61" y="21" width="5" height="6" rx="2.5" fill="#4ade80" /><rect x="72" y="21" width="5" height="6" rx="2.5" fill="#4ade80" /><rect x="83" y="21" width="5" height="6" rx="2.5" fill="#4ade80" /><rect x="94" y="21" width="5" height="6" rx="2.5" fill="#4ade80" /><rect x="105" y="21" width="5" height="6" rx="2.5" fill="#22c55e" /><rect x="116" y="21" width="5" height="6" rx="2.5" fill="#22c55e" /><rect x="127" y="21" width="5" height="6" rx="2.5" fill="#22c55e" /><rect x="138" y="21" width="5" height="6" rx="2.5" fill="#22c55e" /><rect x="149" y="21" width="5" height="6" rx="2.5" fill="#22c55e" /><rect x="160" y="21" width="5" height="6" rx="2.5" fill="#4ade80" /><rect x="171" y="21" width="5" height="6" rx="2.5" fill="#4ade80" /><rect x="182" y="21" width="5" height="6" rx="2.5" fill="#4ade80" /><rect x="193" y="21" width="5" height="6" rx="2.5" fill="#4ade80" /><rect x="204" y="21" width="5" height="6" rx="2.5" fill="#86efac" /><rect x="215" y="21" width="5" height="6" rx="2.5" fill="#86efac" /><rect x="226" y="21" width="5" height="6" rx="2.5" fill="#86efac" /><rect x="237" y="21" width="5" height="6" rx="2.5" fill="#86efac" /><rect x="248" y="21" width="5" height="6" rx="2.5" fill="#86efac" /><rect x="259" y="21" width="5" height="6" rx="2.5" fill="#86efac" /></svg></div>
-                  <div class="call-transcript-box">
-                    <div class="call-caption-suwan" id="s2e1-call-suwan-box">
-                      <div class="call-cap-tag"><span>● 苏晚（通话实声）</span><span>2026 HD</span></div>
-                      <div class="call-cap-text" id="s2e1-call-suwan-txt"></div>
-                    </div>
-                    <div class="call-reply-zy" id="s2e1-call-zy-box">
-                      <div class="call-reply-tag">我（周砚 · 电话回复）</div>
-                      <div class="call-reply-text" id="s2e1-call-zy-txt"></div>
-                    </div>
-                  </div>
-                  <div class="call-controls-bar">
-                    <div class="call-ctrl-btn"><div class="call-ctrl-circle">🔇</div><span>静音</span></div>
-                    <div class="call-ctrl-btn"><div class="call-ctrl-circle active">🔊</div><span>扬声器</span></div>
-                    <div class="call-ctrl-btn"><div class="call-ctrl-circle">💬</div><span>切微信</span></div>
-                    <div class="call-ctrl-btn"><div class="call-ctrl-circle hangup">📞</div><span>挂断</span></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 100% SEASON-1 PIXEL-CONSISTENT PAGE 88 BLUE-BLACK CAT HEAD VIEWER -->
-          <div id="s2e1-pv1" data-layout-allow-overlap="true">
-            <div class="pv-bar"><span>📷 桌面相机实拍 · 《城市管网图志》TU99-041 第 88 页（第一季原书原页）</span><span>2026.05.16 23:45</span></div>
-            <div class="pv-stage">
-              <div id="s2e1-pv1-wrap" style="position:relative;width:100%;height:100%;">
-                <img id="s2e1-pv1-img" src="assets/images/book_blank_p88.png" alt="第一季原版第 88 页空白页" />
-                <svg viewBox="0 0 380 280" fill="none" style="position:absolute;left:53%;top:22%;width:33%;height:50%;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(15,37,77,0.18));">
-                <path d="M125 148 C108 136, 104 98, 128 82 L123 48 L152 67 C165 62, 188 62, 200 67 L228 48 L223 82 C248 98, 244 136, 226 148 C215 168, 136 168, 125 148 Z" stroke="#26406b" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
-                <circle cx="155" cy="108" r="4.8" fill="#26406b" />
-                <circle cx="196" cy="108" r="4.8" fill="#26406b" />
-                <path d="M168 122 Q175 130 182 122" stroke="#26406b" stroke-width="3.0" stroke-linecap="round" />
-                <text x="62" y="218" fill="#26406b" font-size="25" font-weight="600" font-family="NotoSerifSC, serif">2023.5.17 你好，未来</text>
-              </svg>
-              </div>
-              <div class="vn-suwan-box" id="s2e1-v04-box" style="bottom:28px;left:50px;right:50px;min-height:132px;opacity:0;">
-                <div class="vn-suwan-hdr">
-                  <div class="vn-speaker-pill"><span>● 苏晚（2026 通话实声）</span></div>
-                  <svg id="s2e1-v04-wave" width="144" height="28" viewBox="0 0 144 28"><rect x="4" y="11" width="4" height="6" rx="2" fill="#f6b595" /><rect x="14" y="11" width="4" height="6" rx="2" fill="#f6b595" /><rect x="24" y="11" width="4" height="6" rx="2" fill="#f6b595" /><rect x="34" y="11" width="4" height="6" rx="2" fill="#f6b595" /><rect x="44" y="11" width="4" height="6" rx="2" fill="#d97757" /><rect x="54" y="11" width="4" height="6" rx="2" fill="#d97757" /><rect x="64" y="11" width="4" height="6" rx="2" fill="#d97757" /><rect x="74" y="11" width="4" height="6" rx="2" fill="#d97757" /><rect x="84" y="11" width="4" height="6" rx="2" fill="#d97757" /><rect x="94" y="11" width="4" height="6" rx="2" fill="#d97757" /><rect x="104" y="11" width="4" height="6" rx="2" fill="#f6b595" /><rect x="114" y="11" width="4" height="6" rx="2" fill="#f6b595" /><rect x="124" y="11" width="4" height="6" rx="2" fill="#f6b595" /><rect x="134" y="11" width="4" height="6" rx="2" fill="#f6b595" /></svg>
-                </div>
-                <div class="vn-suwan-text" id="s2e1-v04-txt"></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="win11-taskbar" id="s2e1-tb">
+          <!-- WINDOWS 11 TASKBAR -->
+          <div class="win11-taskbar" id="s2e1-tb" style="z-index:60;">
             <div class="tb-weather" id="s2e1-tb-weather">🌙 21°C 晴夜 · 2026.05.16</div>
             <div class="tb-center">
               <div class="tb-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="#38bdf8"><rect x="1" y="1" width="6.5" height="6.5" rx="1" /><rect x="8.5" y="1" width="6.5" height="6.5" rx="1" /><rect x="1" y="8.5" width="6.5" height="6.5" rx="1" /><rect x="8.5" y="8.5" width="6.5" height="6.5" rx="1" /></svg></div>
               <div class="tb-search"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.4"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg><span>搜索</span></div>
               <div class="tb-icon active" id="s2e1-tb-claude"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.5"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" /></svg></div>
-              <div class="tb-icon tb-im-wrap" id="s2e1-tb-im" title="企联 · 项目群"><svg width="17" height="17" viewBox="0 0 24 24" fill="#3b82f6"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg><span class="tb-im-dot" id="s2e1-tb-im-dot"></span></div>
+              <div class="tb-icon tb-wx-wrap" id="s2e1-tb-wx" title="微信 PC 端">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="#22c55e"><path d="M12 3C6.5 3 2 6.8 2 11.4c0 2.6 1.4 4.9 3.6 6.4l-.9 3.1 3.3-1.6c1.2.4 2.6.6 4 .6 5.5 0 10-3.8 10-8.5S17.5 3 12 3z"/></svg>
+                <span class="tb-wx-dot" id="s2e1-tb-wx-dot"></span>
+              </div>
             </div>
             <div class="tb-tray">
               <span>⌃</span><span>📶</span><span>🔊</span><span>中</span>
-              <div class="tb-clock"><span id="s2e1-tb-time">23:41</span><span id="s2e1-tb-date">2026/5/16</span></div>
+              <div class="tb-clock"><span id="s2e1-tb-time">23:11</span><span id="s2e1-tb-date">2026/5/16</span></div>
             </div>
           </div>
-          <div class="cursor-layer-v3" id="s2e1-cursor"><svg width="30" height="34" viewBox="0 0 30 34" fill="none">
-              <path d="M4 3 L4 27 L10.5 21.2 L15.2 31 L18.8 29.3 L14.1 19.6 L23.5 19.6 Z" fill="#ffffff" stroke="#0f172a" stroke-width="2" stroke-linejoin="round" />
-            </svg></div>
+
+          <div class="cursor-layer-v3" id="s2e1-cursor" style="z-index:460;"><svg width="30" height="34" viewBox="0 0 30 34" fill="none">
+            <path d="M4 3 L4 27 L10.5 21.2 L15.2 31 L18.8 29.3 L14.1 19.6 L23.5 19.6 Z" fill="#ffffff" stroke="#0f172a" stroke-width="2" stroke-linejoin="round" />
+          </svg></div>
         </div>
 
-        <!-- FULL-BLEED CINEMATIC DAWN TRANSITION CARD (FIXES MISSING NEXT-DAY TRANSITION!) -->
-        <div class="day-transition-screen" id="s2e1-day-card">
-          <div class="day-tr-badge">次日清晨 · 2026.05.17 · 09:40</div>
-          <div class="day-tr-title">距离只读安全芯片 17:30 烧录锁死</div>
-          <div class="day-tr-rule"></div>
-          <div class="day-tr-sub">只剩最后不到八小时。刚到工位，左边的旧手机震动了。</div>
+        <!-- ============== 7Z ARCHIVE PASSWORD UNLOCK MODAL ============== -->
+        <div class="s2-modal-backdrop" data-layout-allow-overlap="true">
+          <div class="s2-unlock-card" id="s2e1-unlock-card">
+            <div class="s2-unlock-title">
+              <span>🔐 解压 ARCHIVE_2029_URGENT.7z</span>
+              <span style="font-size:17px;color:#94a3b8;">48.2 MB · 2029.05.16</span>
+            </div>
+            <div style="font-size:20px;color:#cbd5e1;">请输入 11 位解压密码（第 88 页手写手机号）：</div>
+            <div class="s2-unlock-input"><span id="s2e1-unlock-input"></span></div>
+            <div class="s2-unlock-track"><div class="s2-unlock-fill" id="s2e1-unlock-bar"></div></div>
+            <div class="s2-unlock-status" id="s2e1-unlock-status">等待输入密码…</div>
+          </div>
         </div>
 
-        <!-- OPENING PROLOGUE (DIRECT SEAMLESS CONTINUATION OF S1E4!) -->
+        <!-- ============== 1.5s COLD-CYAN 3-FLASH ARCHIVE MONTAGE (ZERO COLLAPSE SPOILER!) ============== -->
+        <div class="s2-seq-stage" id="s2e1-flash-stage" style="z-index:250;" data-layout-allow-overlap="true">
+          <img class="s2-seq-frame" id="s2e1-fl-1" src="assets/images/s2_v7/e1_flash_01_red_seal.jpg" alt="纪检审计红章封条纸角" />
+          <img class="s2-seq-frame" id="s2e1-fl-2" src="assets/images/s2_v7/e1_flash_02_sealed_bag.jpg" alt="另册封存档案袋铅封特写" />
+          <img class="s2-seq-frame" id="s2e1-fl-3" src="assets/images/s2_v7/e1_flash_03_ledger_corner.jpg" alt="折角残缺基金会汇款底稿" />
+          <div class="flash-redacted-bar" id="s2e1-fl2-bar" style="opacity:0;" data-layout-allow-overlap="true">[ 主卷审理中 · 5.14 现场主卷另册封存 ]</div>
+          <div class="flash-caption-pill" id="s2e1-fl-cap" data-layout-allow-overlap="true">ARCHIVE_2029_URGENT.7z · 正在载入 2029 归档卷宗…</div>
+        </div>
+
+        <!-- ============== ACT 3: SEQ-E1-03 35-SECOND CAMPUS REUNION & VERIFICATION + ISOMETRIC ROUTE RAIL ============== -->
+        <div class="s2-seq-stage" id="s2e1-seq03-stage" style="z-index:260;" data-layout-allow-overlap="true">
+          <img class="s2-seq-frame" id="s2e1-sq-f1" src="assets/images/s2_v7/e1_seq03_f1_campus_walk.jpg" alt="途经市一院连廊口与儿科母子锚点" />
+          <img class="s2-seq-frame" id="s2e1-sq-f2" src="assets/images/s2_v7/e1_seq03_f2_library_bench.jpg" alt="南区老图书馆木长椅重逢24岁苏晚" />
+          <img class="s2-seq-frame" id="s2e1-sq-f3" src="assets/images/s2_v7/e1_seq03_f3_lemonade_book.jpg" alt="木桌柠檬水与第88页笑脸猫及白胶布钢笔" />
+          <img class="s2-seq-frame" id="s2e1-sq-f4" src="assets/images/s2_v7/e1_seq03_f4_arch_stairs_door.jpg" alt="苏晚快步上建筑馆楼梯敲林教授门" />
+          <div class="s2-seq-scrim-bottom"></div>
+
+          <!-- Frame 1 Caption (single crisp line keeping mother's red-cross pharmacy bag & child's uniform 100% unobstructed!) -->
+          <div class="s2-seq-cap-bar" id="s2e1-sq-c1" style="bottom:136px;gap:6px;">
+            <div class="s2-seq-cap-pill">次日午后 · 2026.05.17 · 13:15 · 途经市一院北侧地下连廊口</div>
+            <div class="s2-seq-cap-title" style="font-size:38px;white-space:nowrap;">初夏午后，我夹着暗红封皮《城市管网图志》穿过连廊口，赶赴南区老图书馆。</div>
+          </div>
+
+          <!-- Frame 2A Caption (S1E4 Verbatim Pulse Window #1) -->
+          <div class="s2-seq-cap-bar" id="s2e1-sq-c2a">
+            <div class="s2-seq-cap-pill">13:25 · 南区老图书馆外梧桐长椅 · 推过第 88 页验真</div>
+            <div class="s2-vn-quote-card">
+              <div class="s2-vn-speaker">周砚（逐字背出 2023.05.16 暴雨夜脉冲窗原话）：</div>
+              <div class="s2-vn-quote-txt">「我从三年后2026来！23:05来电灯闪3下+10086短信，信我照做救命。」</div>
+            </div>
+          </div>
+
+          <!-- Frame 2B Caption (S1E4 Verbatim Pulse Window #4) -->
+          <div class="s2-seq-cap-bar" id="s2e1-sq-c2b">
+            <div class="s2-seq-cap-pill">13:25 · 三年前最后一条跨时空脉冲原话</div>
+            <div class="s2-vn-quote-card">
+              <div class="s2-vn-speaker">周砚：</div>
+              <div class="s2-vn-quote-txt">「我叫周砚！发完就断联，借《城市管网图志》88页画猫留联系，2026见。」</div>
+            </div>
+          </div>
+
+          <!-- Frame 3 Caption (2026 Su Wan Response + Taped Pen & Cat) -->
+          <div class="s2-seq-cap-bar" id="s2e1-sq-c3">
+            <div class="s2-seq-cap-pill">13:30 · 指尖抚过三年前画下的笑脸猫 · 缠白胶布蓝黑钢笔同框</div>
+            <div class="s2-vn-quote-card suwan">
+              <div class="s2-vn-speaker">2026 苏晚（建筑学院研二）：</div>
+              <div class="s2-vn-quote-txt">“这三年每次路过老图书馆，我都在想 2026 年 5 月这个号码会不会真响起来……结果你刚找到我，三年后的我们又遇上大麻烦了？”</div>
+            </div>
+          </div>
+
+          <!-- Frame 4 Caption (Prof Lin's Office) -->
+          <div class="s2-seq-cap-bar" id="s2e1-sq-c4">
+            <div class="s2-seq-cap-pill">14:40 · 建筑学院四楼中庭 · 赶赴导师林怀远办公室</div>
+            <div class="s2-seq-cap-title">收起打印出的股权穿透图与追责单摘录，她快步上楼敲响了林怀远教授的木门。</div>
+          </div>
+
+          <!-- Module M2: Isometric Campus Route Progress Rail -->
+          <div class="s2-route-rail" id="s2e1-route-rail">
+            <img class="s2-route-rail-bg" src="assets/images/s2_v7/s2_map_south_city_iso.jpg" alt="南区等距校园路网底图" />
+            <svg viewBox="0 0 1720 74" fill="none" style="position:relative;z-index:4;width:100%;height:74px;">
+              <!-- Base rail -->
+              <line x1="120" y1="26" x2="1580" y2="26" stroke="rgba(148,163,184,0.3)" stroke-width="5" stroke-linecap="round" />
+              <!-- Animated route legs -->
+              <path id="s2e1-rt-1" d="M120 26 L560 26" stroke="#f59e0b" stroke-width="6" stroke-linecap="round" data-len="440" />
+              <path id="s2e1-rt-2" d="M560 26 L1080 26" stroke="#f59e0b" stroke-width="6" stroke-linecap="round" data-len="520" />
+              <path id="s2e1-rt-3" d="M1080 26 L1580 26" stroke="#4ade80" stroke-width="6" stroke-linecap="round" data-len="500" />
+              <!-- Waypoint 1 -->
+              <g id="s2e1-wp-1">
+                <circle id="s2e1-wpp-1" cx="120" cy="26" r="10" fill="none" stroke="#fbbf24" stroke-width="2.5" opacity="0" />
+                <circle cx="120" cy="26" r="9" fill="#f59e0b" stroke="#0b111b" stroke-width="3" />
+                <text x="120" y="62" text-anchor="middle" fill="#f8fafc" font-size="20" font-weight="700" font-family="NotoSansSC, sans-serif">周砚书房</text>
+              </g>
+              <!-- Waypoint 2 -->
+              <g id="s2e1-wp-2">
+                <circle id="s2e1-wpp-2" cx="560" cy="26" r="10" fill="none" stroke="#fbbf24" stroke-width="2.5" opacity="0" />
+                <circle cx="560" cy="26" r="9" fill="#f59e0b" stroke="#0b111b" stroke-width="3" />
+                <text x="560" y="62" text-anchor="middle" fill="#fde68a" font-size="20" font-weight="700" font-family="NotoSansSC, sans-serif">13:15 市一院连廊口</text>
+              </g>
+              <!-- Waypoint 3 -->
+              <g id="s2e1-wp-3">
+                <circle id="s2e1-wpp-3" cx="1080" cy="26" r="10" fill="none" stroke="#fbbf24" stroke-width="2.5" opacity="0" />
+                <circle cx="1080" cy="26" r="9" fill="#f59e0b" stroke="#0b111b" stroke-width="3" />
+                <text x="1080" y="62" text-anchor="middle" fill="#ffffff" font-size="20" font-weight="800" font-family="NotoSansSC, sans-serif">13:25 南区老图书馆（重逢）</text>
+              </g>
+              <!-- Waypoint 4 -->
+              <g id="s2e1-wp-4">
+                <circle id="s2e1-wpp-4" cx="1580" cy="26" r="10" fill="none" stroke="#4ade80" stroke-width="2.5" opacity="0" />
+                <circle cx="1580" cy="26" r="9" fill="#4ade80" stroke="#0b111b" stroke-width="3" />
+                <text x="1580" y="62" text-anchor="middle" fill="#86efac" font-size="20" font-weight="800" font-family="NotoSansSC, sans-serif">14:40 建筑馆四楼（办回避）</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- ============== ACT 4 DIRECTOR SPOTLIGHT VIGNETTE & CROSS-WINDOW Δt = 17h 30m RULER (ZERO CLAUDE!) ============== -->
+        <div class="s2-director-vignette" id="s2e1-dir-vignette"></div>
+        <div class="s2-director-ruler" id="s2e1-dir-ruler">
+          <svg viewBox="0 0 1920 1080" fill="none" style="width:100%;height:100%;">
+            <!-- Pixel-exact amber ruler connecting left 23:25 bubble border (422,454) <-> right 16:55 bubble border (898,845) -->
+            <path id="s2e1-ruler-line" d="M422 454 L592 454 L592 612 L812 612 L812 845 L898 845" stroke="#f59e0b" stroke-width="4.5" stroke-dasharray="10 8" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="422" cy="454" r="9" fill="#f59e0b" stroke="#0b111b" stroke-width="3" />
+            <circle cx="898" cy="845" r="9" fill="#f59e0b" stroke="#0b111b" stroke-width="3" />
+            <!-- High-contrast Δt = 17h 30m Director Badge cleanly over the gap/sidebar (zero bubble overlap!) -->
+            <g id="s2e1-ruler-badge">
+              <rect x="526" y="544" width="352" height="106" rx="16" fill="rgba(11,17,27,0.96)" stroke="#f59e0b" stroke-width="2.5" />
+              <text x="702" y="592" text-anchor="middle" fill="#fde68a" font-size="34" font-weight="800" font-family="CascadiaMono, monospace">Δt = 17h 30m</text>
+              <text x="702" y="628" text-anchor="middle" fill="#f8fafc" font-size="20" font-weight="700" font-family="CascadiaMono, NotoSansSC, monospace">5.16 23:25 ◀━━▶ 5.17 16:55</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- ============== OPENING PROLOGUE (0.25s BLACK -> 0.85s RISE) ============== -->
         <div class="prologue-screen" id="s2e1-prologue">
+          <div class="pro-p88-bg" id="s2e1-pro-bg">
+            <img src="assets/images/book_blank_p88.png" alt="第一季第88页书页背景" />
+          </div>
           <div class="prologue-slide" id="s2e1-pro-s1">
-            <div class="prologue-meta">前情提要 · 第二季第一集《来自下游的救命包》</div>
-            <div class="prologue-title">我们在 2023 年救下了苏晚，书末页浮现了她的手机号：138-0517-7942。</div>
+            <div class="prologue-meta">前情提要 · 《1095 天的回声》第二季 · 第一章</div>
+            <div class="prologue-title">三次跨时空重连，我终于在 2023 年的暴雨夜前救下了苏晚。</div>
             <div class="prologue-rule"></div>
-            <div class="prologue-sub">可信道闭合三秒后，旧手机逆向连上了 2029 年，发来一份 48.2 MB 的紧急求救包。</div>
+            <div class="prologue-sub">显示器底下暗红布面封皮的《城市管网图志》第 88 页，浮现出蓝黑笑脸小猫和留给 2026 年的手机号。</div>
           </div>
           <div class="prologue-slide" id="s2e1-pro-s2">
-            <div class="prologue-meta">2026.05.16 · 23:41 · +1095 天</div>
-            <div class="prologue-title">「2029 年出大事了——这一次，只有 2026 年能拦住它。」</div>
+            <div class="prologue-meta">2026.05.16 · 晚 23:11 · Δt = +1095.0 天</div>
+            <div class="prologue-title">可连向三年前的通道刚闭合，旧手机却被三年后的 2029 年反向接通了。</div>
             <div class="prologue-rule"></div>
-            <div class="prologue-sub">耳机里传来三年后苏晚的声音：<span class="prologue-accent">底层保护代码一旦烧死进芯片，2029 根本改不动。</span></div>
+            <div class="prologue-sub">屏幕那头自称「2029 年的苏晚」，丢来一份 48.2MB 的紧急加密包——<span class="prologue-accent">说这一次，换她向我求救。</span></div>
           </div>
         </div>
 
-        <!-- ADAPTIVE GIANT MONOLOGUES (<=34 chars, 0.5s plain-language clarity!) -->
-        <div class="mono-overlay-v4 mono-hero-center" id="s2e1-m1" data-layout-allow-overlap="true">
-          <div class="mono-overlay-line">底层代码明晚烧死进防篡改芯片，<br/>2029 改不动，只有今天能拦住大停电。</div>
+        <!-- ============== ADAPTIVE ZERO-OCCLUSION INNER MONOLOGUES (v2.0 EXACT) ============== -->
+        <div class="mono-overlay-v4 mono-right-open" id="s2e1-m1" data-layout-allow-overlap="true">
+          <div class="mono-overlay-line">那个号码我三分钟前才在书页上看见，<br/>连手机都还没来得及输进去。</div>
         </div>
-        <div class="mono-overlay-v4 mono-lower-wide" id="s2e1-m2" data-layout-allow-overlap="true">
-          <div class="mono-overlay-line">先拨通书末页留下的号码，<br/>找今年的苏晚一起核对排风余量。</div>
+        <div class="mono-overlay-v4 mono-compact-bottom" id="s2e1-m2" data-layout-allow-overlap="true">
+          <div class="mono-overlay-line">后天下午五点签下的那张质保单，会在三年后毁掉苏晚和她导师。</div>
         </div>
-        <div class="mono-overlay-v4 mono-mid-raised" id="s2e1-m3" data-layout-allow-overlap="true">
-          <div class="mono-overlay-line">92 分 18 秒绝杀分秒不差——<br/>对面确实是三年后的未来。</div>
+        <div class="mono-overlay-v4 mono-compact-bottom" id="s2e1-m3" data-layout-allow-overlap="true">
+          <div class="mono-overlay-line">原来只是奖学金撞上了黑心分包商，办完利益回避就能全身而退。</div>
         </div>
-        <div class="mono-overlay-v4 mono-mid-raised" id="s2e1-m4" data-layout-allow-overlap="true">
-          <div class="mono-overlay-line">排掉高并发定时泄漏过审，企联群正好<br/>撞上苏晚——下午两点当面核图。</div>
+        <div class="mono-overlay-v4 mono-compact-bottom" id="s2e1-m4" data-layout-allow-overlap="true">
+          <div class="mono-overlay-line">不到一天就把雷排干净了……这下，总算能去告诉三年后的她了。</div>
+        </div>
+        <div class="mono-overlay-v4 mono-compact-bottom" id="s2e1-m5" data-layout-allow-overlap="true">
+          <div class="mono-overlay-line">十七个半小时前我还没联系上苏晚——她怎么知道苏晚看完卷宗会去找老周工？</div>
         </div>
 
+        <!-- ============== CLOSING END CARD (0.9s FADE TO BLACK + 0.5s SILENCE BREATH) ============== -->
         <div class="s2-end-card" id="s2e1-end-card" style="opacity:0;">
-          <div style="font-family:var(--font-serif);font-size:88px;font-weight:700;color:#ffffff;letter-spacing:0.12em;">第二季 · 第一集 完</div>
-          <div style="font-family:var(--font-mono);font-size:40px;font-weight:600;color:#fde68a;letter-spacing:0.06em;">《来自下游的救命包》</div>
-          <div style="font-size:34px;color:#e2e8f0;max-width:1180px;line-height:1.58;text-wrap:balance;">下集：17:30 只读安全芯片熔丝锁死后，2029 提出了第二项防潮改造。</div>
+          <div style="font-family:var(--font-serif);font-size:84px;font-weight:700;color:#ffffff;letter-spacing:0.1em;">第二季 · 第一章 完</div>
+          <div style="font-family:var(--font-mono);font-size:40px;font-weight:700;color:#fde68a;letter-spacing:0.06em;">《未署名的追责单》</div>
+          <div style="font-size:34px;color:#e2e8f0;max-width:1180px;line-height:1.58;text-wrap:balance;">下一章：互斥的死路</div>
         </div>
         <div class="black-curtain" id="s2e1-curtain"></div>
       </div>
@@ -533,457 +998,697 @@
         const cPh = document.getElementById("s2e1-c-ph");
         const eTyped = document.getElementById("s2e1-e-typed");
         const ePh = document.getElementById("s2e1-e-ph");
-        const wxTyped = document.getElementById("s2e1-wx-typed");
-        const wxPh = document.getElementById("s2e1-wx-ph");
+        const peerSub = document.getElementById("s2e1-peer-sub");
+        const typingRow = document.getElementById("s2e1-typing-row");
+        const echoVp = document.getElementById("s2e1-echo-vp");
 
-          const VD = {"s2e1_v01": 17.13, "s2e1_v02": 18.32, "s2e1_v03": 14.16, "s2e1_v04": 11.86, "s2e1_v05": 10.51, "s2e1_v06": 19.0, "s2e1_v07": 23.03, "s2e2_v01": 21.53, "s2e2_v02": 21.74, "s2e2_v03": 10.75, "s2e2_v04": 11.23, "s2e2_v05": 22.12, "s2e2_v06": 13.9, "s2e3_v01": 23.93, "s2e3_v02": 16.58, "s2e3_v03": 13.24, "s2e3_v04": 17.88, "s2e4_v01": 17.1, "s2e4_v02": 19.13, "s2e4_v03": 19.95, "s2e4_v04": 23.55, "s2e5_v01": 18.43, "s2e5_v02": 19.59, "s2e5_v03": 23.55, "s2e5_v04": 10.33};
-          function setTextAt(id, val, at) {
-            const el = document.getElementById(id);
-            if (!el) return;
-            tl.to({ _t: 0 }, { _t: 1, duration: 0.04, onUpdate() { if (this.progress() >= 0.5) el.textContent = val; } }, at);
-          }
-          function addMono(sel, at, hold) {
-            const h = hold || 3.4;
-            const el = document.querySelector(sel);
-            const inp = document.querySelector("#s2e1-claude .claude-input-area-v3");
-            if (inp) tl.to(inp, { opacity: 0, duration: 0.22, ease: "power2.out" }, at);
-            tl.fromTo(el, { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.36, ease: "power3.out", immediateRender: false }, at);
-            tl.to(el, { autoAlpha: 0, y: -6, duration: 0.32, ease: "power2.in" }, at + 0.36 + h);
-            if (inp) tl.to(inp, { opacity: 1, duration: 0.24, ease: "power2.out" }, at + 0.36 + h + 0.14);
-            return at + 0.36 + h + 0.38;
-          }
+        // Exact VoxCPM2 WAV durations from voice_manifest_out.json
+        const VD = {
+          s2e1_v01: 5.68,
+          s2e1_v02: 7.51,
+          s2e1_v03: 6.55,
+          s2e1_v04: 7.86,
+        };
 
-        gsap.set(["#s2e1-phone-2026", "#s2e1-pv1", "#s2e1-push-goal", "#s2e1-im-win", "#s2e1-day-card", "#s2e1-end-card", "#s2e1-m1", "#s2e1-m2", "#s2e1-m3", "#s2e1-m4"], { autoAlpha: 0 });
-        gsap.set(["#s2e1-u1", "#s2e1-a1", "#s2e1-art1", "#s2e1-u2", "#s2e1-a2", "#s2e1-art2", "#s2e1-u3", "#s2e1-a3", "#s2e1-art3", "#s2e1-gm1", "#s2e1-gm2", "#s2e1-gm3",
-          "#s2e1-em0", "#s2e1-em1", "#s2e1-em2", "#s2e1-em3", "#s2e1-em-day2", "#s2e1-em4", "#s2e1-em5", "#s2e1-em6",
-          "#s2e1-wx-photo", "#s2e1-wx-day2", "#s2e1-wx-m1", "#s2e1-wx-m2"], { display: "none", opacity: 0 });
-        gsap.set(["#s2e1-c-sogou", "#s2e1-e-sogou", "#s2e1-wx-sogou"], { opacity: 0 });
+        function setTextAt(id, val, at) {
+          const el = document.getElementById(id);
+          if (!el) return;
+          tl.to({ _t: 0 }, { _t: 1, duration: 0.04, onUpdate() { if (this.progress() >= 0.5) el.textContent = val; } }, at);
+        }
 
-        // 1. Opening Prologue (Seamless S1E4 Cliffhanger Bridge)
+        function addMono(sel, at, hold, hideComposer) {
+          const h = hold || 3.4;
+          const el = document.querySelector(sel);
+          const inp = hideComposer ? document.querySelector("#s2e1-claude .claude-input-area-v3") : null;
+          if (inp) tl.to(inp, { opacity: 0, duration: 0.22, ease: "power2.out" }, at);
+          tl.fromTo(el, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.36, ease: "power3.out", immediateRender: false }, at);
+          tl.to(el, { autoAlpha: 0, y: -6, duration: 0.32, ease: "power2.in" }, at + 0.36 + h);
+          if (inp) tl.to(inp, { opacity: 1, duration: 0.24, ease: "power2.out" }, at + 0.36 + h + 0.14);
+          return at + 0.36 + h + 0.38;
+        }
+
+        // Deterministic #9014 simulated "对方正在输入…" indicator (both topbar + chat row!)
+        function addPeerTyping(at, dur, restoreSub) {
+          const subText = restoreSub || "2029 年 5 月 16 日 · 逆向握手 +1095d";
+          tl.to({ _pt: 0 }, {
+            _pt: 1,
+            duration: dur,
+            ease: "none",
+            onUpdate() {
+              const p = this.progress();
+              const active = p > 0.01 && p < 0.99;
+              if (typingRow) typingRow.style.display = active ? "flex" : "none";
+              if (peerSub) peerSub.textContent = active ? "对方正在输入…" : subText;
+            },
+          }, at);
+          return at + dur;
+        }
+
+        // Initial clean hidden states
+        gsap.set([
+          "#s2e1-wxpc-win", "#s2e1-unlock-card", "#s2e1-flash-stage", "#s2e1-seq03-stage",
+          "#s2e1-wx-fwd-wrap", "#s2e1-rebound-aid", "#s2e1-dir-vignette", "#s2e1-dir-ruler",
+          "#s2e1-end-card", "#s2e1-m1", "#s2e1-m2", "#s2e1-m3", "#s2e1-m4", "#s2e1-m5"
+        ], { autoAlpha: 0 });
+        gsap.set([
+          "#s2e1-dossier-card", "#s2e1-u1", "#s2e1-a1", "#s2e1-tool1", "#s2e1-pg-card",
+          "#s2e1-u2", "#s2e1-a2",
+          "#s2e1-em-u1", "#s2e1-em-t1", "#s2e1-em-v1", "#s2e1-em-t2", "#s2e1-em-v2",
+          "#s2e1-em-t3", "#s2e1-em-u2", "#s2e1-em-v3", "#s2e1-em-t4", "#s2e1-em-t5", "#s2e1-em-u3",
+          "#s2e1-wxpc-t1621", "#s2e1-wxpc-g1", "#s2e1-wxpc-fwdcard",
+          "#s2e1-wxpc-t1654", "#s2e1-wxpc-m1", "#s2e1-wxpc-v1", "#s2e1-wxpc-m3", "#s2e1-wxpc-m4"
+        ], { display: "none", opacity: 0 });
+        gsap.set(["#s2e1-c-sogou", "#s2e1-e-sogou"], { opacity: 0 });
+
+        // ==================== OPENING PROLOGUE (00:00 - 00:15.5) ====================
         let t = S2.addOpeningPrologue(tl, {
-          curtainSel: "#s2e1-curtain", prologueSel: "#s2e1-prologue", camSel: "#s2e1-cam",
-          s1Sel: "#s2e1-pro-s1", s2Sel: "#s2e1-pro-s2", s1Hold: 3.2, s2Hold: 3.2,
+          curtainSel: "#s2e1-curtain",
+          prologueSel: "#s2e1-prologue",
+          s1Sel: "#s2e1-pro-s1",
+          s2Sel: "#s2e1-pro-s2",
+          camSel: "#s2e1-cam",
+          s1Hold: 5.8,
+          s2Hold: 6.0,
         });
-        t += 0.3;
+        tl.to("#s2e1-pro-bg", { opacity: 0, duration: 0.7 }, 6.7);
 
-        // 2. Act 1: 2029 Hospital Blackout Crisis + Read-Only Fuse Chip Burn Explanation
-        V7.revealEl(tl, "#s2e1-em0", t, { eventTag: "pop-em0" });
-        S2.addSfxCue(tl, "pop-notify", t, 0.32);
-        tl.to(cam, { ...V7.camPhoneFocus(460, 1.18), duration: 0.75, ease: "power2.inOut" }, t + 0.15);
-        t += 1.0;
+        // ==================== ACT 1: ELEVEN-SECOND TRUST & UNPACKING (23:11 - 23:16) ====================
+        t += 3.2;
+        tl.to(cam, { ...V7.camPhoneFocus(620, 1.18), duration: 0.72, ease: "power2.inOut" }, t);
+        const me1 = cur.moveTo(tl, 215, 772, t + 0.3, { duration: 0.56 });
 
-        V7.revealEl(tl, "#s2e1-em1", t, { eventTag: "pop-em1" });
-        t = S2.addVoiceCue(tl, { id: "s2e1_v01", start: t + 0.25, dur: VD.s2e1_v01, waveEl: "#s2e1-vw1", maxBarH: 20, minBarH: 5, midY: 12, keepVisible: true });
-        t += 0.35;
-
-        V7.revealEl(tl, "#s2e1-em2", t, { eventTag: "pop-em2" });
-        t = S2.addVoiceCue(tl, { id: "s2e1_v02", start: t + 0.25, dur: VD.s2e1_v02, waveEl: "#s2e1-vw2", maxBarH: 20, minBarH: 5, midY: 12, keepVisible: true });
-        t += 0.45;
-
-        tl.to(cam, { x: 0, y: 0, scale: 1, duration: 0.65, ease: "power2.inOut" }, t);
-        t = addMono("#s2e1-m1", t + 0.2, 3.4);
-
-        // Turn 1: Unpack ARCHIVE_2029_URGENT.7z with Claude
-        tl.to(cam, { ...V7.camClaudeComposer(), duration: 0.6, ease: "power2.inOut" }, t);
-        const m1 = cur.moveTo(tl, 960, 880, t + 0.1, { duration: 0.42 });
-        // AUDIT_PAIR: u1Res -> s2e1-u1
-        const u1Res = V7.addPinyinTyping(tl, {
-          start: m1 + 0.08, typedEl: cTyped, placeholderEl: cPh,
-          imeEl: document.getElementById("s2e1-c-sogou"), pyEl: document.getElementById("s2e1-c-py"),
-          candsEl: document.getElementById("s2e1-c-cands"), caretEl: document.getElementById("s2e1-c-caret"),
-          charDur: 0.028, commitPause: 0.056, baseLeft: 18, maxLeft: 920, charWidth: 13.5,
+        // AUDIT_PAIR: e1Res -> s2e1-em-u1
+        const e1Res = V7.addPinyinTyping(tl, {
+          start: me1 + 0.14,
+          typedEl: eTyped,
+          placeholderEl: ePh,
+          imeEl: document.getElementById("s2e1-e-sogou"),
+          pyEl: document.getElementById("s2e1-e-py"),
+          candsEl: document.getElementById("s2e1-e-cands"),
+          caretEl: document.getElementById("s2e1-e-caret"),
+          charDur: 0.056,
+          commitPause: 0.11,
+          baseLeft: 12,
+          maxLeft: 255,
+          charWidth: 12,
           segments: [
-              { py: "jiu'shou'ji", cands: ["1.旧手机", "2.旧手", "3.就"], commit: "旧手机" },
-              { py: "lian", cands: ["1.连", "2.连的", "3.连了"], commit: "连" },
-              { py: "shang", cands: ["1.上", "2.上的", "3.上了"], commit: "上" },
-              { raw: " 2029 " },
-              { py: "hou", cands: ["1.后", "2.后的", "3.后了"], commit: "后" },
-              { py: "li'ke", cands: ["1.立刻", "2.立", "3.立"], commit: "立刻" },
-              { py: "chuan'lai", cands: ["1.传来", "2.传", "3.传"], commit: "传来" },
-              { py: "le", cands: ["1.了", "2.乐", "3.勒"], commit: "了" },
-              { py: "jia'mi", cands: ["1.加密", "2.加", "3.加"], commit: "加密" },
-              { py: "ying'ji'bao", cands: ["1.应急包", "2.应急", "3.应"], commit: "应急包" },
-              { raw: " ARCHIVE_2029_URGENT.7z，" },
-              { py: "shuo", cands: ["1.说", "2.硕", "3.烁"], commit: "说" },
-              { py: "san'nian", cands: ["1.三年", "2.三", "3.三"], commit: "三年" },
-              { py: "hou", cands: ["1.后", "2.后的", "3.后了"], commit: "后" },
-              { py: "bao'yu", cands: ["1.暴雨", "2.暴", "3.暴"], commit: "暴雨" },
-              { py: "ye", cands: ["1.夜", "2.夜的", "3.夜了"], commit: "夜" },
-              { py: "ji'fang", cands: ["1.机房", "2.几方", "3.机"], commit: "机房" },
-              { py: "ying'duan'dian", cands: ["1.硬断电", "2.硬断", "3.硬"], commit: "硬断电" },
-              { py: "wu", cands: ["1.误", "2.误的", "3.误了"], commit: "误" },
-              { py: "chu'fa", cands: ["1.触发", "2.触", "3.触"], commit: "触发" },
-              { py: "zhi'shi", cands: ["1.致市", "2.致", "3.致"], commit: "致市" },
-              { py: "yi'yuan", cands: ["1.一院", "2.一", "3.一"], commit: "一院" },
-              { py: "ji'jiu", cands: ["1.急救", "2.急", "3.急"], commit: "急救" },
-              { py: "duan'lian", cands: ["1.断联", "2.断", "3.断"], commit: "断联" },
-              { raw: " 47 " },
-              { py: "fen'zhong", cands: ["1.分钟", "2.分", "3.分"], commit: "分钟" },
-              { raw: "！" },
-              { py: "na", cands: ["1.那", "2.拿", "3.哪"], commit: "那" },
-              { py: "kuai", cands: ["1.块", "2.块的", "3.块了"], commit: "块" },
-              { py: "an'quan", cands: ["1.安全", "2.安", "3.安"], commit: "安全" },
-              { py: "xin'pian", cands: ["1.芯片", "2.芯", "3.芯"], commit: "芯片" },
-              { py: "ming'tian", cands: ["1.明天", "2.明", "3.明"], commit: "明天" },
-              { py: "wu'dian", cands: ["1.五点", "2.五", "3.五"], commit: "五点" },
-              { py: "ban", cands: ["1.半", "2.半的", "3.半了"], commit: "半" },
-              { py: "jiu'yao", cands: ["1.就要", "2.就", "3.就"], commit: "就要" },
-              { py: "yi'ci'xing", cands: ["1.一次性", "2.一次", "3.一"], commit: "一次性" },
-              { py: "shao'si", cands: ["1.烧死", "2.烧", "3.烧"], commit: "烧死" },
-              { py: "suo'zhu", cands: ["1.锁住", "2.锁", "3.锁"], commit: "锁住" },
-              { py: "le", cands: ["1.了", "2.乐", "3.勒"], commit: "了" },
-              { raw: "，" },
-              { py: "kuai", cands: ["1.快", "2.快的", "3.快了"], commit: "快" },
-              { py: "bang", cands: ["1.帮", "2.帮的", "3.帮了"], commit: "帮" },
-              { py: "wo", cands: ["1.我", "2.握", "3.沃"], commit: "我" },
-              { py: "chai'bao", cands: ["1.拆包", "2.拆", "3.拆"], commit: "拆包" },
-              { py: "he'dui", cands: ["1.核对", "2.核", "3.核"], commit: "核对" },
-              { py: "li'mian", cands: ["1.里面", "2.里", "3.里"], commit: "里面" },
-              { py: "shi", cands: ["1.是", "2.事", "3.时"], commit: "是" },
-              { py: "shen'me", cands: ["1.什么", "2.什", "3.什"], commit: "什么" },
-              { raw: "。" },
+            { py: "bao", cands: ["1.包", "2.报", "3.保"], commit: "包" },
+            { py: "shou'dao", cands: ["1.收到", "2.受到", "3.首道"], commit: "收到" },
+            { py: "le", cands: ["1.了", "2.乐", "3.勒"], commit: "了" },
+            { raw: "，" },
+            { py: "yao", cands: ["1.要", "2.药", "3.摇"], commit: "要" },
+            { py: "mi'ma", cands: ["1.密码", "2.米码", "3.密麻"], commit: "密码" },
+            { raw: "！2029 " },
+            { py: "nian", cands: ["1.年", "2.念", "3.粘"], commit: "年" },
+            { py: "dao'di", cands: ["1.到底", "2.倒地", "3.道地"], commit: "到底" },
+            { py: "chu", cands: ["1.出", "2.初", "3.除"], commit: "出" },
+            { py: "shen'me", cands: ["1.什么", "2.深么", "3.甚么"], commit: "什么" },
+            { py: "shi", cands: ["1.事", "2.是", "3.时"], commit: "事" },
+            { py: "le", cands: ["1.了", "2.乐", "3.勒"], commit: "了" },
+            { raw: "？" },
           ],
         });
-        const s1Click = cur.moveTo(tl, 1796, 944, u1Res.end + 0.08, { duration: 0.32 });
-        V7.addSendReset(tl, s1Click, { typedEl: cTyped, placeholderEl: cPh, btnEl: "#s2e1-c-send", eventTag: "send-u1" });
-        V7.revealEl(tl, "#s2e1-u1", s1Click + 0.06, { eventTag: "pop-u1" });
-        tl.to(cam, { ...V7.camClaudeReply(460, 1.16), duration: 0.72, ease: "power2.inOut" }, s1Click + 0.18);
+        const se1 = cur.moveTo(tl, 424, 772, e1Res.end + 0.14, { duration: 0.34 });
+        V7.addSendReset(tl, se1, { typedEl: eTyped, placeholderEl: ePh, caretEl: "#s2e1-e-caret", btnEl: "#s2e1-e-send", eventTag: "send-e1" });
+        V7.revealEl(tl, "#s2e1-em-u1", se1 + 0.06, { eventTag: "pop-em-u1" });
 
-        V7.revealEl(tl, "#s2e1-a1", s1Click + 0.32, { eventTag: "pop-a1" });
-        const th1End = V7.addClaudeThinkPill(tl, { start: s1Click + 0.38, dur: 2.0, boxEl: "#s2e1-th1-box", starEl: "#s2e1-th1-star", labelEl: "#s2e1-th1-label", doneText: "已思考 2 秒 ›" });
-        const pre1End = V7.addStreamText(tl, { start: th1End + 0.15, containerEl: "#s2e1-pre1", charsPerSec: 23, html: "已解包 ARCHIVE_2029_URGENT.7z：底层供电保护芯片确为出厂一次性防篡改只读设计，<strong>明晚 17:30 烧录熔丝锁死后，未来十年无法远程改写。</strong>" });
-        V7.revealEl(tl, "#s2e1-art1", pre1End + 0.2, { eventTag: "pop-art1" });
-        const st1End = V7.addStreamText(tl, { start: pre1End + 1.8, containerEl: "#s2e1-stream1", charsPerSec: 21, html: "事故波形与平滑限流补丁逻辑自洽，但放宽硬断电前必须确认地下室排风散热余量扛得住。<strong>先拨通书末页号码，找建筑系研一的苏晚核对实测表吧。</strong>" });
-        t = st1End + 2.0;
-        tl.to(cam, { x: 0, y: 0, scale: 1, duration: 0.6, ease: "power2.inOut" }, t);
-        t = addMono("#s2e1-m2", t + 0.2, 3.2);
+        // #9014 simulated typing (3.6s) -> 23:12 text #1 + voice #1
+        t = addPeerTyping(se1 + 0.75, 3.6);
+        setTextAt("s2e1-old-clock", "23:12", t);
+        setTextAt("s2e1-tb-time", "23:12", t);
+        V7.revealEl(tl, "#s2e1-em-t1", t, { eventTag: "pop-em-t1" });
+        t += 2.6;
+        V7.revealEl(tl, "#s2e1-em-v1", t, { eventTag: "pop-em-v1" });
+        t = S2.addVoiceCue(tl, { id: "s2e1_v01", start: t + 0.35, dur: VD.s2e1_v01, waveEl: "#s2e1-vw1", maxBarH: 20, minBarH: 5, midY: 12, keepVisible: true });
+        t += 1.25;
 
-        // 3. Act 2 (23:44): Real 2026 VoLTE Call + EXACT SEASON-1 PAGE 88 BLUE-BLACK CAT HEAD!
-        setTextAt("s2e1-tb-time", "23:44", t);
-        tl.set("#s2e1-wx-pane", { autoAlpha: 0 }, t);
-        tl.set("#s2e1-call-screen", { autoAlpha: 1 }, t);
-        t = S2.switchPhone(tl, { oldSel: "#s2e1-phone-old", newSel: "#s2e1-phone-2026", tagSel: "#s2e1-mode-tag", to: "real26", at: t, tagText: "📞 2026 现实手机 · 拨打 138-0517-7942", tagClass: "real26" });
-        tl.to(cam, { ...V7.camPhoneFocus(470, 1.18), duration: 0.75, ease: "power2.inOut" }, t);
-        t += 0.35;
-        t = S2.addSfxCue(tl, "call-ring", t, 2.3);
-        S2.addSfxCue(tl, "call-pickup", t, 0.16);
-        S2.addLiveCallTimer(tl, { els: ["#s2e1-call-timer", "#s2e1-wx-pill-timer"], start: t, end: t + 140, offsetSec: 0 });
-        t += 0.45;
+        // Pull back to full desktop -> click archive banner -> 7z password unlock (13805177942)
+        tl.to(cam, { x: 0, y: 0, scale: 1, duration: 0.68, ease: "power2.inOut" }, t);
+        const clkZip = cur.moveTo(tl, 1120, 126, t + 0.4, { duration: 0.62 });
+        t = S2.addPasswordUnlock(tl, {
+          start: clkZip + 0.16,
+          password: "13805177942",
+          modalSel: "#s2e1-unlock-card",
+          inputSel: "#s2e1-unlock-input",
+          barSel: "#s2e1-unlock-bar",
+          statusSel: "#s2e1-unlock-status",
+          typeDur: 2.5,
+          unpackDur: 1.45,
+          verifiedText: "校验通过 · 已解压 2 份归档文件 ✓",
+        });
 
-        t = S2.addVoiceCue(tl, { id: "s2e1_v03", start: t, dur: VD.s2e1_v03, waveEl: "#s2e1-call-wave", boxEl: "#s2e1-call-suwan-box", textEl: "#s2e1-call-suwan-txt", text: "「喂……你好？请问是……周砚吗？天呐真是你呀！我守着这只手机号等了整整三年，手心都在出汗！你快翻开桌上那本图志的第88页，我当年在空白页正中画的蓝黑猫头还在不在？」", maxBarH: 40, minBarH: 6, midY: 24, hideAfter: 0.5 });
-        t += 0.3;
+        // Inner Monologue #1 in wide open right space (54px, zero occlusion!)
+        t = addMono("#s2e1-m1", t + 0.25, 4.5, true);
 
-        // Zhou Yan switches to WeChat & opens his OWN desk book Page 88 (EXACT S1 book_blank_p88.png + cat head!)
-        const mWx = cur.moveTo(tl, 326, 774, t, { duration: 0.4 });
-        tl.to("#s2e1-call-screen", { autoAlpha: 0, duration: 0.28, ease: "power2.in" }, mWx + 0.06);
-        tl.set("#s2e1-wx-call-pill", { display: "flex", opacity: 1 }, mWx + 0.08);
-        tl.to("#s2e1-wx-pane", { autoAlpha: 1, duration: 0.28, ease: "power2.out" }, mWx + 0.12);
-        setTextAt("s2e1-wx-clock", "23:45", mWx + 0.12);
-        t = mWx + 0.55;
-        V7.revealEl(tl, "#s2e1-wx-photo", t, { eventTag: "pop-wx-photo" });
-        S2.addSfxCue(tl, "pop-notify", t, 0.32);
+        // 1.5s Cold-Cyan 3-Flash Archive Montage (Zero collapse spoiler! Cleanly hides desktop behind full-bleed stage)
+        const flashStart = t;
+        tl.to(cam, { autoAlpha: 0, duration: 0.14, ease: "power1.in" }, flashStart + 0.08);
+        tl.to("#s2e1-fl2-bar", { opacity: 1, duration: 0.08 }, flashStart + 0.54);
+        tl.to("#s2e1-fl2-bar", { opacity: 0, duration: 0.08 }, flashStart + 1.04);
+        t = S2.addImageSequence(tl, {
+          stageSel: "#s2e1-flash-stage",
+          frameSels: ["#s2e1-fl-1", "#s2e1-fl-2", "#s2e1-fl-3"],
+          frameDurs: [0.5, 0.54, 0.5],
+          mode: "flash",
+          at: flashStart,
+          fadeIn: 0.16,
+          fadeOut: 0.26,
+        });
+        tl.to(cam, { autoAlpha: 1, duration: 0.18, ease: "power2.out" }, t - 0.26);
+
+        // Hard cut into Visual Component A: Obsidian Dossier + Progressive PLATE-E1-02 3D Hospital Cutaway!
+        setTextAt("s2e1-tb-time", "23:13", t);
+        setTextAt("s2e1-old-clock", "23:13", t);
+        V7.revealEl(tl, "#s2e1-dossier-card", t + 0.05, { eventTag: "bul-dossier" });
+        tl.to(cam, { ...V7.camClaudeReply(415, 1.14), duration: 0.72, ease: "power2.inOut" }, t + 0.2);
+        // Step 1 (0..8.5s): Viewer absorbs Document 01 & Document 02 cleanly; Step 2 (6.8..13.5s): 4 crisp 3D cutaway labels illuminate progressively!
+        tl.to("#s2e1-cut-c1", { opacity: 1, duration: 0.48, ease: "power2.out" }, t + 6.8);
+        tl.to("#s2e1-cut-c2", { opacity: 1, duration: 0.48, ease: "power2.out" }, t + 8.0);
+        tl.to("#s2e1-cut-c3", { opacity: 1, duration: 0.52, ease: "power2.out" }, t + 9.2);
+        tl.to("#s2e1-cut-c4", { opacity: 1, duration: 0.52, ease: "power2.out" }, t + 10.5);
+        t += 14.5; // Unhurried cinema reading time for Document 01, Document 02 & 3D Hospital Cutaway
+
+        // Pull back -> #9014 23:14 text #2 + voice #2
+        tl.to(cam, { x: 0, y: 0, scale: 1, duration: 0.68, ease: "power2.inOut" }, t);
+        t = addPeerTyping(t + 0.55, 4.4);
+        setTextAt("s2e1-old-clock", "23:14", t);
+        setTextAt("s2e1-tb-time", "23:14", t);
+        V7.revealEl(tl, "#s2e1-em-t2", t, { eventTag: "pop-em-t2" });
+        t += 5.4;
+        V7.revealEl(tl, "#s2e1-em-v2", t, { eventTag: "pop-em-v2" });
+        t = S2.addVoiceCue(tl, { id: "s2e1_v02", start: t + 0.32, dur: VD.s2e1_v02, waveEl: "#s2e1-vw2", maxBarH: 20, minBarH: 5, midY: 12, keepVisible: true });
         t += 1.05;
 
-        tl.to(cam, { x: 0, y: 0, scale: 1, duration: 0.6, ease: "power2.inOut" }, t);
-        const mPh = cur.moveTo(tl, 240, 480, t, { duration: 0.42 });
-        tl.fromTo("#s2e1-pv1", { autoAlpha: 0, scale: 0.92 }, { autoAlpha: 1, scale: 1.0, duration: 0.42, ease: "power2.out", immediateRender: false }, mPh + 0.08);
-        tl.fromTo("#s2e1-pv1-wrap", { scale: 1.0, x: 0, y: 0 }, { scale: 1.18, x: -75, y: -22, duration: VD.s2e1_v04 + 0.8, ease: "power1.inOut", immediateRender: false }, mPh + 0.35);
-        t = S2.addVoiceCue(tl, { id: "s2e1_v04", start: mPh + 0.35, dur: VD.s2e1_v04, waveEl: "#s2e1-v04-wave", boxEl: "#s2e1-v04-box", textEl: "#s2e1-v04-txt", text: "「哈哈我就知道还在！底下一行「你好，未来」还是我当年紧张得手抖写歪的呢。等等，你刚才说……2029年的我也接通了？三年后市一院真的要断电47分钟吗？」", maxBarH: 22, minBarH: 5, midY: 14, hideAfter: 0.35 });
-        t += 0.45;
-        tl.to("#s2e1-pv1", { autoAlpha: 0, scale: 0.94, duration: 0.38, ease: "power2.in" }, t);
-        t += 0.55;
+        // Inner Monologue #2 (compact single-line bottom 40px)
+        t = addMono("#s2e1-m2", t, 4.4, true);
 
-        // 23:46: 2029 sends football verification voice -> Live Scoreboard!
-        setTextAt("s2e1-old-clock", "23:46", t);
-        setTextAt("s2e1-tb-time", "23:46", t);
-        t = S2.switchPhone(tl, { oldSel: "#s2e1-phone-old", newSel: "#s2e1-phone-2026", tagSel: "#s2e1-mode-tag", to: "old29", at: t, tagText: "📱 2029 旧手机 · 23:46 赛果核验到达", tagClass: "" });
-        t += 0.3;
-        V7.revealEl(tl, "#s2e1-em3", t, { eventTag: "pop-em3" });
-        t = S2.addVoiceCue(tl, { id: "s2e1_v05", start: t + 0.25, dur: VD.s2e1_v05, waveEl: "#s2e1-vw5", maxBarH: 20, minBarH: 5, midY: 12, keepVisible: true });
-        t += 0.45;
-
-        tl.to(cam, { ...V7.camClaudeComposer(), duration: 0.55, ease: "power2.inOut" }, t);
-        const m2 = cur.moveTo(tl, 960, 880, t + 0.08, { duration: 0.38 });
-        // AUDIT_PAIR: u2Res -> s2e1-u2
-        const u2Res = V7.addPinyinTyping(tl, {
-          start: m2 + 0.08, typedEl: cTyped, placeholderEl: cPh,
-          imeEl: document.getElementById("s2e1-c-sogou"), pyEl: document.getElementById("s2e1-c-py"),
-          candsEl: document.getElementById("s2e1-c-cands"), caretEl: document.getElementById("s2e1-c-caret"),
-          charDur: 0.03, commitPause: 0.06, baseLeft: 18, maxLeft: 920, charWidth: 13.5,
-          segments: [
-              { raw: "2029 " },
-              { py: "na'bian", cands: ["1.那边", "2.那", "3.那"], commit: "那边" },
-              { py: "shun'shou", cands: ["1.顺手", "2.顺", "3.顺"], commit: "顺手" },
-              { py: "cha", cands: ["1.查", "2.查的", "3.查了"], commit: "查" },
-              { py: "le", cands: ["1.了", "2.乐", "3.勒"], commit: "了" },
-              { py: "jin'wan", cands: ["1.今晚", "2.今", "3.今"], commit: "今晚" },
-              { py: "de", cands: ["1.的", "2.得", "3.地"], commit: "的" },
-              { py: "gong'kai'sai", cands: ["1.公开赛", "2.公开", "3.公"], commit: "公开赛" },
-              { py: "guo", cands: ["1.果", "2.果的", "3.果了"], commit: "果" },
-              { raw: "，" },
-              { py: "shuo", cands: ["1.说", "2.硕", "3.烁"], commit: "说" },
-              { py: "liang'fen'zhong", cands: ["1.两分钟", "2.两分", "3.两"], commit: "两分钟" },
-              { py: "hou", cands: ["1.后", "2.后的", "3.后了"], commit: "后" },
-              { raw: " 92 " },
-              { py: "fen", cands: ["1.分", "2.分的", "3.分了"], commit: "分" },
-              { raw: " 18 " },
-              { py: "miao", cands: ["1.秒", "2.秒的", "3.秒了"], commit: "秒" },
-              { py: "zhu'dui", cands: ["1.主队", "2.主", "3.主"], commit: "主队" },
-              { py: "hui", cands: ["1.会", "2.回", "3.汇"], commit: "会" },
-              { raw: " 2:1 " },
-              { py: "jue'sha", cands: ["1.绝杀", "2.决杀", "3.绝"], commit: "绝杀" },
-              { raw: "，" },
-              { py: "bang", cands: ["1.帮", "2.帮的", "3.帮了"], commit: "帮" },
-              { py: "wo", cands: ["1.我", "2.握", "3.沃"], commit: "我" },
-              { py: "gua", cands: ["1.挂", "2.挂的", "3.挂了"], commit: "挂" },
-              { py: "ge", cands: ["1.个", "2.个的", "3.个了"], commit: "个" },
-              { py: "shi'shi", cands: ["1.实时", "2.实", "3.实"], commit: "实时" },
-              { py: "bi'fen", cands: ["1.比分", "2.比", "3.比"], commit: "比分" },
-              { py: "chuang'kou", cands: ["1.窗口", "2.窗", "3.窗"], commit: "窗口" },
-              { py: "ding", cands: ["1.盯", "2.盯的", "3.盯了"], commit: "盯" },
-              { py: "zhe", cands: ["1.着", "2.着的", "3.着了"], commit: "着" },
-              { py: "yan'zheng", cands: ["1.验证", "2.严正", "3.验"], commit: "验证" },
-              { py: "yi'xia", cands: ["1.一下", "2.一", "3.一"], commit: "一下" },
-              { raw: "！" },
-          ],
-        });
-        const s2Click = cur.moveTo(tl, 1796, 944, u2Res.end + 0.08, { duration: 0.3 });
-        V7.addSendReset(tl, s2Click, { typedEl: cTyped, placeholderEl: cPh, btnEl: "#s2e1-c-send", eventTag: "send-u2" });
-        V7.revealEl(tl, "#s2e1-u2", s2Click + 0.06, { eventTag: "pop-u2" });
-        tl.to(cam, { ...V7.camClaudeReply(490, 1.18), duration: 0.65, ease: "power2.inOut" }, s2Click + 0.18);
-
-        V7.revealEl(tl, "#s2e1-a2", s2Click + 0.3, { eventTag: "pop-a2" });
-        const th2End = V7.addClaudeThinkPill(tl, { start: s2Click + 0.36, dur: 1.6, boxEl: "#s2e1-th2-box", starEl: "#s2e1-th2-star", labelEl: "#s2e1-th2-label", doneText: "已思考 2 秒 ›" });
-        V7.revealEl(tl, "#s2e1-art2", th2End + 0.14, { eventTag: "alert-match" });
-        const fbEnd = S2.addFootballVerify(tl, { start: th2End + 0.35, dur: 3.6, clockEl: "#s2e1-fb-clock", scoreEl: "#s2e1-fb-score", badgeEl: "#s2e1-fb-badge", barEl: "#s2e1-fb-bar" });
-        const st2End = V7.addStreamText(tl, { start: fbEnd + 0.25, containerEl: "#s2e1-stream2", charsPerSec: 22, html: "实时流已同步：<strong>补时 92 分 18 秒，主队南安城联 2:1 绝杀命中，误差 0.0 秒。</strong>" });
-        t = st2End + 0.7;
-
-        tl.to(cam, { x: 0, y: 0, scale: 1, duration: 0.55, ease: "power2.inOut" }, t);
-        t = S2.switchPhone(tl, { oldSel: "#s2e1-phone-old", newSel: "#s2e1-phone-2026", tagSel: "#s2e1-mode-tag", to: "real26", at: t + 0.1, tagText: "📞 2026 现实通话 · 体育快讯命中", tagClass: "real26" });
-        tl.set("#s2e1-wx-pane", { autoAlpha: 0 }, t);
-        tl.set("#s2e1-call-screen", { autoAlpha: 1 }, t);
-        tl.fromTo("#s2e1-push-goal", { autoAlpha: 0, y: -18 }, { autoAlpha: 1, y: 0, duration: 0.36, ease: "power2.out", immediateRender: false }, t + 0.15);
-        S2.addSfxCue(tl, "pop-notify", t + 0.15, 0.32);
-        tl.to("#s2e1-push-goal", { autoAlpha: 0, y: -12, duration: 0.32 }, t + 3.4);
-
-        t = S2.addVoiceCue(tl, { id: "s2e1_v06", start: t + 0.55, dur: VD.s2e1_v06, waveEl: "#s2e1-call-wave", boxEl: "#s2e1-call-suwan-box", textEl: "#s2e1-call-suwan-txt", text: "「哇，真的绝杀了！92分18秒，2比1一秒不差！那真的就是三年后的我呀！太好了周砚，我正跟着林教授做南区地下三层的排风实测，明天下午我把导师签字的实测表拿给你，咱们一定赶在芯片烧死前把补丁交上去！」", maxBarH: 40, minBarH: 6, midY: 24, hideAfter: 0.6 });
-        t = addMono("#s2e1-m3", t + 0.25, 3.0);
-
-        // 4. CINEMATIC DAWN TRANSITION CARD -> NEXT MORNING (5.17 09:40)!
-        t = S2.addDayTransition(tl, {
-          cardSel: "#s2e1-day-card", camSel: "#s2e1-cam", at: t + 0.1, hold: 2.1,
-          onMid() {
-            document.getElementById("s2e1-tb-weather").textContent = "☀ 25°C 晴 · 2026.05.17";
-            document.getElementById("s2e1-tb-time").textContent = "09:40";
-            document.getElementById("s2e1-tb-date").textContent = "2026/5/17";
-            document.getElementById("s2e1-old-clock").textContent = "09:40";
-          },
-        });
-
-        // Act 3 (5.17 09:40): Senior Go time.After Bug -> Standalone Desktop 企联 IM App!
-        t = S2.switchPhone(tl, { oldSel: "#s2e1-phone-old", newSel: "#s2e1-phone-2026", tagSel: "#s2e1-mode-tag", to: "old29", at: t, tagText: "📱 次日 09:40 · 2029 代码评审提醒", tagClass: "" });
-        V7.revealEl(tl, "#s2e1-em-day2", t + 0.1, { eventTag: "day-0517" });
-        V7.revealEl(tl, "#s2e1-em4", t + 0.45, { eventTag: "pop-em4" });
-        t = S2.addVoiceCue(tl, { id: "s2e1_v07", start: t + 0.7, dur: VD.s2e1_v07, waveEl: "#s2e1-vw7", maxBarH: 20, minBarH: 5, midY: 12, keepVisible: true });
-        t += 0.45;
-
-        tl.to(cam, { ...V7.camClaudeComposer(), duration: 0.55, ease: "power2.inOut" }, t);
-        const m3 = cur.moveTo(tl, 960, 880, t + 0.08, { duration: 0.36 });
-        // AUDIT_PAIR: u3Res -> s2e1-u3
-        const u3Res = V7.addPinyinTyping(tl, {
-          start: m3 + 0.08, typedEl: cTyped, placeholderEl: cPh,
-          imeEl: document.getElementById("s2e1-c-sogou"), pyEl: document.getElementById("s2e1-c-py"),
-          candsEl: document.getElementById("s2e1-c-cands"), caretEl: document.getElementById("s2e1-c-caret"),
-          charDur: 0.028, commitPause: 0.056, baseLeft: 18, maxLeft: 920, charWidth: 13.5,
-          segments: [
-              { py: "yi'zao", cands: ["1.一早", "2.一", "3.一"], commit: "一早" },
-              { py: "gang'dao", cands: ["1.刚到", "2.刚", "3.刚"], commit: "刚到" },
-              { py: "gong'wei", cands: ["1.工位", "2.工", "3.工"], commit: "工位" },
-              { raw: "，2029 " },
-              { py: "shun'shou", cands: ["1.顺手", "2.顺", "3.顺"], commit: "顺手" },
-              { py: "ti'xing", cands: ["1.提醒", "2.提", "3.提"], commit: "提醒" },
-              { py: "wo'cha", cands: ["1.我查", "2.我", "3.我"], commit: "我查" },
-              { py: "zhong'shi", cands: ["1.重试", "2.重", "3.重"], commit: "重试" },
-              { py: "xun'huan", cands: ["1.循环", "2.循", "3.循"], commit: "循环" },
-              { py: "di", cands: ["1.第", "2.第的", "3.第了"], commit: "第" },
-              { raw: " 142 " },
-              { py: "xing", cands: ["1.行", "2.行的", "3.行了"], commit: "行" },
-              { raw: "，" },
-              { py: "shuo", cands: ["1.说", "2.硕", "3.烁"], commit: "说" },
-              { py: "gao", cands: ["1.高", "2.高的", "3.高了"], commit: "高" },
-              { py: "bing'fa", cands: ["1.并发", "2.并", "3.并"], commit: "并发" },
-              { py: "xun'huan", cands: ["1.循环", "2.循", "3.循"], commit: "循环" },
-              { py: "li", cands: ["1.里", "2.里的", "3.里了"], commit: "里" },
-              { py: "zhi'jie", cands: ["1.直接", "2.直", "3.直"], commit: "直接" },
-              { py: "diao", cands: ["1.调", "2.调的", "3.调了"], commit: "调" },
-              { py: "ding'shi", cands: ["1.定时", "2.定", "3.定"], commit: "定时" },
-              { py: "deng'dai", cands: ["1.等待", "2.等", "3.等"], commit: "等待" },
-              { py: "hui", cands: ["1.会", "2.回", "3.汇"], commit: "会" },
-              { py: "dao'zhi", cands: ["1.导致", "2.导", "3.导"], commit: "导致" },
-              { py: "shi'wan", cands: ["1.十万", "2.十", "3.十"], commit: "十万" },
-              { py: "ji", cands: ["1.级", "2.级的", "3.级了"], commit: "级" },
-              { py: "ya'ce", cands: ["1.压测", "2.雅策", "3.压"], commit: "压测" },
-              { py: "dui'nei'cun", cands: ["1.堆内存", "2.堆内", "3.堆"], commit: "堆内存" },
-              { py: "bao'zhang", cands: ["1.暴涨", "2.暴", "3.暴"], commit: "暴涨" },
-              { py: "jia'si", cands: ["1.假死", "2.假", "3.假"], commit: "假死" },
-              { raw: "，" },
-              { py: "bang", cands: ["1.帮", "2.帮的", "3.帮了"], commit: "帮" },
-              { py: "wo", cands: ["1.我", "2.握", "3.沃"], commit: "我" },
-              { py: "ben'di", cands: ["1.本地", "2.本", "3.本"], commit: "本地" },
-              { py: "ya'ce", cands: ["1.压测", "2.雅策", "3.压"], commit: "压测" },
-              { py: "fu'xian", cands: ["1.复现", "2.复", "3.复"], commit: "复现" },
-              { py: "bing", cands: ["1.并", "2.并的", "3.并了"], commit: "并" },
-              { py: "gai'cheng", cands: ["1.改成", "2.改", "3.改"], commit: "改成" },
-              { py: "fu'yong", cands: ["1.复用", "2.复", "3.复"], commit: "复用" },
-              { py: "ding'shi'qi", cands: ["1.定时器", "2.定时", "3.定"], commit: "定时器" },
-              { raw: "！" },
-          ],
-        });
-        const s3Click = cur.moveTo(tl, 1796, 944, u3Res.end + 0.08, { duration: 0.3 });
-        V7.addSendReset(tl, s3Click, { typedEl: cTyped, placeholderEl: cPh, btnEl: "#s2e1-c-send", eventTag: "send-u3" });
-        V7.revealEl(tl, "#s2e1-u3", s3Click + 0.06, { eventTag: "pop-u3" });
-        tl.to(cam, { ...V7.camClaudeReply(500, 1.15), duration: 0.65, ease: "power2.inOut" }, s3Click + 0.18);
-
-        V7.revealEl(tl, "#s2e1-a3", s3Click + 0.3, { eventTag: "pop-a3" });
-        const th3End = V7.addClaudeThinkPill(tl, { start: s3Click + 0.36, dur: 1.7, boxEl: "#s2e1-th3-box", starEl: "#s2e1-th3-star", labelEl: "#s2e1-th3-label", doneText: "已思考 2 秒 ›" });
-        V7.revealEl(tl, "#s2e1-art3", th3End + 0.14, { eventTag: "bul-review" });
-        const st3End = V7.addStreamText(tl, { start: th3End + 1.35, containerEl: "#s2e1-stream3", charsPerSec: 23, html: "复现成功！<code>for-select</code> 里直调 <code>time.After</code> 在 10 万 QPS 下会让未到期定时器瞬间吃光 4.2GB 内存。已切换为复用 <code>time.NewTimer</code>，堆内存稳在 18MB——<strong>你任务栏的「企联」项目群亮红点了。</strong>" });
-        t = st3End + 0.55;
-
-        // Switch smoothly from Claude -> Standalone Desktop 企联 IM App Window!
-        tl.to(cam, { x: 0, y: 0, scale: 1, duration: 0.55, ease: "power2.inOut" }, t);
-        tl.to("#s2e1-tb-im-dot", { opacity: 1, duration: 0.25 }, t + 0.1);
-        S2.addSfxCue(tl, "pop-notify", t + 0.1, 0.32);
-        const imClk = cur.moveTo(tl, 1084, 1054, t + 0.25, { duration: 0.45 });
-        tl.to("#s2e1-tb-im-dot", { opacity: 0, duration: 0.15 }, imClk);
-        t = S2.switchDesktopApp(tl, { claudeSel: "#s2e1-claude", imSel: "#s2e1-im-win", tbClaudeSel: "#s2e1-tb-claude", tbImSel: "#s2e1-tb-im", to: "im", at: imClk });
-        setTextAt("s2e1-tb-time", "10:05", t);
-
-        V7.revealEl(tl, "#s2e1-gm1", t + 0.15, { eventTag: "pop-gm1" });
-        S2.addSfxCue(tl, "pop-notify", t + 0.15, 0.32);
-        V7.revealEl(tl, "#s2e1-gm2", t + 1.9, { eventTag: "pop-gm2" });
-        S2.addSfxCue(tl, "pop-notify", t + 1.9, 0.32);
-        V7.revealEl(tl, "#s2e1-gm3", t + 3.8, { eventTag: "pop-gm3" });
-        S2.addSfxCue(tl, "pop-notify", t + 3.8, 0.32);
+        // ==================== ACT 2: CONFIRMATION BIAS & 23:25 FORESHADOWING (23:16 - 23:26) ====================
+        t = addPeerTyping(t + 0.45, 4.8);
+        setTextAt("s2e1-old-clock", "23:16", t);
+        setTextAt("s2e1-tb-time", "23:16", t);
+        V7.revealEl(tl, "#s2e1-em-t3", t, { eventTag: "pop-em-t3" });
         t += 6.2;
 
-        // Reply to 2029 on Old Phone
-        setTextAt("s2e1-old-clock", "10:12", t);
-        setTextAt("s2e1-tb-time", "10:12", t);
-        tl.to(cam, { ...V7.camPhoneFocus(640, 1.18), duration: 0.55, ease: "power2.inOut" }, t);
-        const me1 = cur.moveTo(tl, 210, 770, t + 0.1, { duration: 0.36 });
-        // AUDIT_PAIR: e1Res -> s2e1-em5
-        const e1Res = V7.addPinyinTyping(tl, {
-          start: me1 + 0.08, typedEl: eTyped, placeholderEl: ePh,
-          imeEl: document.getElementById("s2e1-e-sogou"), pyEl: document.getElementById("s2e1-e-py"),
-          candsEl: document.getElementById("s2e1-e-cands"), caretEl: document.getElementById("s2e1-e-caret"),
-          charDur: 0.03, commitPause: 0.06, baseLeft: 12, maxLeft: 260, charWidth: 12.0,
+        // Drag dossier files cleanly into Claude composer (instant thumbnail chip mount!)
+        setTextAt("s2e1-tb-time", "23:17", t);
+        setTextAt("s2e1-old-clock", "23:17", t);
+        const dragPick = cur.moveTo(tl, 860, 340, t, { duration: 0.54 });
+        const dragDrop = cur.moveTo(tl, 940, 875, dragPick + 0.12, {
+          duration: 0.78,
+          dragNode: document.getElementById("s2e1-drag-ghost"),
+          dragOffX: 16,
+          dragOffY: -12,
+          dragScaleFrom: 1.0,
+          dragScaleTo: 0.88,
+        });
+        V7.revealEl(tl, "#s2e1-attach-chip", dragDrop, { display: "inline-flex", dur: 0.2, slideY: 4, eventTag: "pop-attach" });
+        tl.to(cam, { ...V7.camClaudeComposer(), duration: 0.62, ease: "power2.inOut" }, dragDrop + 0.22);
+
+        // AUDIT_PAIR: u1Res -> s2e1-u1
+        const u1Res = V7.addPinyinTyping(tl, {
+          start: dragDrop + 0.65,
+          typedEl: cTyped,
+          placeholderEl: cPh,
+          imeEl: document.getElementById("s2e1-c-sogou"),
+          pyEl: document.getElementById("s2e1-c-py"),
+          candsEl: document.getElementById("s2e1-c-cands"),
+          caretEl: document.getElementById("s2e1-c-caret"),
+          charDur: 0.048,
+          commitPause: 0.09,
+          baseLeft: 18,
+          maxLeft: 920,
+          charWidth: 13.5,
           segments: [
-              { py: "tai", cands: ["1.太", "2.太的", "3.太了"], commit: "太" },
-              { py: "ji'shi", cands: ["1.及时", "2.及", "3.及"], commit: "及时" },
-              { py: "le", cands: ["1.了", "2.乐", "3.勒"], commit: "了" },
-              { raw: "！" },
-              { py: "gang'xiu", cands: ["1.刚修", "2.刚", "3.刚"], commit: "刚修" },
-              { py: "wan", cands: ["1.完", "2.完的", "3.完了"], commit: "完" },
-              { py: "shi'wan", cands: ["1.十万", "2.十", "3.十"], commit: "十万" },
-              { py: "ji", cands: ["1.级", "2.级的", "3.级了"], commit: "级" },
-              { py: "ya'ce", cands: ["1.压测", "2.雅策", "3.压"], commit: "压测" },
-              { py: "dui'nei'cun", cands: ["1.堆内存", "2.堆内", "3.堆"], commit: "堆内存" },
-              { py: "cong", cands: ["1.从", "2.从的", "3.从了"], commit: "从" },
-              { raw: " 4.2GB " },
-              { py: "jiang'dao", cands: ["1.降到", "2.降", "3.降"], commit: "降到" },
-              { py: "le", cands: ["1.了", "2.乐", "3.勒"], commit: "了" },
-              { raw: " 18MB，" },
-              { py: "fang'chao'kai'guan", cands: ["1.防潮开关", "2.防潮开", "3.防"], commit: "防潮开关" },
-              { py: "sheng'ji", cands: ["1.升级", "2.升", "3.升"], commit: "升级" },
-              { py: "jian'yi", cands: ["1.建议", "2.建", "3.建"], commit: "建议" },
-              { py: "ye", cands: ["1.也", "2.业", "3.夜"], commit: "也" },
-              { py: "shun'shou", cands: ["1.顺手", "2.顺", "3.顺"], commit: "顺手" },
-              { py: "gui'dang", cands: ["1.归档", "2.归", "3.归"], commit: "归档" },
-              { py: "jin", cands: ["1.进", "2.进的", "3.进了"], commit: "进" },
-              { py: "qi'lian", cands: ["1.企联", "2.企", "3.企"], commit: "企联" },
-              { py: "ping'shen", cands: ["1.评审", "2.平身", "3.评"], commit: "评审" },
-              { py: "qun", cands: ["1.群", "2.群的", "3.群了"], commit: "群" },
-              { py: "le", cands: ["1.了", "2.乐", "3.勒"], commit: "了" },
-              { raw: "。" },
-              { py: "xia'wu", cands: ["1.下午", "2.下", "3.下"], commit: "下午" },
-              { py: "he'wan", cands: ["1.核完", "2.核", "3.核"], commit: "核完" },
-              { py: "pai'feng", cands: ["1.排风", "2.牌风", "3.排"], commit: "排风" },
-              { py: "biao", cands: ["1.表", "2.表的", "3.表了"], commit: "表" },
-              { py: "jiu", cands: ["1.就", "2.旧", "3.救"], commit: "就" },
-              { py: "song", cands: ["1.送", "2.送的", "3.送了"], commit: "送" },
-              { py: "xin'pian", cands: ["1.芯片", "2.芯", "3.芯"], commit: "芯片" },
-              { py: "shao'lu", cands: ["1.烧录", "2.烧", "3.烧"], commit: "烧录" },
-              { raw: "。" },
+            { py: "bang'wo", cands: ["1.帮我", "2.傍我", "3.榜我"], commit: "帮我" },
+            { py: "chuan'tou", cands: ["1.穿透", "2.传透", "3.串头"], commit: "穿透" },
+            { py: "yi'xia", cands: ["1.一下", "2.以下", "3.腋下"], commit: "一下" },
+            { py: "zhe'jia", cands: ["1.这家", "2.折价", "3.浙加"], commit: "这家" },
+            { raw: "「" },
+            { py: "zhong'cheng", cands: ["1.众诚", "2.忠诚", "3.中城"], commit: "众诚" },
+            { py: "yan'tu", cands: ["1.岩土", "2.沿途", "3.盐土"], commit: "岩土" },
+            { raw: "」" },
+            { py: "de", cands: ["1.的", "2.得", "3.地"], commit: "的" },
+            { py: "mu'gong'si", cands: ["1.母公司", "2.木公司", "3.目公司"], commit: "母公司" },
+            { py: "gu'quan", cands: ["1.股权", "2.固权", "3.谷泉"], commit: "股权" },
+            { raw: "，" },
+            { py: "he'dui", cands: ["1.核对", "2.合队", "3.河对"], commit: "核对" },
+            { py: "jin'nian", cands: ["1.今年", "2.近年", "3.紧年"], commit: "今年" },
+            { py: "san'yue", cands: ["1.三月", "2.三越", "3.散月"], commit: "三月" },
+            { py: "zan'men", cands: ["1.咱们", "2.赞门", "3.暂门"], commit: "咱们" },
+            { py: "xue'xiao", cands: ["1.学校", "2.学效", "3.血小"], commit: "学校" },
+            { py: "jiao'yu", cands: ["1.教育", "2.交与", "3.较于"], commit: "教育" },
+            { py: "ji'jin'hui", cands: ["1.基金会", "2.急进会", "3.机进会"], commit: "基金会" },
+            { py: "jian'zhu", cands: ["1.建筑", "2.简注", "3.兼职"], commit: "建筑" },
+            { py: "xue'yuan", cands: ["1.学院", "2.学员", "3.血缘"], commit: "学院" },
+            { py: "zhuan'xiang", cands: ["1.专项", "2.转向", "3.专享"], commit: "专项" },
+            { py: "de", cands: ["1.的", "2.得", "3.地"], commit: "的" },
+            { py: "juan'zeng", cands: ["1.捐赠", "2.卷增", "3.眷赠"], commit: "捐赠" },
+            { py: "yu", cands: ["1.与", "2.于", "3.语"], commit: "与" },
+            { py: "huo'jiang", cands: ["1.获奖", "2.或将", "3.货将"], commit: "获奖" },
+            { py: "ming'dan", cands: ["1.名单", "2.明单", "3.命单"], commit: "名单" },
+            { raw: "！" },
           ],
         });
-        const se1 = cur.moveTo(tl, 424, 772, e1Res.end + 0.08, { duration: 0.28 });
-        V7.addSendReset(tl, se1, { typedEl: eTyped, placeholderEl: ePh, btnEl: "#s2e1-e-send", eventTag: "send-e1" });
-        V7.revealEl(tl, "#s2e1-em5", se1 + 0.06, { eventTag: "pop-em5" });
-        V7.revealEl(tl, "#s2e1-em6", se1 + 1.4, { eventTag: "pop-em6" });
-        t = se1 + 3.0;
+        const s1Clk = cur.moveTo(tl, 1796, 944, u1Res.end + 0.12, { duration: 0.34 });
+        V7.addSendReset(tl, s1Clk, { typedEl: cTyped, placeholderEl: cPh, caretEl: "#s2e1-c-caret", btnEl: "#s2e1-c-send", eventTag: "send-u1" });
+        tl.set("#s2e1-attach-chip", { display: "none" }, s1Clk + 0.04);
+        V7.revealEl(tl, "#s2e1-u1", s1Clk + 0.06, { eventTag: "pop-u1" });
+        tl.to(cam, { ...V7.camClaudeReply(510, 1.12), duration: 0.68, ease: "power2.inOut" }, s1Clk + 0.2);
 
-        // WeChat 2026 Su Wan: meet at café at 2 PM
-        setTextAt("s2e1-wx-clock", "10:15", t);
-        setTextAt("s2e1-tb-time", "10:15", t);
-        tl.set("#s2e1-call-screen", { autoAlpha: 0 }, t);
-        tl.set("#s2e1-wx-call-pill", { display: "none" }, t);
-        tl.set("#s2e1-wx-pane", { autoAlpha: 1 }, t);
-        t = S2.switchPhone(tl, { oldSel: "#s2e1-phone-old", newSel: "#s2e1-phone-2026", tagSel: "#s2e1-mode-tag", to: "real26", at: t, tagText: "💬 2026 微信 · 约下午两点核对排风表", tagClass: "real26" });
-        V7.revealEl(tl, "#s2e1-wx-day2", t + 0.1, { eventTag: "pop-wx-day2" });
-        const mwx1 = cur.moveTo(tl, 210, 770, t + 0.25, { duration: 0.36 });
-        // AUDIT_PAIR: wx1Res -> s2e1-wx-m1
-        const wx1Res = V7.addPinyinTyping(tl, {
-          start: mwx1 + 0.08, typedEl: wxTyped, placeholderEl: wxPh,
-          imeEl: document.getElementById("s2e1-wx-sogou"), pyEl: document.getElementById("s2e1-wx-py"),
-          candsEl: document.getElementById("s2e1-wx-cands"), caretEl: document.getElementById("s2e1-wx-caret"),
-          charDur: 0.032, commitPause: 0.064, baseLeft: 12, maxLeft: 260, charWidth: 12.0,
+        // Claude Turn 1: Think Pill -> Tool -> Visual Component B (3-Node Photo Graph) -> 2 Prose Replies
+        V7.revealEl(tl, "#s2e1-a1", s1Clk + 0.35, { eventTag: "pop-a1" });
+        const th1End = V7.addClaudeThinkPill(tl, {
+          start: s1Clk + 0.42,
+          dur: 2.9,
+          boxEl: "#s2e1-th1-box",
+          starEl: "#s2e1-th1-star",
+          topStarEl: "#s2e1-top-star",
+          labelEl: "#s2e1-th1-label",
+          doneText: "已思考 3 秒 ›",
+        });
+        V7.revealEl(tl, "#s2e1-tool1", th1End + 0.14, { eventTag: "pop-tool1" });
+        V7.revealEl(tl, "#s2e1-pg-card", th1End + 0.45, { eventTag: "bul-equity" });
+        const pgEnd = S2.addPhotoNodeGraph(tl, {
+          start: th1End + 0.65,
+          nodeSels: ["#s2e1-pg-n1", "#s2e1-pg-n2", "#s2e1-pg-n3"],
+          links: [
+            { sel: "#s2e1-pg-l1", len: 70, delay: 1.05, dur: 0.78 },
+            { sel: "#s2e1-pg-l2", len: 70, delay: 2.15, dur: 0.78 },
+          ],
+          verdictSel: "#s2e1-pg-verdict",
+          stagger: 1.02,
+        });
+        setTextAt("s2e1-tb-time", "23:20", pgEnd);
+        setTextAt("s2e1-old-clock", "23:20", pgEnd);
+        const st1aEnd = V7.addStreamText(tl, {
+          start: pgEnd + 2.4,
+          containerEl: "#s2e1-stream1a",
+          charsPerSec: 16,
+          html: "查实了，周砚，底稿遮挡的前两个字正是<strong>「宏源」</strong>。众诚岩土是宏源建工的全资子公司；今年 3 月宏源建工向建筑学院捐资设立专项奖学金，<strong>林怀远教授</strong>是该奖项的院系评审委员之一，<strong>苏晚</strong>正是获评学生。",
+        });
+        const st1bEnd = V7.addStreamText(tl, {
+          start: st1aEnd + 1.8,
+          containerEl: "#s2e1-stream1b",
+          charsPerSec: 16,
+          html: "同时市政公示显示，市一院北侧连廊于 2024 年 5 月竣工，后天（5 月 19 日）确实满两年质保期。按评审回避规范，师生刚参与或受领关联企业专项资助，继续签署该企业质保核销单，日后企业涉案确实会构成极难自辩的利益冲突。",
+        });
+        t = st1bEnd + 4.0;
+
+        // Report back to #9014 (23:22)
+        setTextAt("s2e1-tb-time", "23:22", t);
+        setTextAt("s2e1-old-clock", "23:22", t);
+        tl.to(cam, { ...V7.camPhoneFocus(640, 1.18), duration: 0.68, ease: "power2.inOut" }, t);
+        const me2 = cur.moveTo(tl, 215, 772, t + 0.3, { duration: 0.52 });
+
+        // AUDIT_PAIR: e2Res -> s2e1-em-u2
+        const e2Res = V7.addPinyinTyping(tl, {
+          start: me2 + 0.14,
+          typedEl: eTyped,
+          placeholderEl: ePh,
+          imeEl: document.getElementById("s2e1-e-sogou"),
+          pyEl: document.getElementById("s2e1-e-py"),
+          candsEl: document.getElementById("s2e1-e-cands"),
+          caretEl: document.getElementById("s2e1-e-caret"),
+          charDur: 0.044,
+          commitPause: 0.082,
+          baseLeft: 12,
+          maxLeft: 255,
+          charWidth: 12,
           segments: [
-              { py: "gang", cands: ["1.刚", "2.港", "3.钢"], commit: "刚" },
-              { py: "bei", cands: ["1.被", "2.被的", "3.被了"], commit: "被" },
-              { py: "san'nian", cands: ["1.三年", "2.三", "3.三"], commit: "三年" },
-              { py: "hou", cands: ["1.后", "2.后的", "3.后了"], commit: "后" },
-              { py: "de", cands: ["1.的", "2.得", "3.地"], commit: "的" },
-              { py: "ni", cands: ["1.你", "2.拟", "3.尼"], commit: "你" },
-              { py: "shun'shou", cands: ["1.顺手", "2.顺", "3.顺"], commit: "顺手" },
-              { py: "jiu", cands: ["1.救", "2.救的", "3.救了"], commit: "救" },
-              { py: "le", cands: ["1.了", "2.乐", "3.勒"], commit: "了" },
-              { py: "yi'ci", cands: ["1.一次", "2.一", "3.一"], commit: "一次" },
-              { py: "gao", cands: ["1.高", "2.高的", "3.高了"], commit: "高" },
-              { py: "bing'fa", cands: ["1.并发", "2.并", "3.并"], commit: "并发" },
-              { py: "dai'ma", cands: ["1.代码", "2.代", "3.代"], commit: "代码" },
-              { py: "ping'shen", cands: ["1.评审", "2.平身", "3.评"], commit: "评审" },
-              { raw: "！" },
-              { py: "xia'wu", cands: ["1.下午", "2.下", "3.下"], commit: "下午" },
-              { py: "liang'dian", cands: ["1.两点", "2.两", "3.两"], commit: "两点" },
-              { py: "jian'zhu'xi", cands: ["1.建筑系", "2.建筑", "3.建"], commit: "建筑系" },
-              { py: "shi'yan'shi", cands: ["1.实验室", "2.实验", "3.实"], commit: "实验室" },
-              { py: "men'kou", cands: ["1.门口", "2.门", "3.门"], commit: "门口" },
-              { py: "jian", cands: ["1.见", "2.见的", "3.见了"], commit: "见" },
-              { raw: "，" },
-              { py: "zan'lia", cands: ["1.咱俩", "2.咱", "3.咱"], commit: "咱俩" },
-              { py: "dang'mian", cands: ["1.当面", "2.当", "3.当"], commit: "当面" },
-              { py: "he'dui", cands: ["1.核对", "2.核", "3.核"], commit: "核对" },
-              { py: "pai'feng", cands: ["1.排风", "2.牌风", "3.排"], commit: "排风" },
-              { py: "shi'ce'biao", cands: ["1.实测表", "2.实测", "3.实"], commit: "实测表" },
-              { raw: "。" },
+            { py: "quan", cands: ["1.全", "2.权", "3.圈"], commit: "全" },
+            { py: "dui'shang", cands: ["1.对上", "2.队上", "3.堆上"], commit: "对上" },
+            { py: "le", cands: ["1.了", "2.乐", "3.勒"], commit: "了" },
+            { raw: "！" },
+            { py: "zhong'cheng", cands: ["1.众诚", "2.忠诚", "3.中城"], commit: "众诚" },
+            { py: "mu'gong'si", cands: ["1.母公司", "2.木公司", "3.目公司"], commit: "母公司" },
+            { py: "jiu'shi", cands: ["1.就是", "2.旧事", "3.救世"], commit: "就是" },
+            { py: "san'yue", cands: ["1.三月", "2.三越", "3.散月"], commit: "三月" },
+            { py: "gei", cands: ["1.给", "2.给的", "3.给了"], commit: "给" },
+            { py: "jian'zhu", cands: ["1.建筑", "2.简注", "3.兼职"], commit: "建筑" },
+            { py: "xue'yuan", cands: ["1.学院", "2.学员", "3.血缘"], commit: "学院" },
+            { py: "juan", cands: ["1.捐", "2.卷", "3.圈"], commit: "捐" },
+            { py: "jiang'xue'jin", cands: ["1.奖学金", "2.讲学金", "3.将学金"], commit: "奖学金" },
+            { py: "de", cands: ["1.的", "2.得", "3.地"], commit: "的" },
+            { py: "hong'yuan", cands: ["1.宏源", "2.红原", "3.鸿源"], commit: "宏源" },
+            { py: "jian'gong", cands: ["1.建工", "2.监工", "3.见功"], commit: "建工" },
+            { raw: "，" },
+            { py: "lin", cands: ["1.林", "2.临", "3.邻"], commit: "林" },
+            { py: "jiao'shou", cands: ["1.教授", "2.交手", "3.教书"], commit: "教授" },
+            { py: "shi", cands: ["1.是", "2.事", "3.时"], commit: "是" },
+            { py: "ping'wei", cands: ["1.评委", "2.平位", "3.品味"], commit: "评委" },
+            { raw: "、" },
+            { py: "huo'jiang", cands: ["1.获奖", "2.或将", "3.货将"], commit: "获奖" },
+            { py: "ming'dan", cands: ["1.名单", "2.明单", "3.命单"], commit: "名单" },
+            { py: "li", cands: ["1.里", "2.理", "3.力"], commit: "里" },
+            { py: "zhen'you", cands: ["1.真有", "2.珍邮", "3.镇友"], commit: "真有" },
+            { py: "ni", cands: ["1.你", "2.拟", "3.尼"], commit: "你" },
+            { raw: "！" },
+            { py: "na", cands: ["1.那", "2.拿", "3.哪"], commit: "那" },
+            { py: "zhi'yao", cands: ["1.只要", "2.指要", "3.制药"], commit: "只要" },
+            { py: "ming'tian", cands: ["1.明天", "2.名天", "3.铭天"], commit: "明天" },
+            { py: "lian'xi", cands: ["1.联系", "2.练习", "3.连系"], commit: "联系" },
+            { py: "shang", cands: ["1.上", "2.商", "3.尚"], commit: "上" },
+            { py: "ni'he", cands: ["1.你和", "2.拟合", "3.泥河"], commit: "你和" },
+            { py: "lin", cands: ["1.林", "2.临", "3.邻"], commit: "林" },
+            { py: "jiao'shou", cands: ["1.教授", "2.交手", "3.教书"], commit: "教授" },
+            { raw: "，" },
+            { py: "gan'zai", cands: ["1.赶在", "2.干在", "3.感在"], commit: "赶在" },
+            { raw: " 19 " },
+            { py: "hao'qian", cands: ["1.号前", "2.好钱", "3.豪前"], commit: "号前" },
+            { py: "an", cands: ["1.按", "2.安", "3.案"], commit: "按" },
+            { py: "li'yi", cands: ["1.利益", "2.立意", "3.礼仪"], commit: "利益" },
+            { py: "chong'tu", cands: ["1.冲突", "2.重图", "3.冲吐"], commit: "冲突" },
+            { py: "di'jiao", cands: ["1.递交", "2.地角", "3.低脚"], commit: "递交" },
+            { py: "hui'bi", cands: ["1.回避", "2.会比", "3.灰壁"], commit: "回避" },
+            { py: "shen'qing", cands: ["1.申请", "2.深情", "3.神情"], commit: "申请" },
+            { py: "bu", cands: ["1.不", "2.部", "3.步"], commit: "不" },
+            { py: "qian'zi", cands: ["1.签字", "2.千字", "3.前自"], commit: "签字" },
+            { raw: "，" },
+            { py: "bu'jiu", cands: ["1.不就", "2.不久", "3.补救"], commit: "不就" },
+            { py: "che'di", cands: ["1.彻底", "2.车底", "3.撤离"], commit: "彻底" },
+            { py: "po'ju", cands: ["1.破局", "2.迫举", "3.破具"], commit: "破局" },
+            { py: "le", cands: ["1.了", "2.乐", "3.勒"], commit: "了" },
+            { raw: "？" },
           ],
         });
-        const swx1 = cur.moveTo(tl, 424, 772, wx1Res.end + 0.08, { duration: 0.28 });
-        V7.addSendReset(tl, swx1, { typedEl: wxTyped, placeholderEl: wxPh, btnEl: "#s2e1-wx-send", eventTag: "send-wx1" });
-        V7.revealEl(tl, "#s2e1-wx-m1", swx1 + 0.06, { eventTag: "pop-wx-m1" });
-        V7.revealEl(tl, "#s2e1-wx-m2", swx1 + 1.5, { eventTag: "pop-wx-m2" });
-        t = swx1 + 3.2;
+        const se2 = cur.moveTo(tl, 424, 772, e2Res.end + 0.12, { duration: 0.3 });
+        V7.addSendReset(tl, se2, { typedEl: eTyped, placeholderEl: ePh, caretEl: "#s2e1-e-caret", btnEl: "#s2e1-e-send", eventTag: "send-e2" });
+        V7.revealEl(tl, "#s2e1-em-u2", se2 + 0.06, { eventTag: "pop-em-u2" });
 
-        tl.to(cam, { x: 0, y: 0, scale: 1, duration: 0.65, ease: "power2.inOut" }, t);
-        t = addMono("#s2e1-m4", t + 0.2, 3.3);
+        // #9014 Voice #3 (s2e1_v03 · 6.55s)
+        t = se2 + 1.45;
+        V7.revealEl(tl, "#s2e1-em-v3", t, { eventTag: "pop-em-v3" });
+        t = S2.addVoiceCue(tl, { id: "s2e1_v03", start: t + 0.3, dur: VD.s2e1_v03, waveEl: "#s2e1-vw3", maxBarH: 20, minBarH: 5, midY: 12, keepVisible: true });
 
-        const totalDur = S2.addClosingEndCard(tl, { cardSel: "#s2e1-end-card", curtainSel: "#s2e1-curtain", hideSels: ["#s2e1-cam"], at: t + 0.35, hold: 3.4 });
+        // 23:25 CRITICAL FORESHADOWING + 0.5s EDGE FRAME-DROP MICRO-SNOW GLITCH!
+        t = addPeerTyping(t + 0.9, 5.2);
+        setTextAt("s2e1-old-clock", "23:25", t);
+        setTextAt("s2e1-tb-time", "23:25", t);
+        V7.revealEl(tl, "#s2e1-em-t4", t, { eventTag: "pop-em-t4" });
+        // Deterministic 0.50s subtle edge static snow pulse (v2.0 Loop-4 foreshadowing!)
+        tl.to("#s2e1-phone-snow", { opacity: 0.52, duration: 0.08, ease: "none" }, t);
+        tl.to("#s2e1-phone-snow", { opacity: 0.16, duration: 0.12, ease: "none" }, t + 0.08);
+        tl.to("#s2e1-phone-snow", { opacity: 0.44, duration: 0.12, ease: "none" }, t + 0.20);
+        tl.to("#s2e1-phone-snow", { opacity: 0, duration: 0.18, ease: "power2.out" }, t + 0.32);
+
+        t = addPeerTyping(t + 5.2, 4.6);
+        V7.revealEl(tl, "#s2e1-em-t5", t, { eventTag: "pop-em-t5" });
+        t += 5.0;
+
+        // Zhou Yan final reply (23:26)
+        setTextAt("s2e1-old-clock", "23:26", t);
+        setTextAt("s2e1-tb-time", "23:26", t);
+        const me3 = cur.moveTo(tl, 215, 772, t + 0.15, { duration: 0.42 });
+
+        // AUDIT_PAIR: e3Res -> s2e1-em-u3
+        const e3Res = V7.addPinyinTyping(tl, {
+          start: me3 + 0.12,
+          typedEl: eTyped,
+          placeholderEl: ePh,
+          imeEl: document.getElementById("s2e1-e-sogou"),
+          pyEl: document.getElementById("s2e1-e-py"),
+          candsEl: document.getElementById("s2e1-e-cands"),
+          caretEl: document.getElementById("s2e1-e-caret"),
+          charDur: 0.052,
+          commitPause: 0.095,
+          baseLeft: 12,
+          maxLeft: 255,
+          charWidth: 12,
+          segments: [
+            { py: "ji'si", cands: ["1.记死", "2.即死", "3.既死"], commit: "记死" },
+            { py: "le", cands: ["1.了", "2.乐", "3.勒"], commit: "了" },
+            { raw: "，" },
+            { py: "jue'bu", cands: ["1.绝不", "2.决不", "3.脚步"], commit: "绝不" },
+            { py: "rang'ta", cands: ["1.让她", "2.让他", "3.让它"], commit: "让她" },
+            { py: "luan'peng", cands: ["1.乱碰", "2.乱蓬", "3.卵棚"], commit: "乱碰" },
+            { raw: "。" },
+            { py: "ming'tian", cands: ["1.明天", "2.名天", "3.铭天"], commit: "明天" },
+            { py: "yi'zao", cands: ["1.一早", "2.医早", "3.已早"], commit: "一早" },
+            { py: "wo'jiu", cands: ["1.我就", "2.我旧", "3.我救"], commit: "我就" },
+            { py: "da", cands: ["1.打", "2.大", "3.达"], commit: "打" },
+            { raw: " 88 " },
+            { py: "ye", cands: ["1.页", "2.夜", "3.业"], commit: "页" },
+            { py: "na'ge", cands: ["1.那个", "2.哪个", "3.纳格"], commit: "那个" },
+            { py: "hao'ma", cands: ["1.号码", "2.好吗", "3.好马"], commit: "号码" },
+            { py: "zhao'ta", cands: ["1.找她", "2.找他", "3.照他"], commit: "找她" },
+            { raw: "。" },
+          ],
+        });
+        const se3 = cur.moveTo(tl, 424, 772, e3Res.end + 0.12, { duration: 0.3 });
+        V7.addSendReset(tl, se3, { typedEl: eTyped, placeholderEl: ePh, caretEl: "#s2e1-e-caret", btnEl: "#s2e1-e-send", eventTag: "send-e3" });
+        V7.revealEl(tl, "#s2e1-em-u3", se3 + 0.06, { eventTag: "pop-em-u3" });
+
+        tl.to(cam, { x: 0, y: 0, scale: 1, duration: 0.72, ease: "power2.inOut" }, se3 + 1.0);
+        t = addMono("#s2e1-m3", se3 + 1.45, 4.5, true);
+
+        // ==================== ACT 3: SEQ-E1-03 40s REUNION & VERIFICATION + WECHAT PC (13:15 - 16:45) ====================
+        // Trigger BGM Act 2 (ep01_felicity.mp3) via eventTag "scene-day2"!
+        t += 0.55;
+        V7.revealEl(tl, "#s2e1-route-rail", t, { display: "flex", dur: 0.45, slideY: 0, eventTag: "scene-day2" });
+        S2.addSfxCue(tl, "day-chime", t + 0.15, 1.2);
+
+        const seqStart = t;
+        // Cleanly hide desktop stage while full-bleed SEQ-E1-03 is opaque so zero underlying text can overlap!
+        tl.to(cam, { autoAlpha: 0, duration: 0.35, ease: "power1.in" }, seqStart + 0.5);
+        // 4 frames totaling ~40.5s: 8.5s + 13.5s (2 beats) + 11.0s + 7.5s = 40.5s!
+        const seqEnd = S2.addImageSequence(tl, {
+          stageSel: "#s2e1-seq03-stage",
+          frameSels: ["#s2e1-sq-f1", "#s2e1-sq-f2", "#s2e1-sq-f3", "#s2e1-sq-f4"],
+          captionSels: ["#s2e1-sq-c1", null, "#s2e1-sq-c3", "#s2e1-sq-c4"],
+          frameDurs: [8.5, 13.5, 11.0, 7.5],
+          crossfade: 0.78,
+          parallax: 0.048,
+          at: seqStart,
+          fadeIn: 0.9,
+          fadeOut: 0.8,
+          onEndCapHide: true,
+        });
+        tl.to(cam, { autoAlpha: 1, duration: 0.45, ease: "power2.out" }, seqEnd - 0.85);
+
+        // Frame 2 two-beat verbatim S1E4 pulse-window verification subtitles!
+        const f2At = seqStart + 0.9 * 0.35 + 8.5;
+        tl.fromTo("#s2e1-sq-c2a", { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.48, ease: "power3.out", immediateRender: false }, f2At + 0.35);
+        tl.to("#s2e1-sq-c2a", { autoAlpha: 0, y: -8, duration: 0.38, ease: "power2.inOut" }, f2At + 6.45);
+        tl.fromTo("#s2e1-sq-c2b", { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.48, ease: "power3.out", immediateRender: false }, f2At + 6.85);
+        tl.to("#s2e1-sq-c2b", { autoAlpha: 0, y: -8, duration: 0.38, ease: "power2.inOut" }, f2At + 13.15);
+
+        // Module M2 Isometric Campus Route Progress Rail synced to the 4 frames!
+        S2.addIsometricRouteMap(tl, {
+          start: seqStart + 0.6,
+          routes: [
+            { pathSel: "#s2e1-rt-1", len: 440, delay: 0.5, dur: 5.0 },
+            { pathSel: "#s2e1-rt-2", len: 520, delay: 8.4, dur: 5.4 },
+            { pathSel: "#s2e1-rt-3", len: 500, delay: 32.8, dur: 5.2 },
+          ],
+          waypoints: [
+            { elSel: "#s2e1-wp-1", pulseSel: "#s2e1-wpp-1", delay: 0.25 },
+            { elSel: "#s2e1-wp-2", pulseSel: "#s2e1-wpp-2", delay: 3.8 },
+            { elSel: "#s2e1-wp-3", pulseSel: "#s2e1-wpp-3", delay: 11.2 },
+            { elSel: "#s2e1-wp-4", pulseSel: "#s2e1-wpp-4", delay: 35.8 },
+          ],
+        });
+
+        // Behind opaque SEQ-E1-03 stage: shift study lighting BG-01 -> BG-02 (sunny afternoon!) & open WeChat PC!
+        const swapMid = seqStart + 20.0;
+        S2.switchBgLighting(tl, { fromSel: "#s2e1-bg-night", toSel: "#s2e1-bg-afternoon", at: swapMid, dur: 1.0 });
+        setTextAt("s2e1-tb-weather", "☀️ 27°C 晴午 · 2026.05.17", swapMid);
+        setTextAt("s2e1-tb-time", "16:20", swapMid);
+        setTextAt("s2e1-tb-date", "2026/5/17", swapMid);
+        setTextAt("s2e1-old-clock", "16:20", swapMid);
+        setTextAt("s2e1-mode-tag", "📱 2029 旧手机 · 静默待机 (+1095d)", swapMid);
+        S2.switchDesktopApp(tl, { claudeSel: "#s2e1-claude", imSel: "#s2e1-wxpc-win", tbClaudeSel: "#s2e1-tb-claude", tbImSel: "#s2e1-tb-wx", to: "im", at: swapMid });
+
+        // Back on sunlit afternoon desktop (16:20, let viewer see 13:30 photo & 14:40 bubble cleanly!) -> 16:21 Avoidance Message + Merged-Forward Card!
+        t = seqEnd + 3.0;
+        setTextAt("s2e1-tb-time", "16:21", t);
+        setTextAt("s2e1-old-clock", "16:21", t);
+        setTextAt("s2e1-wxpc-sub", "[聊天记录] 林怀远课题组…", t);
+        V7.revealEl(tl, "#s2e1-wxpc-t1621", t, { display: "block", eventTag: "pop-wx-1621" });
+        V7.revealEl(tl, "#s2e1-wxpc-g1", t + 0.15, { eventTag: "pop-wx-g1" });
+        S2.addSfxCue(tl, "pop-notify", t + 0.15, 0.32);
+        V7.revealEl(tl, "#s2e1-wxpc-fwdcard", t + 2.4, { eventTag: "pop-wx-fwd" });
+        S2.addSfxCue(tl, "pop-notify", t + 2.4, 0.32);
+
+        // Zhou Yan clicks merged-forward card -> Independent Sub-Window springs open!
+        const fwdClk = cur.moveTo(tl, 1120, 740, t + 3.5, { duration: 0.58 });
+        S2.addSfxCue(tl, "shutter-flash", fwdClk, 0.08);
+        const fwdEnd = S2.addWxForwardModal(tl, {
+          start: fwdClk + 0.12,
+          modalSel: "#s2e1-wx-fwd-wrap",
+          itemSels: ["#s2e1-fwd-1", "#s2e1-fwd-2", "#s2e1-fwd-3", "#s2e1-fwd-4", "#s2e1-fwd-5"],
+          stagger: 2.45,
+          holdAfter: 5.5,
+          closeAfter: false,
+        });
+        const fwdCloseClk = cur.moveTo(tl, 1730, 172, fwdEnd, { duration: 0.48 });
+        tl.to("#s2e1-wx-fwd-wrap", { autoAlpha: 0, scale: 0.96, duration: 0.38, ease: "power2.in" }, fwdCloseClk);
+        t = fwdCloseClk + 0.7;
+
+        // Switch taskbar back to Claude to sync relief (16:24)
+        setTextAt("s2e1-tb-time", "16:24", t);
+        setTextAt("s2e1-old-clock", "16:24", t);
+        const clClk = cur.moveTo(tl, 1042, 1054, t, { duration: 0.55 });
+        t = S2.switchDesktopApp(tl, { claudeSel: "#s2e1-claude", imSel: "#s2e1-wxpc-win", tbClaudeSel: "#s2e1-tb-claude", tbImSel: "#s2e1-tb-wx", to: "claude", at: clClk });
+
+        tl.to(cam, { ...V7.camClaudeComposer(), duration: 0.62, ease: "power2.inOut" }, t + 0.15);
+        const mu2 = cur.moveTo(tl, 960, 880, t + 0.3, { duration: 0.46 });
+
+        // AUDIT_PAIR: u2Res -> s2e1-u2
+        const u2Res = V7.addPinyinTyping(tl, {
+          start: mu2 + 0.14,
+          typedEl: cTyped,
+          placeholderEl: cPh,
+          imeEl: document.getElementById("s2e1-c-sogou"),
+          pyEl: document.getElementById("s2e1-c-py"),
+          candsEl: document.getElementById("s2e1-c-cands"),
+          caretEl: document.getElementById("s2e1-c-caret"),
+          charDur: 0.048,
+          commitPause: 0.09,
+          baseLeft: 18,
+          maxLeft: 920,
+          charWidth: 13.5,
+          segments: [
+            { py: "tai'shun", cands: ["1.太顺", "2.台顺", "3.泰顺"], commit: "太顺" },
+            { py: "le", cands: ["1.了", "2.乐", "3.勒"], commit: "了" },
+            { raw: "！" },
+            { py: "lin", cands: ["1.林", "2.临", "3.邻"], commit: "林" },
+            { py: "jiao'shou", cands: ["1.教授", "2.交手", "3.教书"], commit: "教授" },
+            { py: "yi'jing", cands: ["1.已经", "2.一经", "3.意境"], commit: "已经" },
+            { py: "ban'tuo", cands: ["1.办妥", "2.半脱", "3.版托"], commit: "办妥" },
+            { py: "yuan'ban", cands: ["1.院办", "2.原版", "3.元班"], commit: "院办" },
+            { py: "hui'bi", cands: ["1.回避", "2.会比", "3.灰壁"], commit: "回避" },
+            { py: "bei'an", cands: ["1.备案", "2.北岸", "3.背按"], commit: "备案" },
+            { raw: "，" },
+            { py: "hou'tian", cands: ["1.后天", "2.厚田", "3.候天"], commit: "后天" },
+            { py: "huan", cands: ["1.换", "2.还", "3.环"], commit: "换" },
+            { py: "ge'bi", cands: ["1.隔壁", "2.戈壁", "3.各比"], commit: "隔壁" },
+            { py: "wang'jian'min", cands: ["1.王建民", "2.王健民", "3.王建敏"], commit: "王建民" },
+            { py: "lao'shi", cands: ["1.老师", "2.老实", "3.老式"], commit: "老师" },
+            { py: "dai'qian", cands: ["1.代签", "2.带钱", "3.待签"], commit: "代签" },
+            { raw: "，" },
+            { py: "su'wan", cands: ["1.苏晚", "2.速完", "3.素碗"], commit: "苏晚" },
+            { py: "de", cands: ["1.的", "2.得", "3.地"], commit: "的" },
+            { py: "ming'zi", cands: ["1.名字", "2.明字", "3.铭字"], commit: "名字" },
+            { py: "che'di", cands: ["1.彻底", "2.车底", "3.撤离"], commit: "彻底" },
+            { py: "zhai", cands: ["1.摘", "2.宅", "3.窄"], commit: "摘" },
+            { py: "gan'jing", cands: ["1.干净", "2.干劲", "3.感景"], commit: "干净" },
+            { py: "le", cands: ["1.了", "2.乐", "3.勒"], commit: "了" },
+            { raw: "！" },
+          ],
+        });
+        const s2Clk = cur.moveTo(tl, 1796, 944, u2Res.end + 0.12, { duration: 0.34 });
+        V7.addSendReset(tl, s2Clk, { typedEl: cTyped, placeholderEl: cPh, caretEl: "#s2e1-c-caret", btnEl: "#s2e1-c-send", eventTag: "send-u2" });
+        V7.revealEl(tl, "#s2e1-u2", s2Clk + 0.06, { eventTag: "pop-u2" });
+        tl.to(cam, { ...V7.camClaudeReply(540, 1.12), duration: 0.65, ease: "power2.inOut" }, s2Clk + 0.2);
+
+        V7.revealEl(tl, "#s2e1-a2", s2Clk + 0.3, { eventTag: "pop-a2" });
+        const th2End = V7.addClaudeThinkPill(tl, {
+          start: s2Clk + 0.38,
+          dur: 1.85,
+          boxEl: "#s2e1-th2-box",
+          starEl: "#s2e1-th2-star",
+          topStarEl: "#s2e1-top-star",
+          labelEl: "#s2e1-th2-label",
+          doneText: "已思考 2 秒 ›",
+        });
+        const st2End = V7.addStreamText(tl, {
+          start: th2End + 0.3,
+          containerEl: "#s2e1-stream2",
+          charsPerSec: 16,
+          html: "这是合规性最强的切割方式。只要后天下午五点正式归档的核销单上不出现林教授与苏晚的签名，2029 年那份连带追责通知书在因果链上就失去了指向他们的前提。",
+        });
+        tl.to(cam, { x: 0, y: 0, scale: 1, duration: 0.7, ease: "power2.inOut" }, st2End + 2.2);
+        t = addMono("#s2e1-m4", st2End + 2.65, 4.3, true);
+
+        // ==================== ACT 4 (CLIFFHANGER): THE 17h 30m GHOST (16:53 - 16:56 · ZERO CLAUDE READING!) ====================
+        t += 0.6;
+        setTextAt("s2e1-tb-time", "16:54", t);
+        setTextAt("s2e1-old-clock", "16:54", t);
+        // Zhou Yan's mouse starts moving toward left old phone to tell 2029 the good news...
+        const halfWay = cur.moveTo(tl, 420, 760, t + 0.2, { duration: 0.72 });
+
+        // Suddenly WeChat taskbar icon flashes red! Trigger BGM Act 3 ("bul-ghost17h")!
+        V7.revealEl(tl, "#s2e1-wxpc-t1654", halfWay + 0.12, { display: "block", eventTag: "bul-ghost17h" });
+        tl.to("#s2e1-tb-wx-dot", { opacity: 1, duration: 0.2 }, halfWay + 0.12);
+        S2.addSfxCue(tl, "pop-notify", halfWay + 0.12, 0.34);
+        setTextAt("s2e1-wxpc-sub", "[语音] 8\"", halfWay + 0.12);
+
+        // Mouse hesitates and curves right to click WeChat taskbar icon
+        const wxClk = cur.moveTo(tl, 1084, 1054, halfWay + 0.7, { duration: 0.6 });
+        tl.to("#s2e1-tb-wx-dot", { opacity: 0, duration: 0.15 }, wxClk);
+        t = S2.switchDesktopApp(tl, { claudeSel: "#s2e1-claude", imSel: "#s2e1-wxpc-win", tbClaudeSel: "#s2e1-tb-claude", tbImSel: "#s2e1-tb-wx", to: "im", at: wxClk });
+
+        // 16:54 Su Wan text + 24yo bright raw voice (s2e1_v04 · 7.86s)
+        V7.revealEl(tl, "#s2e1-wxpc-m1", t + 0.2, { eventTag: "pop-wx-m1" });
+        t += 2.85;
+        V7.revealEl(tl, "#s2e1-wxpc-v1", t, { eventTag: "pop-wx-v1" });
+        t = S2.addVoiceCue(tl, { id: "s2e1_v04", start: t + 0.3, dur: VD.s2e1_v04, waveEl: "#s2e1-vw4", maxBarH: 20, minBarH: 5, midY: 12, keepVisible: true });
+        t += 1.65;
+
+        // 16:55 Su Wan realization + Rebound Hammer text (v2.0 exact: "我够不着质检站的门")
+        setTextAt("s2e1-tb-time", "16:55", t);
+        setTextAt("s2e1-old-clock", "16:55", t);
+        V7.revealEl(tl, "#s2e1-wxpc-m3", t, { eventTag: "pop-wx-m3" });
+        S2.addSfxCue(tl, "pop-notify", t, 0.3);
+        t += 3.85;
+        V7.revealEl(tl, "#s2e1-wxpc-m4", t, { eventTag: "pop-wx-m4" });
+        S2.addSfxCue(tl, "pop-notify", t, 0.3);
+
+        // Non-overlapping PLATE-E1-04 Rebound Hammer visual aid floats cleanly in lower-left sidebar
+        tl.fromTo("#s2e1-rebound-aid", { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: "power3.out", immediateRender: false }, t + 0.6);
+        tl.to("#s2e1-rebound-aid", { autoAlpha: 0, duration: 0.4, ease: "power2.in" }, t + 7.2);
+        t += 7.8;
+
+        // PURE HUMAN REACTION: Zhou Yan freezes, moves mouse onto left old phone -> scrolls UP 3 screens back to 23:25!
+        const toPhoneScroll = cur.moveTo(tl, 270, 495, t + 0.85, { duration: 0.82 });
+        const scrollBackStart = toPhoneScroll + 0.3;
+        const scrollBackDur = 1.8;
+
+        // Director Focus Vignette + Deep Low Piano Hit + Dual Amber Focus Boxes + Δt = 17h 30m Cross-Window Ruler!
+        const freezeAt = scrollBackStart + scrollBackDur + 0.35;
+        S2.addSfxCue(tl, "piano-low", freezeAt, 1.8);
+        tl.to("#s2e1-dir-vignette", { autoAlpha: 1, duration: 0.82, ease: "power2.out" }, freezeAt);
+        tl.to({ _hl: 0 }, {
+          _hl: 1,
+          duration: 0.08,
+          onUpdate() {
+            const on = this.progress() >= 0.5;
+            const bLeft = document.getElementById("s2e1-em-t4-bub");
+            const bRight = document.getElementById("s2e1-wxpc-m4-bub");
+            if (bLeft) bLeft.classList.toggle("s2-highlight-amber", on);
+            if (bRight) bRight.classList.toggle("s2-highlight-amber", on);
+          },
+        }, freezeAt + 0.18);
+
+        tl.fromTo("#s2e1-dir-ruler", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.55, ease: "power2.out", immediateRender: false }, freezeAt + 0.25);
+        gsap.set("#s2e1-ruler-line", { strokeDasharray: 880, strokeDashoffset: 880 });
+        tl.to("#s2e1-ruler-line", { strokeDashoffset: 0, duration: 1.05, ease: "power2.inOut" }, freezeAt + 0.32);
+        tl.fromTo("#s2e1-ruler-badge", { opacity: 0, scale: 0.92, transformOrigin: "702px 597px" }, { opacity: 1, scale: 1, duration: 0.48, ease: "power3.out", immediateRender: false }, freezeAt + 0.72);
+
+        // Final Inner Monologue #5 (33 spoken chars, single-line bottom 40px, zero occlusion!)
+        t = addMono("#s2e1-m5", freezeAt + 2.4, 5.6, false);
+
+        // ==================== CLOSING END CARD (0.9s FADE TO BLACK + 0.5s SILENCE BREATH) ====================
+        const totalDur = S2.addClosingEndCard(tl, {
+          cardSel: "#s2e1-end-card",
+          curtainSel: "#s2e1-curtain",
+          hideSels: ["#s2e1-cam", "#s2e1-dir-vignette", "#s2e1-dir-ruler"],
+          at: t + 0.75,
+          hold: 4.2,
+        });
+
+        // Deterministic Auto-Scroll for Claude & WeChat PC + Seek-Safe Scroll-Back for Left Old Phone
         V7.addAutoScroll(tl, "#s2e1-claude-vp", totalDur);
-        V7.addAutoScroll(tl, "#s2e1-im-vp", totalDur);
-        V7.addAutoScroll(tl, "#s2e1-echo-vp", totalDur);
-        V7.addAutoScroll(tl, "#s2e1-wx-vp", totalDur);
+        V7.addAutoScroll(tl, "#s2e1-wxpc-vp", totalDur);
+        S2.addEchoScrollBack(tl, {
+          vpSel: "#s2e1-echo-vp",
+          anchorSel: "#s2e1-em-t4",
+          scrollBackStart: scrollBackStart,
+          scrollBackDur: scrollBackDur,
+          offsetPad: 165,
+          fallbackDelta: 320,
+        });
+
         cur.bind(tl, totalDur);
         window.__v7TotalDur = totalDur;
       })();

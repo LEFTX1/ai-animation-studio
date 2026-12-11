@@ -1,393 +1,498 @@
 {
-  "total_duration": 257.27,
+  "total_duration": 347.26,
   "id": "s2-ep01-full",
   "file": "s2_ep01_full.html",
   "events": [
     {
+      "kind": "TWEEN",
+      "target": "#s2e1-pro-bg",
+      "start": 6.7,
+      "dur": 0.7
+    },
+    {
+      "kind": "TYPING",
+      "start": 18.69,
+      "end": 22.994,
+      "dur": 4.304
+    },
+    {
+      "kind": "SEND",
+      "start": 23.494,
+      "tag": "send-e1"
+    },
+    {
       "kind": "REVEAL",
-      "tag": "pop-em0",
-      "start": 9.35,
+      "tag": "pop-em-u1",
+      "start": 23.534,
       "dur": 0.28
     },
     {
-      "kind": "SFX",
-      "tag": "pop-notify",
-      "start": 9.35,
-      "dur": 0.32
+      "kind": "REVEAL",
+      "tag": "pop-em-t1",
+      "start": 27.824,
+      "dur": 0.28
     },
     {
       "kind": "REVEAL",
-      "tag": "pop-em1",
-      "start": 10.35,
+      "tag": "pop-em-v1",
+      "start": 30.424,
       "dur": 0.28
     },
     {
       "kind": "VOICE",
       "id": "s2e1_v01",
-      "start": 10.6,
-      "end": 27.73,
-      "dur": 17.13
+      "start": 30.774,
+      "end": 36.454,
+      "dur": 5.68
+    },
+    {
+      "kind": "SFX",
+      "tag": "shutter-flash",
+      "start": 39.544,
+      "dur": 0.08
+    },
+    {
+      "kind": "SFX",
+      "tag": "zip-unlock",
+      "start": 43.638,
+      "dur": 0.42
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e1-fl2-bar",
+      "start": 50.694,
+      "dur": 0.08
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e1-fl2-bar",
+      "start": 51.194,
+      "dur": 0.08
+    },
+    {
+      "kind": "SFX",
+      "tag": "shutter-flash",
+      "start": 50.204,
+      "dur": 0.14
+    },
+    {
+      "kind": "SFX",
+      "tag": "shutter-flash",
+      "start": 50.704,
+      "dur": 0.14
+    },
+    {
+      "kind": "SFX",
+      "tag": "shutter-flash",
+      "start": 51.244,
+      "dur": 0.14
     },
     {
       "kind": "REVEAL",
-      "tag": "pop-em2",
-      "start": 28.32,
+      "tag": "bul-dossier",
+      "start": 52.054,
+      "dur": 0.28
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e1-cut-c1",
+      "start": 58.804,
+      "dur": 0.48
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e1-cut-c2",
+      "start": 60.004,
+      "dur": 0.48
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e1-cut-c3",
+      "start": 61.204,
+      "dur": 0.52
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e1-cut-c4",
+      "start": 62.504,
+      "dur": 0.52
+    },
+    {
+      "kind": "REVEAL",
+      "tag": "pop-em-t2",
+      "start": 71.454,
+      "dur": 0.28
+    },
+    {
+      "kind": "REVEAL",
+      "tag": "pop-em-v2",
+      "start": 76.854,
       "dur": 0.28
     },
     {
       "kind": "VOICE",
       "id": "s2e1_v02",
-      "start": 28.57,
-      "end": 46.89,
-      "dur": 18.32
+      "start": 77.174,
+      "end": 84.684,
+      "dur": 7.51
+    },
+    {
+      "kind": "REVEAL",
+      "tag": "pop-em-t3",
+      "start": 96.364,
+      "dur": 0.28
+    },
+    {
+      "kind": "REVEAL",
+      "tag": "pop-attach",
+      "start": 104.004,
+      "dur": 0.2
     },
     {
       "kind": "TYPING",
-      "start": 52.56,
-      "end": 62.975,
-      "dur": 10.415
+      "start": 104.694,
+      "end": 114.956,
+      "dur": 10.262
     },
     {
       "kind": "SEND",
-      "start": 63.395,
+      "start": 115.436,
       "tag": "send-u1"
     },
     {
       "kind": "REVEAL",
       "tag": "pop-u1",
-      "start": 63.435,
+      "start": 115.476,
       "dur": 0.28
     },
     {
       "kind": "REVEAL",
       "tag": "pop-a1",
-      "start": 63.695,
+      "start": 115.766,
       "dur": 0.28
-    },
-    {
-      "kind": "STREAM",
-      "start": 66.085,
-      "end": 69.476,
-      "dur": 3.391
     },
     {
       "kind": "REVEAL",
-      "tag": "pop-art1",
-      "start": 69.676,
+      "tag": "pop-tool1",
+      "start": 119.056,
+      "dur": 0.28
+    },
+    {
+      "kind": "REVEAL",
+      "tag": "bul-equity",
+      "start": 119.366,
       "dur": 0.28
     },
     {
       "kind": "STREAM",
-      "start": 71.276,
-      "end": 74.371,
-      "dur": 3.095
+      "start": 125.526,
+      "end": 131.276,
+      "dur": 5.75
     },
     {
-      "kind": "SFX",
-      "tag": "call-ring",
-      "start": 81.321,
-      "dur": 2.3
+      "kind": "STREAM",
+      "start": 133.076,
+      "end": 140.014,
+      "dur": 6.938
     },
     {
-      "kind": "SFX",
-      "tag": "call-pickup",
-      "start": 83.621,
-      "dur": 0.16
+      "kind": "TYPING",
+      "start": 145.014,
+      "end": 161.423,
+      "dur": 16.409
+    },
+    {
+      "kind": "SEND",
+      "start": 161.863,
+      "tag": "send-e2"
+    },
+    {
+      "kind": "REVEAL",
+      "tag": "pop-em-u2",
+      "start": 161.903,
+      "dur": 0.28
+    },
+    {
+      "kind": "REVEAL",
+      "tag": "pop-em-v3",
+      "start": 163.293,
+      "dur": 0.28
     },
     {
       "kind": "VOICE",
       "id": "s2e1_v03",
-      "start": 84.071,
-      "end": 98.231,
-      "dur": 14.16
+      "start": 163.593,
+      "end": 170.143,
+      "dur": 6.55
     },
     {
-      "kind": "TWEEN",
-      "target": "#s2e1-call-screen",
-      "start": 99.851,
+      "kind": "REVEAL",
+      "tag": "pop-em-t4",
+      "start": 176.483,
       "dur": 0.28
     },
     {
       "kind": "TWEEN",
-      "target": "#s2e1-wx-pane",
-      "start": 99.911,
+      "target": "#s2e1-phone-snow",
+      "start": 176.483,
+      "dur": 0.08
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e1-phone-snow",
+      "start": 176.563,
+      "dur": 0.12
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e1-phone-snow",
+      "start": 176.683,
+      "dur": 0.12
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e1-phone-snow",
+      "start": 176.803,
+      "dur": 0.18
+    },
+    {
+      "kind": "REVEAL",
+      "tag": "pop-em-t5",
+      "start": 186.283,
+      "dur": 0.28
+    },
+    {
+      "kind": "TYPING",
+      "start": 192.013,
+      "end": 197.171,
+      "dur": 5.158
+    },
+    {
+      "kind": "SEND",
+      "start": 197.611,
+      "tag": "send-e3"
+    },
+    {
+      "kind": "REVEAL",
+      "tag": "pop-em-u3",
+      "start": 197.651,
       "dur": 0.28
     },
     {
       "kind": "REVEAL",
-      "tag": "pop-wx-photo",
-      "start": 100.341,
+      "tag": "scene-day2",
+      "start": 204.831,
+      "dur": 0.45
+    },
+    {
+      "kind": "SFX",
+      "tag": "day-chime",
+      "start": 204.981,
+      "dur": 1.2
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e1-sq-c2a",
+      "start": 213.996,
+      "dur": 0.48
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e1-sq-c2a",
+      "start": 220.096,
+      "dur": 0.38
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e1-sq-c2b",
+      "start": 220.496,
+      "dur": 0.48
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e1-sq-c2b",
+      "start": 226.796,
+      "dur": 0.38
+    },
+    {
+      "kind": "REVEAL",
+      "tag": "pop-wx-1621",
+      "start": 249.446,
+      "dur": 0.28
+    },
+    {
+      "kind": "REVEAL",
+      "tag": "pop-wx-g1",
+      "start": 249.596,
       "dur": 0.28
     },
     {
       "kind": "SFX",
       "tag": "pop-notify",
-      "start": 100.341,
+      "start": 249.596,
       "dur": 0.32
     },
     {
-      "kind": "TWEEN",
-      "target": "#s2e1-pv1",
-      "start": 101.891,
-      "dur": 0.42
-    },
-    {
-      "kind": "TWEEN",
-      "target": "#s2e1-pv1-wrap",
-      "start": 102.161,
-      "dur": 12.66
-    },
-    {
-      "kind": "VOICE",
-      "id": "s2e1_v04",
-      "start": 102.161,
-      "end": 114.021,
-      "dur": 11.86
-    },
-    {
-      "kind": "TWEEN",
-      "target": "#s2e1-pv1",
-      "start": 115.181,
-      "dur": 0.38
-    },
-    {
       "kind": "REVEAL",
-      "tag": "pop-em3",
-      "start": 116.491,
+      "tag": "pop-wx-fwd",
+      "start": 251.846,
       "dur": 0.28
     },
     {
-      "kind": "VOICE",
-      "id": "s2e1_v05",
-      "start": 116.741,
-      "end": 127.251,
-      "dur": 10.51
+      "kind": "SFX",
+      "tag": "pop-notify",
+      "start": 251.846,
+      "dur": 0.32
+    },
+    {
+      "kind": "SFX",
+      "tag": "shutter-flash",
+      "start": 253.526,
+      "dur": 0.08
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e1-wx-fwd-wrap",
+      "start": 272.356,
+      "dur": 0.38
     },
     {
       "kind": "TYPING",
-      "start": 128.521,
-      "end": 135.144,
-      "dur": 6.623
+      "start": 275.166,
+      "end": 283.612,
+      "dur": 8.446
     },
     {
       "kind": "SEND",
-      "start": 135.544,
+      "start": 284.092,
       "tag": "send-u2"
     },
     {
       "kind": "REVEAL",
       "tag": "pop-u2",
-      "start": 135.584,
+      "start": 284.132,
       "dur": 0.28
     },
     {
       "kind": "REVEAL",
       "tag": "pop-a2",
-      "start": 135.824,
-      "dur": 0.28
-    },
-    {
-      "kind": "REVEAL",
-      "tag": "alert-match",
-      "start": 137.804,
+      "start": 284.372,
       "dur": 0.28
     },
     {
       "kind": "STREAM",
-      "start": 141.864,
-      "end": 143.909,
-      "dur": 2.045
+      "start": 286.782,
+      "end": 291.469,
+      "dur": 4.688
+    },
+    {
+      "kind": "REVEAL",
+      "tag": "bul-ghost17h",
+      "start": 300.799,
+      "dur": 0.28
     },
     {
       "kind": "TWEEN",
-      "target": "#s2e1-push-goal",
-      "start": 145.319,
-      "dur": 0.36
+      "target": "#s2e1-tb-wx-dot",
+      "start": 300.799,
+      "dur": 0.2
     },
     {
       "kind": "SFX",
       "tag": "pop-notify",
-      "start": 145.319,
-      "dur": 0.32
+      "start": 300.799,
+      "dur": 0.34
     },
     {
       "kind": "TWEEN",
-      "target": "#s2e1-push-goal",
-      "start": 148.569,
-      "dur": 0.32
-    },
-    {
-      "kind": "VOICE",
-      "id": "s2e1_v06",
-      "start": 145.719,
-      "end": 164.719,
-      "dur": 19
-    },
-    {
-      "kind": "SFX",
-      "tag": "day-chime",
-      "start": 170.119,
-      "dur": 1.2
-    },
-    {
-      "kind": "REVEAL",
-      "tag": "day-0517",
-      "start": 173.759,
-      "dur": 0.28
-    },
-    {
-      "kind": "REVEAL",
-      "tag": "pop-em4",
-      "start": 174.109,
-      "dur": 0.28
-    },
-    {
-      "kind": "VOICE",
-      "id": "s2e1_v07",
-      "start": 174.359,
-      "end": 197.389,
-      "dur": 23.03
-    },
-    {
-      "kind": "TYPING",
-      "start": 198.639,
-      "end": 207.05,
-      "dur": 8.411
-    },
-    {
-      "kind": "SEND",
-      "start": 207.45,
-      "tag": "send-u3"
-    },
-    {
-      "kind": "REVEAL",
-      "tag": "pop-u3",
-      "start": 207.49,
-      "dur": 0.28
-    },
-    {
-      "kind": "REVEAL",
-      "tag": "pop-a3",
-      "start": 207.73,
-      "dur": 0.28
-    },
-    {
-      "kind": "REVEAL",
-      "tag": "bul-review",
-      "start": 209.81,
-      "dur": 0.28
-    },
-    {
-      "kind": "STREAM",
-      "start": 211.02,
-      "end": 216.02,
-      "dur": 5
-    },
-    {
-      "kind": "TWEEN",
-      "target": "#s2e1-tb-im-dot",
-      "start": 216.67,
-      "dur": 0.25
-    },
-    {
-      "kind": "SFX",
-      "tag": "pop-notify",
-      "start": 216.67,
-      "dur": 0.32
-    },
-    {
-      "kind": "TWEEN",
-      "target": "#s2e1-tb-im-dot",
-      "start": 217.27,
+      "target": "#s2e1-tb-wx-dot",
+      "start": 301.979,
       "dur": 0.15
     },
     {
       "kind": "REVEAL",
-      "tag": "pop-gm1",
-      "start": 218.04,
-      "dur": 0.28
-    },
-    {
-      "kind": "SFX",
-      "tag": "pop-notify",
-      "start": 218.04,
-      "dur": 0.32
-    },
-    {
-      "kind": "REVEAL",
-      "tag": "pop-gm2",
-      "start": 219.79,
-      "dur": 0.28
-    },
-    {
-      "kind": "SFX",
-      "tag": "pop-notify",
-      "start": 219.79,
-      "dur": 0.32
-    },
-    {
-      "kind": "REVEAL",
-      "tag": "pop-gm3",
-      "start": 221.69,
-      "dur": 0.28
-    },
-    {
-      "kind": "SFX",
-      "tag": "pop-notify",
-      "start": 221.69,
-      "dur": 0.32
-    },
-    {
-      "kind": "TYPING",
-      "start": 224.67,
-      "end": 232.364,
-      "dur": 7.694
-    },
-    {
-      "kind": "SEND",
-      "start": 232.744,
-      "tag": "send-e1"
-    },
-    {
-      "kind": "REVEAL",
-      "tag": "pop-em5",
-      "start": 232.784,
-      "dur": 0.28
-    },
-    {
-      "kind": "REVEAL",
-      "tag": "pop-em6",
-      "start": 234.124,
-      "dur": 0.28
-    },
-    {
-      "kind": "REVEAL",
-      "tag": "pop-wx-day2",
-      "start": 236.284,
-      "dur": 0.28
-    },
-    {
-      "kind": "TYPING",
-      "start": 236.914,
-      "end": 243.424,
-      "dur": 6.51
-    },
-    {
-      "kind": "SEND",
-      "start": 243.804,
-      "tag": "send-wx1"
-    },
-    {
-      "kind": "REVEAL",
       "tag": "pop-wx-m1",
-      "start": 243.844,
+      "start": 302.799,
       "dur": 0.28
     },
     {
       "kind": "REVEAL",
-      "tag": "pop-wx-m2",
-      "start": 245.284,
+      "tag": "pop-wx-v1",
+      "start": 305.449,
       "dur": 0.28
+    },
+    {
+      "kind": "VOICE",
+      "id": "s2e1_v04",
+      "start": 305.749,
+      "end": 313.609,
+      "dur": 7.86
+    },
+    {
+      "kind": "REVEAL",
+      "tag": "pop-wx-m3",
+      "start": 315.499,
+      "dur": 0.28
+    },
+    {
+      "kind": "SFX",
+      "tag": "pop-notify",
+      "start": 315.499,
+      "dur": 0.3
+    },
+    {
+      "kind": "REVEAL",
+      "tag": "pop-wx-m4",
+      "start": 319.349,
+      "dur": 0.28
+    },
+    {
+      "kind": "SFX",
+      "tag": "pop-notify",
+      "start": 319.349,
+      "dur": 0.3
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e1-rebound-aid",
+      "start": 319.949,
+      "dur": 0.45
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e1-rebound-aid",
+      "start": 326.549,
+      "dur": 0.4
+    },
+    {
+      "kind": "SFX",
+      "tag": "piano-low",
+      "start": 331.269,
+      "dur": 1.8
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e1-dir-vignette",
+      "start": 331.269,
+      "dur": 0.82
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e1-dir-ruler",
+      "start": 331.519,
+      "dur": 0.55
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e1-ruler-line",
+      "start": 331.589,
+      "dur": 1.05
+    },
+    {
+      "kind": "TWEEN",
+      "target": "#s2e1-ruler-badge",
+      "start": 331.989,
+      "dur": 0.48
     }
   ]
 }

@@ -366,6 +366,8 @@ def main() -> None:
                 add_clip(sfx_zip_unlock, at, gain=1.0)
             elif stag == "shutter-flash":
                 add_clip(sfx_tick, at, gain=1.05)
+            elif stag == "silence-pause":
+                apply_smooth_duck(voice_duck, at, at + sdur, target_gain=0.0, attack_sec=0.18, release_sec=0.55)
         elif kind == "TYPING":
             typ_idx += 1
             dur = float(ev["dur"])

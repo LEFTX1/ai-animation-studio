@@ -1274,6 +1274,35 @@
     return endHold;
   }
 
+  // Seek-Safe Deterministic Phone Viewport Auto-Scroll + Timed Manual Scroll-Back to Anchor Bubble!
+  function addEchoScrollBack(tl, opts) {
+    const vp = getEl(opts.vpSel);
+    const anchorSel = opts.anchorSel;
+    const scrollBackStart = opts.scrollBackStart;
+    const scrollBackDur = opts.scrollBackDur || 1.6;
+    const offsetPad = opts.offsetPad !== undefined ? opts.offsetPad : 165;
+    const fallbackDelta = opts.fallbackDelta !== undefined ? opts.fallbackDelta : 340;
+    const prevOnUp = tl.eventCallback("onUpdate");
+
+    tl.eventCallback("onUpdate", function () {
+      if (typeof prevOnUp === "function") prevOnUp.apply(this, arguments);
+      if (!vp || vp.scrollHeight === undefined) return;
+      const curT = tl.time ? tl.time() : 0;
+      const maxScroll = Math.max(0, vp.scrollHeight - vp.clientHeight);
+      if (curT < scrollBackStart) {
+        if (Math.abs(vp.scrollTop - maxScroll) > 0.5) vp.scrollTop = maxScroll;
+      } else {
+        const anchorEl = getEl(anchorSel);
+        const anchorTop = anchorEl && anchorEl.offsetTop !== undefined ? Math.max(0, anchorEl.offsetTop - offsetPad) : Math.max(0, maxScroll - fallbackDelta);
+        const targetTop = Math.min(maxScroll, anchorTop);
+        const u = Math.max(0, Math.min(1, (curT - scrollBackStart) / scrollBackDur));
+        const ease = u < 0.5 ? 2 * u * u : 1 - 2 * (1 - u) * (1 - u);
+        const desired = maxScroll + (targetTop - maxScroll) * ease;
+        if (Math.abs(vp.scrollTop - desired) > 0.5) vp.scrollTop = desired;
+      }
+    });
+  }
+
   window.S2 = {
     switchPhone,
     addOpeningPrologue,
@@ -1306,5 +1335,6 @@
     addPhotoNodeGraph,
     addPasswordUnlock,
     addWxForwardModal,
+    addEchoScrollBack,
   };
 })();

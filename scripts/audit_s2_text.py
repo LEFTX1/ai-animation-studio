@@ -129,6 +129,8 @@ def audit_one(ep: str) -> set[str]:
         "3-1-8", "7-4-9", "红铜锁", "38万", "企联", "来自下游的救命包",
         "一毫秒的裂纹", "向日葵与小钥匙", "四十一秒与红铜锁", "otp_smooth_throttle",
         "南区机房_2029应急包", "硬断电阈值", "平滑限流", "南安城联",
+        # v2.0 golden-patch terminology lock (retired terms from v1.0)
+        "试块", "四千块", "2024 年 3 月灌", "89.5 小时", "无关人员", "10⁻¹²", "10^-12", "我不认识质检站的人",
     ]
     for tok in forbidden:
         assert tok not in txt, f"[{ep}] Forbidden token/jargon {tok!r} found!"
